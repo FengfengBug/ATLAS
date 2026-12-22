@@ -1,0 +1,125 @@
+# ============================================================
+# ATLAS .gitignore
+# 仅忽略生成物、依赖、缓存、IDE 与敏感配置；项目文档和策展文件必须保留。
+# ============================================================
+
+# ---------- 环境与密钥 ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+secrets/
+credentials/
+
+# ---------- 操作系统与编辑器 ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*~
+*.swp
+*.swo
+.idea/
+*.iml
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.history/
+
+# ---------- 日志与临时文件 ----------
+*.log
+logs/
+log/
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+*.rej
+.cache/
+coverage/
+.nyc_output/
+
+# ---------- Node / 前端 ----------
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/.turbo/
+frontend/.next/
+frontend/.nuxt/
+frontend/.svelte-kit/
+frontend/.parcel-cache/
+frontend/.eslintcache
+frontend/.stylelintcache
+frontend/playwright-report/
+frontend/test-results/
+frontend/coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Java / Maven / Gradle ----------
+backend/target/
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+!.mvn/wrapper/maven-wrapper.jar
+backend/.mvn/timing.properties
+backend/.mvn/wrapper/maven-wrapper.properties.bak
+hs_err_pid*
+replay_pid*
+.gradle/
+backend/.gradle/
+*.hprof
+
+# ---------- Python（数据脚本或工具） ----------
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---------- 数据与媒体缓存 ----------
+# 注意：data/curation/film-tv-list.txt 与源码、文档不得被忽略。
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+*.dump
+*.pid
+data/cache/
+data/raw/
+data/downloads/
+data/generated/
+assets/references/.cache/
+assets/licensed/.cache/
+*.part
+*.crdownload
+
+# ---------- 构建与部署临时产物 ----------
+dist/
+dist-ssr/
+infra/.env
+infra/data/
+infra/volumes/
+*.tsbuildinfo
