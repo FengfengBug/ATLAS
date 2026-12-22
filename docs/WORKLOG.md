@@ -14,12 +14,12 @@
 | 英文副标题 | A Living Atlas of Earth, Places & Culture. |
 | 项目绝对路径 | `D:\Project\Java\ATLAS` |
 | GitHub 仓库 | <https://github.com/FengfengBug/ATLAS>（public，Task 1.1 按用户补充指令创建） |
-| 项目版本阶段 | 阶段一：产品定义与项目治理（项目治理基线 v0.2.0，Task 1.8 待用户验收） |
-| 当前任务编号 | **Task 1.8 Web 应用壳层与初始工程脚手架** |
+| 项目版本阶段 | 阶段二：视觉设计系统（项目治理基线 v0.3.0，Task 2.1 待用户验收） |
+| 当前任务编号 | **Task 2.1 品牌视觉方向与设计基准确定** |
 | 当前任务状态 | **待用户验收** |
-| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定；Task 1.5 外部数据来源、API 和版权合规研究（用户 2026-12-22 回复「继续1.6」视为验收通过）；Task 1.6 MVP 范围与各模块验收标准确定（用户 2026-12-22 回复「继续1.7」视为验收通过）；Task 1.7 关键技术架构方案与 ADR 文档制定（用户 2026-12-22 回复「继续1.8」视为验收通过，12 篇 ADR 已接受） |
-| 下一项任务 | Task 2.1 品牌视觉方向与设计基准确定（**未开始**；仅在 Task 1.8 经用户验收并同意后开始） |
-| 当前可运行产品 | Task 1.8 已交付待验收：前端 Web 应用壳层（React 19 + Vite 8，48 条 P0 路由壳、搜索浮层、三视口响应式壳层、独立管理后台壳层）与后端 Spring Boot 4.2.1 + Modulith 2.2.0 最小健康检查骨架（仅 `/actuator/health`）；无数据库、无业务数据、无认证、无外部数据接入 |
+| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定；Task 1.5 外部数据来源、API 和版权合规研究；Task 1.6 MVP 范围与各模块验收标准确定；Task 1.7 关键技术架构方案与 ADR 文档制定（12 篇 ADR 已接受）；Task 1.8 Web 应用壳层与初始工程脚手架（用户 2026-12-22 回复「继续执行2.1」视为验收通过） |
+| 下一项任务 | Task 2.2 色彩、字体、间距和材质设计 Token 建立（**未开始**；仅在 Task 2.1 经用户验收并同意后开始） |
+| 当前可运行产品 | Task 1.8 已通过用户验收：前端 Web 应用壳层（React 19 + Vite 8，48 条 P0 路由壳、搜索浮层、三视口响应式壳层、独立管理后台壳层）与后端 Spring Boot 4.2.1 + Modulith 2.2.0 最小健康检查骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向文档与原创情绪图，未改代码；仍无数据库、无业务数据、无认证、无外部数据接入 |
 
 ---
 
@@ -34,8 +34,9 @@
 | 1.5 | 外部数据来源、API 和版权合规研究 | 已完成 |
 | 1.6 | MVP 范围与各模块验收标准确定 | 已完成 |
 | 1.7 | 关键技术架构方案与 ADR 文档制定 | 已完成 |
-| 1.8 | Web 应用壳层与初始工程脚手架（阶段一衔接任务，纳入后总任务 80 项） | **待用户验收** |
-| 2.1–9.10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
+| 1.8 | Web 应用壳层与初始工程脚手架（阶段一衔接任务，纳入后总任务 80 项） | 已完成 |
+| 2.1 | 品牌视觉方向与设计基准确定 | **待用户验收** |
+| 2.2–9.10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
 
 > 状态规则：开始前改「进行中」；完成后改「待用户验收」；只有用户明确接受上一任务后，才改为「已完成」并进入下一任务。AI 不得自行宣布任务已完成。
 
@@ -72,7 +73,8 @@
 14. **Task 1.5 外部数据与版权基线（已通过用户验收）**：24 个候选来源完成官方条款核查并写入 `docs/research/data-source-registry.csv`；采用 USGS、Natural Earth、Met、Cleveland 等明确开放来源；有条件接入 NASA EONET/GIBS、Open-Meteo（仅非商业免费档）、OpenFreeMap、OSM ODbL、AIC/Smithsonian/Europeana 与逐条权利来源；**拒绝 Nominatim 公共实例、OSRM Demo、TMDB API**；影视仅名单驱动 + 原创占位；所有外部来源/媒体必须分别关联 `SourceRecord`/`RightsRecord`，密钥仅环境变量。
 15. **Task 1.6 MVP 范围与验收基线（已通过用户验收）**：`docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `mvp-acceptance-index.csv` 定义 68 条验收项（P0 64、P1 4）；61 条受控路由中 48 条 P0 启用、1 条 P1（`AD03` 只读来源台账）、12 条 P2 隐藏；种子下限为 ≥3 城市（≥2 国、每城 ≥6 地点）、≥4 真实场馆、≥8 件 CC0/公有领域作品（≥2 开放来源）、≥2 个真实导览（每个 ≥3 作品）、≥3 文明/≥6 事件/≥4 人物/≥3 时期；影视真实名单保持为空；`CREATOR` 为 MVP 简化能力角色（首次创建虚拟展馆时服务端授予，Task 8.2 复核）；现有 79 项任务编号与顺序不变，P2 不进入 MVP 导航。
 16. **Task 1.7 架构方案与 ADR 基线（已通过用户验收）**：采用模块化单体 + 外层 `app` 组合根、11 模块独立 PostgreSQL schema（无跨模块 FK/JOIN）、JDK 25 LTS + Spring Boot 4.2.1 + Spring Modulith 2.2.0、Spring Session JDBC + Cookie 会话（无 JWT/Redis）、RustFS 1.x 私有桶（替代 MinIO OSS）、PostgreSQL `pg_trgm` 同步事务搜索投影、外部数据持久快照+Caffeine+按源降级、MapLibre 与 R3F 不同页分工+无 WebGL 等价 DOM 视图、本地 Compose + Testcontainers/Playwright 测试门禁；12 篇 ADR（ADR-0001–ADR-0012）记录全部决策，39 条模块依赖边不变；两项跨模块事务白名单（首次建馆授予 CREATOR、管理员治理+审计）。
-17. **Task 1.8 Web 应用壳层与初始工程脚手架（待用户验收）**：前端落地 React 19.3.1 / TypeScript 6.0.3 / Vite 8.4.5 / React Router 8.5.5 / TanStack Query 5.108.9 / Motion 15.0.3，采用暖纸编辑式页面 + ATLAS 深色球体几何舞台 + 克制液态玻璃（仅 ContextBar、搜索浮层、场景 Dock），实现 48 条 P0 路由壳（P1 AD03 与 12 条 P2 不暴露）、桌面 WorldRail / ContextBar 与移动端顶栏/底栏、搜索浮层（Ctrl/⌘+K、Esc 焦点还原）、独立管理后台壳层、错误边界与 403/404/500、无 WebGL 静态降级、诚实空态；后端落地单 Maven 模块 Spring Boot 4.2.1 + Spring Modulith 2.2.0 + JDK 25 骨架，含 `app` 开放模块、`shared` 共享模块与 11 个模块 `api`/`internal` 包骨架，仅暴露 `/actuator/health`，不接数据库/认证/业务 API；JDK 25（Temurin 25.0.5.1+2）已安装，Node 24.15.0 可显式调用；Task 1.8 写入 `PROJECT_GUIDE.md` 后任务总数为 80 项。
+17. **Task 1.8 Web 应用壳层与初始工程脚手架（已通过用户验收）**：前端落地 React 19.3.1 / TypeScript 6.0.3 / Vite 8.4.5 / React Router 8.5.5 / TanStack Query 5.108.9 / Motion 15.0.3，采用暖纸编辑式页面 + ATLAS 深色球体几何舞台 + 克制液态玻璃（仅 ContextBar、搜索浮层、场景 Dock），实现 48 条 P0 路由壳（P1 AD03 与 12 条 P2 不暴露）、桌面 WorldRail / ContextBar 与移动端顶栏/底栏、搜索浮层（Ctrl/⌘+K、Esc 焦点还原）、独立管理后台壳层、错误边界与 403/404/500、无 WebGL 静态降级、诚实空态；后端落地单 Maven 模块 Spring Boot 4.2.1 + Spring Modulith 2.2.0 + JDK 25 骨架，含 `app` 开放模块、`shared` 共享模块与 11 个模块 `api`/`internal` 包骨架，仅暴露 `/actuator/health`，不接数据库/认证/业务 API；JDK 25（Temurin 25.0.5.1+2）已安装，Node 24.15.0 可显式调用；Task 1.8 写入 `PROJECT_GUIDE.md` 后任务总数为 80 项；用户 2026-12-22 回复「继续执行2.1」视为验收通过。
+18. **Task 2.1 品牌视觉方向与设计基准（待用户验收）**：选定「活态矿物图集（The Living Mineral Atlas）」为最终方向，核心视觉公式为「经纬 × 地层 × 纸页」；对比 A 活态矿物图集（28/30，选定）/ B 沙漠田野手记（22/30，辅语言）/ C 空灵潮汐仪器（20/30，辅语言）；输出 `BRAND_VISUAL_DIRECTION.md`、`MOODBOARD.md`、`MODULE_VISUAL_BASELINE.md`、14 行 `module-visual-baseline-index.csv`、8 张原创情绪图与资产说明；沿用 Task 1.8 暖纸编辑/矿绿深墨舞台/克制玻璃，并发现登记 Task 2.2 必须修正的对比度问题（`--text-muted` 在 `paper-50` 上 4.23:1、`--ochre-600` 4.15:1）；Task 2.1 不改前端/后端代码与 Design Token。
 
 ---
 
@@ -297,11 +299,11 @@
 
 ## 9. 下一步接手提示（给下一位 AI）
 
-1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/architecture/SYSTEM_ARCHITECTURE.md`、`docs/architecture/VERSION_MATRIX.md`、`docs/architecture/version-matrix.csv`、`docs/decisions/README.md` 与 ADR-0001–ADR-0012；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP 范围时读 `docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `mvp-acceptance-index.csv`；涉及界面/路由读 `INFORMATION_ARCHITECTURE.md` 与 `navigation-route-index.csv`；涉及外部数据/媒体读 `DATA_SOURCES_AND_COMPLIANCE.md` 与 `data-source-registry.csv`；
-2. **当前 Task 1.8 状态为「待用户验收」**：等待用户检查并确认；不要开始 Task 2.1，除非用户明确表示验收通过；
-3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 1.8 状态改为「已完成」，启动 Task 2.1 前先将 Task 2.1 标记为「进行中」并同步文档；12 篇 ADR 已处于「已接受」，无需重复更新；
-4. 若用户要求修改 Task 1.8：仅修改 `frontend/`、`backend/`、`docs/evidence/task-1.8/` 与对应状态文档并重新汇报，不进入 Task 2.1；任何架构/依赖/版本基线变更必须先新增或更新 ADR 并同步架构/版本矩阵，不得先改代码；
-5. Task 1.8 已按架构落地初始骨架：模块化单体 + 外层 `app` 组合根、11 个模块 `api`/`internal` 包结构、不新增依赖边（E01–E39 仍为唯一清单）、不实现模块业务规则；Task 2.1 以现有壳层与视觉参考为输入继续品牌视觉方向，仍不得提前实现业务数据、认证、数据库或外部数据接入；正式依赖补丁复核与锁定保持 Task 3.1/3.3，数据库/Compose 保持 Task 3.5/3.7；
+1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/design/BRAND_VISUAL_DIRECTION.md`、`docs/design/MOODBOARD.md`、`docs/design/MODULE_VISUAL_BASELINE.md`、`docs/design/module-visual-baseline-index.csv`、`docs/design/INFORMATION_ARCHITECTURE.md`；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP/架构/数据来源时分别读对应基线文档与索引；Task 1.8 壳层现状见 `docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md` 与 `frontend/`；
+2. **当前 Task 2.1 状态为「待用户验收」**：等待用户检查并确认；不要开始 Task 2.2，除非用户明确表示验收通过；
+3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 2.1 状态改为「已完成」，启动 Task 2.2 前先将 Task 2.2 标记为「进行中」并同步文档；
+4. 若用户要求修改 Task 2.1：仅修改 `docs/design/BRAND_VISUAL_DIRECTION.md`、`MOODBOARD.md`、`MODULE_VISUAL_BASELINE.md`、`module-visual-baseline-index.csv`、`assets/brand/` 与对应状态文档并重新汇报，不进入 Task 2.2；若涉及品牌方向级决策变更，需同步评估对 Task 1.8 壳层与后续 Task 2.2–2.9 的影响；
+5. Task 2.2 以 Task 2.1 为直接输入：沿用工作色板/字体角色/材质方向并完成最终 Design Token；**必须修复 Task 2.1 审查发现的对比度问题**（`--text-muted` 4.23:1、`--ochre-600` 4.15:1，小号文字未达 AA），补齐深/浅色、玻璃合成背景与数据图层色板，字体授权与加载需确认；Task 2.1 不提前写 Token/组件代码，Task 2.2 也不得开始后续组件/原型的越界实现；
 6. Task 3.1/3.3/3.5/3.7 的关键前置：
    - JDK 25（Temurin 25.0.5.1+2）已安装、Node 24.15.0 已验证，但 Agent 默认 PATH 可能命中 Node 22，需固化显式路径并核对版本证据（R-03/R-22）；
    - 安装/验证 Docker Desktop + WSL2 并跑通 Compose PostgreSQL 18/PostGIS + RustFS（R-21，用户已授权后续任务按需自行安装）；失败须新 ADR，不得静默改用 H2；
@@ -784,7 +786,7 @@
 
 ---
 
-## 16. Task 1.8 Web 应用壳层与初始工程脚手架（待用户验收）
+## 16. Task 1.8 Web 应用壳层与初始工程脚手架（已完成）
 
 ### 16.1 任务信息
 
@@ -888,7 +890,110 @@
 
 ### 16.7 收尾确认
 
-- **Task 1.8 状态**：**待用户验收**（不自行宣布完成）；
-- **Git 同步**：Task 1.8 全部代码、测试证据与治理状态文档提交并推送至 `origin/main`，提交哈希见交付报告与 `git log`；
-- **待用户操作**：请检查前端壳层、后端骨架、测试结果与视觉走查证据，确认是否验收 Task 1.8；
-- **下一步**：除非用户明确验收 Task 1.8 并指示继续，不得开始 Task 2.1 品牌视觉方向与设计基准确定，也不得继续实现业务数据、认证、数据库或外部数据接入。
+- **交付时状态**：待用户验收（2026-12-22）；
+- **验收结果**：用户 2026-12-22 回复「继续执行2.1」视为 Task 1.8 验收通过，状态更新为「已完成」（见 17.1/17.7 状态同步）；
+- **Git 同步**：Task 1.8 全部代码、测试证据与治理状态文档已提交并推送至 `origin/main`（提交 `b1c22a4`），后续状态同步改动随 Task 2.1 提交推送，详细提交记录见 `git log`；
+- **下一步**：Task 2.1 品牌视觉方向与设计基准确定已按用户指示启动；Task 2.1 交付后保持待用户验收，不自行进入 Task 2.2。
+
+---
+
+## 17. Task 2.1 品牌视觉方向与设计基准确定（待用户验收）
+
+### 17.1 任务信息
+
+| 字段 | 内容 |
+| --- | --- |
+| 任务编号 | Task 2.1 |
+| 任务名称 | 品牌视觉方向与设计基准确定 |
+| 阶段 | 阶段二：视觉设计系统 |
+| 任务目标 | 在 Task 1.2 视觉参考库、Task 1.3 信息架构与 Task 1.8 壳层基础上，比较并确定 ATLAS 品牌视觉方向，形成可指导后续视觉设计任务的原创情绪板、设计基准与模块视觉基准 |
+| 开始时间 | 2026-12-22（用户回复「继续执行2.1」，同时视为 Task 1.8 验收通过） |
+| 交付时间 | 2026-12-22 |
+| 当前状态 | **待用户验收** |
+| 范围边界 | 仅品牌视觉方向、情绪板、模块视觉基准、结构化索引与原创品牌情绪图；不修改前端/后端代码、Design Token、组件库或任何业务功能；不进入 Task 2.2–2.9 |
+
+### 17.2 完成内容
+
+1. **状态与治理同步（Task 1.8 → Task 2.1）**：
+   - 用户回复「继续执行2.1」视为 Task 1.8 验收通过；`PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件将 Task 1.8 标记为「已完成」，将当前阶段推进到阶段二「视觉设计系统」，将 Task 2.1 标记为「待用户验收」；
+   - Task 1.1–2.1 任务总表保持 80 项，状态为 8 项已完成、Task 2.1 待用户验收、其余 71 项未开始；`docs/product/mvp-acceptance-index.csv`、`docs/design/navigation-route-index.csv`、`assets/references/visual-reference-index.csv` 与 `data/curation/film-tv-list.txt` 未修改；
+2. **品牌视觉方向主文档（`docs/design/BRAND_VISUAL_DIRECTION.md`）**：
+   - 继承 Task 1.2 核心命题「自然博物馆级编辑设计 + 可操作空间 + 克制液态玻璃」与 Task 1.3 四世界/五层导航，比较三套候选方向：A 活态矿物图集 The Living Mineral Atlas（28/30，选定）、B 沙漠田野手记 Desert Field Journal（22/30，辅语言）、C 空灵潮汐仪器 Ethereal Tidal Instrument（20/30，辅语言）；
+   - 确定最终方向「活态矿物图集」，核心视觉公式「经纬 × 地层 × 纸页」，设计原则「空间是舞台，纸张是阅览室，玻璃是控制层」；
+   - 建立色彩工作色板与比例（墨/暖纸/矿绿/赭石/陶土/石板蓝）、世界环境色与四类数据状态语义色、字体角色与排版方向、版式页面原型、材质与光照规则、图形母题与图像真实性边界、动效气质、文案语气、可访问性与性能底线；
+   - 文档化对比度实测与 Task 1.8 壳层审查发现：`--text-muted`（`#6b756f`）在 `paper-50` 上 4.23:1、`--ochre-600`（`#9a6a34`）在 `paper-50` 上 4.15:1，均低于普通文字 AA 4.5:1；给出工作替代值 `#5f6a64`（4.99:1）与 `#855b2c`（5.28:1），登记为 Task 2.2 必改项；本任务不改代码；
+   - 列出反模式红线与 Task 2.2–2.9 交接输入；
+3. **情绪板专册与 8 张原创视觉资产**：
+   - `docs/design/MOODBOARD.md` 说明读取方式、候选/主/世界情绪图的视觉意图与「可取/不可取」，并提炼 8 条视觉 DNA；
+   - `assets/brand/moodboards/` 新增 8 张 1920×1080 JPEG（约 3.1 MB）：3 张候选方向情绪板（A/B/C）、1 张选定主情绪板、4 张世界视觉基准图（ATLAS/ROAM/MUSEUM/CHRONICLE）；
+   - 全部为 ATLAS 项目 2026-12-22 使用 AI 图像生成工具制作的原创视觉方向示意，无第三方截图/人物/影视物料/真实数据/品牌标识；`assets/brand/README.md` 明确登记资产性质、规格、许可与维护边界，禁止当作真实记录或最终 UI 截图；
+4. **模块视觉基准**：
+   - `docs/design/MODULE_VISUAL_BASELINE.md` 覆盖全局壳层、ATLAS 地球、ROAM 城市、MUSEUM 总览及真实/虚拟/影视/音乐四馆、CHRONICLE 文明、我的图集、全局搜索、数据与来源/关于、管理后台、错误页，共 14 个模块/层；逐项定义定位、表面与光、色彩、主视觉、排版、材质/玻璃、动效、真实性/降级、反模式、参考模式与下游任务；
+   - `docs/design/module-visual-baseline-index.csv` 提供 14 行 × 15 字段结构化索引（module_id、world_code、surface_mode、palette、signature_element、typography_role、glass_rule、motion_rule、data_truth_rule、patterns、reference_cases、baseline_moodboard、handoff_tasks 等），供 Task 2.2–2.9 检索；
+   - 跨模块一致性检查表统一共享纸/墨/字体/语义状态/玻璃/形状/交互/真实性/响应式规则，允许世界间变化的仅为环境光、强调色、主视觉与局部材质；
+5. **范围与真实性控制**：
+   - 未修改 `frontend/`、`backend/` 任何代码、样式或依赖，未创建 Design Token、组件库、Liquid Glass、动态背景、三维地球/展馆原型或业务功能；
+   - 情绪图与文档不使用外部抓取图片，不新增第三方素材入库；后续真实历史/场馆/作品/影视物料仍须来源与授权；
+   - Task 1.8 已验收的壳层实现与本方向一致，Task 2.1 将其上升为明确基准并指出后续 Token 任务需修正的对比度问题。
+
+### 17.3 新增与修改文件
+
+| 路径 | 类型 | 说明 |
+| --- | --- | --- |
+| `docs/design/BRAND_VISUAL_DIRECTION.md` | 新增 | 品牌视觉方向主文档：方向比较、选定方向、色彩/字体/版式/材质/动效/语言基准、验收对照 |
+| `docs/design/MOODBOARD.md` | 新增 | 情绪板专册：8 张原创情绪图读取说明、视觉 DNA 与资产登记 |
+| `docs/design/MODULE_VISUAL_BASELINE.md` | 新增 | 14 个模块/层的视觉基准、跨模块一致性表与下游交接清单 |
+| `docs/design/module-visual-baseline-index.csv` | 新增 | 14 行 × 15 字段结构化索引，全部字段非空、ID 唯一 |
+| `assets/brand/README.md` | 新增 | 原创品牌情绪图资产说明、AI 辅助声明、使用边界与维护规则 |
+| `assets/brand/moodboards/01-direction-a-mineral-living-atlas.jpg` | 新增 | 候选方向 A 情绪板（1920×1080 JPEG） |
+| `assets/brand/moodboards/02-direction-b-desert-field-journal.jpg` | 新增 | 候选方向 B 情绪板（1920×1080 JPEG） |
+| `assets/brand/moodboards/03-direction-c-ethereal-tidal-instrument.jpg` | 新增 | 候选方向 C 情绪板（1920×1080 JPEG） |
+| `assets/brand/moodboards/04-selected-brand-moodboard.jpg` | 新增 | 选定主情绪板（1920×1080 JPEG） |
+| `assets/brand/moodboards/05-world-atlas.jpg` | 新增 | ATLAS 世界视觉基准图（1920×1080 JPEG） |
+| `assets/brand/moodboards/06-world-roam.jpg` | 新增 | ROAM 世界视觉基准图（1920×1080 JPEG） |
+| `assets/brand/moodboards/07-world-museum.jpg` | 新增 | MUSEUM 世界视觉基准图（1920×1080 JPEG） |
+| `assets/brand/moodboards/08-world-chronicle.jpg` | 新增 | CHRONICLE 世界视觉基准图（1920×1080 JPEG） |
+| `README.md`、`PROJECT_GUIDE.md`、`AGENTS.md`、`docs/WORKLOG.md` | 修改 | Task 1.8 转已完成、Task 2.1 转待用户验收、阶段推进到阶段二、导航与交接同步 |
+
+### 17.4 校验结果
+
+| 校验项 | 结果 |
+| --- | --- |
+| 文本编码/换行 | 全部 17 个新增/修改文本文件 UTF-8 无 BOM、LF、末尾换行；无异常尾随空白（Markdown 仅保留既有两空格硬换行） |
+| Markdown 链接与图片 | 全仓库 38 个 Markdown、204 个链接/图片目标全部可解析，无断链；代码围栏全部成对 |
+| 三套方向比较 | 已比较 A/B/C 三套方向并给出 6 维内部评分、P01–P11 解释与取舍；选定 A，B/C 明确定位为辅助语言 |
+| 情绪板 | 8 张 JPEG 全部 1920×1080、可正常解码、总大小 3,138,006 bytes（约 3.1 MB）；内容与文件命名一致，无第三方截图/水印/可读乱码文字 |
+| 模块视觉索引 | CSV 14 行、15 列、14 个唯一 module_id、无空单元格；14 行与 `MODULE_VISUAL_BASELINE.md` 覆盖模块一致 |
+| 任务表 | `PROJECT_GUIDE.md` 80 项任务：已完成 8（Task 1.1–1.8）、待用户验收 1（Task 2.1）、未开始 71；Task 1.8/2.1 状态在 README、AGENTS、PROJECT_GUIDE、WORKLOG 一致 |
+| 对比度核验 | 已复算文档所列关键组合：`#6b756f/#f5f1e8` 4.23、`#9a6a34/#f5f1e8` 4.15、建议值 `#5f6a64` 4.99、`#855b2c` 5.28，与文档一致 |
+| 范围与保护文件 | `frontend/`、`backend/` 无任何变更；`mvp-acceptance-index.csv`、`navigation-route-index.csv`、`visual-reference-index.csv`、`film-tv-list.txt` 未改动；未新增业务/Token/组件/原型代码 |
+| Git 与文档检查 | 最终 `git diff --check` 干净、工作区状态见交付报告与 `git log`；Task 2.1 产物与状态文档提交并推送至 `origin/main` |
+
+### 17.5 已知问题与限制
+
+- **情绪图性质**：8 张情绪板为 AI 辅助原创视觉方向示意，不是真实地球数据图、场馆照片、历史地图或最终 UI 截图；其中大陆/地图/建筑/器物为氛围示意，产品内真实数据与素材仍需按 Task 1.5 来源/授权规则接入；
+- **对比度遗留（Task 2.2 必改）**：Task 1.8 壳层中 `--text-muted`（4.23:1）与 `--ochre-600`（4.15:1）在 `paper-50` 上未达普通文字 AA；文档只登记工作建议值，未改 Token/组件代码，Task 2.2 必须在 Token 层修正并复测玻璃/半透明合成背景；
+- **最终 Token 未定稿**：色阶数量/命名、语义 Token、间距/字号字重阶梯、圆角/阴影/模糊参数、数据图层色盲可辨色板均留待 Task 2.2；
+- **字体未最终选型**：当前只确定衬线/无衬线/等宽角色与系统回退方向；字体授权、子集、加载与性能需 Task 2.2 确认，且不得使用未授权字体或第三方私有 CDN；
+- **品牌字标/图标未定稿**：本任务不制作最终 Logo，保留现有 `ATLAS` 文字标与星形/罗盘标记方向；
+- **无代码与测试套件改动**：Task 2.1 仅文档与视觉资产，不涉及前端/后端构建与测试变更；Task 1.8 已验证的 28 项 Vitest / 66 项 Playwright / 6 项后端测试仍为最近一次代码测试结果，状态文档变更不影响代码。
+
+### 17.6 验收标准对照
+
+| 验收关注点 | 状态 |
+| --- | --- |
+| 依据 Task 1.2 参考库与信息架构形成清晰品牌视觉方向 | 已交付：明确三套方向、评分取舍与最终「活态矿物图集」定位 |
+| 提供至少 2–3 套方向比较与设计原则 | 已交付：A/B/C 比较、P01–P11 对应、五性格与反模式红线 |
+| 情绪板能指导后续设计且视觉质量达标 | 已交付：3 候选 + 1 主情绪板 + 4 世界基准图，共 8 张 1920×1080 原创情绪图，附读取说明与 DNA |
+| 模块视觉基准完整覆盖核心模块 | 已交付：14 个模块/层逐项基准 + 跨模块一致性表 + 14 行 CSV 索引 |
+| 与四世界/五层导航/无 WebGL 降级/真实性/版权边界一致 | 已遵守：无真实数据伪造、无第三方素材入库、无 WebGL 等价路径与诚实空态写进模块基准 |
+| 不提前实现 Task 2.2–2.9 或业务功能 | 已遵守：未修改代码与 Token，未实现组件/材质/原型/业务功能 |
+| 审查现有壳层并给后续任务明确输入 | 已交付：Task 1.8 一致性评估、Task 2.2 对比度必改项与 Task 2.2–2.9 交接表 |
+| 状态文档、提交推送与交付 | 已同步并待提交收尾（提交哈希与工作区状态见交付报告与 `git log`） |
+
+### 17.7 收尾确认
+
+- **Task 2.1 状态**：**待用户验收**（不自行宣布完成）；
+- **Git 同步**：Task 2.1 全部设计文档、原创情绪图与治理状态文档提交并推送至 `origin/main`，提交哈希见交付报告与 `git log`；
+- **待用户操作**：请审阅品牌视觉方向、三套方向比较、8 张原创情绪板与模块视觉基准，确认是否验收 Task 2.1；
+- **下一步**：除非用户明确验收 Task 2.1 并指示继续，不得开始 Task 2.2 色彩、字体、间距和材质设计 Token 建立，也不得提前修改前端/后端代码、Token 或实现后续任务内容。

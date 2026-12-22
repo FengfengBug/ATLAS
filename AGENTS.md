@@ -3,7 +3,7 @@
 > 本文件适用于所有接手 ATLAS 项目的 AI 编程助手、Agent 与自动化协作工具。  
 > 项目根目录：`D:\Project\Java\ATLAS`  
 > GitHub 仓库：<https://github.com/FengfengBug/ATLAS>  
-> 最后更新：2026-12-22（Task 1.8 待用户验收）
+> 最后更新：2026-12-22（Task 2.1 待用户验收）
 
 ---
 
@@ -69,7 +69,7 @@
 
 **当前基线（2026-12-22）**：
 
-- 当前阶段：阶段一「产品定义与项目治理」；
+- 当前阶段：阶段二「视觉设计系统」；
 - Task 1.1：`已完成`（用户回复「继续执行1.2」视为验收通过）；
 - Task 1.2：`已完成`（用户回复「继续执行1.3」视为验收通过）；
 - Task 1.3：`已完成`（用户回复「继续1.4」视为验收通过）；
@@ -77,9 +77,10 @@
 - Task 1.5：`已完成`（用户回复「继续1.6」视为验收通过）；
 - Task 1.6：`已完成`（用户回复「继续1.7」视为验收通过；交付 `docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `docs/product/mvp-acceptance-index.csv`）；
 - Task 1.7：`已完成`（用户回复「继续1.8」视为验收通过；12 篇 ADR 已更新为「已接受」；交付 `docs/architecture/SYSTEM_ARCHITECTURE.md`、`VERSION_MATRIX.md`、`version-matrix.csv`、`docs/decisions/README.md` 与 ADR-0001–ADR-0012）；
-- Task 1.8：`待用户验收`（Web 应用壳层与初始工程脚手架；阶段一衔接任务，纳入后任务清单共 80 项，原 1.1–9.10 编号与顺序不变）；
-- Task 2.1–9.10：`未开始`；
-- 下一步：等待用户验收 Task 1.8；除非用户明确确认并指示继续，不得开始 Task 2.1。
+- Task 1.8：`已完成`（用户回复「继续执行2.1」视为验收通过；Web 应用壳层与初始工程脚手架；阶段一衔接任务，纳入后任务清单共 80 项，原 1.1–9.10 编号与顺序不变）；
+- Task 2.1：`待用户验收`（品牌视觉方向与设计基准确定；交付 `docs/design/BRAND_VISUAL_DIRECTION.md`、`MOODBOARD.md`、`MODULE_VISUAL_BASELINE.md`、`module-visual-baseline-index.csv`、`assets/brand/` 8 张原创情绪图与说明）；
+- Task 2.2–9.10：`未开始`；
+- 下一步：等待用户验收 Task 2.1；除非用户明确确认并指示继续，不得开始 Task 2.2。
 
 ---
 
@@ -114,17 +115,19 @@
 
 ---
 
-## 7. 当前阶段特别约束（Task 1.8 待验收）
+## 7. 当前阶段特别约束（Task 2.1 待验收）
 
-Task 1.8 已按用户授权创建最小可运行的前后端初始工程骨架与 Web 应用壳层；在用户验收并明确进入后续任务前，不得：
+Task 2.1 已交付品牌视觉方向「活态矿物图集」、情绪板与模块视觉基准；在用户验收并明确进入 Task 2.2 前，不得：
 
-- 把初始骨架扩展为业务实现、数据库、认证权限、对象存储或外部数据接入；
+- 提前编写或修改 Design Token、组件库、Liquid Glass、动态背景、三维地球/展馆或其他 Task 2.2–2.9 实现代码；
+- 把 Task 1.8 初始壳层扩展为业务实现、数据库、认证权限、对象存储或外部数据接入；
 - 提前实现音乐展馆播放/音乐库/音乐管理或 NEXUS 数字孪生；
 - 下载影视图片或编造影视名单；
 - 把尚未实现的功能写成「已完成」、真实地图/实时数据或对外宣称已上线；
-- 自行开始 Task 2.1 或后续任务。
+- 将 AI 辅助生成的原创情绪图表述为真实记录、真实馆藏/场馆图片或最终 UI 截图；
+- 自行开始 Task 2.2 或后续任务。
 
-Task 1.8 的前端壳层（48 条 P0 路由壳、静态球体几何预览、壳层搜索匹配、诚实空态与降级）与后端骨架（`/actuator/health`、Modulith 包骨架）均不代表业务功能已实现；后续任务启动前须继续保持这一边界。
+Task 2.1 的产出是设计方向与基准文档（`docs/design/BRAND_VISUAL_DIRECTION.md`、`MOODBOARD.md`、`MODULE_VISUAL_BASELINE.md`、`module-visual-baseline-index.csv`）及 `assets/brand/` 原创情绪图，不改变 Task 1.8 壳层代码；后续任务启动前须继续保持这一边界。
 
 ---
 
