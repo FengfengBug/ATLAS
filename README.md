@@ -4,14 +4,14 @@
 > 一个以三维地球为入口，融合全球自然现象探索、城市探索、实体与虚拟艺术博物馆、影视文化展览以及历史文明叙事的交互式数字世界。
 
 [![阶段](https://img.shields.io/badge/阶段-1%20产品定义与项目治理-6b7f6b)](#开发阶段)
-[![状态](https://img.shields.io/badge/Task%201.7-待用户验收-b08a5e)](#当前项目状态)
+[![状态](https://img.shields.io/badge/Task%201.8-待用户验收-b08a5e)](#当前项目状态)
 [![License](https://img.shields.io/badge/许可-待确定-8a8f98)](#版权与数据说明)
 
 ---
 
 ## 当前项目状态
 
-**ATLAS 目前处于项目初始化与产品定义阶段，尚未开发完成。** 截至 2026-12-22：
+**ATLAS 目前处于项目初始化与产品定义阶段，已交付可运行的 Web 应用壳层与前后端初始工程骨架，尚未开发业务功能。** 截至 2026-12-22：
 
 - 阶段一「产品定义与项目治理」已启动；
 - **Task 1.1 项目目录初始化与开发基线建立** 已通过用户验收，状态为 **已完成**；
@@ -20,9 +20,11 @@
 - **Task 1.4 核心业务领域建模与模块边界确定** 已通过用户验收，状态为 **已完成**；
 - **Task 1.5 外部数据来源、API 和版权合规研究** 已通过用户验收，状态为 **已完成**；
 - **Task 1.6 MVP 范围与各模块验收标准确定** 已通过用户验收，状态为 **已完成**；
-- **Task 1.7 关键技术架构方案与 ADR 文档制定** 已交付，状态为 **待用户验收**；
-- 已建立项目目录、治理文档、影视名单模板、16 个设计案例研究、可检索视觉参考索引、原创研究归纳图、产品信息架构与 61 条导航路由索引、领域模型/模块边界文档与索引、24 个外部数据来源的合规研究与注册表，MVP 范围与 68 条验收标准（64 条 P0 + 4 条 P1），以及系统总体架构方案、32 项技术栈版本矩阵与 12 篇架构决策记录（ADR）；
-- **尚无**可运行的 Web 应用、后端服务、数据库、部署环境或演示地址；
+- **Task 1.7 关键技术架构方案与 ADR 文档制定** 已通过用户验收，状态为 **已完成**（12 篇 ADR 已接受）；
+- **Task 1.8 Web 应用壳层与初始工程脚手架** 已交付，状态为 **待用户验收**；
+- 已建立项目目录、治理文档、影视名单模板、16 个设计案例研究、可检索视觉参考索引、原创研究归纳图、产品信息架构与 61 条导航路由索引、领域模型/模块边界文档与索引、24 个外部数据来源的合规研究与注册表，MVP 范围与 68 条验收标准（64 条 P0 + 4 条 P1），系统总体架构方案、32 项技术栈版本矩阵与 12 篇架构决策记录（ADR）；
+- Task 1.8 已交付可运行的 React 19 + Vite 8 Web 应用壳层（48 条 P0 路由壳、桌面/平板/移动端导航、全局搜索浮层、独立管理后台壳层、错误边界、诚实空态与 WebGL 降级）与 Spring Boot 4.2.1 + Spring Modulith 2.2.0 后端骨架（仅 `/actuator/health`），并完成前端单元测试、后端测试、三视口 Playwright 端到端测试与视觉走查截图；
+- **仍不包含**数据库、认证/权限、对象存储、外部数据接入、业务 API、真实内容数据或 Docker/Compose 环境；所有内容页保持诚实空态，不渲染虚构数据；
 - 后续任务将在用户逐项验收后按顺序推进。
 
 ---
@@ -57,16 +59,46 @@ ATLAS 不是传统数据管理后台，也不是单纯的 3D 展示网站，而�
 
 ---
 
-## 技术栈概览（Task 1.7 已定基线，待用户验收）
+## 技术栈概览（Task 1.7 已定基线；Task 1.8 已锁定骨架版本）
 
-> 以下为 Task 1.7 核实的版本基线；完整兼容性、官方来源、回退方案与锁定任务见 [`docs/architecture/VERSION_MATRIX.md`](docs/architecture/VERSION_MATRIX.md)。当前仓库**尚未包含**这些工程代码，实际安装与补丁锁定在 Task 3.1 / 3.3 / 3.5 / 3.7 执行。
+> 完整兼容性、官方来源、回退方案与锁定任务见 [`docs/architecture/VERSION_MATRIX.md`](docs/architecture/VERSION_MATRIX.md)。Task 1.8 已在 `frontend/` 与 `backend/` 落地初始骨架并实际构建测试；MapLibre、R3F、Spring Security、JPA、Flyway 等业务阶段依赖尚未安装，将在 Task 3.1 / 3.3 / 3.5 / 3.7 等任务中按架构锁定。
 
-| 层面 | 选定基线 |
-| --- | --- |
-| 前端 | Node 24 LTS、React 19.3、TypeScript 6.0、Vite 8.4、React Router 8.5、TanStack Query 5.108、MapLibre GL JS 6.23、@react-three/fiber 9.8（仅非地理沉浸场景）、Motion 15、CSS Variables / CSS Modules；GSAP/Lenis 仅在确有复杂叙事需求时引入 |
-| 后端 | JDK 25 LTS、Spring Boot 4.2.1、Spring Modulith 2.2.0、Spring Security 7 / Session JDBC、JPA + Hibernate Spatial 7、JdbcClient、Spring MVC、Maven 3.9.9 Wrapper、springdoc-openapi 3.3.0（OpenAPI 3.1 / RFC 9457） |
-| 数据与基础设施 | PostgreSQL 18.7 + PostGIS 3.7.0 + pg_trgm、Flyway、RustFS 1.x（S3 兼容对象存储，替代 MinIO OSS）、Caffeine（进程内缓存）；Docker / Docker Compose 为本地运行前置（当前开发机尚未安装）；MVP 不引入 Redis / 消息队列 / Elasticsearch / Nginx |
-| 架构 | 模块化单体（Modular Monolith）+ 外层 `app` 组合根；11 个业务/支撑模块 + `shared`；Spring Modulith + ArchUnit 强制边界；同源托管 React SPA |
+| 层面 | 选定基线 | Task 1.8 实际状态 |
+| --- | --- | --- |
+| 前端 | Node 24 LTS、React 19.3、TypeScript 6.0、Vite 8.4、React Router 8.5、TanStack Query 5.108、MapLibre GL JS 6.23、@react-three/fiber 9.8（仅非地理沉浸场景）、Motion 15、CSS Variables / CSS Modules；GSAP/Lenis 仅在确有复杂叙事需求时引入 | 已落地 React 19.3.1、TypeScript 6.0.3、Vite 8.4.5、React Router 8.5.5、TanStack Query 5.108.9、Motion 15.0.3、Vitest 5.1.2、Playwright 1.66.1；地图/3D 未安装 |
+| 后端 | JDK 25 LTS、Spring Boot 4.2.1、Spring Modulith 2.2.0、Spring Security 7 / Session JDBC、JPA + Hibernate Spatial 7、JdbcClient、Spring MVC、Maven 3.9.9 Wrapper、springdoc-openapi 3.3.0（OpenAPI 3.1 / RFC 9457） | 已落地 JDK 25、Spring Boot 4.2.1、Spring Modulith 2.2.0、Spring MVC、Actuator 与 Maven Wrapper 3.3.4；仅 `/actuator/health`，其余待后续任务 |
+| 数据与基础设施 | PostgreSQL 18.7 + PostGIS 3.7.0 + pg_trgm、Flyway、RustFS 1.x（S3 兼容对象存储，替代 MinIO OSS）、Caffeine（进程内缓存）；Docker / Docker Compose 为本地运行前置（当前开发机尚未安装，用户已授权后续按需安装）；MVP 不引入 Redis / 消息队列 / Elasticsearch / Nginx | 尚未安装或接入；Task 3.5 / 3.7 处理 |
+| 架构 | 模块化单体（Modular Monolith）+ 外层 `app` 组合根；11 个业务/支撑模块 + `shared`；Spring Modulith + ArchUnit 强制边界；同源托管 React SPA | 已建立 `app`、`shared` 与 11 个模块的 `api`/`internal` 包骨架，Modulith 结构测试通过；尚无跨模块依赖边与业务实现 |
+
+---
+
+## 快速运行（Task 1.8 壳层）
+
+前置工具：JDK 25（本机 `D:\Tools\Java\jdk-25.0.5.1+2`）与 Node 24（本机 `C:\nvm4w\nodejs`）；更详细说明见 [`backend/README.md`](backend/README.md)。
+
+```powershell
+# 1) 启动后端骨架（端口 8080，仅 /actuator/health）
+cd backend
+$env:JAVA_HOME = 'D:\Tools\Java\jdk-25.0.5.1+2'
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+mvn test
+mvn -DskipTests package
+java -jar target\atlas-backend-0.1.0-SNAPSHOT.jar
+
+# 2) 另开终端启动前端开发服务器（端口 5173，代理 /api 与 /actuator 到 8080）
+cd frontend
+$env:Path = "C:\nvm4w\nodejs;$env:Path"
+npm install
+npm run dev
+```
+
+- 浏览器访问 <http://127.0.0.1:5173/>：根路径即 ATLAS 地球画布壳层；
+- 访问 <http://127.0.0.1:5173/about>：查看前端通过代理探测后端骨架的在线/离线状态；
+- 前端校验：`npm run typecheck`、`npm run lint`、`npm run test`（Vitest，28 项）、`npm run build`；
+- 端到端与三视口视觉走查：`npm run test:e2e`（Playwright，3 视口 × 22 项 = 66 项；默认使用 Chromium，可先执行 `npx playwright install chromium`；本机已验证可用 `PW_CHANNEL=msedge` 复用已安装 Edge）；
+- 视觉走查截图与记录：`docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md`。
+
+> 当前壳层没有业务数据、认证、数据库或外部数据接入；`/me`、`/studio`、`/admin` 只展示权限边界与空态，音乐展馆保持 Coming Soon，所有页面均不伪造内容或数据。
 
 ---
 
@@ -80,8 +112,14 @@ ATLAS/
 ├── .gitignore                   # Git 忽略规则
 ├── .editorconfig                # 跨编辑器编码与格式规范
 │
-├── frontend/                    # 前端工程（待阶段三初始化）
-├── backend/                     # Java 后端工程（待阶段三初始化）
+├── frontend/                    # React 19 + Vite 8 Web 应用壳层（Task 1.8 初始骨架）
+│   ├── src/                     # 路由清单、壳层导航、搜索浮层、世界页面壳与测试
+│   ├── e2e/                     # Playwright 三视口端到端与视觉走查
+│   └── package.json             # 锁定依赖与 typecheck/lint/test/build/test:e2e 脚本
+├── backend/                     # Spring Boot 4.2.1 + Modulith 2.2.0 初始骨架（Task 1.8）
+│   ├── src/main/java/com/atlas/ # app、shared、11 个模块 api/internal 包骨架
+│   ├── src/test/java/com/atlas/ # 上下文、Modulith 结构、Actuator 健康测试
+│   └── mvnw / mvnw.cmd          # Maven Wrapper 3.3.4（Maven 3.9.9）
 ├── infra/                       # 部署、容器、数据库与环境配置（待阶段三）
 │
 ├── data/
@@ -94,6 +132,7 @@ ATLAS/
 │
 └── docs/
     ├── WORKLOG.md               # 开发日志、环境记录与跨 AI 交接信息
+    ├── evidence/                # 任务证据（Task 1.8 三视口视觉走查截图、拼图与 live 联通截图）
     ├── design/                  # 设计文档：视觉参考库、案例卡片、信息架构与 61 条导航路由索引
     ├── architecture/            # 领域模型、模块边界、系统总体架构、版本矩阵（Task 1.4 / 1.7）
     │   ├── SYSTEM_ARCHITECTURE.md  # Task 1.7 系统总体架构方案
@@ -115,7 +154,7 @@ ATLAS/
 
 项目按以下十个阶段推进，每个阶段拆分为独立子任务，逐项执行并由用户验收：
 
-1. **阶段一：产品定义与项目治理**（当前阶段，Task 1.7 待用户验收，Task 1.8 未开始）
+1. **阶段一：产品定义与项目治理**（当前阶段，Task 1.8 待用户验收）
 2. **阶段二：视觉设计系统**
 3. **阶段三：工程基础设施**
 4. **阶段四：ATLAS 全球探索核心模块**
@@ -135,6 +174,8 @@ ATLAS/
 - [`PROJECT_GUIDE.md`](PROJECT_GUIDE.md)：产品定位、模块说明、UI/UX 规范、技术基线、数据与版权、工程守则、任务清单；
 - [`AGENTS.md`](AGENTS.md)：AI 协作入口规则、阅读顺序、验收制度；
 - [`docs/WORKLOG.md`](docs/WORKLOG.md)：当前进度、环境检查结果、风险与交接信息；
+- [`docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md`](docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md)：Task 1.8 三视口视觉走查记录与截图清单；
+- [`backend/README.md`](backend/README.md)：后端初始骨架说明、Maven Wrapper 与健康检查运行方式；
 - [`docs/design/VISUAL_REFERENCE_LIBRARY.md`](docs/design/VISUAL_REFERENCE_LIBRARY.md)：Task 1.2 视觉参考库总纲、16 案例矩阵、跨案例设计模式与模块启发；
 - [`docs/design/reference-cases/`](docs/design/reference-cases/)：按主题分类的 16 个详细案例卡片；
 - [`docs/design/INFORMATION_ARCHITECTURE.md`](docs/design/INFORMATION_ARCHITECTURE.md)：Task 1.3 产品信息架构、五层导航模型、跨模块上下文矩阵与页面原型；
@@ -170,4 +211,4 @@ ATLAS/
 
 GitHub：<https://github.com/FengfengBug/ATLAS>
 
-> 当前仓库包含 Task 1.1 项目治理基线、Task 1.2 设计研究基线、Task 1.3 信息架构基线、Task 1.4 领域模型/模块边界基线、Task 1.5 外部数据来源与版权合规研究基线，Task 1.6 MVP 范围与验收标准，以及 Task 1.7 系统架构方案、版本矩阵与 12 篇 ADR（待用户验收）。项目正在按任务清单逐步构建，所有未完成模块均未对外宣称可用。
+> 当前仓库包含 Task 1.1 项目治理基线、Task 1.2 设计研究基线、Task 1.3 信息架构基线、Task 1.4 领域模型/模块边界基线、Task 1.5 外部数据来源与版权合规研究基线、Task 1.6 MVP 范围与验收标准、Task 1.7 系统架构方案/版本矩阵/12 篇 ADR，以及 Task 1.8 Web 应用壳层与前后端初始工程骨架（待用户验收）。项目正在按任务清单逐步构建，所有未完成模块均未对外宣称可用。

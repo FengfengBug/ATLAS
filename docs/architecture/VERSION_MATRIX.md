@@ -2,7 +2,7 @@
 
 > 文档编号：ATLAS-ARCH-VERSION-001\
 > 文档版本：v1.0（Task 1.7 交付稿）\
-> 文档状态：**待用户验收**\
+> 文档状态：**已通过用户验收**（2026-12-22 回复「继续1.8」）\
 > 核查日期：2026-12-22\
 > 配套结构化数据：[`version-matrix.csv`](version-matrix.csv)（32 行 × 9 字段）\
 > 关联文档：[`SYSTEM_ARCHITECTURE.md`](SYSTEM_ARCHITECTURE.md)、[`../decisions/README.md`](../decisions/README.md)\
@@ -147,4 +147,4 @@
 
 ---
 
-*本文档为 Task 1.7 交付稿，状态「待用户验收」；实际安装与版本锁定在 Task 3.1/3.3/3.5/3.7 执行。*
+*本文档为 Task 1.7 交付稿，已于 2026-12-22 通过用户验收；Task 1.8 已预锁定脚手架依赖版本，正式环境验证与补丁回填在 Task 3.1/3.3/3.5/3.7 执行。*

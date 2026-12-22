@@ -2,7 +2,7 @@
 
 > 文档编号：ATLAS-ARCH-SYSTEM-001\
 > 文档版本：v1.0（Task 1.7 交付稿）\
-> 文档状态：**待用户验收**\
+> 文档状态：**已通过用户验收**（2026-12-22 回复「继续1.8」）\
 > 编制日期：2026-12-22\
 > 适用任务：Task 1.7 关键技术架构方案与 ADR 文档制定\
 > 上游依据：[`PROJECT_GUIDE.md`](../../PROJECT_GUIDE.md)、[`MODULE_BOUNDARIES.md`](MODULE_BOUNDARIES.md)、[`DOMAIN_MODEL.md`](DOMAIN_MODEL.md)、[`MVP_SCOPE_AND_ACCEPTANCE.md`](../product/MVP_SCOPE_AND_ACCEPTANCE.md)、[`DATA_SOURCES_AND_COMPLIANCE.md`](../research/DATA_SOURCES_AND_COMPLIANCE.md)、[`navigation-route-index.csv`](../design/navigation-route-index.csv)\
@@ -681,20 +681,20 @@ sequenceDiagram
 
 ### 12.1 ADR 清单
 
-| ADR | 主题 | 状态（交付时） | 影响任务 |
+| ADR | 主题 | 状态 | 影响任务 |
 | --- | --- | --- | --- |
-| [ADR-0001](../decisions/ADR-0001-technology-stack-and-version-baseline.md) | 技术栈与版本基线 | 待用户验收 | 3.1、3.3、3.5、3.7 |
-| [ADR-0002](../decisions/ADR-0002-modular-monolith-and-boundary-enforcement.md) | 模块化单体、外层 `app` 与边界强制 | 待用户验收 | 3.1、3.4、全部模块 |
-| [ADR-0003](../decisions/ADR-0003-persistence-schema-ownership-and-migrations.md) | PostgreSQL schema 所有权、JPA/JdbcClient 与 Flyway | 待用户验收 | 3.4、3.5、4/5/6/7 数据任务 |
-| [ADR-0004](../decisions/ADR-0004-session-authentication-authorization-and-creator-grant.md) | 会话认证、角色模型与首次建馆授予 CREATOR | 待用户验收 | 3.3、8.1、8.2 |
-| [ADR-0005](../decisions/ADR-0005-rest-api-contract-and-error-model.md) | REST `/api/v1`、OpenAPI 3.1 与 RFC 9457 错误模型 | 待用户验收 | 3.6、全部 API 任务 |
-| [ADR-0006](../decisions/ADR-0006-external-data-adapters-cache-and-degradation.md) | 外部数据适配、持久快照与降级 | 待用户验收 | 4.1–4.5、5.1、5.6、7.1 |
-| [ADR-0007](../decisions/ADR-0007-search-projection-and-consistency.md) | 搜索投影、公开可见性与同步事务一致性 | 待用户验收 | 3.6、4.8、5.x、6.x、7.x、9.x |
-| [ADR-0008](../decisions/ADR-0008-collection-entityref-and-cross-module-read-ports.md) | 收藏 `EntityRef`、快照与跨模块 SPI | 待用户验收 | 3.4、8.3、5.7、9.x |
-| [ADR-0009](../decisions/ADR-0009-media-object-storage-upload-and-rights-gate.md) | 对象存储、上传校验与版权/来源门禁 | 待用户验收 | 3.7、6.5、6.6、6.9、8.3 |
-| [ADR-0010](../decisions/ADR-0010-admin-governance-and-audit.md) | 管理治理编排与只追加审计 | 待用户验收 | 8.7、9.3、9.4 |
-| [ADR-0011](../decisions/ADR-0011-frontend-rendering-and-webgl-fallback.md) | 前端渲染边界、地图/3D 与 WebGL 降级 | 待用户验收 | 2.3–2.9、3.3、9.5–9.8 |
-| [ADR-0012](../decisions/ADR-0012-local-runtime-compose-and-testing.md) | 本地运行 Compose、配置与测试/CI 门禁 | 待用户验收 | 3.1–3.8、9.10 |
+| [ADR-0001](../decisions/ADR-0001-technology-stack-and-version-baseline.md) | 技术栈与版本基线 | 已接受 | 3.1、3.3、3.5、3.7 |
+| [ADR-0002](../decisions/ADR-0002-modular-monolith-and-boundary-enforcement.md) | 模块化单体、外层 `app` 与边界强制 | 已接受 | 3.1、3.4、全部模块 |
+| [ADR-0003](../decisions/ADR-0003-persistence-schema-ownership-and-migrations.md) | PostgreSQL schema 所有权、JPA/JdbcClient 与 Flyway | 已接受 | 3.4、3.5、4/5/6/7 数据任务 |
+| [ADR-0004](../decisions/ADR-0004-session-authentication-authorization-and-creator-grant.md) | 会话认证、角色模型与首次建馆授予 CREATOR | 已接受 | 3.3、8.1、8.2 |
+| [ADR-0005](../decisions/ADR-0005-rest-api-contract-and-error-model.md) | REST `/api/v1`、OpenAPI 3.1 与 RFC 9457 错误模型 | 已接受 | 3.6、全部 API 任务 |
+| [ADR-0006](../decisions/ADR-0006-external-data-adapters-cache-and-degradation.md) | 外部数据适配、持久快照与降级 | 已接受 | 4.1–4.5、5.1、5.6、7.1 |
+| [ADR-0007](../decisions/ADR-0007-search-projection-and-consistency.md) | 搜索投影、公开可见性与同步事务一致性 | 已接受 | 3.6、4.8、5.x、6.x、7.x、9.x |
+| [ADR-0008](../decisions/ADR-0008-collection-entityref-and-cross-module-read-ports.md) | 收藏 `EntityRef`、快照与跨模块 SPI | 已接受 | 3.4、8.3、5.7、9.x |
+| [ADR-0009](../decisions/ADR-0009-media-object-storage-upload-and-rights-gate.md) | 对象存储、上传校验与版权/来源门禁 | 已接受 | 3.7、6.5、6.6、6.9、8.3 |
+| [ADR-0010](../decisions/ADR-0010-admin-governance-and-audit.md) | 管理治理编排与只追加审计 | 已接受 | 8.7、9.3、9.4 |
+| [ADR-0011](../decisions/ADR-0011-frontend-rendering-and-webgl-fallback.md) | 前端渲染边界、地图/3D 与 WebGL 降级 | 已接受 | 2.3–2.9、3.3、9.5–9.8 |
+| [ADR-0012](../decisions/ADR-0012-local-runtime-compose-and-testing.md) | 本地运行 Compose、配置与测试/CI 门禁 | 已接受 | 3.1–3.8、9.10 |
 
 ### 12.2 ADR 治理规则
 
@@ -749,4 +749,4 @@ sequenceDiagram
 
 ---
 
-*本文档为 Task 1.7 交付稿，状态「待用户验收」。用户验收前不进入 Task 1.8，不创建前后端工程或数据库。*
+*本文档为 Task 1.7 交付稿，已于 2026-12-22 通过用户验收；Task 1.8 起在不改变本架构的前提下创建初始工程脚手架与 Web 应用壳层。*

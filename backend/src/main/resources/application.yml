@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: atlas-backend
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-exception: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+info:
+  app:
+    name: ATLAS
+    stage: shell-scaffold
+    task: "1.8"
+    data-connected: false

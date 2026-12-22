@@ -1,0 +1,658 @@
+/* ---------- Shared layout helpers ---------- */
+.legendGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 18px);
+}
+
+.legendCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 232px;
+  padding: clamp(16px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(251, 249, 244, 0.58);
+}
+
+.legendTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.legendEn {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.legendTitle {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.legendDesc {
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.8;
+}
+
+.legendRule {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  line-height: 1.65;
+}
+
+.rulesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 20px);
+}
+
+.ruleCard {
+  padding: clamp(18px, 2.2vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(251, 249, 244, 0.58);
+}
+
+.ruleCard h3 {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ruleCard p {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.82;
+}
+
+.ruleIndex {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--mineral-700);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.sectionGap {
+  margin-top: clamp(30px, 4vw, 48px);
+}
+
+/* ---------- About ---------- */
+.aboutGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: start;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.aboutMain {
+  min-width: 0;
+}
+
+.aboutMain h2 {
+  margin-top: clamp(24px, 3vw, 34px);
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.aboutMain h2:first-child {
+  margin-top: 0;
+}
+
+.aboutMain p {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.88;
+}
+
+.checkList {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.checkList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.checkList svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--mineral-700);
+}
+
+.shortcutTable {
+  display: grid;
+  gap: 0;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.shortcutRow {
+  display: grid;
+  grid-template-columns: 138px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+
+.shortcutRow dt {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper-25);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.shortcutRow dd {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.systemCard {
+  position: sticky;
+  top: calc(var(--topbar-height) + 22px);
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 92% 4%, var(--mineral-100), transparent 46%),
+    rgba(251, 249, 244, 0.72);
+  box-shadow: 0 12px 32px rgba(8, 17, 18, 0.05);
+}
+
+.systemCard h2 {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.systemStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 14px;
+}
+
+.systemStatusText {
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.78;
+}
+
+.systemMeta {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.systemMeta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.systemMeta dt {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.systemMeta dd {
+  margin: 0;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.systemLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--world-accent);
+  text-underline-offset: 4px;
+}
+
+/* ---------- Search ---------- */
+.searchForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(24px, 3vw, 34px);
+  padding: 10px 10px 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper-25);
+  box-shadow: 0 10px 26px rgba(8, 17, 18, 0.05);
+}
+
+.searchField {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+  outline: none;
+}
+
+.searchInput:focus-visible {
+  outline: none;
+}
+
+.searchForm:focus-within {
+  border-color: var(--line-strong);
+  box-shadow: 0 0 0 2px var(--world-soft), 0 10px 26px rgba(8, 17, 18, 0.05);
+}
+
+.quickRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.quickChip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.quickChip:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.resultGroup {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.resultRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: rgba(251, 249, 244, 0.62);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.resultRow:hover {
+  border-color: var(--line-strong);
+  background: var(--paper-25);
+}
+
+.resultRow strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.resultRow span {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+/* ---------- Me / Auth ---------- */
+.meLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(250px, 0.75fr);
+  gap: clamp(16px, 2.4vw, 26px);
+  align-items: start;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.futureCard {
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgba(251, 249, 244, 0.58);
+}
+
+.futureCard h2 {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.futureList {
+  display: grid;
+  gap: 0;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.futureList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.futureList span:last-child {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.authGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.82fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.authAsideCard {
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 90% 8%, var(--ochre-100), transparent 46%),
+    var(--paper-25);
+  box-shadow: var(--shadow-soft);
+}
+
+.authAsideCard h2 {
+  margin-top: 16px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.authAsideCard p {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+
+.authReturn {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-xs);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+.authAsideActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.authNote {
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+
+/* ---------- Route placeholder ---------- */
+.placeholderHeader {
+  padding-bottom: clamp(24px, 3.4vw, 38px);
+  border-bottom: 1px solid var(--line);
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  gap: clamp(18px, 2.6vw, 28px);
+  align-items: start;
+  margin-top: clamp(24px, 3.4vw, 36px);
+}
+
+.placeholderPanel {
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--world-accent);
+  border-radius: 4px var(--radius-md) var(--radius-md) 4px;
+  background: rgba(251, 249, 244, 0.6);
+}
+
+.placeholderPanel h2 {
+  margin-top: 22px;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.placeholderPanel h2:first-of-type {
+  margin-top: 18px;
+}
+
+.placeholderPanel p {
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+
+.placeholderActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.accessCallout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-xs);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+
+.accessCallout svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--world-deep);
+}
+
+.metaList {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.metaList div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.metaList dt {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.metaList dd {
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.metaList code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text);
+}
+
+@media (max-width: 1079px) {
+  .legendGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .legendCard {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .aboutGrid,
+  .meLayout,
+  .metaGrid,
+  .authGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .systemCard {
+    position: static;
+  }
+
+  .authGrid {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 599px) {
+  .legendGrid,
+  .rulesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .shortcutRow {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .metaList div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .searchForm {
+    padding: 8px;
+  }
+
+  .searchField {
+    width: 100%;
+    padding-left: 8px;
+  }
+
+  .searchForm .btn {
+    flex: 1;
+  }
+}

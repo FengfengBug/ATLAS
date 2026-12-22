@@ -2,7 +2,7 @@
 
 > 目录版本：v1.0（Task 1.7 交付）\
 > 更新日期：2026-12-22\
-> 当前状态：**待用户验收**\
+> 当前状态：**已接受**（用户 2026-12-22 回复「继续1.8」视为验收通过）\
 > 关联总纲：[`../architecture/SYSTEM_ARCHITECTURE.md`](../architecture/SYSTEM_ARCHITECTURE.md)、[`../architecture/VERSION_MATRIX.md`](../architecture/VERSION_MATRIX.md)、[`../architecture/version-matrix.csv`](../architecture/version-matrix.csv)
 
 ---
@@ -24,18 +24,18 @@ Task 1.7 共形成 **12 篇 ADR**，对应 `MVP_SCOPE_AND_ACCEPTANCE.md` 第 9.3
 
 | 编号 | 标题 | 主题 | 状态 | 主要影响任务 |
 | --- | --- | --- | --- | --- |
-| [ADR-0001](ADR-0001-technology-stack-and-version-baseline.md) | 技术栈与版本基线 | 后端/前端/数据库/对象存储版本、兼容性与回退 | 待用户验收 | 3.1、3.3、3.5、3.7 |
-| [ADR-0002](ADR-0002-modular-monolith-and-boundary-enforcement.md) | 模块化单体、外层 `app` 与边界强制 | 模块化单体、包结构、Modulith/ArchUnit、跨模块协作与事务白名单 | 待用户验收 | 3.1、3.4、全部模块 |
-| [ADR-0003](ADR-0003-persistence-schema-ownership-and-migrations.md) | PostgreSQL schema 所有权、JPA/JdbcClient 与 Flyway | 每模块独立 schema、禁止跨模块 FK/JOIN、主键/slug、迁移规则 | 待用户验收 | 3.4、3.5 及各数据任务 |
-| [ADR-0004](ADR-0004-session-authentication-authorization-and-creator-grant.md) | 会话认证、角色模型与首次建馆授予 CREATOR | Cookie 会话 + JDBC、CSRF、Argon2id、角色、首次建馆事务编排 | 待用户验收 | 3.3、8.1、8.2 |
-| [ADR-0005](ADR-0005-rest-api-contract-and-error-model.md) | REST `/api/v1`、OpenAPI 3.1 与 RFC 9457 错误模型 | 资源/分页/版本、ProblemDetail、稳定错误码、输入安全、CSP | 待用户验收 | 3.6 及全部 API |
-| [ADR-0006](ADR-0006-external-data-adapters-cache-and-degradation.md) | 外部数据适配、持久快照与降级 | 请求路径零外部调用、超时/重试/白名单、快照与数据状态、瓦片直连 | 待用户验收 | 4.1–4.5、5.1、5.6、7.1 |
-| [ADR-0007](ADR-0007-search-projection-and-consistency.md) | 搜索投影、公开可见性与同步事务一致性 | `search_document`、事务内同步事件、撤回即移除、pg_trgm、重建 | 待用户验收 | 3.6、4.8、各内容发布任务 |
-| [ADR-0008](ADR-0008-collection-entityref-and-cross-module-read-ports.md) | 收藏 `EntityRef`、快照与跨模块 SPI | `EntityRef`+快照、`EntitySummaryResolver` 实现在 `app`、不可用降级 | 待用户验收 | 3.4、8.3、5.7 |
-| [ADR-0009](ADR-0009-media-object-storage-upload-and-rights-gate.md) | 对象存储、上传校验与版权/来源门禁 | RustFS 私有桶、上传限额/解码去 EXIF、后端媒体代理、权利/来源门禁 | 待用户验收 | 3.7、6.5、6.6、6.9、8.3 |
-| [ADR-0010](ADR-0010-admin-governance-and-audit.md) | 管理治理编排与只追加审计 | ADMIN 经公开治理命令 + 同事务 `AuditEntry`、不可冒充所有者 | 待用户验收 | 8.7、9.3、9.4 |
-| [ADR-0011](ADR-0011-frontend-rendering-and-webgl-fallback.md) | 前端渲染边界、地图/3D 与 WebGL 降级 | MapLibre/R3F 分工、先检测再懒加载、等价 DOM 降级、动效与无障碍 | 待用户验收 | 2.3–2.9、3.3、9.5–9.8 |
-| [ADR-0012](ADR-0012-local-runtime-compose-and-testing.md) | 本地运行 Compose、配置与测试/CI 门禁 | 本地拓扑、环境变量校验、测试金字塔、CI 阶段、无 Docker 的 R-21 | 待用户验收 | 3.1–3.8、9.10 |
+| [ADR-0001](ADR-0001-technology-stack-and-version-baseline.md) | 技术栈与版本基线 | 后端/前端/数据库/对象存储版本、兼容性与回退 | 已接受 | 3.1、3.3、3.5、3.7 |
+| [ADR-0002](ADR-0002-modular-monolith-and-boundary-enforcement.md) | 模块化单体、外层 `app` 与边界强制 | 模块化单体、包结构、Modulith/ArchUnit、跨模块协作与事务白名单 | 已接受 | 3.1、3.4、全部模块 |
+| [ADR-0003](ADR-0003-persistence-schema-ownership-and-migrations.md) | PostgreSQL schema 所有权、JPA/JdbcClient 与 Flyway | 每模块独立 schema、禁止跨模块 FK/JOIN、主键/slug、迁移规则 | 已接受 | 3.4、3.5 及各数据任务 |
+| [ADR-0004](ADR-0004-session-authentication-authorization-and-creator-grant.md) | 会话认证、角色模型与首次建馆授予 CREATOR | Cookie 会话 + JDBC、CSRF、Argon2id、角色、首次建馆事务编排 | 已接受 | 3.3、8.1、8.2 |
+| [ADR-0005](ADR-0005-rest-api-contract-and-error-model.md) | REST `/api/v1`、OpenAPI 3.1 与 RFC 9457 错误模型 | 资源/分页/版本、ProblemDetail、稳定错误码、输入安全、CSP | 已接受 | 3.6 及全部 API |
+| [ADR-0006](ADR-0006-external-data-adapters-cache-and-degradation.md) | 外部数据适配、持久快照与降级 | 请求路径零外部调用、超时/重试/白名单、快照与数据状态、瓦片直连 | 已接受 | 4.1–4.5、5.1、5.6、7.1 |
+| [ADR-0007](ADR-0007-search-projection-and-consistency.md) | 搜索投影、公开可见性与同步事务一致性 | `search_document`、事务内同步事件、撤回即移除、pg_trgm、重建 | 已接受 | 3.6、4.8、各内容发布任务 |
+| [ADR-0008](ADR-0008-collection-entityref-and-cross-module-read-ports.md) | 收藏 `EntityRef`、快照与跨模块 SPI | `EntityRef`+快照、`EntitySummaryResolver` 实现在 `app`、不可用降级 | 已接受 | 3.4、8.3、5.7 |
+| [ADR-0009](ADR-0009-media-object-storage-upload-and-rights-gate.md) | 对象存储、上传校验与版权/来源门禁 | RustFS 私有桶、上传限额/解码去 EXIF、后端媒体代理、权利/来源门禁 | 已接受 | 3.7、6.5、6.6、6.9、8.3 |
+| [ADR-0010](ADR-0010-admin-governance-and-audit.md) | 管理治理编排与只追加审计 | ADMIN 经公开治理命令 + 同事务 `AuditEntry`、不可冒充所有者 | 已接受 | 8.7、9.3、9.4 |
+| [ADR-0011](ADR-0011-frontend-rendering-and-webgl-fallback.md) | 前端渲染边界、地图/3D 与 WebGL 降级 | MapLibre/R3F 分工、先检测再懒加载、等价 DOM 降级、动效与无障碍 | 已接受 | 2.3–2.9、3.3、9.5–9.8 |
+| [ADR-0012](ADR-0012-local-runtime-compose-and-testing.md) | 本地运行 Compose、配置与测试/CI 门禁 | 本地拓扑、环境变量校验、测试金字塔、CI 阶段、无 Docker 的 R-21 | 已接受 | 3.1–3.8、9.10 |
 
 ---
 
@@ -46,12 +46,12 @@ Task 1.7 共形成 **12 篇 ADR**，对应 `MVP_SCOPE_AND_ACCEPTANCE.md` 第 9.3
 | 状态 | 含义 |
 | --- | --- |
 | 提议中 | 正在讨论，尚未作为实现依据 |
-| **待用户验收** | 本任务交付稿；实现前必须经用户验收确认（Task 1.7 全部 ADR 当前状态） |
+| **已接受** | 用户验收通过并生效；后续变更按治理规则新增/取代 ADR（Task 1.7 的 12 篇 ADR 均已接受） |
 | 已接受 | 用户验收通过，作为后续实现与验收依据 |
 | 已取代 | 被更新 ADR 取代，保留历史；新 ADR 需引用旧编号与取代原因 |
 | 已废弃 | 决定不再适用且无替代（保留历史） |
 
-> Task 1.7 结束后，待用户回复「继续1.8」即视为验收通过；按治理流程在后续文档/治理任务中将状态更新为「已接受」，并同步 WORKLOG。在验收前，后续任务不得以本目录为既成事实提前编码。
+> Task 1.7 已通过用户验收（2026-12-22 回复「继续1.8」）；12 篇 ADR 状态已更新为「已接受」，可作为 Task 1.8 及后续任务的架构事实来源。
 
 ### 3.2 新增/修改 ADR 的规则
 
@@ -100,7 +100,7 @@ Task 1.7 共形成 **12 篇 ADR**，对应 `MVP_SCOPE_AND_ACCEPTANCE.md` 第 9.3
 ```markdown
 # ADR-XXXX：标题
 
-> 状态：待用户验收 | 日期：YYYY-MM-DD | 决策类型：...
+> 状态：已接受 | 日期：YYYY-MM-DD | 决策类型：...
 > 影响任务：... | 关联验收：...
 > 上游依据：...
 
@@ -117,4 +117,4 @@ Task 1.7 共形成 **12 篇 ADR**，对应 `MVP_SCOPE_AND_ACCEPTANCE.md` 第 9.3
 
 ---
 
-*本目录为 Task 1.7 交付物，状态「待用户验收」；`docs/decisions/.gitkeep` 已随 ADR 落盘移除。*
+*本目录为 Task 1.7 交付物，已于 2026-12-22 通过用户验收，12 篇 ADR 状态为「已接受」；`docs/decisions/.gitkeep` 已随 ADR 落盘移除。*

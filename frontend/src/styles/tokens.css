@@ -1,0 +1,139 @@
+:root {
+  color-scheme: light;
+
+  /* Ink & mineral */
+  --ink-950: #081112;
+  --ink-900: #0c1718;
+  --ink-800: #132324;
+  --ink-700: #1b3131;
+  --ink-600: #2a4442;
+  --ink-500: #3c5854;
+
+  /* Paper */
+  --paper-25: #fbf9f4;
+  --paper-50: #f5f1e8;
+  --paper-100: #eee8db;
+  --paper-200: #e2d9c7;
+  --paper-300: #d0c4ae;
+
+  /* Mineral green */
+  --mineral-700: #1f4945;
+  --mineral-500: #2f6b64;
+  --mineral-300: #8db2aa;
+  --mineral-100: #dbe8e4;
+
+  /* Warm ochre */
+  --ochre-600: #9a6a34;
+  --ochre-500: #bb8649;
+  --ochre-400: #d0a26b;
+  --ochre-300: #e3c69c;
+  --ochre-100: #f2e5d2;
+
+  /* Clay & slate */
+  --clay-600: #8a4e3c;
+  --clay-500: #a7614d;
+  --clay-300: #d6a696;
+  --slate-600: #475a75;
+  --slate-500: #5d7190;
+  --slate-300: #a9b6c9;
+
+  /* Semantic text */
+  --text: #172321;
+  --text-secondary: #46524e;
+  --text-muted: #6b756f;
+  --text-on-dark: #f1ecdf;
+  --text-on-dark-muted: #a9bbb5;
+
+  /* Lines */
+  --line: rgba(23, 35, 33, 0.14);
+  --line-strong: rgba(23, 35, 33, 0.28);
+  --line-on-dark: rgba(241, 236, 223, 0.16);
+  --line-on-dark-strong: rgba(241, 236, 223, 0.32);
+
+  /* Liquid glass — only for shell chrome, search overlay and scene dock */
+  --glass: rgba(247, 243, 234, 0.72);
+  --glass-strong: rgba(248, 245, 238, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.46);
+  --glass-dark: rgba(10, 22, 23, 0.62);
+  --glass-dark-border: rgba(241, 236, 223, 0.16);
+
+  /* Elevation */
+  --shadow-soft: 0 18px 45px rgba(8, 17, 18, 0.12);
+  --shadow-panel: 0 28px 80px rgba(4, 10, 11, 0.35);
+  --shadow-dock: 0 14px 40px rgba(2, 9, 10, 0.34);
+
+  --focus: #b57a3c;
+  --focus-on-dark: #e3c69c;
+
+  /* Typography */
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "STZhongsong", "Songti SC", "SimSun", Georgia, "Times New Roman", serif;
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+
+  /* Shell geometry */
+  --rail-width: 78px;
+  --topbar-height: 64px;
+  --mobile-top-height: 56px;
+  --mobile-bar-height: 68px;
+  --content-max: 1280px;
+  --page-gutter: clamp(20px, 4.2vw, 64px);
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-medium: 300ms;
+  --dur-slow: 560ms;
+
+  /* World theme — overridden by [data-world] */
+  --world-accent: var(--ochre-500);
+  --world-soft: rgba(187, 134, 73, 0.12);
+  --world-deep: var(--mineral-700);
+}
+
+[data-world="atlas"] {
+  --world-accent: var(--ochre-400);
+  --world-soft: rgba(208, 162, 107, 0.14);
+  --world-deep: var(--mineral-700);
+}
+
+[data-world="roam"] {
+  --world-accent: var(--ochre-500);
+  --world-soft: rgba(187, 134, 73, 0.13);
+  --world-deep: #6f4c28;
+}
+
+[data-world="museum"] {
+  --world-accent: var(--clay-500);
+  --world-soft: rgba(167, 97, 77, 0.12);
+  --world-deep: #6f3f31;
+}
+
+[data-world="chronicle"] {
+  --world-accent: var(--slate-500);
+  --world-soft: rgba(93, 113, 144, 0.13);
+  --world-deep: #34445c;
+}
+
+[data-world="system"] {
+  --world-accent: var(--mineral-500);
+  --world-soft: rgba(47, 107, 100, 0.1);
+  --world-deep: var(--mineral-700);
+}
+
+[data-world="admin"] {
+  --world-accent: var(--mineral-300);
+  --world-soft: rgba(141, 178, 170, 0.12);
+  --world-deep: var(--ink-800);
+}
+
+@media (max-width: 899px) {
+  :root {
+    --rail-width: 0px;
+  }
+}

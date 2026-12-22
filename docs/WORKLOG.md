@@ -14,12 +14,12 @@
 | 英文副标题 | A Living Atlas of Earth, Places & Culture. |
 | 项目绝对路径 | `D:\Project\Java\ATLAS` |
 | GitHub 仓库 | <https://github.com/FengfengBug/ATLAS>（public，Task 1.1 按用户补充指令创建） |
-| 项目版本阶段 | 阶段一：产品定义与项目治理（项目治理基线 v0.1.8） |
-| 当前任务编号 | **Task 1.7 关键技术架构方案与 ADR 文档制定** |
+| 项目版本阶段 | 阶段一：产品定义与项目治理（项目治理基线 v0.2.0，Task 1.8 待用户验收） |
+| 当前任务编号 | **Task 1.8 Web 应用壳层与初始工程脚手架** |
 | 当前任务状态 | **待用户验收** |
-| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定；Task 1.5 外部数据来源、API 和版权合规研究（用户 2026-12-22 回复「继续1.6」视为验收通过）；Task 1.6 MVP 范围与各模块验收标准确定（用户 2026-12-22 回复「继续1.7」视为验收通过） |
-| 下一项任务 | Task 1.8 Web 应用壳层与初始工程脚手架（**未开始**；仅 Task 1.7 经用户验收并同意后开始） |
-| 当前可运行产品 | 无。当前只有目录与文档，不存在前后端工程、数据库或部署环境 |
+| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定；Task 1.5 外部数据来源、API 和版权合规研究（用户 2026-12-22 回复「继续1.6」视为验收通过）；Task 1.6 MVP 范围与各模块验收标准确定（用户 2026-12-22 回复「继续1.7」视为验收通过）；Task 1.7 关键技术架构方案与 ADR 文档制定（用户 2026-12-22 回复「继续1.8」视为验收通过，12 篇 ADR 已接受） |
+| 下一项任务 | Task 2.1 品牌视觉方向与设计基准确定（**未开始**；仅在 Task 1.8 经用户验收并同意后开始） |
+| 当前可运行产品 | Task 1.8 已交付待验收：前端 Web 应用壳层（React 19 + Vite 8，48 条 P0 路由壳、搜索浮层、三视口响应式壳层、独立管理后台壳层）与后端 Spring Boot 4.2.1 + Modulith 2.2.0 最小健康检查骨架（仅 `/actuator/health`）；无数据库、无业务数据、无认证、无外部数据接入 |
 
 ---
 
@@ -33,23 +33,24 @@
 | 1.4 | 核心业务领域建模与模块边界确定 | 已完成 |
 | 1.5 | 外部数据来源、API 和版权合规研究 | 已完成 |
 | 1.6 | MVP 范围与各模块验收标准确定 | 已完成 |
-| 1.7 | 关键技术架构方案与 ADR 文档制定 | **待用户验收** |
-| 2.1–10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
+| 1.7 | 关键技术架构方案与 ADR 文档制定 | 已完成 |
+| 1.8 | Web 应用壳层与初始工程脚手架（阶段一衔接任务，纳入后总任务 80 项） | **待用户验收** |
+| 2.1–9.10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
 
 > 状态规则：开始前改「进行中」；完成后改「待用户验收」；只有用户明确接受上一任务后，才改为「已完成」并进入下一任务。AI 不得自行宣布任务已完成。
 
 ---
 
-## 3. 当前技术方案（Task 1.7 已定基线，待用户验收）
+## 3. 当前技术方案（Task 1.7 已定基线，已通过用户验收）
 
 | 领域 | 当前基线 | 状态 |
 | --- | --- | --- |
-| 前端 | Node 24 LTS；React 19.3；TypeScript 6.0.x；Vite 8.4；React Router 8.5；TanStack Query 5.108；MapLibre GL JS 6.23（ATLAS 地球 globe / ROAM 地图 mercator）；@react-three/fiber 9.8 + 匹配 Three.js（仅 MUSEUM 非地理沉浸）；Motion for React 15；CSS Variables / CSS Modules；GSAP/Lenis 仅条件引入 | ADR-0001/ADR-0011 待验收；版本锁定在 Task 3.1/3.3 |
-| 后端 | JDK 25 LTS；Spring Boot 4.2.1；Spring Modulith 2.2.0；Spring Security 7 / Session JDBC；JPA + Hibernate Spatial 7 + JdbcClient；Spring MVC；Maven 3.9.9 Wrapper；springdoc-openapi 3.3.0（OpenAPI 3.1 / RFC 9457）；Flyway；Caffeine；TwelveMonkeys 3.15.3；AWS SDK v2 S3 2.58.x | ADR-0001/0003/0004/0005 待验收；回退组合 4.1.4 + Modulith 2.1.3 |
-| 数据库与对象存储 | PostgreSQL 18.7 + PostGIS 3.7.0 + pg_trgm（每模块独立 schema + `platform`，无跨模块 FK/JOIN）；RustFS 1.x 私有桶（替代 MinIO OSS）；Caffeine 仅短缓存 + PostgreSQL 持久快照 | 尚未安装或初始化；Task 3.5/3.7 处理；当前机器无 Docker（R-21） |
-| 消息与异步 | MVP 不引入 Redis/MQ；搜索投影使用事务内同步应用事件；外部数据由模块内定时/导入任务写持久快照；P2 通知再评估 Spring Modulith 持久化事件/轮询 | ADR-0006/0007 待验收 |
-| 部署与测试 | 开发：Vite 5173 代理 + Spring Boot 8080 + Compose PostgreSQL/RustFS；演示：单 JAR 同源托管 SPA；MVP 不引入 Nginx；JUnit/AssertJ/Testcontainers + Modulith/ArchUnit + Vitest/Testing Library + Playwright 三视口/WebGL 禁用/axe；CI 在 Task 3.8 落地 | ADR-0012 待验收；Docker 缺失为前置阻塞 R-21 |
-| 架构模式 | 模块化单体（Modular Monolith）+ 外层 `app` 组合根；11 个业务/支撑模块 + `shared`；E01–E39 依赖边不变；两项白名单跨模块事务（首次建馆授予 CREATOR、管理员治理+审计）；Spring Modulith + ArchUnit 自动强制 | ADR-0002/0004/0008/0009/0010 待验收；Task 3.4 落地架构测试 |
+| 前端 | Node 24 LTS；React 19.3；TypeScript 6.0.x；Vite 8.4；React Router 8.5；TanStack Query 5.108；MapLibre GL JS 6.23（ATLAS 地球 globe / ROAM 地图 mercator）；@react-three/fiber 9.8 + 匹配 Three.js（仅 MUSEUM 非地理沉浸）；Motion for React 15；CSS Variables / CSS Modules；GSAP/Lenis 仅条件引入 | ADR-0001/ADR-0011 已接受；Task 1.8 预锁定骨架版本，Task 3.3 复核 |
+| 后端 | JDK 25 LTS；Spring Boot 4.2.1；Spring Modulith 2.2.0；Spring Security 7 / Session JDBC；JPA + Hibernate Spatial 7 + JdbcClient；Spring MVC；Maven 3.9.9 Wrapper；springdoc-openapi 3.3.0（OpenAPI 3.1 / RFC 9457）；Flyway；Caffeine；TwelveMonkeys 3.15.3；AWS SDK v2 S3 2.58.x | ADR-0001/0003/0004/0005 已接受；Task 1.8 预锁定骨架版本，Task 3.1 复核；回退组合 4.1.4 + Modulith 2.1.3 |
+| 数据库与对象存储 | PostgreSQL 18.7 + PostGIS 3.7.0 + pg_trgm（每模块独立 schema + `platform`，无跨模块 FK/JOIN）；RustFS 1.x 私有桶（替代 MinIO OSS）；Caffeine 仅短缓存 + PostgreSQL 持久快照 | 尚未安装或初始化；Task 3.5/3.7 处理；当前机器无 Docker（R-21，用户已授权后续任务按需自行安装） |
+| 消息与异步 | MVP 不引入 Redis/MQ；搜索投影使用事务内同步应用事件；外部数据由模块内定时/导入任务写持久快照；P2 通知再评估 Spring Modulith 持久化事件/轮询 | ADR-0006/0007 已接受 |
+| 部署与测试 | 开发：Vite 5173 代理 + Spring Boot 8080 + Compose PostgreSQL/RustFS；演示：单 JAR 同源托管 SPA；MVP 不引入 Nginx；JUnit/AssertJ/Testcontainers + Modulith/ArchUnit + Vitest/Testing Library + Playwright 三视口/WebGL 禁用/axe；CI 在 Task 3.8 落地 | ADR-0012 已接受；Docker 缺失为前置阻塞 R-21（已获用户安装授权） |
+| 架构模式 | 模块化单体（Modular Monolith）+ 外层 `app` 组合根；11 个业务/支撑模块 + `shared`；E01–E39 依赖边不变；两项白名单跨模块事务（首次建馆授予 CREATOR、管理员治理+审计）；Spring Modulith + ArchUnit 自动强制 | ADR-0002/0004/0008/0009/0010 已接受；Task 3.4 落地架构测试 |
 
 ---
 
@@ -70,7 +71,8 @@
 13. **模块依赖单向无环**：`shared` → `identity`/`media` → 核心上下文（`museum` → `roam` → `atlas`/`chronicle`）→ 下游支撑（`collection`/`community`/`notification`/`search`）→ `admin`；核心只读端口仅 `atlas → roam`、`roam → museum`、`chronicle → roam` 三条；禁止跨模块直表/跨模块写事务。
 14. **Task 1.5 外部数据与版权基线（已通过用户验收）**：24 个候选来源完成官方条款核查并写入 `docs/research/data-source-registry.csv`；采用 USGS、Natural Earth、Met、Cleveland 等明确开放来源；有条件接入 NASA EONET/GIBS、Open-Meteo（仅非商业免费档）、OpenFreeMap、OSM ODbL、AIC/Smithsonian/Europeana 与逐条权利来源；**拒绝 Nominatim 公共实例、OSRM Demo、TMDB API**；影视仅名单驱动 + 原创占位；所有外部来源/媒体必须分别关联 `SourceRecord`/`RightsRecord`，密钥仅环境变量。
 15. **Task 1.6 MVP 范围与验收基线（已通过用户验收）**：`docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `mvp-acceptance-index.csv` 定义 68 条验收项（P0 64、P1 4）；61 条受控路由中 48 条 P0 启用、1 条 P1（`AD03` 只读来源台账）、12 条 P2 隐藏；种子下限为 ≥3 城市（≥2 国、每城 ≥6 地点）、≥4 真实场馆、≥8 件 CC0/公有领域作品（≥2 开放来源）、≥2 个真实导览（每个 ≥3 作品）、≥3 文明/≥6 事件/≥4 人物/≥3 时期；影视真实名单保持为空；`CREATOR` 为 MVP 简化能力角色（首次创建虚拟展馆时服务端授予，Task 8.2 复核）；现有 79 项任务编号与顺序不变，P2 不进入 MVP 导航。
-16. **Task 1.7 架构方案与 ADR 基线（待用户验收）**：采用模块化单体 + 外层 `app` 组合根、11 模块独立 PostgreSQL schema（无跨模块 FK/JOIN）、JDK 25 LTS + Spring Boot 4.2.1 + Spring Modulith 2.2.0、Spring Session JDBC + Cookie 会话（无 JWT/Redis）、RustFS 1.x 私有桶（替代 MinIO OSS）、PostgreSQL `pg_trgm` 同步事务搜索投影、外部数据持久快照+Caffeine+按源降级、MapLibre 与 R3F 不同页分工+无 WebGL 等价 DOM 视图、本地 Compose + Testcontainers/Playwright 测试门禁；12 篇 ADR（ADR-0001–ADR-0012）记录全部决策，39 条模块依赖边不变；两项跨模块事务白名单（首次建馆授予 CREATOR、管理员治理+审计）。
+16. **Task 1.7 架构方案与 ADR 基线（已通过用户验收）**：采用模块化单体 + 外层 `app` 组合根、11 模块独立 PostgreSQL schema（无跨模块 FK/JOIN）、JDK 25 LTS + Spring Boot 4.2.1 + Spring Modulith 2.2.0、Spring Session JDBC + Cookie 会话（无 JWT/Redis）、RustFS 1.x 私有桶（替代 MinIO OSS）、PostgreSQL `pg_trgm` 同步事务搜索投影、外部数据持久快照+Caffeine+按源降级、MapLibre 与 R3F 不同页分工+无 WebGL 等价 DOM 视图、本地 Compose + Testcontainers/Playwright 测试门禁；12 篇 ADR（ADR-0001–ADR-0012）记录全部决策，39 条模块依赖边不变；两项跨模块事务白名单（首次建馆授予 CREATOR、管理员治理+审计）。
+17. **Task 1.8 Web 应用壳层与初始工程脚手架（待用户验收）**：前端落地 React 19.3.1 / TypeScript 6.0.3 / Vite 8.4.5 / React Router 8.5.5 / TanStack Query 5.108.9 / Motion 15.0.3，采用暖纸编辑式页面 + ATLAS 深色球体几何舞台 + 克制液态玻璃（仅 ContextBar、搜索浮层、场景 Dock），实现 48 条 P0 路由壳（P1 AD03 与 12 条 P2 不暴露）、桌面 WorldRail / ContextBar 与移动端顶栏/底栏、搜索浮层（Ctrl/⌘+K、Esc 焦点还原）、独立管理后台壳层、错误边界与 403/404/500、无 WebGL 静态降级、诚实空态；后端落地单 Maven 模块 Spring Boot 4.2.1 + Spring Modulith 2.2.0 + JDK 25 骨架，含 `app` 开放模块、`shared` 共享模块与 11 个模块 `api`/`internal` 包骨架，仅暴露 `/actuator/health`，不接数据库/认证/业务 API；JDK 25（Temurin 25.0.5.1+2）已安装，Node 24.15.0 可显式调用；Task 1.8 写入 `PROJECT_GUIDE.md` 后任务总数为 80 项。
 
 ---
 
@@ -104,7 +106,17 @@
 | Docker | 否 | — | 未检测到（`NOT_FOUND`） |
 | GitHub 账号 | 是 | `FengfengBug`（GitHub user id: 336442376） | 通过 GitHub 连接器确认；已创建 public 仓库 `FengfengBug/ATLAS` |
 
-> 说明：本次未安装、未升级任何全局工具。若后续工程初始化需要 JDK 25、Docker 或 pnpm，必须在 Task 3.1 / 3.5 / 3.7 中单独评估并征得用户同意后再决定安装或替代方案。
+> 说明：以上为 Task 1.1 开始时的历史环境记录。Task 1.8 已按用户明确授权安装 JDK 25（Eclipse Temurin 25.0.5.1+2，`D:\Tools\Java\jdk-25.0.5.1+2`），并实际使用 Node 24.15.0（`C:\nvm4w\nodejs\node.exe`）完成前端构建、测试与视觉走查；Docker 仍未安装，用户已授权在后续 Task 3.5/3.7 需要时自行安装。详见 5.3。
+
+### 5.3 Task 1.8 环境更新（2026-12-22）
+
+| 工具 | 更新结果 |
+| --- | --- |
+| JDK | Eclipse Temurin **25.0.5.1+2 LTS** 已安装到 `D:\Tools\Java\jdk-25.0.5.1+2`；用户级 `JAVA_HOME` 与 PATH 已更新；后端 Maven 编译、测试、打包与 `java -jar` 启动均实际通过 |
+| Maven | Apache Maven 3.9.9（`E:\Maven\apache-maven-3.9.9\bin\mvn.cmd`）在 JDK 25 下执行正常；已在 `backend/` 生成 Maven Wrapper 3.3.4（`mvnw`、`mvnw.cmd`、`.mvn/wrapper/maven-wrapper.properties`，`distributionType=only-script`，指向 Maven 3.9.9），并实际执行 `.\mvnw.cmd -v` 验证成功（发行包下载至 `C:\Users\XieYufeng\.m2\wrapper\dists`） |
+| Node.js / npm | 系统 `C:\nvm4w\nodejs\node.exe` 实测为 **v24.15.0**、npm 10.9.8；Agent 默认 PATH 可能命中内置 Node 22.23.2，Task 1.8 均通过显式 `C:\nvm4w\nodejs\node.exe` 或在命令前拼接 PATH 执行 |
+| 浏览器自动化 | `frontend/node_modules` 已安装 `@playwright/test 1.66.1`；Playwright Chromium 下载较慢，本机端到端与截图验证使用已安装 Microsoft Edge（`PW_CHANNEL=msedge`）；项目默认仍为 Chromium，其他环境执行 `npx playwright install chromium` 后可直接运行 |
+| Docker | 仍未安装；Task 1.8 不依赖 Docker；用户已明确授权后续任务按需自行安装 Docker 等工具（见 R-21） |
 
 ---
 
@@ -255,9 +267,9 @@
 
 | 编号 | 风险 / 问题 | 影响 | 建议处理时机 |
 | --- | --- | --- | --- |
-| R-01 | 当前开发机只有 JDK 21.0.5，未安装 JDK 25 | Task 1.7 已定 JDK 25 LTS 基线（ADR-0001），不安装将无法按基线构建验证 | 已定基线 / Task 3.1 安装切换 |
+| R-01 | 当前开发机只有 JDK 21.0.5，未安装 JDK 25 | Task 1.7 已定 JDK 25 LTS 基线（ADR-0001）；Task 1.8 已安装 Eclipse Temurin 25.0.5.1+2 到 `D:\Tools\Java\jdk-25.0.5.1+2`，并完成后端编译/测试/打包/运行验证 | 已处理 / Task 3.1 固化 CI 与文档 |
 | R-02 | 未安装 pnpm 与 Docker | 前端已决定使用 npm（不引入 pnpm）；Docker 仍未安装，形成 R-21 阻塞 Task 3.5/3.7 | 前端已定 / Docker 见 R-21 |
-| R-03 | Node.js 当前 PATH 指向 sandbox_runtime 内置版本，系统另有 Node 安装路径 | 后续工程初始化需确认真实可复现的 Node/npm 路径与版本，避免运行环境不一致 | Task 3.1 / 3.3 |
+| R-03 | Node.js 当前 PATH 指向 sandbox_runtime 内置版本（22.23.2），系统另有 Node 24.15.0（`C:\nvm4w\nodejs`） | 后续工程命令若直接使用默认 PATH 可能落到 Node 22，造成引擎警告或版本不一致；Task 1.8 已显式用 Node 24 路径完成全部前端校验 | 已部分处理 / Task 3.1、3.3 固化 PATH 与 CI 配置 |
 | R-04 | Git 全局 `user.name` / `user.email` 未配置 | 本地提交需配置仓库级身份；本次仅在 ATLAS 仓库内配置，不修改全局配置 | 已在仓库级处理 / Task 3.2 规范 |
 | R-05 | GitHub 仓库为 public，而项目尚在治理阶段、许可协议未确定 | 当前仅含治理文档、参考索引与原创归纳图；若需转 private、补充 LICENSE 或移除归纳图由用户决定 | 立即由用户知悉 / 后续治理任务 |
 | R-06 | 设计参考中的案例图片/视频/商标再分发许可未核验 | Task 1.2 已采用「仅链接 + 文字卡片 + 1 张原创归纳图」策略，未打包任何第三方素材；后续若需截图/模型，必须按 `assets/references/README.md` 登记许可与使用范围，授权素材另入 `assets/licensed/` | 已建立规则 / 后续 Task 1.5、2.x、6.9 |
@@ -273,26 +285,27 @@
 | R-13 | 移动端复杂拖拽编辑、沉浸场景降级与 `prefers-reduced-transparency` 的实际表现尚未验证 | 信息架构中的移动端限制与降级规则需要在原型阶段实测，不能只凭文档判断 | Task 2.7 / 2.8 / 2.9 / 9.5 |
 | R-14 | Task 1.4 的模块依赖与数据所有权此前仅由文档约束 | 已决定以 Spring Modulith 2.2 + ArchUnit 自动强制（ADR-0002），并冻结两项跨模块事务白名单；尚未落地测试 | 决策已定 / Task 3.4 落地 |
 | R-15 | `Comment`/`Rating` 开放目标类型、`Search`/`Notification` 后续扩展事件边界、聚合 ID 与 `slug` 策略尚未最终冻结 | 可能影响 Task 8.4 / 8.6 与 API 契约；后续任务变更需同步更新 `DOMAIN_MODEL.md`/`MODULE_BOUNDARIES.md` 与依赖索引并复核无环 | Task 1.6 已将评论/评分/关注/通知/订阅划为 P2；启动 Task 8.4/8.6 前重新评估并更新领域文档 |
-| R-19 | Task 1.6 的 P0/P1/P2 范围是门禁，不自动跳过现有 79 项任务编号 | 若后续仍按编号连续执行 P2 任务，MVP 范围可能被稀释或验收时点延后；AI 不得自行跳过任务 | 到达 P1/P2 任务前由用户确认「MVP 后置或照常执行」；无论是否执行，P2 不得预先暴露于导航 |
+| R-19 | Task 1.6 的 P0/P1/P2 范围是门禁，不自动跳过现有 79 项任务编号（Task 1.8 新增后共 80 项） | 若后续仍按编号连续执行 P2 任务，MVP 范围可能被稀释或验收时点延后；AI 不得自行跳过任务 | 到达 P1/P2 任务前由用户确认「MVP 后置或照常执行」；无论是否执行，P2 不得预先暴露于导航（Task 1.8 已确认 48 条 P0 入壳、P1 AD03 与 12 条 P2 未注册） |
 | R-20 | `CREATOR` 能力在 MVP 采用“首次创建虚拟展馆时服务端授予”的简化规则 | 若 Task 8.2 未复核，角色模型可能与完整权限体系不一致或产生越权缝隙 | Task 8.2 权限设计必须复核并保持服务端唯一授权、不授予 `ADMIN` |
-| R-21 | 当前开发机未安装 Docker / Compose v2 | Task 3.5/3.7 的 PostgreSQL/PostGIS Compose、RustFS 容器与 Testcontainers 无法直接验证，影响 `Q-01`/`Q-02` | Task 3.5/3.7 前安装 Docker Desktop + WSL2 并验证；若无法安装须新增 ADR，评估原生 PostgreSQL + 本地文件系统存储降级并明确告知无法用 Testcontainers 的范围，不得改用 H2/SQLite |
-| R-22 | 当前 JDK 21.0.5、Node 22.23.2 低于 ADR-0001 基线（JDK 25 LTS、Node 24 LTS） | 按旧运行时开发可能掩盖与基线不一致的问题 | Task 3.1 安装/切换 JDK 25 与 Node 24 并记录版本证据；无法安装须记录例外 |
+| R-21 | 当前开发机未安装 Docker / Compose v2 | Task 3.5/3.7 的 PostgreSQL/PostGIS Compose、RustFS 容器与 Testcontainers 无法直接验证，影响 `Q-01`/`Q-02` | **用户 2026-12-22 已明确授权后续任务按需自行安装 Docker 等工具**；Task 3.5/3.7 前安装 Docker Desktop + WSL2 并验证，若不可安装再按新 ADR 评估降级，不得静默使用 H2/SQLite |
+| R-22 | 当前 JDK 21.0.5、Node 22.23.2 低于 ADR-0001 基线（JDK 25 LTS、Node 24 LTS） | Task 1.8 已安装 JDK 25（Temurin 25.0.5.1+2）并验证 Node 24.15.0 可用；Agent 默认 PATH 仍可能命中内置 Node 22，需显式使用系统 Node 24 | 已部分处理 / Task 3.1 固化环境 |
 | R-23 | 首次建馆授予 CREATOR（`app`）与管理员治理+审计（`admin`）是两项跨模块本地事务白名单 | 若后续新增跨模块事务例外会侵蚀模块边界/数据所有权 | 仅允许这两项；新增必须新写 ADR 并更新架构测试；其他跨模块写入走各自事务+事件/补偿 |
 | R-24 | RustFS 1.x 较新，S3 兼容细节、容器镜像稳定性与测试工具支持需实测 | 可能阻塞 Task 3.7 上传与媒体代理链路 | `ObjectStoragePort` 隔离；Task 3.7 固定 tag/digest 并验证 Put/Get/Delete/Head/List/path-style；失败时新 ADR 评估替代 |
+| R-25 | 本机 Playwright Chromium 浏览器二进制下载较慢，Task 1.8 使用系统已安装 Microsoft Edge（`PW_CHANNEL=msedge`）完成端到端与截图验证 | 若新环境未安装 Playwright 浏览器且未设置 `PW_CHANNEL=msedge`，`npm run test:e2e` 会提示缺少浏览器 | 已在 `playwright.config.ts` 支持 `PW_CHANNEL` 覆盖；CI 或新机器先运行 `npx playwright install chromium`；Task 3.8 固化 CI |
 
 ---
 
 ## 9. 下一步接手提示（给下一位 AI）
 
 1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/architecture/SYSTEM_ARCHITECTURE.md`、`docs/architecture/VERSION_MATRIX.md`、`docs/architecture/version-matrix.csv`、`docs/decisions/README.md` 与 ADR-0001–ADR-0012；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP 范围时读 `docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `mvp-acceptance-index.csv`；涉及界面/路由读 `INFORMATION_ARCHITECTURE.md` 与 `navigation-route-index.csv`；涉及外部数据/媒体读 `DATA_SOURCES_AND_COMPLIANCE.md` 与 `data-source-registry.csv`；
-2. **当前 Task 1.7 状态为「待用户验收」**：不要开始 Task 1.8，除非用户明确表示验收通过（如回复「继续1.8」）并同意继续；
-3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 1.7 状态改为「已完成」，将 ADR 状态按治理流程更新为「已接受」，更新当前任务为 Task 1.8「Web 应用壳层与初始工程脚手架」并先标记「进行中」；
-4. 若用户要求修改 Task 1.7：只修改 `docs/architecture/SYSTEM_ARCHITECTURE.md`、`docs/architecture/VERSION_MATRIX.md`、`docs/architecture/version-matrix.csv`、`docs/decisions/` 与对应状态文档并重新汇报，不进入 Task 1.8；任何架构变更先改 ADR，再改架构/版本矩阵，不得先写代码；
-5. Task 1.8 必须严格承接本架构：模块化单体 + 外层 `app` 组合根、11 个模块 `api`/`internal` 包结构、不新增依赖边（E01–E39 仍为唯一清单）、不提前实现模块业务规则；正式工程初始化与补丁锁定在 Task 3.1/3.3，数据库/Compose 在 Task 3.5/3.7；
+2. **当前 Task 1.8 状态为「待用户验收」**：等待用户检查并确认；不要开始 Task 2.1，除非用户明确表示验收通过；
+3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 1.8 状态改为「已完成」，启动 Task 2.1 前先将 Task 2.1 标记为「进行中」并同步文档；12 篇 ADR 已处于「已接受」，无需重复更新；
+4. 若用户要求修改 Task 1.8：仅修改 `frontend/`、`backend/`、`docs/evidence/task-1.8/` 与对应状态文档并重新汇报，不进入 Task 2.1；任何架构/依赖/版本基线变更必须先新增或更新 ADR 并同步架构/版本矩阵，不得先改代码；
+5. Task 1.8 已按架构落地初始骨架：模块化单体 + 外层 `app` 组合根、11 个模块 `api`/`internal` 包结构、不新增依赖边（E01–E39 仍为唯一清单）、不实现模块业务规则；Task 2.1 以现有壳层与视觉参考为输入继续品牌视觉方向，仍不得提前实现业务数据、认证、数据库或外部数据接入；正式依赖补丁复核与锁定保持 Task 3.1/3.3，数据库/Compose 保持 Task 3.5/3.7；
 6. Task 3.1/3.3/3.5/3.7 的关键前置：
-   - 安装/验证 JDK 25 LTS 与 Node 24 LTS（当前 JDK 21/Node 22 低于基线，R-22）；
-   - 安装/验证 Docker Desktop + WSL2 并跑通 Compose PostgreSQL 18/PostGIS + RustFS（R-21）；失败须新 ADR，不得静默改用 H2；
-   - 再次核对 2026-12-22 版本基线的补丁与官方兼容性，锁定精确版本并回填 `version-matrix.csv`；Boot 4.2.1/Modulith 2.2.0 若有阻塞冲突，整体回退 4.1.4 + 2.1.3 并记录；
+   - JDK 25（Temurin 25.0.5.1+2）已安装、Node 24.15.0 已验证，但 Agent 默认 PATH 可能命中 Node 22，需固化显式路径并核对版本证据（R-03/R-22）；
+   - 安装/验证 Docker Desktop + WSL2 并跑通 Compose PostgreSQL 18/PostGIS + RustFS（R-21，用户已授权后续任务按需自行安装）；失败须新 ADR，不得静默改用 H2；
+   - 再次核对 2026-12-22 版本基线的补丁与官方兼容性，锁定精确版本并回填 `version-matrix.csv`；Boot 4.2.1/Modulith 2.2.0 已在 Task 1.8 实测可编译、测试、启动，若后续业务依赖出现阻塞冲突，整体回退 4.1.4 + 2.1.3 并记录；
    - 仅白名单事务点允许跨两个模块 schema 写入：`app` 的首次建馆授予 CREATOR、`admin` 的治理+审计；其他跨模块只能公开 API 只读/各自事务+同步事件/SPI；
 7. 不可放松的合规底线：无有效 `RightsRecord` 不公开媒体、无 `SourceRecord` 不发布事实型内容、外部数据必须有真实 `DataStatus` 与快照降级、不接入 TMDB/Nominatim 公共实例/OSRM Demo、影视仅名单驱动且当前为空、音乐仅 Coming Soon、虚拟展馆始终用户策展、无 WebGL 必须等价可用、搜索仅公开内容且撤回/暂停立即移除；
 8. 每项任务结束按治理流程校验、更新状态文档、提交推送 `origin/main`、通过 `present_files` 交付产物并等待用户验收；不自行宣布任务完成，不修改 `mvp-acceptance-index.csv` 的 `status`（保持「未验证」直到实际验收）。
@@ -748,7 +761,7 @@
 - **本机环境差距**：当前 JDK 21.0.5、Node 22.23.2 低于基线（R-22）；当前未安装 Docker（R-21），Task 3.5/3.7 前必须安装 Docker Desktop + WSL2 并验证，若无法安装须新增 ADR 评估原生 PostgreSQL + 本地文件系统降级，不得用 H2/SQLite 替代；
 - **RustFS 较新**（R-24）：需在 Task 3.7 固定 tag/digest 并验证 S3 操作，`ObjectStoragePort` 隔离替代风险；
 - **跨模块事务白名单**（R-23）：仅允许首次建馆授予 CREATOR 与管理员治理+审计两处，需在 Task 3.4 用 Spring Modulith + ArchUnit 自动强制；如新增例外必须新写 ADR；
-- **ADR 待验收**：12 篇 ADR 状态为「待用户验收」，用户验收 Task 1.7 后按治理流程更新为「已接受」；
+- **交付时状态**：12 篇 ADR 状态为「待用户验收」；用户 2026-12-22 回复「继续1.8」验收通过后已按治理流程更新为「已接受」；
 - **外部数据条款**：Open-Meteo 非商业限制、OSM ODbL、OpenFreeMap 无 SLA 等需在接入/商业化前复核，契约与降级要求见 ADR-0006；本任务未安装依赖、未访问或下载外部素材。
 
 ### 15.6 验收标准对照
@@ -764,7 +777,118 @@
 
 ### 15.7 收尾确认
 
-- **Task 1.7 状态**：**待用户验收**（交付时点）；
-- **Git 同步**：Task 1.7 产物与状态文档已提交并推送至 `origin/main`，提交哈希见交付报告与 `git log`；
-- **待用户操作**：请检查架构方案、版本矩阵与 ADR，确认是否验收 Task 1.7；验收通过后回复「继续1.8」再启动 Task 1.8（Web 应用壳层与初始工程脚手架）；
-- **注意**：Task 1.7 验收前不得开始 Task 1.8，不得提前创建前后端工程、数据库、Compose 配置或写入真实数据/第三方素材；用户若提出修改意见，仅修改 Task 1.7 文档并重新汇报。
+- **交付时状态**：待用户验收（2026-12-22 交付）；
+- **验收结果**：用户回复「继续1.8」视为 Task 1.7 验收通过，状态更新为「已完成」，12 篇 ADR 更新为「已接受」（见任务 1.8 状态同步记录）；
+- **Git 同步**：Task 1.7 产物与状态文档已提交并推送至 `origin/main`（提交 `b49f293`），后续状态同步改动随 Task 1.8 提交推送，详细提交记录见 `git log`；
+- **注意**：本任务保持「待用户验收 → 已完成」闭环，后续任务不得回退其架构/版本基线；Task 1.7 验收后已于 Task 1.8 按授权创建初始工程骨架与壳层，但业务实现仍按任务清单推进。
+
+---
+
+## 16. Task 1.8 Web 应用壳层与初始工程脚手架（待用户验收）
+
+### 16.1 任务信息
+
+| 字段 | 内容 |
+| --- | --- |
+| 任务编号 | Task 1.8 |
+| 任务名称 | Web 应用壳层与初始工程脚手架 |
+| 任务目标 | 创建可运行的最小前端、后端初始工程骨架与 Web 应用壳层，建立 P0 路由壳、响应式壳层导航、搜索浮层、管理后台壳层、错误边界、基础测试与三视口视觉走查证据，为后续任务提供可运行基线 |
+| 开始时间 | 2026-12-22（用户回复「继续1.8」并明确授权后续任务按需自行安装 Docker 等工具） |
+| 交付时间 | 2026-12-22 |
+| 当前状态 | **待用户验收** |
+| 范围边界 | 仅壳层与初始脚手架；不实现业务数据、认证登录、数据库、对象存储、外部数据接入或任何 Task 2.1 及之后的设计/业务内容 |
+
+### 16.2 完成内容
+
+1. **前端工程脚手架（`frontend/`）**：
+   - 技术栈：React 19.3.1、TypeScript 6.0.3、Vite 8.4.5、React Router 8.5.5、TanStack Query 5.108.9、Motion 15.0.3；样式采用 CSS Variables + CSS Modules，无 Tailwind/Redux；`package.json` 与 `package-lock.json` 锁定精确版本；Node 引擎声明 `>=24.0.0`；
+   - 工具链：Vitest 5.1.2、Testing Library、jsdom 31.3.0、ESLint 10.17.0、typescript-eslint 8.77.0、Playwright 1.66.1、`@types/node` 26.6.12；`vite.config.ts` 固定 dev 端口 5173、preview 端口 4173，均将 `/api`、`/actuator` 代理到 `VITE_API_PROXY_TARGET ?? http://127.0.0.1:8080`；`vitest.config.ts` 使用 jsdom、globals、`src/tests/setup.ts`、`css:false`；`tsconfig.json` 严格模式且覆盖 `src`、配置文件与 `e2e`；
+2. **壳层视觉与设计系统**：
+   - 自然博物馆级编辑设计 + 可操作空间 + 克制液态玻璃方向；基调为墨色、暖纸、矿物绿、赭石、陶土、石板蓝；正文页面采用暖纸编辑式排版，ATLAS 首页为深色球体几何舞台；玻璃仅用于顶部 `ContextBar`、搜索浮层与场景 Dock，不使用全站玻璃；尊重 `prefers-reduced-motion` 与 `prefers-reduced-transparency`；
+   - 首页内联 SVG 静态几何球体（经纬网与轨道，无真实地理点），含轻度鼠标倾斜（reduced-motion 禁用）；`useWebGLSupport` 检测 WebGL 并给出可用/不可用降级文案，无 WebGL 时页面仍完整渲染；Dock 诚实标注「图层/时间轴待接入」；
+3. **路由与导航壳层**：
+   - `frontend/src/app/routeManifest.ts` 定义 48 条 P0 路由（G/A/R/M/C/AD，含 G22 `*`），`routes.tsx` 自动映射定制页面或 `RoutePlaceholder`；P1 AD03 与 12 条 P2 路由不注册、不进入公开导航（`/reset-password`、`/me/settings`、`/collections/:id`、`/u/:handle`、`/create`、`/me/subscriptions`、`/me/notifications`、`/chronicle/topics`、`/chronicle/topics/:topicId`、`/admin/content`、`/admin/users`、`/admin/operations`）；
+   - 桌面端 `WorldRail` + `ContextBar`，移动端顶栏 + 底栏；`/admin` 使用独立 `AdminShell`（AD01 `/admin`、AD04 `/admin/moderation`、AD07 `/admin/audit`），根路径下未匹配显示 404；
+   - 搜索：壳层 `SearchOverlay` 支持 Ctrl/⌘+K 打开、Esc 关闭与焦点还原、壳层路由匹配；`/search` 支持 `?q=`、提交、清除与结果空态；仅为壳层导航匹配，不搜索业务数据；
+   - 页面：ROAM/CHRONICLE/MUSEUM 各含自绘 SVG 研究图与诚实空态；MUSEUM 区分真实场馆/虚拟展馆用户策展/影视名单/音乐 Coming Soon 四入口，音乐页无播放器/试听/曲库/上传；`/sources` 解释实时/延迟/历史/Demo 与发布规则并展示来源空态；`/about` 通过 TanStack Query 请求 `/actuator/health` 展示后端在线/离线并说明壳层能力、不包含内容与快捷键；`/me` 为受保护空态并引导 `/login?returnTo=%2Fme`；`/login`、`/register` 无虚假表单；403/404/500 文案分离且不暴露堆栈；
+4. **前端测试与视觉走查**：
+   - Vitest 6 个测试文件 28 项测试全部通过；TypeScript `tsc --noEmit` 0 错误；ESLint 0 错误；生产构建通过并按路由懒加载拆包；
+   - Playwright 端到端覆盖 3 个项目（desktop-1440x900、tablet-768x1024、mobile-390x844）：`shell.spec.ts` 11 项 + `responsive.spec.ts` 48 条 P0 路由逐条检查 + `visual.spec.ts` 10 个画面截图，合计 22 项/项目，共 **66/66 通过**（本机通过 `PW_CHANNEL=msedge` 使用 Microsoft Edge 执行）；
+   - `docs/evidence/task-1.8/visual/` 下保存三视口各 10 张 JPEG 截图（共 30 张），并生成 `contact-sheet-1.jpg`（01–05）与 `contact-sheet-2.jpg`（06–10）人工查看，结论与修复记录写入 `docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md`；
+5. **后端工程脚手架（`backend/`）**：
+   - 单 Maven 模块，parent Spring Boot 4.2.1，Java 25，import Spring Modulith BOM 2.2.0；依赖 `spring-boot-starter-webmvc`、`spring-boot-starter-actuator`、`spring-modulith-starter-core`，测试依赖 `spring-boot-starter-test`、`spring-modulith-starter-test`；
+   - `AtlasApplication` 使用 `@SpringBootApplication` + `@Modulithic(systemName = "ATLAS", sharedModules = "shared")`；`com.atlas.app` 为 `@ApplicationModule(type = OPEN)` 并含 `web` 子包；`com.atlas.shared.api` 为 `@NamedInterface("api")`；11 个模块（identity、media、museum、roam、atlas、chronicle、collection、community、notification、search、admin）各自建立 `api`（`@NamedInterface("api")`）与 `internal` 包及 `package-info.java`；无业务类、控制器、数据库或认证实现；
+   - `application.yml`：开启虚拟线程、端口 8080、错误响应不包含 message/stacktrace/exception、仅暴露 Actuator `health`、`show-details: never`、`info.app` 标识 shell-scaffold / task 1.8 / data-connected false；
+   - 后端测试 6/6 通过：上下文加载 1 项、Modulith 模块结构校验 2 项、Actuator 健康与端点暴露边界 3 项；`mvn -DskipTests package` 生成可执行 JAR `backend/target/atlas-backend-0.1.0-SNAPSHOT.jar`（27,372,019 bytes）；
+   - Maven Wrapper 已生成（`mvnw`、`mvnw.cmd`、`.mvn/wrapper/maven-wrapper.properties`，wrapper 3.3.4、Maven 3.9.9、`only-script`）；已实际执行 `.\mvnw.cmd -v` 验证通过，成功下载并在 JDK 25 下运行 Maven 3.9.9；
+6. **前后端联通验证**：
+   - 使用 JDK 25 启动后端可执行 JAR 到 8080，`/actuator/health` 返回 200 与 `UP`；
+   - 启动 `vite preview` 到 4173，确认 `http://127.0.0.1:4173/actuator/health` 经代理返回 200 UP；用 Playwright + Edge 访问 `/about` 确认页面显示「后端骨架在线」，并保存截图 `docs/evidence/task-1.8/live-about-backend-online-1440x900.jpg`；验证结束后已停止临时进程并确认端口关闭；
+7. **治理与文档同步**：
+   - Task 1.7 验收结果同步：`PROJECT_GUIDE.md` 将 Task 1.7 标为已完成并将 Task 1.8 纳入任务表（任务总数 79→80）；12 篇 ADR 状态更新为「已接受」；`SYSTEM_ARCHITECTURE.md`、`VERSION_MATRIX.md`、`docs/decisions/README.md` 状态同步为已通过用户验收；
+   - `README.md` 更新徽标、项目状态、技术栈实际落地情况、快速运行说明、目录树、证据导航；新增 `backend/README.md`、`docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md`；本文件新增第 16 节；
+   - `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件统一将 Task 1.8 状态写为「待用户验收」，沿用「不自行宣布完成」规则；
+   - 环境更新：JDK 25（Temurin 25.0.5.1+2）已安装并实测；Node 24.15.0 可通过 `C:\nvm4w\nodejs` 显式调用；Docker 仍未安装，用户已授权后续任务按需自行安装。
+
+### 16.3 新增与修改文件
+
+| 路径 | 类型 | 说明 |
+| --- | --- | --- |
+| `frontend/package.json`、`frontend/package-lock.json`、`frontend/index.html`、`frontend/vite.config.ts`、`frontend/vitest.config.ts`、`frontend/tsconfig.json`、`frontend/eslint.config.js`、`frontend/playwright.config.ts`、`frontend/public/favicon.svg` | 新增 | 前端工程配置、依赖锁定、构建/测试/E2E 配置与静态图标 |
+| `frontend/src/`（`main.tsx`、`styles/`、`app/`、`shared/`、`features/`、`tests/`） | 新增 | 壳层入口、全局样式与设计令牌、路由清单与壳层布局、搜索浮层、各模块壳层页面/空态、API 客户端与 6 组单元测试 |
+| `frontend/e2e/{shell,responsive,visual}.spec.ts` | 新增 | Playwright 三视口壳层交互、48 条 P0 路由响应式检查与 10 个画面截图测试 |
+| `frontend/.gitkeep` | 删除 | 由实际前端工程替代 |
+| `backend/pom.xml`、`backend/mvnw`、`backend/mvnw.cmd`、`backend/.mvn/wrapper/maven-wrapper.properties` | 新增 | 后端 Maven 工程定义与 Maven Wrapper 3.3.4 |
+| `backend/src/main/java/com/atlas/`（`AtlasApplication`、`app/`、`shared/api/`、11 个模块 `api` 与 `internal` 的 `package-info.java`）与 `backend/src/main/resources/application.yml` | 新增 | Spring Boot + Spring Modulith 初始包骨架与配置，仅健康检查，无业务实现 |
+| `backend/src/test/java/com/atlas/{AtlasApplicationTests,ModularStructureTests,ActuatorHealthTest}.java` | 新增 | 上下文、Modulith 结构、Actuator 暴露边界共 6 项测试 |
+| `backend/README.md` | 新增 | 后端骨架环境、命令、Wrapper 使用与阶段边界说明 |
+| `backend/.gitkeep` | 删除 | 由实际后端工程替代 |
+| `docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md`、`contact-sheet-1.jpg`、`contact-sheet-2.jpg`、`live-about-backend-online-1440x900.jpg`、`visual/<3 个项目>/*.jpg` | 新增 | 三视口 30 张截图、两张拼图、联通验证截图与视觉走查记录 |
+| `README.md`、`PROJECT_GUIDE.md`、`AGENTS.md`、`docs/WORKLOG.md` | 修改 | Task 1.8 交付状态、运行说明、环境更新、任务与交接同步 |
+| `docs/architecture/SYSTEM_ARCHITECTURE.md`、`docs/architecture/VERSION_MATRIX.md`、`docs/decisions/README.md`、`docs/decisions/ADR-0001`–`ADR-0012` | 修改 | 记录 Task 1.7 通过用户验收、12 篇 ADR 状态更新为「已接受」 |
+
+### 16.4 校验结果
+
+| 校验项 | 结果 |
+| --- | --- |
+| 前端类型检查 | 通过：`node node_modules/typescript/bin/tsc --noEmit` 0 错误 |
+| 前端代码规范 | 通过：`node node_modules/eslint/bin/eslint.js .` 0 错误 |
+| 前端单元测试 | 通过：Vitest 6 个测试文件 **28/28** 通过 |
+| 前端生产构建 | 通过：`vite build` 成功；路由懒加载拆包 |
+| 前端端到端测试 | 通过：Playwright 三视口 **66/66**（`PW_CHANNEL=msedge`；每项目 22 项：shell 11 + responsive 1 + visual 10） |
+| 后端单元/集成测试 | 通过：`mvn -B -ntp test` **6/6** 通过（上下文 1、Modulith 结构 2、Actuator 边界 3） |
+| 后端打包 | 通过：`mvn -B -ntp -DskipTests package` 成功，生成可执行 JAR（27,372,019 bytes） |
+| Maven Wrapper | 通过：`.\mvnw.cmd -v` 成功下载并运行 Maven 3.9.9（Temurin Java 25.0.5.1） |
+| 前后端联通 | 通过：后端 8080 `/actuator/health` 返回 200 UP；Vite preview 4173 代理返回 200 UP；浏览器 `/about` 显示「后端骨架在线」并留存截图 |
+| 视觉走查 | 通过：30 张截图与 2 张拼图已生成并人工查看，无明显裁切/溢出/白屏；修复点见 `VISUAL_WALKTHROUGH.md`（嵌套 `<main>`、搜索 `autoFocus` 焦点、移动端滚动标签误报、首页等待文案） |
+| 范围边界 | 通过：未实现业务数据、认证登录、数据库、对象存储、外部数据接入或 Task 2.1；P1 AD03 与 12 条 P2 路由未注册；音乐页为 Coming Soon；影视名单保持空 |
+| 文档与 Git | 通过：README/PROJECT_GUIDE/AGENTS/WORKLOG/backend README/VISUAL_WALKTHROUGH 状态同步；最终编码、链接与 `git status` 检查见收尾记录与交付报告 |
+
+### 16.5 已知问题与限制
+
+- **当前仅为壳层与骨架**：所有页面均为壳层、静态几何预览、壳层导航匹配与诚实空态，不代表真实地图、实时数据、业务 API 或 AI 功能已实现；
+- **Playwright 默认浏览器**：本机使用系统 Microsoft Edge（`PW_CHANNEL=msedge`）完成验证；默认 Chromium 二进制下载较慢，未在本机完成默认通道复测，新环境需运行 `npx playwright install chromium` 或设置 `PW_CHANNEL=msedge`（R-25）；
+- **Maven Wrapper 首次运行网络**：Wrapper 已实测可用；首次执行需下载 Maven 3.9.9 发行包（约 9MB），本机已缓存至 `C:\Users\XieYufeng\.m2\wrapper\dists`，干净环境离线时需提前准备缓存或使用本机 Maven；
+- **Docker 仍未安装**：Task 1.8 不依赖 Docker；用户已授权后续任务按需自行安装，Task 3.5/3.7 前需安装并验证（R-21）；
+- **Node PATH 差异**：Agent 默认 PATH 可能命中内置 Node 22，前端校验均显式使用 `C:\nvm4w\nodejs` 下 Node 24.15.0；后续需在 Task 3.1/3.3 固化（R-03/R-22）；
+- **依赖与版本**：前端与后端骨架依赖按 2026-12-22 查证版本锁定，但正式业务依赖与补丁锁定仍按 Task 3.1/3.3 复核；若 Spring Boot 4.2.1 + Modulith 2.2.0 后续出现阻断冲突，按 ADR-0001 回退 4.1.4 + 2.1.3 并记录。
+
+### 16.6 验收标准对照
+
+| 验收关注点 | 状态 |
+| --- | --- |
+| 可运行的前后端初始骨架（无业务实现） | 已交付：前端 Vite dev/preview 可运行，后端测试、打包、JAR 启动与 `/actuator/health` 验证通过 |
+| 48 条 P0 路由壳、P1/P2 未提前暴露 | 已交付：`routeManifest.ts` 48 条 P0 路由与 404；P1 AD03 与 12 条 P2 不注册，测试覆盖 |
+| 桌面、平板、移动端壳层导航与响应式 | 已交付：WorldRail/ContextBar、移动顶栏/底栏；三视口 66 项 E2E 无溢出、无页面错误 |
+| 搜索浮层、错误边界与错误页 | 已交付：SearchOverlay 快捷键/Esc/焦点还原、`/search` 查询；403/404/500 文案分离且不暴露堆栈 |
+| 管理后台壳层与诚实空态 | 已交付：独立 AdminShell；`/admin`、`/admin/moderation`、`/admin/audit` 展示权限与数据空态，无假操作 |
+| 测试与三视口视觉证据 | 已交付：前端 tsc/eslint/Vitest 28/28/Playwright 66/66，后端 mvn test 6/6/打包；30 张截图、拼图与 `VISUAL_WALKTHROUGH.md` |
+| 不实现业务数据、认证、数据库、外部数据接入或 Task 2.1 | 已遵守：无数据库/认证/业务类/外部接入；影视名单为空，音乐 Coming Soon |
+| 治理文档同步与 Git 提交推送 | 已同步并待提交收尾（最终哈希与工作区状态见交付报告及 `git log`） |
+
+### 16.7 收尾确认
+
+- **Task 1.8 状态**：**待用户验收**（不自行宣布完成）；
+- **Git 同步**：Task 1.8 全部代码、测试证据与治理状态文档提交并推送至 `origin/main`，提交哈希见交付报告与 `git log`；
+- **待用户操作**：请检查前端壳层、后端骨架、测试结果与视觉走查证据，确认是否验收 Task 1.8；
+- **下一步**：除非用户明确验收 Task 1.8 并指示继续，不得开始 Task 2.1 品牌视觉方向与设计基准确定，也不得继续实现业务数据、认证、数据库或外部数据接入。

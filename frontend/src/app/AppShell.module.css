@@ -1,0 +1,30 @@
+.shell {
+  min-height: 100vh;
+  background: var(--paper-50);
+}
+
+.frame {
+  min-height: 100vh;
+  margin-left: var(--rail-width);
+  padding-top: var(--topbar-height);
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+}
+
+.main:focus {
+  outline: none;
+}
+
+@media (max-width: 899px) {
+  .frame {
+    margin-left: 0;
+    padding-top: var(--mobile-top-height);
+    padding-bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px));
+  }
+}
