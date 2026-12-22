@@ -3,7 +3,7 @@
 > 本文件适用于所有接手 ATLAS 项目的 AI 编程助手、Agent 与自动化协作工具。  
 > 项目根目录：`D:\Project\Java\ATLAS`  
 > GitHub 仓库：<https://github.com/FengfengBug/ATLAS>  
-> 最后更新：2026-12-22（Task 1.5 待用户验收）
+> 最后更新：2026-12-22（Task 1.6 待用户验收）
 
 ---
 
@@ -14,7 +14,7 @@
 1. `AGENTS.md`（本文件）；
 2. `PROJECT_GUIDE.md`（项目整体说明、设计规范、工程守则、完整任务清单）；
 3. `docs/WORKLOG.md`（当前任务、状态、环境、已知风险与交接信息）；
-4. 与当前任务相关的 `docs/decisions/`、`docs/architecture/`、`docs/design/`、`docs/research/` 文档；
+4. 与当前任务相关的 `docs/product/`、`docs/decisions/`、`docs/architecture/`、`docs/design/`、`docs/research/` 文档；
 5. 检查仓库中与当前任务相关的现有文件与测试。
 
 **不得依赖之前对话的聊天记忆恢复项目上下文。** 如果一个事实没有写入项目文件，就不能假定下一个 AI 会知道它；重要信息必须同步写入项目文档。
@@ -74,9 +74,10 @@
 - Task 1.2：`已完成`（用户回复「继续执行1.3」视为验收通过）；
 - Task 1.3：`已完成`（用户回复「继续1.4」视为验收通过）；
 - Task 1.4：`已完成`（用户回复「继续1.5」视为验收通过）；
-- Task 1.5：`待用户验收`（外部数据来源、API 和版权合规研究已交付）；
-- Task 1.6–9.10：`未开始`；
-- 下一步：等待用户验收 Task 1.5；**不要开始 Task 1.6**，除非用户明确表示验收通过并同意继续。验收后先将 Task 1.5 改为「已完成」，再开始 Task 1.6 并先标记「进行中」。
+- Task 1.5：`已完成`（用户回复「继续1.6」视为验收通过）；
+- Task 1.6：`待用户验收`（MVP 范围与各模块验收标准确定；交付 `docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `docs/product/mvp-acceptance-index.csv`）；
+- Task 1.7–9.10：`未开始`；
+- 下一步：等待用户验收 Task 1.6；验收通过后再将 Task 1.6 标记为「已完成」并启动 Task 1.7。不得自行开始 Task 1.7。
 
 ---
 
@@ -88,6 +89,7 @@
 - 新架构决策或架构变化 → `docs/decisions/` 新增/更新 ADR，并在 WORKLOG 中引用；
 - 技术、设计或数据来源研究 → `docs/research/`；
 - 视觉规范、信息架构、组件资料 → `docs/design/`；
+- MVP 范围、优先级、验收标准与产品门禁 → `docs/product/`；
 - 系统/领域/接口/数据设计 → `docs/architecture/`；
 - 任务清单、全局规范、阶段状态 → `PROJECT_GUIDE.md`；
 - 功能或目录变化 → `README.md`（仅写真实存在的内容）。

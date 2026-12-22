@@ -1,12 +1,12 @@
 # ATLAS 项目开发说明书（PROJECT_GUIDE）
 
-> 文档版本：v0.1.6（Task 1.5 待用户验收）\
+> 文档版本：v0.1.7（Task 1.6 待用户验收）\
 > 更新日期：2026-12-22\
 > 适用项目：ATLAS — A Living Atlas of Earth, Places & Culture.\
 > 项目路径：`D:\Project\Java\ATLAS`\
 > GitHub 仓库：<https://github.com/FengfengBug/ATLAS>\
 > 当前阶段：阶段一「产品定义与项目治理」\
-> 当前任务：Task 1.5 外部数据来源、API 和版权合规研究\
+> 当前任务：Task 1.6 MVP 范围与各模块验收标准确定\
 > 当前状态：**待用户验收**
 
 本文档是 ATLAS 项目的长期事实来源。任何 AI 模型、开发者或协作者在开始工作前，都必须先阅读本文档、`AGENTS.md`、`docs/WORKLOG.md` 以及相关设计与架构资料，不得依赖某个模型的聊天记忆恢复项目上下文。
@@ -104,7 +104,7 @@ ATLAS 希望把「地球上的地点」与「时间中的文明」组织为同�
 - 数据图层必须标注来源、更新时间、数据延迟和 Demo 标识（如适用）；
 - 初期不追求实现所有自然现象，先建立可用的数据与图层体系，再逐层扩展。
 
-**数据方向（Task 1.5 已完成首轮核实，待用户验收；详见 `docs/research/DATA_SOURCES_AND_COMPLIANCE.md` 与 `data-source-registry.csv`）**
+**数据方向（Task 1.5 已通过用户验收；详见 `docs/research/DATA_SOURCES_AND_COMPLIANCE.md` 与 `data-source-registry.csv`）**
 
 - 地震：USGS GeoJSON Feeds（近实时）与 USGS Earthquake Catalog API（历史/条件查询），公有领域，无 key；
 - 自然事件与影像：NASA EONET v3（策展事件）与 NASA GIBS（卫星影像/图层），按 NASA/EONET 条款署名并区分策展延迟；
@@ -211,7 +211,7 @@ ATLAS 希望把「地球上的地点」与「时间中的文明」组织为同�
 
 - 历史资料必须具有可信来源和出处，不能凭空编造历史事实；
 - 时间范围、纪年方式、地域边界争议、学术观点差异应有记录和必要说明；
-- 初始数据选型已由 Task 1.5 完成首轮核实（待用户验收）：优先 Met、AIC、Cleveland、Smithsonian、Europeana 的 CC0/开放馆藏与 Library of Congress 逐条权利明确条目；Wikipedia 仅作检索线索，UNESCO 仅作人工核验/外链；未核实权利的内容不得接入或搬运，详见 `docs/research/DATA_SOURCES_AND_COMPLIANCE.md`。
+- 初始数据选型已由 Task 1.5 完成并经验收：优先 Met、AIC、Cleveland、Smithsonian、Europeana 的 CC0/开放馆藏与 Library of Congress 逐条权利明确条目；Wikipedia 仅作检索线索，UNESCO 仅作人工核验/外链；未核实权利的内容不得接入或搬运，详见 `docs/research/DATA_SOURCES_AND_COMPLIANCE.md`。
 
 ### 4.5 NEXUS：数字孪生与智能建筑（未来扩展）
 
@@ -293,7 +293,7 @@ ATLAS 希望把「地球上的地点」与「时间中的文明」组织为同�
 
 ## 7. 主要产品功能全景
 
-> 下表为产品功能全景，不等同于 MVP 范围。MVP 范围与各模块验收标准在 Task 1.6 正式确定。
+> 下表为产品功能全景，不等同于 MVP 范围。MVP 范围、优先级（P0/P1/P2）、种子内容下限与可验证验收标准已在 Task 1.6 正式确定，见 `docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `docs/product/mvp-acceptance-index.csv`（64 条 P0 + 4 条 P1）。
 
 | 能力域 | 功能 |
 | --- | --- |
@@ -501,7 +501,7 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 - **共享内核**：只放地理/时间/引用/错误/事件信封等值对象，不放业务实体；
 - 模块化单体、单向无环依赖、跨模块只读查询/应用服务/领域事件/SPI 协作，详细规则与 `module-dependency-index.csv` 见 `docs/architecture/`。
 
-**外部数据来源与版权合规基线（Task 1.5 待用户验收；详见 `docs/research/DATA_SOURCES_AND_COMPLIANCE.md` 与 `data-source-registry.csv`）**
+**外部数据来源与版权合规基线（Task 1.5 已通过用户验收；详见 `docs/research/DATA_SOURCES_AND_COMPLIANCE.md` 与 `data-source-registry.csv`）**
 
 - 24 个候选来源已按 `ADOPT` / `ADOPT_WITH_CONDITIONS` / `PROTOTYPE_ONLY` / `REFERENCE_ONLY` / `REJECT` 分类，记录许可、署名、key、配额、缓存与再分发要求；
 - 拒绝运行时接入：Nominatim 公共实例、OSRM Demo、TMDB API；影视馆仅使用用户名单与原创占位，不抓取海报/剧照；
@@ -690,7 +690,7 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 
 ## 15. 完整开发任务清单
 
-> 状态说明：任务初始均为「未开始」。Task 1.1、Task 1.2、Task 1.3、Task 1.4 已分别经用户明确回复「继续执行1.2」「继续执行1.3」「继续1.4」「继续1.5」验收，均标记为「已完成」；Task 1.5 已交付并标记为「待用户验收」；其余任务保持「未开始」。
+> 状态说明：任务初始均为「未开始」。Task 1.1、Task 1.2、Task 1.3、Task 1.4、Task 1.5 已分别经用户明确回复「继续执行1.2」「继续执行1.3」「继续1.4」「继续1.5」「继续1.6」验收，均标记为「已完成」；Task 1.6 待用户验收；其余任务保持「未开始」。
 
 ### 阶段一：产品定义与项目治理
 
@@ -700,8 +700,8 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 | 1.2 | 优秀设计案例研究与视觉参考库建立 | 案例研究、设计模式提炼、视觉参考库与来源记录 | 已完成 |
 | 1.3 | 产品信息架构与全局导航体系设计 | 站点地图、导航模型、跨模块上下文与页面层级 | 已完成 |
 | 1.4 | 核心业务领域建模与模块边界确定 | 领域模型、限界上下文、模块职责与依赖规则 | 已完成 |
-| 1.5 | 外部数据来源、API 和版权合规研究 | 数据源清单、API/许可/署名/配额评估、合规结论 | 待用户验收 |
-| 1.6 | MVP 范围与各模块验收标准确定 | MVP 边界、优先级、可验证验收标准 | 未开始 |
+| 1.5 | 外部数据来源、API 和版权合规研究 | 数据源清单、API/许可/署名/配额评估、合规结论 | 已完成 |
+| 1.6 | MVP 范围与各模块验收标准确定 | MVP 边界、优先级、可验证验收标准 | 待用户验收 |
 | 1.7 | 关键技术架构方案与 ADR 文档制定 | 架构方案、版本矩阵、关键技术 ADR | 未开始 |
 
 ### 阶段二：视觉设计系统
@@ -825,11 +825,11 @@ NEXUS 数字孪生与智能建筑属于未来扩展方向；音乐展馆正式�
 ## 16. 项目当前阶段与当前任务
 
 - **当前阶段**：阶段一「产品定义与项目治理」；
-- **当前任务**：Task 1.5 外部数据来源、API 和版权合规研究；
+- **当前任务**：Task 1.6 MVP 范围与各模块验收标准确定；
 - **当前状态**：**待用户验收**；
-- **已完成任务**：Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定（均已明确验收）；
-- **本次交付范围**：`docs/research/DATA_SOURCES_AND_COMPLIANCE.md`（研究总纲与分模块合规结论）、`docs/research/data-source-registry.csv`（24 个来源 × 21 字段），并同步 `docs/research/REFERENCES.md`、`PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、`docs/WORKLOG.md`；
-- **下一项任务**：Task 1.6 MVP 范围与各模块验收标准确定（仅在 Task 1.5 经用户验收并明确同意后开始）；
+- **已完成任务**：Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定；Task 1.5 外部数据来源、API 和版权合规研究（均已明确验收）；
+- **本次交付范围（待验收）**：`docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `docs/product/mvp-acceptance-index.csv`，覆盖 MVP 边界、P0/P1/P2 优先级、种子内容最低下限、68 条验收标准（P0 64 条 + P1 4 条）、61 条路由的 48/1/12 启用/可选/隐藏划分、质量门禁与后续任务映射；
+- **下一项任务**：Task 1.7 关键技术架构方案与 ADR 文档制定（仅在 Task 1.6 经用户验收并明确同意后开始）；
 - **说明**：当前仍不包含完整前后端工程、数据库、Docker、业务代码、已接入的外部数据、最终品牌视觉/Tokens 或任何已上线功能。
 
 ---

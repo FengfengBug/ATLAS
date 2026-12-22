@@ -14,11 +14,11 @@
 | 英文副标题 | A Living Atlas of Earth, Places & Culture. |
 | 项目绝对路径 | `D:\Project\Java\ATLAS` |
 | GitHub 仓库 | <https://github.com/FengfengBug/ATLAS>（public，Task 1.1 按用户补充指令创建） |
-| 项目版本阶段 | 阶段一：产品定义与项目治理（项目治理基线 v0.1.6） |
-| 当前任务编号 | **Task 1.5 外部数据来源、API 和版权合规研究** |
+| 项目版本阶段 | 阶段一：产品定义与项目治理（项目治理基线 v0.1.7） |
+| 当前任务编号 | **Task 1.6 MVP 范围与各模块验收标准确定** |
 | 当前任务状态 | **待用户验收** |
-| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定（用户 2026-12-22 回复「继续1.5」视为验收通过） |
-| 下一项任务 | Task 1.6 MVP 范围与各模块验收标准确定（**未开始**；仅 Task 1.5 经用户验收并同意后开始） |
+| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定；Task 1.5 外部数据来源、API 和版权合规研究（用户 2026-12-22 回复「继续1.6」视为验收通过） |
+| 下一项任务 | Task 1.7 关键技术架构方案与 ADR 文档制定（**未开始**；仅 Task 1.6 经用户验收并同意后开始） |
 | 当前可运行产品 | 无。当前只有目录与文档，不存在前后端工程、数据库或部署环境 |
 
 ---
@@ -31,8 +31,8 @@
 | 1.2 | 优秀设计案例研究与视觉参考库建立 | 已完成 |
 | 1.3 | 产品信息架构与全局导航体系设计 | 已完成 |
 | 1.4 | 核心业务领域建模与模块边界确定 | 已完成 |
-| 1.5 | 外部数据来源、API 和版权合规研究 | **待用户验收** |
-| 1.6 | MVP 范围与各模块验收标准确定 | 未开始 |
+| 1.5 | 外部数据来源、API 和版权合规研究 | 已完成 |
+| 1.6 | MVP 范围与各模块验收标准确定 | **待用户验收** |
 | 1.7 | 关键技术架构方案与 ADR 文档制定 | 未开始 |
 | 2.1–10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
 
@@ -49,7 +49,7 @@
 | 数据库 | PostgreSQL + PostGIS；Redis（按需缓存/会话辅助）；S3 兼容对象存储（本地可评估 MinIO） | 尚未安装或初始化，Task 3.5 / 3.7 处理 |
 | 消息与异步 | RabbitMQ、定时任务、异步数据更新仅在出现真实业务需求后引入 | 未引入，不做预设 |
 | 部署 | Docker / Docker Compose、Nginx 或合适反向代理；正式部署时优先考虑国内云服务商 | 尚未建立；当前机器未检测到 Docker |
-| 架构模式 | 模块化单体（Modular Monolith），清晰前后端 API 边界 | 方向已定；Task 1.4 已通过用户验收，形成 11 个限界上下文 + `shared` 共享内核、11 个业务/支撑模块的边界基线；最终技术实现与 ADR 在 Task 1.7 |
+| 架构模式 | 模块化单体（Modular Monolith），清晰前后端 API 边界 | 方向已定；Task 1.4 已通过用户验收，形成 11 个限界上下文 + `shared` 共享内核、11 个业务/支撑模块的边界基线；Task 1.6 已确定 MVP 范围（64 条 P0 + 4 条 P1）与 61 条路由的 48/1/12 启用/可选/隐藏划分；最终技术实现与 ADR 在 Task 1.7 |
 
 ---
 
@@ -68,7 +68,8 @@
 11. **Task 1.4 领域建模基线（待用户验收）**：11 个限界上下文 + `shared` 共享内核；核心探索 4 个（`atlas`/`roam`/`museum`/`chronicle`），支撑/通用 7 个（`identity`/`media`/`collection`/`community`/`notification`/`search`/`admin`）；35 个聚合根 + 1 个只读搜索投影。
 12. **领域边界与真实性规则模型化**：`media` 统一拥有 `MediaAsset`/`RightsRecord`/`SourceRecord`；`museum.real`/`museum.virtual`/`museum.film` 严格隔离，音乐仅 Coming Soon 无领域模型；`Chronicle` 历史地点/时间不使用现代区域边界；`collection` 只存 `EntityRef` 与展示快照；`community` 独立承接评论/评分/关注。
 13. **模块依赖单向无环**：`shared` → `identity`/`media` → 核心上下文（`museum` → `roam` → `atlas`/`chronicle`）→ 下游支撑（`collection`/`community`/`notification`/`search`）→ `admin`；核心只读端口仅 `atlas → roam`、`roam → museum`、`chronicle → roam` 三条；禁止跨模块直表/跨模块写事务。
-14. **Task 1.5 外部数据与版权基线（待用户验收）**：24 个候选来源完成官方条款核查并写入 `docs/research/data-source-registry.csv`；采用 USGS、Natural Earth、Met、Cleveland 等明确开放来源；有条件接入 NASA EONET/GIBS、Open-Meteo（仅非商业免费档）、OpenFreeMap、OSM ODbL、AIC/Smithsonian/Europeana 与逐条权利来源；**拒绝 Nominatim 公共实例、OSRM Demo、TMDB API**；影视仅名单驱动 + 原创占位；所有外部来源/媒体必须分别关联 `SourceRecord`/`RightsRecord`，密钥仅环境变量。
+14. **Task 1.5 外部数据与版权基线（已通过用户验收）**：24 个候选来源完成官方条款核查并写入 `docs/research/data-source-registry.csv`；采用 USGS、Natural Earth、Met、Cleveland 等明确开放来源；有条件接入 NASA EONET/GIBS、Open-Meteo（仅非商业免费档）、OpenFreeMap、OSM ODbL、AIC/Smithsonian/Europeana 与逐条权利来源；**拒绝 Nominatim 公共实例、OSRM Demo、TMDB API**；影视仅名单驱动 + 原创占位；所有外部来源/媒体必须分别关联 `SourceRecord`/`RightsRecord`，密钥仅环境变量。
+15. **Task 1.6 MVP 范围与验收基线（待用户验收）**：`docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `mvp-acceptance-index.csv` 定义 68 条验收项（P0 64、P1 4）；61 条受控路由中 48 条 P0 启用、1 条 P1（`AD03` 只读来源台账）、12 条 P2 隐藏；种子下限为 ≥3 城市（≥2 国、每城 ≥6 地点）、≥4 真实场馆、≥8 件 CC0/公有领域作品（≥2 开放来源）、≥2 个真实导览（每个 ≥3 作品）、≥3 文明/≥6 事件/≥4 人物/≥3 时期；影视真实名单保持为空；`CREATOR` 为 MVP 简化能力角色（首次创建虚拟展馆时服务端授予，Task 8.2 复核）；现有 79 项任务编号与顺序不变，P2 不进入 MVP 导航。
 
 ---
 
@@ -260,28 +261,30 @@
 | R-05 | GitHub 仓库为 public，而项目尚在治理阶段、许可协议未确定 | 当前仅含治理文档、参考索引与原创归纳图；若需转 private、补充 LICENSE 或移除归纳图由用户决定 | 立即由用户知悉 / 后续治理任务 |
 | R-06 | 设计参考中的案例图片/视频/商标再分发许可未核验 | Task 1.2 已采用「仅链接 + 文字卡片 + 1 张原创归纳图」策略，未打包任何第三方素材；后续若需截图/模型，必须按 `assets/references/README.md` 登记许可与使用范围，授权素材另入 `assets/licensed/` | 已建立规则 / 后续 Task 1.5、2.x、6.9 |
 | R-07 | 外部数据源条款、配额与素材权利可能变化，Task 1.5 仅完成核对时点（2026-12-22）的结论 | 已形成 24 项注册表与分模块合规结论；但 Europeana/Smithsonian/LoC 的最终额度、UNESCO 条款、具体馆藏条目权利仍需接入前复核，条款变化可能导致既有方案失效 | 已部分处理 / 各模块接入前复核 |
-| R-16 | Open-Meteo Free API 仅非商业；OSM ODbL 对衍生数据库有 share-alike 要求；OpenFreeMap 公共实例无 SLA | 商业化、生产部署或数据结构设计不当可能引发违约、许可不合规或底图服务中断 | Task 1.6 / 1.7 / 3.x 与 ATLAS/ROAM 模块任务 |
-| R-17 | 博物馆开放 API 存在“同一 API 混合开放与非开放权利”的情况，Wikimedia Commons 逐文件许可可能被错标或变更 | 若不做逐条 `RightsRecord` 校验或误用媒体，会侵犯版权/肖像/商标权；必须只接入明确 CC0/公有领域并保留许可证据 | MUSEUM-Real/CHRONICLE 接入前 |
-| R-18 | 外部 API 在中国大陆的网络可达性、延迟与稳定性尚未实测 | 可能影响演示与国内部署体验；需在部署前实测 USGS、NASA、OpenFreeMap、博物馆 API、Europeana，并准备缓存/代理/替代数据源 | Task 1.6 / 3.x / 9.x |
+| R-16 | Open-Meteo Free API 仅非商业；OSM ODbL 对衍生数据库有 share-alike 要求；OpenFreeMap 公共实例无 SLA | 商业化、生产部署或数据结构设计不当可能引发违约、许可不合规或底图服务中断 | Task 1.6 已定：Open-Meteo/自托管 OSRM 仅 P1 可选，OpenFreeMap 必须可降级；商业化前 Task 1.7 / 3.x 与 ATLAS/ROAM 继续验证 |
+| R-17 | 博物馆开放 API 存在“同一 API 混合开放与非开放权利”的情况，Wikimedia Commons 逐文件许可可能被错标或变更 | 若不做逐条 `RightsRecord` 校验或误用媒体，会侵犯版权/肖像/商标权；必须只接入明确 CC0/公有领域并保留许可证据 | Task 1.6 已写入 MR-03/MR-05/D-02 版权门禁；MUSEUM-Real/CHRONICLE 接入前继续逐条复核 |
+| R-18 | 外部 API 在中国大陆的网络可达性、延迟与稳定性尚未实测 | 可能影响演示与国内部署体验；需在部署前实测 USGS、NASA、OpenFreeMap、博物馆 API、Europeana，并准备缓存/代理/替代数据源 | Task 1.6 已写入 A-02/A-03/A-05/D-04 缓存与失败隔离、Q-01 本地可复现；正式部署前实测 |
 | R-08 | `PROJECT_GUIDE.md` 中的技术版本与部分候选来源为方向性基线，尚未经官方文档逐项验证 | 后续 ADR/工程初始化前需验证版本兼容性，避免出现文档承诺与实际不一致 | Task 1.7 / 3.1 |
 | R-09 | 视觉参考库的评分与优先级是研究判断，部分制作方奖项/数据为自述，链接未做逐站可用性审计 | 不应把评分当作验收或选型唯一依据；对外引用奖项前需复核官方记录，Task 2.1 需实际体验 P0 案例后再定品牌方向 | Task 2.1 及后续设计任务 |
 | R-10 | 原创研究归纳图由 AI 生成，仅表达研究归纳而非真实网站或最终品牌稿 | 不得作为最终品牌视觉、界面截图或对外宣称的「获奖案例」；Task 2.1 需另行比较并定稿 2–3 套品牌视觉方向 | Task 2.1 |
-| R-11 | Task 1.3 的 61 条路由、URL 参数与上下文包是 IA 级草案；Task 1.4 已按实体归属对齐领域对象边界，但 slug/ID 主键策略、最终 API 与 MVP 仍待确认 | 若直接编码可能产生 URL 主键、权限守卫或字段边界偏差；Task 1.6 / 1.7 / 3.3 必须复核并同步更新 `INFORMATION_ARCHITECTURE.md`、`navigation-route-index.csv` 与领域索引 | Task 1.6 / 1.7 / 3.3 |
-| R-12 | 路由索引包含后续阶段能力（社区公开主页、后台、展馆工作台等），当前尚无实现 | 可能误把「已规划」当作「已可用」；Task 1.6 必须明确 MVP 可见范围，代码实现前不得在公开导航暴露未实现入口（仅保留已批准的 MUSEUM 音乐 Coming Soon） | Task 1.6 及对应模块任务 |
+| R-11 | Task 1.3 的 61 条路由、URL 参数与上下文包是 IA 级草案；Task 1.4 已按实体归属对齐领域对象边界 | slug/ID 主键策略、最终 API 仍需确认；若直接编码可能产生 URL 主键、权限守卫或字段边界偏差 | Task 1.6 已划定 48/1/12 路由范围；Task 1.7 / 3.3 继续复核并同步更新 `INFORMATION_ARCHITECTURE.md` 与路由索引 |
+| R-12 | 路由索引包含后续阶段能力（社区公开主页、后台、展馆工作台等），当前尚无实现 | 可能误把「已规划」当作「已可用」；Task 1.6 已明确 MVP 可见范围，实现前不得在公开导航暴露未实现入口（仅保留已批准的 MUSEUM 音乐 Coming Soon） | Task 1.6 已完成范围定义；对应模块任务持续执行 P0/P1/P2 门禁 |
 | R-13 | 移动端复杂拖拽编辑、沉浸场景降级与 `prefers-reduced-transparency` 的实际表现尚未验证 | 信息架构中的移动端限制与降级规则需要在原型阶段实测，不能只凭文档判断 | Task 2.7 / 2.8 / 2.9 / 9.5 |
 | R-14 | Task 1.4 的模块依赖与数据所有权目前仅由架构文档和 `module-dependency-index.csv` 约束，尚无工程级架构测试强制 | 后续编码若绕过规则会形成隐式跨模块耦合；Task 1.7 需决定强制工具，Task 3.4 必须落地架构测试并纳入检查 | Task 1.7 / 3.4 |
-| R-15 | `Comment`/`Rating` 开放目标类型、`Search`/`Notification` 后续扩展事件边界、聚合 ID 与 `slug` 策略尚未最终冻结 | 可能影响 Task 8.4 / 8.6 与 API 契约；后续任务变更需同步更新 `DOMAIN_MODEL.md`/`MODULE_BOUNDARIES.md` 与依赖索引并复核无环 | Task 1.6 / 1.7 / 8.4 / 8.6 |
+| R-15 | `Comment`/`Rating` 开放目标类型、`Search`/`Notification` 后续扩展事件边界、聚合 ID 与 `slug` 策略尚未最终冻结 | 可能影响 Task 8.4 / 8.6 与 API 契约；后续任务变更需同步更新 `DOMAIN_MODEL.md`/`MODULE_BOUNDARIES.md` 与依赖索引并复核无环 | Task 1.6 已将评论/评分/关注/通知/订阅划为 P2；启动 Task 8.4/8.6 前重新评估并更新领域文档 |
+| R-19 | Task 1.6 的 P0/P1/P2 范围是门禁，不自动跳过现有 79 项任务编号 | 若后续仍按编号连续执行 P2 任务，MVP 范围可能被稀释或验收时点延后；AI 不得自行跳过任务 | 到达 P1/P2 任务前由用户确认「MVP 后置或照常执行」；无论是否执行，P2 不得预先暴露于导航 |
+| R-20 | `CREATOR` 能力在 MVP 采用“首次创建虚拟展馆时服务端授予”的简化规则 | 若 Task 8.2 未复核，角色模型可能与完整权限体系不一致或产生越权缝隙 | Task 8.2 权限设计必须复核并保持服务端唯一授权、不授予 `ADMIN` |
 
 ---
 
 ## 9. 下一步接手提示（给下一位 AI）
 
-1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/architecture/DOMAIN_MODEL.md`、`docs/architecture/MODULE_BOUNDARIES.md`、`docs/architecture/domain-model-index.csv`、`docs/architecture/module-dependency-index.csv`；涉及界面/路由时再读 `docs/design/INFORMATION_ARCHITECTURE.md` 与 `docs/design/navigation-route-index.csv`；涉及外部数据/媒体接入时必读 `docs/research/DATA_SOURCES_AND_COMPLIANCE.md` 与 `docs/research/data-source-registry.csv`；
-2. 当前 Task 1.5 状态为「待用户验收」：**不要开始 Task 1.6**，除非用户明确表示验收通过并同意继续；
-3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md` 与本文件中 Task 1.5 状态改为「已完成」，更新当前任务为 Task 1.6「MVP 范围与各模块验收标准确定」，并先标记「进行中」；
-4. 若用户要求修改 Task 1.5，只修改研究总纲、注册表、`REFERENCES.md` 及对应状态文档并重新汇报，不进入 Task 1.6；
-5. Task 1.6 / 1.7 / 3.x 启动前必须复核 D-01–D-10 与 R-16–R-18；任何外部数据接入前重新核对官方条款并更新注册表的 `checked_at`；
-6. 保持三条底线不放松：不暴露未实现入口、真实/虚拟/影视/Demo 标识不可省略、无 WebGL 仍可导航；Task 1.4 额外确立：无有效 `RightsRecord` 不得公开媒体、无 `SourceRecord` 不得发布事实型内容、音乐/NEXUS 不建模；Task 1.5 额外确立：**Nominatim 公共实例、OSRM Demo、TMDB API 不进入运行时，Open-Meteo Free API 不用于商业用途，影视图片默认原创占位**。
+1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/architecture/DOMAIN_MODEL.md`、`docs/architecture/MODULE_BOUNDARIES.md`、`docs/architecture/domain-model-index.csv`、`docs/architecture/module-dependency-index.csv`；涉及 MVP 范围/验收时必读 `docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `docs/product/mvp-acceptance-index.csv`；涉及界面/路由时再读 `docs/design/INFORMATION_ARCHITECTURE.md` 与 `docs/design/navigation-route-index.csv`；涉及外部数据/媒体接入时必读 `docs/research/DATA_SOURCES_AND_COMPLIANCE.md` 与 `docs/research/data-source-registry.csv`；
+2. 当前 Task 1.6 状态为「待用户验收」：**不要开始 Task 1.7**，除非用户明确表示验收通过并同意继续；
+3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md` 与本文件中 Task 1.6 状态改为「已完成」，更新当前任务为 Task 1.7「关键技术架构方案与 ADR 文档制定」，并先标记「进行中」；
+4. 若用户要求修改 Task 1.6，只修改 `docs/product/MVP_SCOPE_AND_ACCEPTANCE.md`、`docs/product/mvp-acceptance-index.csv` 及对应状态文档并重新汇报，不进入 Task 1.7；
+5. Task 1.7 架构设计必须承接本文档第 9.3 节待决问题与 D-01–D-10、R-16–R-20；后续实现任务须遵循 68 条验收项（P0 64 条阻塞、P1 4 条可选且默认隐藏、P2 后置且不得暴露）；任何外部数据接入前重新核对官方条款并更新注册表的 `checked_at`；
+6. 保持底线不放松：不暴露未实现入口、真实/虚拟/影视/Demo 标识不可省略、无 WebGL 仍可导航；无有效 `RightsRecord` 不得公开媒体、无 `SourceRecord` 不得发布事实型内容、音乐/NEXUS 不建模；**Nominatim 公共实例、OSRM Demo、TMDB API 不进入运行时，Open-Meteo Free API 不用于商业用途，影视图片默认原创占位**；`CREATOR` 简化规则必须由 Task 8.2 复核。
 
 ---
 
@@ -554,3 +557,95 @@
 - **待用户操作**：请确认是否验收 Task 1.5；验收通过后再启动 Task 1.6（MVP 范围与各模块验收标准确定）；
 - **Git 同步**：Task 1.5 产物与状态文档提交并推送至 `origin/main`，具体提交哈希见交付说明与 `git log`；
 - **注意**：Task 1.5 验收前不得开始 Task 1.6，不得更新 `frontend/`、`backend/`、`infra/` 为工程内容，不得写入外部真实数据或任何未经授权媒体。
+
+---
+
+## 14. Task 1.6 执行记录与收尾
+
+### 14.1 任务信息
+
+- **任务编号**：Task 1.6
+- **任务名称**：MVP 范围与各模块验收标准确定
+- **阶段**：阶段一：产品定义与项目治理
+- **开始执行时间**：2026-12-22 19:05（UTC+8）
+- **开始状态**：进行中
+- **执行完成时间**：2026-12-22 19:20（UTC+8，收尾校验阶段）
+- **执行完成状态**：**待用户验收**
+- **验收前置事件**：2026-12-22 用户回复「继续1.6」，按制度视为验收通过 Task 1.5；Task 1.5 状态由「待用户验收」更新为「已完成」；同时启动 Task 1.6 并标记「进行中」。
+- **边界**：仅完成 MVP 边界、优先级、种子内容下限、全局与模块验收标准、质量门禁与任务映射；未进入 Task 1.7，未创建前后端工程、数据库、Docker 或业务代码，未接入真实数据，未下载或打包任何第三方素材，未修改影视真实名单。
+
+### 14.2 实际完成内容
+
+- 新增 Task 1.6 主交付文档 `docs/product/MVP_SCOPE_AND_ACCEPTANCE.md`，共 10 个章节，覆盖：
+  - MVP 定义、裁剪原则、P0/P1/P2 优先级与门禁、明确不做清单；
+  - 按模块的 MVP 范围矩阵（核心/P1 可选/P2 后置/关联任务）；
+  - 角色权限与 `CREATOR` 简化规则、核心场景、10 步黄金路径；
+  - 61 条路由的 48 条 P0 启用 / 1 条 P1 可选 / 12 条 P2 隐藏划分及导航规则；
+  - 种子内容最低下限、允许来源与明确拒绝来源、`DataStatus` 与 Demo 规则；
+  - 全局、Identity、ATLAS、ROAM、MUSEUM-Real/Virtual/Film、Music、CHRONICLE、Search、Personal、Admin、Data Governance、Quality 的验收摘要；
+  - 分层验收流程、证据清单、判定规则、范围变更规则与验收状态口径；
+  - 79 项任务保持不变的执行关系、任务到验收域映射、交给 Task 1.7 的 6 个架构问题、Task 1.6 验收对照；
+- 新增结构化验收索引 `docs/product/mvp-acceptance-index.csv`，修复初稿 12 列表头/11 列数据行的结构错误，形成 **68 行 × 12 列**：
+  - 字段：`acceptance_id,domain,module,priority,gate,criterion,verification_method,evidence_required,owner_tasks,primary_route,status,notes`；
+  - `P0` 64 条（`MVP_BLOCKER`）、`P1` 4 条（`MVP_OPTIONAL`），全部 68 个 ID 唯一，无空字段，初始 `status` 均为 `未验证`；
+  - 分布：`GLOBAL` 7、`IDENTITY` 4、`ATLAS` 7 P0 + 2 P1、`ROAM` 6 P0 + 1 P1、`MUSEUM-REAL` 5、`MUSEUM-VIRTUAL` 6、`MUSEUM-FILM` 4、`CHRONICLE` 5、`SEARCH` 3、`PERSONAL` 4、`ADMIN` 3 P0 + 1 P1、`DATA_GOVERNANCE` 4、`QUALITY` 6；
+- 关键口径：
+  - 种子下限：≥3 城市（≥2 国、每城 ≥6 个有来源地点）、≥4 真实场馆、≥8 件 CC0/公有领域作品（≥2 个开放来源）、≥2 个真实展览导览（每个 ≥3 作品）、≥3 文明 / ≥6 事件 / ≥4 人物 / ≥3 时期；真实影视名单保持为空；
+  - P1 仅 4 项：NASA GIBS 图层、Open-Meteo 气象图层（仅非商业）、自托管 OSRM 路线距离/耗时、`/admin/sources` 只读来源/版权台账；未实现时入口隐藏；
+  - P2 明确后置：社区评论/评分/关注、公开收藏集、公开用户主页、通知订阅、完整后台、`/create` 聚合入口、完整账户设置、历史专题、外部影视元数据、多展厅/自由布局、生产部署与实时推送等；
+  - 现有 79 项任务编号与顺序不变；P2 任务不得由 AI 自行跳过；到达 P1/P2 任务时由用户确认是否后置；
+  - Task 1.7 待决：持久化与模块所有权强制、认证/角色与会话、外部 API 适配/缓存/降级、搜索投影/收藏引用/审计/上传存储、WebGL/地图降级、本地可复现启动与 CI。
+- 同步更新治理文档状态：`PROJECT_GUIDE.md` 版本 v0.1.7（Task 1.6 待用户验收）、任务表 1.6 状态与第 16 节；`AGENTS.md` 当前基线与阅读入口；`README.md` 徽标、项目状态、目录树、文档导航与仓库说明；本文件快照、任务总览、决策 15、风险 R-11/R-12/R-15/R-16/R-17/R-18/R-19/R-20、第 9 节交接提示及第 14 节。
+
+### 14.3 本次新增/修改文件
+
+| 文件 | 变更 |
+| --- | --- |
+| `docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` | **新增**：Task 1.6 MVP 范围与验收总纲（范围矩阵、角色、黄金路径、48/1/12 路由划分、种子下限、分模块验收摘要、门禁、P2 清单、任务映射与 Task 1.7 输入） |
+| `docs/product/mvp-acceptance-index.csv` | **新增**：68 条验收项（64 P0 + 4 P1）× 12 字段结构化索引；已修复初稿列数不一致问题 |
+| `PROJECT_GUIDE.md` | **状态同步/更新**：v0.1.7（Task 1.6 待用户验收）；第 4 节 MVP 说明、第 15 节状态说明与任务表、第 16 节当前状态与本次交付范围 |
+| `AGENTS.md` | **状态同步**：Task 1.6 待用户验收；阅读入口补充 `docs/product/`；当前基线、下一步与文档同步规则更新 |
+| `README.md` | **状态同步/更新**：状态徽标、项目状态、目录树（新增 `docs/product/`）、阶段行、文档导航与仓库说明 |
+| `docs/WORKLOG.md` | **更新**：快照、任务总览、架构模式说明、决策 15、风险 R-11/R-12/R-15/R-16–R-20、第 9 节交接提示，新增第 14 节执行记录与收尾 |
+
+### 14.4 校验结果
+
+| 校验项 | 结果 |
+| --- | --- |
+| 验收索引结构 | 通过：68 行 × 12 字段，68 个唯一 `acceptance_id`，无空字段；P0=64、P1=4；门禁映射 P0→`MVP_BLOCKER`、P1→`MVP_OPTIONAL`；所有 `status` 初始为 `未验证`；每条 `criterion` 以句号结束且 `verification_method` 非空 |
+| 领域分布一致性 | 通过：总纲第 6 节各域数量与 CSV 一致（GLOBAL 7、IDENTITY 4、ATLAS 9、ROAM 7、MUSEUM-REAL 5、MUSEUM-VIRTUAL 6、MUSEUM-FILM 4、CHRONICLE 5、SEARCH 3、PERSONAL 4、ADMIN 4、DATA_GOVERNANCE 4、QUALITY 6） |
+| 路由覆盖 | 通过：`navigation-route-index.csv` 61 条全部被划分且无遗漏/多余：48 条 P0 + 1 条 P1（`AD03`）+ 12 条 P2（`G07`、`G08`、`G12`、`G16`、`G17`、`G18`、`G19`、`C02`、`C03`、`AD02`、`AD05`、`AD06`） |
+| 验收 ID 引用 | 通过：总纲中出现的验收 ID 均存在于 CSV，无未知 ID |
+| 文档结构与链接 | 通过：新增总纲相对链接 0 缺失；README 新增 `docs/product/` 目录与两份文档路径均存在；Markdown 代码围栏成对 |
+| 文件编码/换行 | 通过：新增/修改的 Markdown/CSV 均为 UTF-8 无 BOM、LF、无替换字符、末尾换行；未新增含尾随空格的行 |
+| 任务清单 | 通过：`PROJECT_GUIDE.md` 任务表仍为 79 项；Task 1.1–1.5 已完成、Task 1.6 待用户验收、Task 1.7–9.10 未开始 |
+| 越界检查 | 通过：`frontend/`、`backend/`、`infra/`、`docs/decisions/`、`assets/licensed/` 仍仅 `.gitkeep`；`data/curation/film-tv-list.txt` 无非注释行；未新增业务代码、依赖、数据库脚本或第三方素材 |
+| Git 检查 | 通过：`git diff --check` 无输出；Task 1.6 产物与状态文档已提交并推送至 `origin/main`，工作区干净（提交哈希见交付说明与 `git log`） |
+
+### 14.5 已知问题与限制
+
+- 本任务只定义范围与验收标准，**未实现任何功能**；68 条验收项的 `status` 均为 `未验证`，不得把“标准已定义”误读为“功能已通过”；
+- 种子内容最低数量（城市、场馆、作品、历史内容等）是验收下限，尚待阶段四至七实际导入后做数据审计；
+- P0/P1/P2 是对现有任务的裁剪视图，不自动删除现有 79 项任务；若后续按编号连续执行 P2 任务，需在到达时由用户确认是否延后（R-19）；
+- `CREATOR` 能力采用 MVP 简化授予规则，尚待 Task 8.2 权限设计复核（R-20）；
+- 中国大陆网络可达性、外部 API 实际配额与条款变化仍未实测，须在接入与部署前复核（R-16–R-18）；
+- 公网生产部署、备份、监控告警、实时推送、完整多浏览器矩阵和最终宣传材料均明确后置，不属于 MVP 验收范围。
+
+### 14.6 验收标准对照
+
+| 验收关注点 | 状态 |
+| --- | --- |
+| MVP 边界与优先级清晰 | 已完成（总纲第 1–3、8 节；P0 64 / P1 4 / P2 明确清单） |
+| 各模块验收标准可验证 | 已完成（`mvp-acceptance-index.csv` 68 条，每条有 criterion/verification_method/evidence_required/owner_tasks/primary_route） |
+| 种子内容与合规下限明确 | 已完成（总纲第 5 节；对齐 Task 1.5 允许/拒绝来源与 `SourceRecord`/`RightsRecord`/`DataStatus`） |
+| 导航与路由范围一致 | 已完成（61 条 = 48 P0 + 1 P1 + 12 P2 隐藏，脚本核对通过） |
+| 质量门禁与验收流程明确 | 已完成（总纲第 7 节；Q-01–Q-06 与任务映射） |
+| 后续任务可衔接 | 已完成（总纲第 9 节：79 项任务不变、阶段二/三使能、Task 1.7 待决问题） |
+| 未提前进入 Task 1.7 或创建工程/数据 | 已完成（仅新增产品文档与验收索引；业务目录保持 `.gitkeep`，影视名单保持为空） |
+
+### 14.7 收尾确认
+
+- **Task 1.6 状态**：**待用户验收**（交付时点）；
+- **待用户操作**：请确认是否验收 Task 1.6；验收通过后回复「继续1.7」再启动 Task 1.7（关键技术架构方案与 ADR 文档制定）；
+- **Git 同步**：Task 1.6 产物与状态文档提交并推送至 `origin/main`，具体提交哈希见交付说明与 `git log`；
+- **注意**：Task 1.6 验收前不得开始 Task 1.7，不得提前创建前后端工程、数据库或写入真实数据/第三方素材；后续任务必须遵循本文件与 `docs/product/` 确定的 P0/P1/P2 门禁。

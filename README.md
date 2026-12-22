@@ -4,7 +4,7 @@
 > 一个以三维地球为入口，融合全球自然现象探索、城市探索、实体与虚拟艺术博物馆、影视文化展览以及历史文明叙事的交互式数字世界。
 
 [![阶段](https://img.shields.io/badge/阶段-1%20产品定义与项目治理-6b7f6b)](#开发阶段)
-[![状态](https://img.shields.io/badge/Task%201.5-待用户验收-b08a5e)](#当前项目状态)
+[![状态](https://img.shields.io/badge/Task%201.6-待用户验收-b08a5e)](#当前项目状态)
 [![License](https://img.shields.io/badge/许可-待确定-8a8f98)](#版权与数据说明)
 
 ---
@@ -18,8 +18,9 @@
 - **Task 1.2 优秀设计案例研究与视觉参考库建立** 已通过用户验收，状态为 **已完成**；
 - **Task 1.3 产品信息架构与全局导航体系设计** 已通过用户验收，状态为 **已完成**；
 - **Task 1.4 核心业务领域建模与模块边界确定** 已通过用户验收，状态为 **已完成**；
-- **Task 1.5 外部数据来源、API 和版权合规研究** 已交付，状态为 **待用户验收**；
-- 已建立项目目录、治理文档、影视名单模板、16 个设计案例研究、可检索视觉参考索引、原创研究归纳图、产品信息架构与 61 条导航路由索引、领域模型/模块边界文档与索引，以及 24 个外部数据来源的合规研究与注册表；
+- **Task 1.5 外部数据来源、API 和版权合规研究** 已通过用户验收，状态为 **已完成**；
+- **Task 1.6 MVP 范围与各模块验收标准确定** 已交付，状态为 **待用户验收**；
+- 已建立项目目录、治理文档、影视名单模板、16 个设计案例研究、可检索视觉参考索引、原创研究归纳图、产品信息架构与 61 条导航路由索引、领域模型/模块边界文档与索引、24 个外部数据来源的合规研究与注册表，以及 MVP 范围与 68 条验收标准（64 条 P0 + 4 条 P1）；
 - **尚无**可运行的 Web 应用、后端服务、数据库、部署环境或演示地址；
 - 后续任务将在用户逐项验收后按顺序推进。
 
@@ -94,6 +95,9 @@ ATLAS/
     ├── WORKLOG.md               # 开发日志、环境记录与跨 AI 交接信息
     ├── design/                  # 设计文档：视觉参考库、案例卡片、信息架构与 61 条导航路由索引
     ├── architecture/            # 领域模型、模块边界、系统架构、数据与接口设计（Task 1.4 已产出领域模型与模块边界）
+    ├── product/                 # MVP 范围、优先级与验收标准（Task 1.6）
+    │   ├── MVP_SCOPE_AND_ACCEPTANCE.md  # MVP 边界、优先级、种子下限与验收门禁
+    │   └── mvp-acceptance-index.csv     # 68 条验收项索引（64 P0 + 4 P1）
     ├── decisions/               # 架构决策记录（ADR，待后续任务）
     └── research/
         ├── DATA_SOURCES_AND_COMPLIANCE.md  # Task 1.5 外部数据来源、API 与版权合规研究总纲
@@ -107,7 +111,7 @@ ATLAS/
 
 项目按以下十个阶段推进，每个阶段拆分为独立子任务，逐项执行并由用户验收：
 
-1. **阶段一：产品定义与项目治理**（当前阶段，Task 1.5 待用户验收，Task 1.6–1.7 未开始）
+1. **阶段一：产品定义与项目治理**（当前阶段，Task 1.6 待用户验收，Task 1.7 未开始）
 2. **阶段二：视觉设计系统**
 3. **阶段三：工程基础设施**
 4. **阶段四：ATLAS 全球探索核心模块**
@@ -139,6 +143,8 @@ ATLAS/
 - [`docs/research/DATA_SOURCES_AND_COMPLIANCE.md`](docs/research/DATA_SOURCES_AND_COMPLIANCE.md)：Task 1.5 外部数据来源、API/许可/署名/配额评估与分模块合规结论；
 - [`docs/research/data-source-registry.csv`](docs/research/data-source-registry.csv)：24 个候选来源 × 21 字段的结构化注册表（含采用/条件/拒绝结论）；
 - [`docs/research/REFERENCES.md`](docs/research/REFERENCES.md)：官方技术文档与初始研究参考索引；
+- [`docs/product/MVP_SCOPE_AND_ACCEPTANCE.md`](docs/product/MVP_SCOPE_AND_ACCEPTANCE.md)：Task 1.6 MVP 范围、优先级、路由启用范围、种子内容下限、质量门禁与验收规则；
+- [`docs/product/mvp-acceptance-index.csv`](docs/product/mvp-acceptance-index.csv)：68 条结构化验收项（64 条 P0 + 4 条 P1）；
 - [`data/curation/film-tv-list.txt`](data/curation/film-tv-list.txt)：影视展馆名单模板（请由用户手动填写）。
 
 ---
@@ -156,4 +162,4 @@ ATLAS/
 
 GitHub：<https://github.com/FengfengBug/ATLAS>
 
-> 当前仓库包含 Task 1.1 项目治理基线、Task 1.2 设计研究基线、Task 1.3 信息架构基线、Task 1.4 领域模型/模块边界基线与 Task 1.5 外部数据来源与版权合规研究基线（**待用户验收**）。项目正在按任务清单逐步构建，所有未完成模块均未对外宣称可用。
+> 当前仓库包含 Task 1.1 项目治理基线、Task 1.2 设计研究基线、Task 1.3 信息架构基线、Task 1.4 领域模型/模块边界基线、Task 1.5 外部数据来源与版权合规研究基线，以及 Task 1.6 MVP 范围与验收标准（待用户验收）。项目正在按任务清单逐步构建，所有未完成模块均未对外宣称可用。
