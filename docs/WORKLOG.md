@@ -14,11 +14,11 @@
 | 英文副标题 | A Living Atlas of Earth, Places & Culture. |
 | 项目绝对路径 | `D:\Project\Java\ATLAS` |
 | GitHub 仓库 | <https://github.com/FengfengBug/ATLAS>（public，Task 1.1 按用户补充指令创建） |
-| 项目版本阶段 | 阶段一：产品定义与项目治理（项目治理基线 v0.1.7） |
-| 当前任务编号 | **Task 1.6 MVP 范围与各模块验收标准确定** |
+| 项目版本阶段 | 阶段一：产品定义与项目治理（项目治理基线 v0.1.8） |
+| 当前任务编号 | **Task 1.7 关键技术架构方案与 ADR 文档制定** |
 | 当前任务状态 | **待用户验收** |
-| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定；Task 1.5 外部数据来源、API 和版权合规研究（用户 2026-12-22 回复「继续1.6」视为验收通过） |
-| 下一项任务 | Task 1.7 关键技术架构方案与 ADR 文档制定（**未开始**；仅 Task 1.6 经用户验收并同意后开始） |
+| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定；Task 1.5 外部数据来源、API 和版权合规研究（用户 2026-12-22 回复「继续1.6」视为验收通过）；Task 1.6 MVP 范围与各模块验收标准确定（用户 2026-12-22 回复「继续1.7」视为验收通过） |
+| 下一项任务 | Task 1.8 Web 应用壳层与初始工程脚手架（**未开始**；仅 Task 1.7 经用户验收并同意后开始） |
 | 当前可运行产品 | 无。当前只有目录与文档，不存在前后端工程、数据库或部署环境 |
 
 ---
@@ -32,24 +32,24 @@
 | 1.3 | 产品信息架构与全局导航体系设计 | 已完成 |
 | 1.4 | 核心业务领域建模与模块边界确定 | 已完成 |
 | 1.5 | 外部数据来源、API 和版权合规研究 | 已完成 |
-| 1.6 | MVP 范围与各模块验收标准确定 | **待用户验收** |
-| 1.7 | 关键技术架构方案与 ADR 文档制定 | 未开始 |
+| 1.6 | MVP 范围与各模块验收标准确定 | 已完成 |
+| 1.7 | 关键技术架构方案与 ADR 文档制定 | **待用户验收** |
 | 2.1–10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
 
 > 状态规则：开始前改「进行中」；完成后改「待用户验收」；只有用户明确接受上一任务后，才改为「已完成」并进入下一任务。AI 不得自行宣布任务已完成。
 
 ---
 
-## 3. 当前技术方案（候选基线，尚未定稿）
+## 3. 当前技术方案（Task 1.7 已定基线，待用户验收）
 
-| 领域 | 当前基线 / 候选 | 状态 |
+| 领域 | 当前基线 | 状态 |
 | --- | --- | --- |
-| 前端 | React 19 + TypeScript + Vite + React Router；MapLibre GL JS 负责地球/地图；Three.js / React Three Fiber 9 负责沉浸式 3D；Motion for React；GSAP + ScrollTrigger；Lenis；CSS Variables / CSS Modules | 方向已定，版本与必要性在 Task 1.7 / 3.1 验证 |
-| 后端 | Java 主体，模块化单体；优先评估 JDK 25 LTS 与 Spring Boot 4.x，若不满足稳定/兼容要求则采用成熟 Spring Boot 3.5.x；Spring Security；JPA 或 MyBatis；RESTful API；WebSocket/SSE 按需；Maven + Wrapper；OpenAPI | 方向已定，最终版本与数据访问方案待 ADR |
-| 数据库 | PostgreSQL + PostGIS；Redis（按需缓存/会话辅助）；S3 兼容对象存储（本地可评估 MinIO） | 尚未安装或初始化，Task 3.5 / 3.7 处理 |
-| 消息与异步 | RabbitMQ、定时任务、异步数据更新仅在出现真实业务需求后引入 | 未引入，不做预设 |
-| 部署 | Docker / Docker Compose、Nginx 或合适反向代理；正式部署时优先考虑国内云服务商 | 尚未建立；当前机器未检测到 Docker |
-| 架构模式 | 模块化单体（Modular Monolith），清晰前后端 API 边界 | 方向已定；Task 1.4 已通过用户验收，形成 11 个限界上下文 + `shared` 共享内核、11 个业务/支撑模块的边界基线；Task 1.6 已确定 MVP 范围（64 条 P0 + 4 条 P1）与 61 条路由的 48/1/12 启用/可选/隐藏划分；最终技术实现与 ADR 在 Task 1.7 |
+| 前端 | Node 24 LTS；React 19.3；TypeScript 6.0.x；Vite 8.4；React Router 8.5；TanStack Query 5.108；MapLibre GL JS 6.23（ATLAS 地球 globe / ROAM 地图 mercator）；@react-three/fiber 9.8 + 匹配 Three.js（仅 MUSEUM 非地理沉浸）；Motion for React 15；CSS Variables / CSS Modules；GSAP/Lenis 仅条件引入 | ADR-0001/ADR-0011 待验收；版本锁定在 Task 3.1/3.3 |
+| 后端 | JDK 25 LTS；Spring Boot 4.2.1；Spring Modulith 2.2.0；Spring Security 7 / Session JDBC；JPA + Hibernate Spatial 7 + JdbcClient；Spring MVC；Maven 3.9.9 Wrapper；springdoc-openapi 3.3.0（OpenAPI 3.1 / RFC 9457）；Flyway；Caffeine；TwelveMonkeys 3.15.3；AWS SDK v2 S3 2.58.x | ADR-0001/0003/0004/0005 待验收；回退组合 4.1.4 + Modulith 2.1.3 |
+| 数据库与对象存储 | PostgreSQL 18.7 + PostGIS 3.7.0 + pg_trgm（每模块独立 schema + `platform`，无跨模块 FK/JOIN）；RustFS 1.x 私有桶（替代 MinIO OSS）；Caffeine 仅短缓存 + PostgreSQL 持久快照 | 尚未安装或初始化；Task 3.5/3.7 处理；当前机器无 Docker（R-21） |
+| 消息与异步 | MVP 不引入 Redis/MQ；搜索投影使用事务内同步应用事件；外部数据由模块内定时/导入任务写持久快照；P2 通知再评估 Spring Modulith 持久化事件/轮询 | ADR-0006/0007 待验收 |
+| 部署与测试 | 开发：Vite 5173 代理 + Spring Boot 8080 + Compose PostgreSQL/RustFS；演示：单 JAR 同源托管 SPA；MVP 不引入 Nginx；JUnit/AssertJ/Testcontainers + Modulith/ArchUnit + Vitest/Testing Library + Playwright 三视口/WebGL 禁用/axe；CI 在 Task 3.8 落地 | ADR-0012 待验收；Docker 缺失为前置阻塞 R-21 |
+| 架构模式 | 模块化单体（Modular Monolith）+ 外层 `app` 组合根；11 个业务/支撑模块 + `shared`；E01–E39 依赖边不变；两项白名单跨模块事务（首次建馆授予 CREATOR、管理员治理+审计）；Spring Modulith + ArchUnit 自动强制 | ADR-0002/0004/0008/0009/0010 待验收；Task 3.4 落地架构测试 |
 
 ---
 
@@ -65,11 +65,12 @@
 8. **视觉与交互是一等要求**：拒绝管理后台模板、廉价霓虹、过度粒子、全站玻璃和无意义动画；前端必须实际运行并视觉检查。
 9. **Task 1.1 仅建立初始化基线**：只做环境真实检查、目录、治理文档、影视名单模板、参考索引与用户补充要求的 GitHub 仓库创建；不提前创建完整前后端工程、数据库或 Docker 环境。
 10. **GitHub 仓库按用户补充要求创建**：`https://github.com/FengfengBug/ATLAS`（public）。正式分支、提交、PR 与版本管理规范仍属于 Task 3.2，保持「未开始」。
-11. **Task 1.4 领域建模基线（待用户验收）**：11 个限界上下文 + `shared` 共享内核；核心探索 4 个（`atlas`/`roam`/`museum`/`chronicle`），支撑/通用 7 个（`identity`/`media`/`collection`/`community`/`notification`/`search`/`admin`）；35 个聚合根 + 1 个只读搜索投影。
+11. **Task 1.4 领域建模基线（已通过用户验收）**：11 个限界上下文 + `shared` 共享内核；核心探索 4 个（`atlas`/`roam`/`museum`/`chronicle`），支撑/通用 7 个（`identity`/`media`/`collection`/`community`/`notification`/`search`/`admin`）；35 个聚合根 + 1 个只读搜索投影。
 12. **领域边界与真实性规则模型化**：`media` 统一拥有 `MediaAsset`/`RightsRecord`/`SourceRecord`；`museum.real`/`museum.virtual`/`museum.film` 严格隔离，音乐仅 Coming Soon 无领域模型；`Chronicle` 历史地点/时间不使用现代区域边界；`collection` 只存 `EntityRef` 与展示快照；`community` 独立承接评论/评分/关注。
 13. **模块依赖单向无环**：`shared` → `identity`/`media` → 核心上下文（`museum` → `roam` → `atlas`/`chronicle`）→ 下游支撑（`collection`/`community`/`notification`/`search`）→ `admin`；核心只读端口仅 `atlas → roam`、`roam → museum`、`chronicle → roam` 三条；禁止跨模块直表/跨模块写事务。
 14. **Task 1.5 外部数据与版权基线（已通过用户验收）**：24 个候选来源完成官方条款核查并写入 `docs/research/data-source-registry.csv`；采用 USGS、Natural Earth、Met、Cleveland 等明确开放来源；有条件接入 NASA EONET/GIBS、Open-Meteo（仅非商业免费档）、OpenFreeMap、OSM ODbL、AIC/Smithsonian/Europeana 与逐条权利来源；**拒绝 Nominatim 公共实例、OSRM Demo、TMDB API**；影视仅名单驱动 + 原创占位；所有外部来源/媒体必须分别关联 `SourceRecord`/`RightsRecord`，密钥仅环境变量。
-15. **Task 1.6 MVP 范围与验收基线（待用户验收）**：`docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `mvp-acceptance-index.csv` 定义 68 条验收项（P0 64、P1 4）；61 条受控路由中 48 条 P0 启用、1 条 P1（`AD03` 只读来源台账）、12 条 P2 隐藏；种子下限为 ≥3 城市（≥2 国、每城 ≥6 地点）、≥4 真实场馆、≥8 件 CC0/公有领域作品（≥2 开放来源）、≥2 个真实导览（每个 ≥3 作品）、≥3 文明/≥6 事件/≥4 人物/≥3 时期；影视真实名单保持为空；`CREATOR` 为 MVP 简化能力角色（首次创建虚拟展馆时服务端授予，Task 8.2 复核）；现有 79 项任务编号与顺序不变，P2 不进入 MVP 导航。
+15. **Task 1.6 MVP 范围与验收基线（已通过用户验收）**：`docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `mvp-acceptance-index.csv` 定义 68 条验收项（P0 64、P1 4）；61 条受控路由中 48 条 P0 启用、1 条 P1（`AD03` 只读来源台账）、12 条 P2 隐藏；种子下限为 ≥3 城市（≥2 国、每城 ≥6 地点）、≥4 真实场馆、≥8 件 CC0/公有领域作品（≥2 开放来源）、≥2 个真实导览（每个 ≥3 作品）、≥3 文明/≥6 事件/≥4 人物/≥3 时期；影视真实名单保持为空；`CREATOR` 为 MVP 简化能力角色（首次创建虚拟展馆时服务端授予，Task 8.2 复核）；现有 79 项任务编号与顺序不变，P2 不进入 MVP 导航。
+16. **Task 1.7 架构方案与 ADR 基线（待用户验收）**：采用模块化单体 + 外层 `app` 组合根、11 模块独立 PostgreSQL schema（无跨模块 FK/JOIN）、JDK 25 LTS + Spring Boot 4.2.1 + Spring Modulith 2.2.0、Spring Session JDBC + Cookie 会话（无 JWT/Redis）、RustFS 1.x 私有桶（替代 MinIO OSS）、PostgreSQL `pg_trgm` 同步事务搜索投影、外部数据持久快照+Caffeine+按源降级、MapLibre 与 R3F 不同页分工+无 WebGL 等价 DOM 视图、本地 Compose + Testcontainers/Playwright 测试门禁；12 篇 ADR（ADR-0001–ADR-0012）记录全部决策，39 条模块依赖边不变；两项跨模块事务白名单（首次建馆授予 CREATOR、管理员治理+审计）。
 
 ---
 
@@ -254,37 +255,47 @@
 
 | 编号 | 风险 / 问题 | 影响 | 建议处理时机 |
 | --- | --- | --- | --- |
-| R-01 | 当前开发机只有 JDK 21.0.5，未安装 JDK 25 | 若 Task 1.7 / 3.1 决定必须使用 JDK 25，需要安装或切换；当前 Spring Boot 选型尚未定稿 | Task 1.7 / 3.1 |
-| R-02 | 未安装 pnpm 与 Docker | 前端包管理器与本地容器环境尚不能执行；可评估 npm 或安装 pnpm，Docker 在 Task 3.5 / 3.7 决定 | Task 3.1 / 3.5 / 3.7 |
+| R-01 | 当前开发机只有 JDK 21.0.5，未安装 JDK 25 | Task 1.7 已定 JDK 25 LTS 基线（ADR-0001），不安装将无法按基线构建验证 | 已定基线 / Task 3.1 安装切换 |
+| R-02 | 未安装 pnpm 与 Docker | 前端已决定使用 npm（不引入 pnpm）；Docker 仍未安装，形成 R-21 阻塞 Task 3.5/3.7 | 前端已定 / Docker 见 R-21 |
 | R-03 | Node.js 当前 PATH 指向 sandbox_runtime 内置版本，系统另有 Node 安装路径 | 后续工程初始化需确认真实可复现的 Node/npm 路径与版本，避免运行环境不一致 | Task 3.1 / 3.3 |
 | R-04 | Git 全局 `user.name` / `user.email` 未配置 | 本地提交需配置仓库级身份；本次仅在 ATLAS 仓库内配置，不修改全局配置 | 已在仓库级处理 / Task 3.2 规范 |
 | R-05 | GitHub 仓库为 public，而项目尚在治理阶段、许可协议未确定 | 当前仅含治理文档、参考索引与原创归纳图；若需转 private、补充 LICENSE 或移除归纳图由用户决定 | 立即由用户知悉 / 后续治理任务 |
 | R-06 | 设计参考中的案例图片/视频/商标再分发许可未核验 | Task 1.2 已采用「仅链接 + 文字卡片 + 1 张原创归纳图」策略，未打包任何第三方素材；后续若需截图/模型，必须按 `assets/references/README.md` 登记许可与使用范围，授权素材另入 `assets/licensed/` | 已建立规则 / 后续 Task 1.5、2.x、6.9 |
 | R-07 | 外部数据源条款、配额与素材权利可能变化，Task 1.5 仅完成核对时点（2026-12-22）的结论 | 已形成 24 项注册表与分模块合规结论；但 Europeana/Smithsonian/LoC 的最终额度、UNESCO 条款、具体馆藏条目权利仍需接入前复核，条款变化可能导致既有方案失效 | 已部分处理 / 各模块接入前复核 |
-| R-16 | Open-Meteo Free API 仅非商业；OSM ODbL 对衍生数据库有 share-alike 要求；OpenFreeMap 公共实例无 SLA | 商业化、生产部署或数据结构设计不当可能引发违约、许可不合规或底图服务中断 | Task 1.6 已定：Open-Meteo/自托管 OSRM 仅 P1 可选，OpenFreeMap 必须可降级；商业化前 Task 1.7 / 3.x 与 ATLAS/ROAM 继续验证 |
+| R-16 | Open-Meteo Free API 仅非商业；OSM ODbL 对衍生数据库有 share-alike 要求；OpenFreeMap 公共实例无 SLA | 商业化、生产部署或数据结构设计不当可能引发违约、许可不合规或底图服务中断 | Task 1.7 已定 ADR-0006：P1 默认关闭、Open-Meteo 商业化配置拒绝启用、地图失败显示基图不可用并可走列表/无 WebGL 降级；接入前继续复核条款 |
 | R-17 | 博物馆开放 API 存在“同一 API 混合开放与非开放权利”的情况，Wikimedia Commons 逐文件许可可能被错标或变更 | 若不做逐条 `RightsRecord` 校验或误用媒体，会侵犯版权/肖像/商标权；必须只接入明确 CC0/公有领域并保留许可证据 | Task 1.6 已写入 MR-03/MR-05/D-02 版权门禁；MUSEUM-Real/CHRONICLE 接入前继续逐条复核 |
 | R-18 | 外部 API 在中国大陆的网络可达性、延迟与稳定性尚未实测 | 可能影响演示与国内部署体验；需在部署前实测 USGS、NASA、OpenFreeMap、博物馆 API、Europeana，并准备缓存/代理/替代数据源 | Task 1.6 已写入 A-02/A-03/A-05/D-04 缓存与失败隔离、Q-01 本地可复现；正式部署前实测 |
-| R-08 | `PROJECT_GUIDE.md` 中的技术版本与部分候选来源为方向性基线，尚未经官方文档逐项验证 | 后续 ADR/工程初始化前需验证版本兼容性，避免出现文档承诺与实际不一致 | Task 1.7 / 3.1 |
+| R-08 | Task 1.7 版本核查时间为 2026-12-22，Task 3.1/3.3 安装时可能出现更新补丁或生态兼容变化 | 锁定补丁与验证结果需回填版本矩阵；若 4.2.1 有阻塞冲突需切换到回退组合并记录 | 已部分处理（VERSION_MATRIX/ADR-0001）/ Task 3.1、3.3 |
 | R-09 | 视觉参考库的评分与优先级是研究判断，部分制作方奖项/数据为自述，链接未做逐站可用性审计 | 不应把评分当作验收或选型唯一依据；对外引用奖项前需复核官方记录，Task 2.1 需实际体验 P0 案例后再定品牌方向 | Task 2.1 及后续设计任务 |
 | R-10 | 原创研究归纳图由 AI 生成，仅表达研究归纳而非真实网站或最终品牌稿 | 不得作为最终品牌视觉、界面截图或对外宣称的「获奖案例」；Task 2.1 需另行比较并定稿 2–3 套品牌视觉方向 | Task 2.1 |
 | R-11 | Task 1.3 的 61 条路由、URL 参数与上下文包是 IA 级草案；Task 1.4 已按实体归属对齐领域对象边界 | slug/ID 主键策略、最终 API 仍需确认；若直接编码可能产生 URL 主键、权限守卫或字段边界偏差 | Task 1.6 已划定 48/1/12 路由范围；Task 1.7 / 3.3 继续复核并同步更新 `INFORMATION_ARCHITECTURE.md` 与路由索引 |
 | R-12 | 路由索引包含后续阶段能力（社区公开主页、后台、展馆工作台等），当前尚无实现 | 可能误把「已规划」当作「已可用」；Task 1.6 已明确 MVP 可见范围，实现前不得在公开导航暴露未实现入口（仅保留已批准的 MUSEUM 音乐 Coming Soon） | Task 1.6 已完成范围定义；对应模块任务持续执行 P0/P1/P2 门禁 |
 | R-13 | 移动端复杂拖拽编辑、沉浸场景降级与 `prefers-reduced-transparency` 的实际表现尚未验证 | 信息架构中的移动端限制与降级规则需要在原型阶段实测，不能只凭文档判断 | Task 2.7 / 2.8 / 2.9 / 9.5 |
-| R-14 | Task 1.4 的模块依赖与数据所有权目前仅由架构文档和 `module-dependency-index.csv` 约束，尚无工程级架构测试强制 | 后续编码若绕过规则会形成隐式跨模块耦合；Task 1.7 需决定强制工具，Task 3.4 必须落地架构测试并纳入检查 | Task 1.7 / 3.4 |
+| R-14 | Task 1.4 的模块依赖与数据所有权此前仅由文档约束 | 已决定以 Spring Modulith 2.2 + ArchUnit 自动强制（ADR-0002），并冻结两项跨模块事务白名单；尚未落地测试 | 决策已定 / Task 3.4 落地 |
 | R-15 | `Comment`/`Rating` 开放目标类型、`Search`/`Notification` 后续扩展事件边界、聚合 ID 与 `slug` 策略尚未最终冻结 | 可能影响 Task 8.4 / 8.6 与 API 契约；后续任务变更需同步更新 `DOMAIN_MODEL.md`/`MODULE_BOUNDARIES.md` 与依赖索引并复核无环 | Task 1.6 已将评论/评分/关注/通知/订阅划为 P2；启动 Task 8.4/8.6 前重新评估并更新领域文档 |
 | R-19 | Task 1.6 的 P0/P1/P2 范围是门禁，不自动跳过现有 79 项任务编号 | 若后续仍按编号连续执行 P2 任务，MVP 范围可能被稀释或验收时点延后；AI 不得自行跳过任务 | 到达 P1/P2 任务前由用户确认「MVP 后置或照常执行」；无论是否执行，P2 不得预先暴露于导航 |
 | R-20 | `CREATOR` 能力在 MVP 采用“首次创建虚拟展馆时服务端授予”的简化规则 | 若 Task 8.2 未复核，角色模型可能与完整权限体系不一致或产生越权缝隙 | Task 8.2 权限设计必须复核并保持服务端唯一授权、不授予 `ADMIN` |
+| R-21 | 当前开发机未安装 Docker / Compose v2 | Task 3.5/3.7 的 PostgreSQL/PostGIS Compose、RustFS 容器与 Testcontainers 无法直接验证，影响 `Q-01`/`Q-02` | Task 3.5/3.7 前安装 Docker Desktop + WSL2 并验证；若无法安装须新增 ADR，评估原生 PostgreSQL + 本地文件系统存储降级并明确告知无法用 Testcontainers 的范围，不得改用 H2/SQLite |
+| R-22 | 当前 JDK 21.0.5、Node 22.23.2 低于 ADR-0001 基线（JDK 25 LTS、Node 24 LTS） | 按旧运行时开发可能掩盖与基线不一致的问题 | Task 3.1 安装/切换 JDK 25 与 Node 24 并记录版本证据；无法安装须记录例外 |
+| R-23 | 首次建馆授予 CREATOR（`app`）与管理员治理+审计（`admin`）是两项跨模块本地事务白名单 | 若后续新增跨模块事务例外会侵蚀模块边界/数据所有权 | 仅允许这两项；新增必须新写 ADR 并更新架构测试；其他跨模块写入走各自事务+事件/补偿 |
+| R-24 | RustFS 1.x 较新，S3 兼容细节、容器镜像稳定性与测试工具支持需实测 | 可能阻塞 Task 3.7 上传与媒体代理链路 | `ObjectStoragePort` 隔离；Task 3.7 固定 tag/digest 并验证 Put/Get/Delete/Head/List/path-style；失败时新 ADR 评估替代 |
 
 ---
 
 ## 9. 下一步接手提示（给下一位 AI）
 
-1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/architecture/DOMAIN_MODEL.md`、`docs/architecture/MODULE_BOUNDARIES.md`、`docs/architecture/domain-model-index.csv`、`docs/architecture/module-dependency-index.csv`；涉及 MVP 范围/验收时必读 `docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `docs/product/mvp-acceptance-index.csv`；涉及界面/路由时再读 `docs/design/INFORMATION_ARCHITECTURE.md` 与 `docs/design/navigation-route-index.csv`；涉及外部数据/媒体接入时必读 `docs/research/DATA_SOURCES_AND_COMPLIANCE.md` 与 `docs/research/data-source-registry.csv`；
-2. 当前 Task 1.6 状态为「待用户验收」：**不要开始 Task 1.7**，除非用户明确表示验收通过并同意继续；
-3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md` 与本文件中 Task 1.6 状态改为「已完成」，更新当前任务为 Task 1.7「关键技术架构方案与 ADR 文档制定」，并先标记「进行中」；
-4. 若用户要求修改 Task 1.6，只修改 `docs/product/MVP_SCOPE_AND_ACCEPTANCE.md`、`docs/product/mvp-acceptance-index.csv` 及对应状态文档并重新汇报，不进入 Task 1.7；
-5. Task 1.7 架构设计必须承接本文档第 9.3 节待决问题与 D-01–D-10、R-16–R-20；后续实现任务须遵循 68 条验收项（P0 64 条阻塞、P1 4 条可选且默认隐藏、P2 后置且不得暴露）；任何外部数据接入前重新核对官方条款并更新注册表的 `checked_at`；
-6. 保持底线不放松：不暴露未实现入口、真实/虚拟/影视/Demo 标识不可省略、无 WebGL 仍可导航；无有效 `RightsRecord` 不得公开媒体、无 `SourceRecord` 不得发布事实型内容、音乐/NEXUS 不建模；**Nominatim 公共实例、OSRM Demo、TMDB API 不进入运行时，Open-Meteo Free API 不用于商业用途，影视图片默认原创占位**；`CREATOR` 简化规则必须由 Task 8.2 复核。
+1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/architecture/SYSTEM_ARCHITECTURE.md`、`docs/architecture/VERSION_MATRIX.md`、`docs/architecture/version-matrix.csv`、`docs/decisions/README.md` 与 ADR-0001–ADR-0012；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP 范围时读 `docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `mvp-acceptance-index.csv`；涉及界面/路由读 `INFORMATION_ARCHITECTURE.md` 与 `navigation-route-index.csv`；涉及外部数据/媒体读 `DATA_SOURCES_AND_COMPLIANCE.md` 与 `data-source-registry.csv`；
+2. **当前 Task 1.7 状态为「待用户验收」**：不要开始 Task 1.8，除非用户明确表示验收通过（如回复「继续1.8」）并同意继续；
+3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 1.7 状态改为「已完成」，将 ADR 状态按治理流程更新为「已接受」，更新当前任务为 Task 1.8「Web 应用壳层与初始工程脚手架」并先标记「进行中」；
+4. 若用户要求修改 Task 1.7：只修改 `docs/architecture/SYSTEM_ARCHITECTURE.md`、`docs/architecture/VERSION_MATRIX.md`、`docs/architecture/version-matrix.csv`、`docs/decisions/` 与对应状态文档并重新汇报，不进入 Task 1.8；任何架构变更先改 ADR，再改架构/版本矩阵，不得先写代码；
+5. Task 1.8 必须严格承接本架构：模块化单体 + 外层 `app` 组合根、11 个模块 `api`/`internal` 包结构、不新增依赖边（E01–E39 仍为唯一清单）、不提前实现模块业务规则；正式工程初始化与补丁锁定在 Task 3.1/3.3，数据库/Compose 在 Task 3.5/3.7；
+6. Task 3.1/3.3/3.5/3.7 的关键前置：
+   - 安装/验证 JDK 25 LTS 与 Node 24 LTS（当前 JDK 21/Node 22 低于基线，R-22）；
+   - 安装/验证 Docker Desktop + WSL2 并跑通 Compose PostgreSQL 18/PostGIS + RustFS（R-21）；失败须新 ADR，不得静默改用 H2；
+   - 再次核对 2026-12-22 版本基线的补丁与官方兼容性，锁定精确版本并回填 `version-matrix.csv`；Boot 4.2.1/Modulith 2.2.0 若有阻塞冲突，整体回退 4.1.4 + 2.1.3 并记录；
+   - 仅白名单事务点允许跨两个模块 schema 写入：`app` 的首次建馆授予 CREATOR、`admin` 的治理+审计；其他跨模块只能公开 API 只读/各自事务+同步事件/SPI；
+7. 不可放松的合规底线：无有效 `RightsRecord` 不公开媒体、无 `SourceRecord` 不发布事实型内容、外部数据必须有真实 `DataStatus` 与快照降级、不接入 TMDB/Nominatim 公共实例/OSRM Demo、影视仅名单驱动且当前为空、音乐仅 Coming Soon、虚拟展馆始终用户策展、无 WebGL 必须等价可用、搜索仅公开内容且撤回/暂停立即移除；
+8. 每项任务结束按治理流程校验、更新状态文档、提交推送 `origin/main`、通过 `present_files` 交付产物并等待用户验收；不自行宣布任务完成，不修改 `mvp-acceptance-index.csv` 的 `status`（保持「未验证」直到实际验收）。
 
 ---
 
@@ -645,7 +656,115 @@
 
 ### 14.7 收尾确认
 
-- **Task 1.6 状态**：**待用户验收**（交付时点）；
-- **待用户操作**：请确认是否验收 Task 1.6；验收通过后回复「继续1.7」再启动 Task 1.7（关键技术架构方案与 ADR 文档制定）；
-- **Git 同步**：Task 1.6 产物与状态文档提交并推送至 `origin/main`，具体提交哈希见交付说明与 `git log`；
-- **注意**：Task 1.6 验收前不得开始 Task 1.7，不得提前创建前后端工程、数据库或写入真实数据/第三方素材；后续任务必须遵循本文件与 `docs/product/` 确定的 P0/P1/P2 门禁。
+- **Task 1.6 状态**：**已完成**（交付时点待验收；2026-12-22 用户回复「继续1.7」视为验收通过，已更新为「已完成」）；
+- **Git 同步**：Task 1.6 产物与状态文档提交 `48401ff` 并推送至 `origin/main`；
+- **注意**：Task 1.7 验收前不得开始 Task 1.8，不得提前创建前后端工程、数据库或写入真实数据/第三方素材；后续任务必须遵循本文件与 `docs/product/` 确定的 P0/P1/P2 门禁。
+
+---
+
+## 15. Task 1.7 执行记录（关键技术架构方案与 ADR 文档制定，待用户验收）
+
+### 15.1 任务信息
+
+- **任务编号/名称**：Task 1.7 关键技术架构方案与 ADR 文档制定
+- **所属阶段**：阶段一「产品定义与项目治理」
+- **前置验收**：用户回复「继续1.7」，视为 Task 1.6 验收通过（2026-12-22）
+- **开始时间**：2026-12-22（用户回复「继续1.7」后）
+- **完成时间**：2026-12-22 19:45（UTC+8，收尾校验完成时点）
+- **当前状态**：**待用户验收**
+- **任务边界**：仅交付架构方案、版本矩阵、ADR 与治理文档同步；不进入 Task 1.8，不创建前后端工程、数据库、Compose/Docker 配置、真实数据或第三方素材。
+
+### 15.2 实际完成内容
+
+1. **系统总体架构方案** `docs/architecture/SYSTEM_ARCHITECTURE.md`（752 行，14 个章节编号 0–13，含 4 幅 Mermaid 图）：
+   - 架构目标、约束与质量属性；系统上下文与本地容器图；
+   - 模块化单体 + 外层 `app` 组合根；11 个业务/支撑模块 + `shared`；模块 `api`/`internal` 包结构与 E01–E39 依赖边不变；Spring Modulith 2.2.0 + ArchUnit 自动强制；
+   - PostgreSQL 单实例单库、每模块独立 schema（11 个模块 schema + `platform`）、无跨模块 FK/JOIN；JPA + Hibernate Spatial 写聚合，JdbcClient 读投影；Flyway 全局时间戳迁移，每迁移只改一个 schema；UUIDv4 + 公开 slug + 乐观锁；
+   - 会话认证：Spring Security 7 + Spring Session JDBC，Cookie `ATLAS_SESSION`（HttpOnly/SameSite=Lax/生产 Secure）、CSRF `XSRF-TOKEN` + `X-XSRF-TOKEN`、Argon2id、登录失败限流、安全 `returnTo`、ADMIN 仅经环境变量首启种子创建；无 JWT/Redis；
+   - REST `/api/v1`、RFC 9457 ProblemDetail + 稳定业务错误码、OpenAPI 3.1/springdoc 3.3.0、分页上限、CSP 与安全头；
+   - 外部数据：请求路径不调用外部 API；模块内适配器写 PostgreSQL 持久快照 + Caffeine 短缓存；RestClient 3s 连接/8s 读取、GET 最多重试 1 次带抖动、4xx 不重试；来源白名单/SSRF 防护；USGS/EONET 陈旧窗口 24h，Open-Meteo（P1）6h；失败展示 `DELAYED`/`stale=true` 或诚实空态，不伪造；OpenFreeMap/OSM 瓦片浏览器直连并署名，失败可降级；
+   - 搜索：`search.search_document`（`pg_trgm` + `simple` tsvector）；发布/撤回/暂停/恢复通过事务内同步 `@EventListener` 更新/清除投影，与业务同提交/回滚；`SearchIndexRebuildService` 幂等重建；不引入 Elasticsearch；查询 `q` 2–100、`size` 最大 50；
+   - 收藏：`EntityRef` + `DisplaySnapshot`；`collection` 定义 `EntitySummaryResolver` SPI，实现位于 `app.adapter.CollectionEntitySummaryResolver`，不新增依赖边；撤回/私有/暂停目标展示泛化不可用文案；默认收藏集每用户唯一；
+   - 媒体：RustFS 私有桶 `atlas-media`；`ObjectStoragePort` + AWS SDK v2 S3；上传 ≤5 MiB、魔数校验、TwelveMonkeys 解码、最大宽高 8192px/总像素 ≤40MP、重编码 display≤1600px/thumb≤480px 去 EXIF/GPS、原图私有、SHA-256 同所有者去重；公共媒体经后端控制器校验后流式返回，不使用公开预签名 URL；发布/导入强制 `RightsRecordService`/`SourceQuery` 门禁，无权利不公开、无来源不发布；
+   - 管理治理：ADMIN 经公开治理命令执行暂停/恢复等；`AuditEntry` 只追加、同事务写入、脱敏，不记录密码/Cookie/token/邮箱/正文；非 ADMIN 不泄露管理数据；
+   - 前端：React 19.3 / TypeScript 6.0.x / Vite 8.4 / React Router 8.5 / TanStack Query 5.108；MapLibre 6.23（ATLAS globe / ROAM mercator）；R3F 9.8 仅 MUSEUM 非地理沉浸且不与 MapLibre 同页同时运行；先 `useWebGLSupport()` 检测再动态 import，失败/context lost 渲染等价列表/画廊/2D/文本视图；Motion 默认并尊重 `prefers-reduced-motion`；URL 承载筛选与时间上下文；三视口及键盘无障碍；
+   - 本地运行/测试：Vite 5173 代理 `/api` → Boot 8080；Compose PostgreSQL 18/PostGIS + RustFS；单 JAR 同源托管 SPA；环境变量校验；JUnit/AssertJ/Mockito/Testcontainers/Modulith/ArchUnit + Vitest/Testing Library + Playwright（三视口/WebGL 禁用/axe）；CI 在 Task 3.8；无 Docker 风险 R-21 要求 Task 3.5/3.7 安装验证，否则须新 ADR，不得用 H2/SQLite 替代；
+   - 两项跨模块本地事务白名单：① `app.usecase.CreateVirtualPavilionUseCase` 同事务调用 `identity.api.UserCapabilityService.grantCreatorIfAbsent(userId)` → `museum.api.VirtualPavilionCommandService.createDraft(userId, cmd)`；② `admin` 治理服务同事务调用目标模块公开治理命令 + 写 `admin.audit_entry`；作为 Task 1.4“事务只改一个模块”的最小必要例外记录于 ADR-0002/0004/0010 与 R-23。
+2. **版本矩阵** `docs/architecture/VERSION_MATRIX.md` 与 `docs/architecture/version-matrix.csv`：
+   - CSV 为 **32 行（V01–V32）× 9 列**（`component_id,component,category,version_baseline,version_status,official_source,checked_at,compatibility_notes,owed_lock_task`），全量加引号、LF、无空字段，核查日期均为 2026-12-22；
+   - 关键基线：JDK 25 LTS；Spring Boot 4.2.1 + Spring Modulith 2.2.0（回退 4.1.4 + 2.1.3）；Maven 3.9.9；PostgreSQL 18.7 + PostGIS 3.7.0 + pg_trgm；RustFS 1.x（替代已归档 MinIO OSS）；TwelveMonkeys 3.15.3；AWS SDK v2 S3 2.58.x；springdoc 3.3.0；Node 24 LTS；React 19.3；TypeScript 6.0.x；Vite 8.4；React Router 8.5.5；TanStack Query 5.108.9；MapLibre 6.23.1；R3F 9.8.2；Motion 15.0.3；
+   - 明确排除 Redis/MQ/Elasticsearch/MinIO/TMDB/Nominatim 公共实例/OSRM Demo；GSAP + ScrollTrigger、Lenis 仅条件引入、不默认安装；
+   - 记录当前本机与基线差距：JDK 21.0.5、Node 22.23.2、未安装 Docker（R-21/R-22），并标注各项待锁定任务（Task 3.1/3.3/3.5/3.6/3.7）。
+3. **关键架构决策 ADR**：
+   - 新增 `docs/decisions/README.md`（索引、状态与治理规则、模板、Task 1.6 第 9.3 节对应关系）与 12 篇 ADR（ADR-0001–ADR-0012），全部状态为「待用户验收」；
+   - ADR-0001 技术栈版本基线；ADR-0002 模块化单体与边界强制；ADR-0003 持久化 schema 所有权与迁移；ADR-0004 会话认证、权限与 CREATOR 授予；ADR-0005 REST、ProblemDetail 与 OpenAPI；ADR-0006 外部数据适配、缓存与降级；ADR-0007 搜索投影一致性；ADR-0008 收藏 `EntityRef` 与跨模块读端口；ADR-0009 媒体对象存储、上传与权利门禁；ADR-0010 管理治理与审计；ADR-0011 前端渲染与 WebGL 降级；ADR-0012 本地运行、Compose 与测试；
+   - 删除 `docs/decisions/.gitkeep`（目录现有 13 个 Markdown 文件，不再保留占位文件）。
+4. **治理文档同步**：
+   - `README.md`：状态徽标改为 `Task 1.7-待用户验收`，同步项目状态、技术栈概览、目录树、文档导航与仓库说明；
+   - `PROJECT_GUIDE.md`：升级为 v0.1.8（Task 1.7 待用户验收），第 9.2–9.7 节替换为已定技术基线，任务表 1.6 已完成 / 1.7 待用户验收，第 15、16 节同步交付范围与下一项 Task 1.8；
+   - `AGENTS.md`：最后更新改为 Task 1.7 待用户验收，当前基线与下一步同步（仅待用户验收后才进入 Task 1.8）；
+   - `docs/WORKLOG.md`：更新快照、任务总览、第 3 节技术方案、决策 11/15 为已通过用户验收并新增决策 16、风险 R-01/R-02/R-08/R-14/R-16 更新并新增 R-21（无 Docker）、R-22（JDK/Node 低于基线）、R-23（跨模块事务白名单）、R-24（RustFS 较新），重写第 9 节交接提示，补充 14.7 验收说明并新增本节。
+5. **版本事实核查（2026-12-22 官方信息）**：
+   - Spring Boot 4.0.11 OSS 支持已于 2026-12-17 结束；4.2.1 与 4.1.4 于 2026-12-17 发布；
+   - PostgreSQL 19 已发布，但 Flyway 2026-12-11 支持表仅列到 18，故选 PostgreSQL 18.7；PostGIS 3.7.0 支持 PostgreSQL 14–19；
+   - MinIO OSS 社区仓库已归档/仅源码，选择 Apache 2.0 的 RustFS 1.x（1.0.0 GA 2026-09-16），Task 3.7 固定 tag/digest；
+   - 以上结论与来源 URL 均写入 `VERSION_MATRIX.md`、`version-matrix.csv` 与相关 ADR。
+
+### 15.3 本次新增/修改/删除文件
+
+| 文件 | 变更 |
+| --- | --- |
+| `docs/architecture/SYSTEM_ARCHITECTURE.md` | **新增**：系统总体架构方案（13 节 + 摘要，含 4 幅 Mermaid 图与验收对照） |
+| `docs/architecture/VERSION_MATRIX.md` | **新增**：版本矩阵说明、环境差距、兼容性决策、锁定规则与官方来源 |
+| `docs/architecture/version-matrix.csv` | **新增**：32 行（V01–V32）× 9 列版本索引 |
+| `docs/decisions/README.md` | **新增**：ADR 索引、状态治理规则与模板 |
+| `docs/decisions/ADR-0001` … `ADR-0012`（12 篇） | **新增**：覆盖技术基线、模块边界、持久化、认证权限、API、外部数据、搜索、收藏、媒体、治理审计、前端渲染、本地运行与测试 |
+| `docs/decisions/.gitkeep` | **删除**：已有实际 ADR 文档，不再保留占位文件 |
+| `README.md` | **更新**：状态徽标、项目状态、技术栈、目录树、文档导航、仓库说明 |
+| `PROJECT_GUIDE.md` | **更新**：v0.1.8；第 5.3、9.2–9.7、15、16 节与任务表状态 |
+| `AGENTS.md` | **更新**：最后更新时间、当前基线（Task 1.7 待用户验收）与下一步门禁 |
+| `docs/WORKLOG.md` | **更新**：快照、任务总览、技术方案、决策 16、风险 R-21–R-24、第 9 节、14.7、新增第 15 节 |
+
+**边界核查**：`frontend/`、`backend/`、`infra/`、`assets/licensed/` 仍仅 `.gitkeep`；未新增业务代码、构建配置、数据库脚本、Compose 文件、真实数据或第三方素材；`data/curation/film-tv-list.txt` 无非注释行；`docs/product/mvp-acceptance-index.csv` 未改动（68 条全部 `status=未验证`）；`MODULE_BOUNDARIES.md` 与 E01–E39 39 条依赖边保持不变。
+
+### 15.4 校验结果
+
+> 本任务为架构与文档任务，无代码构建或单元测试；以下为文档结构、数据索引、状态一致性与仓库边界校验结果。
+
+| 校验项 | 结果 |
+| --- | --- |
+| 新增文档编码与格式 | 通过：16 个新增文档（15 个 Markdown + 1 个 CSV，含架构文档 2 篇、ADR 索引 1 篇、ADR 12 篇）均为 UTF-8 无 BOM、LF、无替换字符、末尾换行；新增文档无尾随空格（0 警告）；修正了初始写入时 15 个 Markdown 文件缺少末尾换行的问题后才完成提交 |
+| Markdown 链接与围栏 | 通过：19 个相关 Markdown（新增文档 + README/PROJECT_GUIDE/AGENTS/WORKLOG）相对链接全部可解析，代码围栏成对；`SYSTEM_ARCHITECTURE.md` 含 4 个 `mermaid` 代码块 |
+| 版本矩阵 CSV | 通过：32 数据行 × 9 列，V01–V32 唯一，无空字段，`checked_at` 均为 2026-12-22，表头与文档一致 |
+| ADR 完整性与索引 | 通过：`docs/decisions/` 共 13 个 Markdown（README + 12 篇 ADR），文件名符合 `ADR-NNNN-kebab-case.md`；12 篇均含状态「待用户验收」及背景/决策/后果/替代方案/验证方式章节，全部在 `README.md` 与 `SYSTEM_ARCHITECTURE.md` 中索引；无 `.gitkeep` |
+| 任务清单与状态 | 通过：`PROJECT_GUIDE.md` 任务表共 79 项；Task 1.1–1.6 `已完成`、Task 1.7 `待用户验收`、其余 72 项 `未开始`；治理文档无矛盾旧状态（历史章节除外） |
+| 规范与边界 | 通过：`frontend/`、`backend/`、`infra/`、`assets/licensed/` 仅 `.gitkeep`；`film-tv-list.txt` 非注释行为 0；`mvp-acceptance-index.csv` 无 git 改动且 68 条全部 `未验证`；未新增代码/数据库/依赖/Compose 或第三方素材 |
+| Git 检查与同步 | 通过：`git diff --check` 无输出；Task 1.7 全部产物与状态文档提交并推送至 `origin/main`（提交哈希见交付报告与 `git log`），工作区干净 |
+
+### 15.5 已知问题与限制
+
+- **尚未通过运行时验证**：本任务只制定架构与版本基线，没有创建或运行任何工程代码；所有版本兼容性与运行假设需在 Task 3.1（JDK/Node/Maven）、3.3（前端）、3.5（PostgreSQL/PostGIS）、3.6（上传/API）、3.7（RustFS）实测确认；
+- **Spring Boot 4.2.1 验证与回退**：4.2.1 + Spring Modulith 2.2.0 为选定基线，若 Task 3.x 发现阻塞性兼容问题，整体回退 4.1.4 + Modulith 2.1.3（需写入 ADR/版本矩阵并保留证据）；
+- **本机环境差距**：当前 JDK 21.0.5、Node 22.23.2 低于基线（R-22）；当前未安装 Docker（R-21），Task 3.5/3.7 前必须安装 Docker Desktop + WSL2 并验证，若无法安装须新增 ADR 评估原生 PostgreSQL + 本地文件系统降级，不得用 H2/SQLite 替代；
+- **RustFS 较新**（R-24）：需在 Task 3.7 固定 tag/digest 并验证 S3 操作，`ObjectStoragePort` 隔离替代风险；
+- **跨模块事务白名单**（R-23）：仅允许首次建馆授予 CREATOR 与管理员治理+审计两处，需在 Task 3.4 用 Spring Modulith + ArchUnit 自动强制；如新增例外必须新写 ADR；
+- **ADR 待验收**：12 篇 ADR 状态为「待用户验收」，用户验收 Task 1.7 后按治理流程更新为「已接受」；
+- **外部数据条款**：Open-Meteo 非商业限制、OSM ODbL、OpenFreeMap 无 SLA 等需在接入/商业化前复核，契约与降级要求见 ADR-0006；本任务未安装依赖、未访问或下载外部素材。
+
+### 15.6 验收标准对照
+
+| 验收关注点 | 状态 |
+| --- | --- |
+| 总体架构覆盖各模块、关键流程、数据、接口、部署与质量属性 | 已完成（`SYSTEM_ARCHITECTURE.md` 第 0–13 节，含上下文/容器/关键流程 Mermaid 图） |
+| 版本矩阵有官方依据并与环境兼容 | 已完成（`VERSION_MATRIX.md` + 32 条 CSV，来源与核查日期 2026-12-22，记录环境差距与回退组合） |
+| 关键技术决策均有 ADR 且可追溯 | 已完成（`docs/decisions/README.md` + ADR-0001–ADR-0012，状态均为待用户验收） |
+| 与已验收领域模型、模块边界和 MVP 范围一致 | 已完成（11 模块 + `shared`，E01–E39 依赖边不变，合规/路由/MVP 门禁沿用 Task 1.4–1.6） |
+| 不提前进入 Task 1.8、不创建工程/数据库/真实数据 | 已完成（业务目录保持 `.gitkeep`，无新增代码/数据库/Compose/素材） |
+| 治理文档同步、校验与提交推送 | 已完成（README/PROJECT_GUIDE/AGENTS/WORKLOG 同步，全部校验通过并推送 `origin/main`） |
+
+### 15.7 收尾确认
+
+- **Task 1.7 状态**：**待用户验收**（交付时点）；
+- **Git 同步**：Task 1.7 产物与状态文档已提交并推送至 `origin/main`，提交哈希见交付报告与 `git log`；
+- **待用户操作**：请检查架构方案、版本矩阵与 ADR，确认是否验收 Task 1.7；验收通过后回复「继续1.8」再启动 Task 1.8（Web 应用壳层与初始工程脚手架）；
+- **注意**：Task 1.7 验收前不得开始 Task 1.8，不得提前创建前后端工程、数据库、Compose 配置或写入真实数据/第三方素材；用户若提出修改意见，仅修改 Task 1.7 文档并重新汇报。

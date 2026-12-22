@@ -3,7 +3,7 @@
 > 本文件适用于所有接手 ATLAS 项目的 AI 编程助手、Agent 与自动化协作工具。  
 > 项目根目录：`D:\Project\Java\ATLAS`  
 > GitHub 仓库：<https://github.com/FengfengBug/ATLAS>  
-> 最后更新：2026-12-22（Task 1.6 待用户验收）
+> 最后更新：2026-12-22（Task 1.7 待用户验收）
 
 ---
 
@@ -75,9 +75,10 @@
 - Task 1.3：`已完成`（用户回复「继续1.4」视为验收通过）；
 - Task 1.4：`已完成`（用户回复「继续1.5」视为验收通过）；
 - Task 1.5：`已完成`（用户回复「继续1.6」视为验收通过）；
-- Task 1.6：`待用户验收`（MVP 范围与各模块验收标准确定；交付 `docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `docs/product/mvp-acceptance-index.csv`）；
-- Task 1.7–9.10：`未开始`；
-- 下一步：等待用户验收 Task 1.6；验收通过后再将 Task 1.6 标记为「已完成」并启动 Task 1.7。不得自行开始 Task 1.7。
+- Task 1.6：`已完成`（用户回复「继续1.7」视为验收通过；交付 `docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `docs/product/mvp-acceptance-index.csv`）；
+- Task 1.7：`待用户验收`（关键技术架构方案与 ADR 文档制定；交付 `docs/architecture/SYSTEM_ARCHITECTURE.md`、`VERSION_MATRIX.md`、`version-matrix.csv`、`docs/decisions/README.md` 与 ADR-0001–ADR-0012）；
+- Task 1.8–9.10：`未开始`；
+- 下一步：等待用户验收 Task 1.7；验收通过后再将 Task 1.7 标记为「已完成」、ADR 更新为「已接受」，并启动 Task 1.8。不得自行开始 Task 1.8。
 
 ---
 

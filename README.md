@@ -4,7 +4,7 @@
 > 一个以三维地球为入口，融合全球自然现象探索、城市探索、实体与虚拟艺术博物馆、影视文化展览以及历史文明叙事的交互式数字世界。
 
 [![阶段](https://img.shields.io/badge/阶段-1%20产品定义与项目治理-6b7f6b)](#开发阶段)
-[![状态](https://img.shields.io/badge/Task%201.6-待用户验收-b08a5e)](#当前项目状态)
+[![状态](https://img.shields.io/badge/Task%201.7-待用户验收-b08a5e)](#当前项目状态)
 [![License](https://img.shields.io/badge/许可-待确定-8a8f98)](#版权与数据说明)
 
 ---
@@ -19,8 +19,9 @@
 - **Task 1.3 产品信息架构与全局导航体系设计** 已通过用户验收，状态为 **已完成**；
 - **Task 1.4 核心业务领域建模与模块边界确定** 已通过用户验收，状态为 **已完成**；
 - **Task 1.5 外部数据来源、API 和版权合规研究** 已通过用户验收，状态为 **已完成**；
-- **Task 1.6 MVP 范围与各模块验收标准确定** 已交付，状态为 **待用户验收**；
-- 已建立项目目录、治理文档、影视名单模板、16 个设计案例研究、可检索视觉参考索引、原创研究归纳图、产品信息架构与 61 条导航路由索引、领域模型/模块边界文档与索引、24 个外部数据来源的合规研究与注册表，以及 MVP 范围与 68 条验收标准（64 条 P0 + 4 条 P1）；
+- **Task 1.6 MVP 范围与各模块验收标准确定** 已通过用户验收，状态为 **已完成**；
+- **Task 1.7 关键技术架构方案与 ADR 文档制定** 已交付，状态为 **待用户验收**；
+- 已建立项目目录、治理文档、影视名单模板、16 个设计案例研究、可检索视觉参考索引、原创研究归纳图、产品信息架构与 61 条导航路由索引、领域模型/模块边界文档与索引、24 个外部数据来源的合规研究与注册表，MVP 范围与 68 条验收标准（64 条 P0 + 4 条 P1），以及系统总体架构方案、32 项技术栈版本矩阵与 12 篇架构决策记录（ADR）；
 - **尚无**可运行的 Web 应用、后端服务、数据库、部署环境或演示地址；
 - 后续任务将在用户逐项验收后按顺序推进。
 
@@ -56,16 +57,16 @@ ATLAS 不是传统数据管理后台，也不是单纯的 3D 展示网站，而�
 
 ---
 
-## 技术栈概览（待验证基线）
+## 技术栈概览（Task 1.7 已定基线，待用户验收）
 
-> 以下为 `PROJECT_GUIDE.md` 中经用户确认的候选技术方向，具体版本与兼容性将在 Task 1.7 与阶段三核实后冻结。当前仓库**尚未包含**这些工程代码。
+> 以下为 Task 1.7 核实的版本基线；完整兼容性、官方来源、回退方案与锁定任务见 [`docs/architecture/VERSION_MATRIX.md`](docs/architecture/VERSION_MATRIX.md)。当前仓库**尚未包含**这些工程代码，实际安装与补丁锁定在 Task 3.1 / 3.3 / 3.5 / 3.7 执行。
 
-| 层面 | 候选技术 |
+| 层面 | 选定基线 |
 | --- | --- |
-| 前端 | React 19、TypeScript、Vite、React Router、MapLibre GL JS、Three.js / React Three Fiber 9、Motion for React、GSAP + ScrollTrigger、Lenis、CSS Variables / CSS Modules |
-| 后端 | Java、JDK 25 LTS（优先评估；当前开发机为 JDK 21.0.5）、Spring Boot 4.x（或成熟 3.5.x）、Spring Security、JPA 或 MyBatis、RESTful API、WebSocket/SSE、Maven、OpenAPI |
-| 数据与基础设施 | PostgreSQL + PostGIS、Redis、S3 兼容对象存储（MinIO）、Docker / Docker Compose、Nginx（按需引入） |
-| 架构 | 模块化单体（Modular Monolith），清晰前后端 API 边界 |
+| 前端 | Node 24 LTS、React 19.3、TypeScript 6.0、Vite 8.4、React Router 8.5、TanStack Query 5.108、MapLibre GL JS 6.23、@react-three/fiber 9.8（仅非地理沉浸场景）、Motion 15、CSS Variables / CSS Modules；GSAP/Lenis 仅在确有复杂叙事需求时引入 |
+| 后端 | JDK 25 LTS、Spring Boot 4.2.1、Spring Modulith 2.2.0、Spring Security 7 / Session JDBC、JPA + Hibernate Spatial 7、JdbcClient、Spring MVC、Maven 3.9.9 Wrapper、springdoc-openapi 3.3.0（OpenAPI 3.1 / RFC 9457） |
+| 数据与基础设施 | PostgreSQL 18.7 + PostGIS 3.7.0 + pg_trgm、Flyway、RustFS 1.x（S3 兼容对象存储，替代 MinIO OSS）、Caffeine（进程内缓存）；Docker / Docker Compose 为本地运行前置（当前开发机尚未安装）；MVP 不引入 Redis / 消息队列 / Elasticsearch / Nginx |
+| 架构 | 模块化单体（Modular Monolith）+ 外层 `app` 组合根；11 个业务/支撑模块 + `shared`；Spring Modulith + ArchUnit 强制边界；同源托管 React SPA |
 
 ---
 
@@ -94,11 +95,14 @@ ATLAS/
 └── docs/
     ├── WORKLOG.md               # 开发日志、环境记录与跨 AI 交接信息
     ├── design/                  # 设计文档：视觉参考库、案例卡片、信息架构与 61 条导航路由索引
-    ├── architecture/            # 领域模型、模块边界、系统架构、数据与接口设计（Task 1.4 已产出领域模型与模块边界）
+    ├── architecture/            # 领域模型、模块边界、系统总体架构、版本矩阵（Task 1.4 / 1.7）
+    │   ├── SYSTEM_ARCHITECTURE.md  # Task 1.7 系统总体架构方案
+    │   ├── VERSION_MATRIX.md       # Task 1.7 技术栈版本矩阵
+    │   └── version-matrix.csv      # 32 项版本/排除项结构化索引
     ├── product/                 # MVP 范围、优先级与验收标准（Task 1.6）
     │   ├── MVP_SCOPE_AND_ACCEPTANCE.md  # MVP 边界、优先级、种子下限与验收门禁
     │   └── mvp-acceptance-index.csv     # 68 条验收项索引（64 P0 + 4 P1）
-    ├── decisions/               # 架构决策记录（ADR，待后续任务）
+    ├── decisions/               # 架构决策记录（Task 1.7：ADR-0001–ADR-0012 与索引 README）
     └── research/
         ├── DATA_SOURCES_AND_COMPLIANCE.md  # Task 1.5 外部数据来源、API 与版权合规研究总纲
         ├── data-source-registry.csv        # Task 1.5 24 个来源的结构化注册表
@@ -111,7 +115,7 @@ ATLAS/
 
 项目按以下十个阶段推进，每个阶段拆分为独立子任务，逐项执行并由用户验收：
 
-1. **阶段一：产品定义与项目治理**（当前阶段，Task 1.6 待用户验收，Task 1.7 未开始）
+1. **阶段一：产品定义与项目治理**（当前阶段，Task 1.7 待用户验收，Task 1.8 未开始）
 2. **阶段二：视觉设计系统**
 3. **阶段三：工程基础设施**
 4. **阶段四：ATLAS 全球探索核心模块**
@@ -139,6 +143,10 @@ ATLAS/
 - [`docs/architecture/MODULE_BOUNDARIES.md`](docs/architecture/MODULE_BOUNDARIES.md)：Task 1.4 模块职责、公开接口、数据所有权、依赖规则与跨模块协作；
 - [`docs/architecture/domain-model-index.csv`](docs/architecture/domain-model-index.csv)：36 个聚合/投影对象的结构化索引；
 - [`docs/architecture/module-dependency-index.csv`](docs/architecture/module-dependency-index.csv)：39 条允许模块依赖边及只读/治理范围（已通过无环校验）；
+- [`docs/architecture/SYSTEM_ARCHITECTURE.md`](docs/architecture/SYSTEM_ARCHITECTURE.md)：Task 1.7 系统总体架构（上下文/容器、模块包结构、数据、认证、API、外部数据、搜索/收藏、媒体、前端降级、部署与测试）；
+- [`docs/architecture/VERSION_MATRIX.md`](docs/architecture/VERSION_MATRIX.md)：Task 1.7 技术栈版本矩阵（兼容性、环境差距与锁定规则）；
+- [`docs/architecture/version-matrix.csv`](docs/architecture/version-matrix.csv)：32 项组件/标准/排除项的结构化版本索引；
+- [`docs/decisions/README.md`](docs/decisions/README.md)：Task 1.7 ADR 索引与治理规则（含 ADR-0001–ADR-0012 链接）；
 - [`assets/references/README.md`](assets/references/README.md)：参考素材库版权与维护规则、结构化索引与原创视觉归纳图说明；
 - [`docs/research/DATA_SOURCES_AND_COMPLIANCE.md`](docs/research/DATA_SOURCES_AND_COMPLIANCE.md)：Task 1.5 外部数据来源、API/许可/署名/配额评估与分模块合规结论；
 - [`docs/research/data-source-registry.csv`](docs/research/data-source-registry.csv)：24 个候选来源 × 21 字段的结构化注册表（含采用/条件/拒绝结论）；
@@ -162,4 +170,4 @@ ATLAS/
 
 GitHub：<https://github.com/FengfengBug/ATLAS>
 
-> 当前仓库包含 Task 1.1 项目治理基线、Task 1.2 设计研究基线、Task 1.3 信息架构基线、Task 1.4 领域模型/模块边界基线、Task 1.5 外部数据来源与版权合规研究基线，以及 Task 1.6 MVP 范围与验收标准（待用户验收）。项目正在按任务清单逐步构建，所有未完成模块均未对外宣称可用。
+> 当前仓库包含 Task 1.1 项目治理基线、Task 1.2 设计研究基线、Task 1.3 信息架构基线、Task 1.4 领域模型/模块边界基线、Task 1.5 外部数据来源与版权合规研究基线，Task 1.6 MVP 范围与验收标准，以及 Task 1.7 系统架构方案、版本矩阵与 12 篇 ADR（待用户验收）。项目正在按任务清单逐步构建，所有未完成模块均未对外宣称可用。

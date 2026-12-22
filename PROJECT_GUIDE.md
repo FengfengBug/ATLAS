@@ -1,12 +1,12 @@
 # ATLAS 项目开发说明书（PROJECT_GUIDE）
 
-> 文档版本：v0.1.7（Task 1.6 待用户验收）\
+> 文档版本：v0.1.8（Task 1.7 待用户验收）\
 > 更新日期：2026-12-22\
 > 适用项目：ATLAS — A Living Atlas of Earth, Places & Culture.\
 > 项目路径：`D:\Project\Java\ATLAS`\
 > GitHub 仓库：<https://github.com/FengfengBug/ATLAS>\
 > 当前阶段：阶段一「产品定义与项目治理」\
-> 当前任务：Task 1.6 MVP 范围与各模块验收标准确定\
+> 当前任务：Task 1.7 关键技术架构方案与 ADR 文档制定\
 > 当前状态：**待用户验收**
 
 本文档是 ATLAS 项目的长期事实来源。任何 AI 模型、开发者或协作者在开始工作前，都必须先阅读本文档、`AGENTS.md`、`docs/WORKLOG.md` 以及相关设计与架构资料，不得依赖某个模型的聊天记忆恢复项目上下文。
@@ -259,7 +259,7 @@ ATLAS 希望把「地球上的地点」与「时间中的文明」组织为同�
 ### 5.3 边界原则
 
 - 模块之间通过清晰的应用服务接口或领域事件协作，不直接跨越业务边界读写对方内部表；
-- 初期采用模块化单体，Task 1.4 的限界上下文与模块边界设计已通过用户验收，正式架构方案在 Task 1.7 形成 ADR；
+- 初期采用模块化单体，Task 1.4 的限界上下文与模块边界设计已通过用户验收；Task 1.7 已完成总体架构方案、版本矩阵与 12 篇 ADR（待用户验收），见 `docs/architecture/SYSTEM_ARCHITECTURE.md`、`docs/architecture/VERSION_MATRIX.md` 与 `docs/decisions/README.md`；
 - 所有模块共享同一用户、搜索、收藏与资源体系，避免出现多套账户、多套收藏或多套内容库。
 
 ---
@@ -454,7 +454,7 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 
 ## 9. 技术架构基线
 
-> 技术必须服务于产品，不允许为了追求技术名词而增加不必要的复杂度。以下为经用户确认的技术方向与待验证基线，具体版本与最终选型在 Task 1.7（ADR）与阶段三（工程初始化）中核实并冻结。
+> 技术必须服务于产品，不允许为了追求技术名词而增加不必要的复杂度。以下为 Task 1.7 已核实并冻结的架构与版本基线（ADR-0001–ADR-0012 待用户验收）；实际安装与精确补丁在阶段三（Task 3.1 / 3.3 / 3.5 / 3.7）锁定。
 
 ### 9.1 总体架构原则
 
@@ -464,35 +464,36 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 - 重要操作使用事务保障；数据库设计考虑扩展性、约束与索引；
 - 所有配置按环境分离，密钥只进入环境变量或安全配置，不进入公开仓库。
 
-### 9.2 前端技术方案（待验证）
+### 9.2 前端技术方案（Task 1.7 已定基线）
 
-| 技术 | 候选角色 | 说明 |
+| 技术 | 选定版本/角色 | 说明 |
 | --- | --- | --- |
-| React 19 | UI 框架 | 组件化构建交互界面 |
-| TypeScript | 类型系统 | 全前端类型安全 |
-| Vite | 构建工具 | 开发与生产构建 |
-| React Router | 路由 | 多模块页面与嵌套路由 |
-| MapLibre GL JS | 三维地球、地图、地形、建筑与地理图层 | 负责地理空间主场景与数据图层 |
-| Three.js / React Three Fiber 9 | 沉浸式三维空间、展馆场景、自定义 3D 效果 | 负责非地理主场景的 3D 体验，避免与 MapLibre 重复实现 |
-| Motion for React | UI 悬停、点击、拖拽、弹簧动画 | 负责界面级交互与布局动效 |
-| GSAP + ScrollTrigger | 复杂场景过渡、滚动驱动叙事 | 仅在确有复杂时间线需求时引入，避免与 Motion 重复 |
-| Lenis | 滚动惯性与阻尼 | 保留原生滚动与无障碍能力 |
-| CSS Variables / CSS Modules | 设计 Token、组件样式与主题 | 控制样式边界，避免全局污染 |
+| Node.js / npm | Node 24 LTS、npm（随 Node） | 当前开发机为 Node 22.23.2（满足 Vite 最低要求但低于基线），Task 3.1 安装确认；前端不引入 pnpm |
+| React / React DOM | 19.3 | UI 框架；不引入 Next.js / SSR |
+| TypeScript | 6.0.x | 严格类型；7.1 仍为 RC 不采用，TS 7 迁移列为 MVP 后 |
+| Vite | 8.4.0 | 开发与生产构建；路由级代码拆分 |
+| React Router | 8.5.5 | SPA 数据路由；按 61 条路由索引落地 |
+| TanStack Query | 5.108.9 | 服务器状态缓存/失效；不引入 Redux |
+| MapLibre GL JS | 6.23.1 | ATLAS 地球（globe）与 ROAM 城市（mercator）地理场景；懒加载、可降级 |
+| Three.js / @react-three/fiber | @react-three/fiber 9.8.2 + 匹配 Three.js（Task 3.3 锁定） | 仅用于 MUSEUM 非地理沉浸场景；不得与 MapLibre 同页同时运行 |
+| Motion for React | 15.0.3 | 默认 UI 动效；尊重 `prefers-reduced-motion` |
+| GSAP + ScrollTrigger / Lenis | 条件引入，不纳入默认依赖 | 仅在原型证明确有复杂滚动叙事需求并经确认后引入；不重叠、不劫持原生滚动 |
+| CSS Variables / CSS Modules | 原生方案 | 设计 Token、主题与组件样式；避免模板化样式与全局污染 |
 
-**约束**：不要求所有库同时使用；每个库的引入都必须说明必要性、兼容性、包体积与性能成本，并在 Task 1.7 / Task 3.1 / Task 3.3 中验证。避免重复实现相同功能。
+**约束**：WebGL/地图失败或无 WebGL 时必须提供等价列表/画廊/2D/文本视图；GSAP/Lenis 不默认安装；详细方案见 `docs/decisions/ADR-0011-frontend-rendering-and-webgl-fallback.md` 与 `docs/architecture/VERSION_MATRIX.md`。
 
-### 9.3 Java 后端技术方案（待验证）
+### 9.3 Java 后端技术方案（Task 1.7 已定基线）
 
-| 技术 | 候选角色 | 说明 |
+| 技术 | 选定版本/角色 | 说明 |
 | --- | --- | --- |
-| JDK 25 LTS（优先评估） | 运行时 | 当前开发机实际为 JDK 21.0.5；升级/切换方案在 Task 3.1 决定 |
-| Spring Boot 4.x（优先评估） | 应用框架 | 若 4.x 稳定版本与生态兼容性满足要求则采用；否则采用成熟 Spring Boot 3.5.x |
-| Spring Security | 认证授权 | 账户、会话/令牌、权限与安全过滤 |
-| Spring Data JPA 或 MyBatis | 数据访问 | 经兼容性验证后选择，不混用造成复杂度 |
-| RESTful API | 前后端接口 | 资源建模、统一错误结构与版本策略 |
-| WebSocket / SSE | 实时消息与推送 | 仅在真实实时需求出现时引入 |
-| Maven（含 Maven Wrapper） | 构建与依赖管理 | 固定版本，保证可复现构建 |
-| OpenAPI | 接口文档 | 接口契约与联调文档 |
+| JDK | 25 LTS（Eclipse Temurin 25） | 当前开发机 JDK 21.0.5 低于基线；Task 3.1 安装并验证；Java 25 支持至 2033 |
+| Spring Boot | 4.2.1 | 2026-12-17 最新补丁；4.0 OSS 支持已结束；若生态冲突回退组合为 4.1.4 + Modulith 2.1.3 |
+| Spring Modulith | 2.2.0 | 模块验证、公开 `api` 命名接口/事件；搭配 ArchUnit 强制 E01–E39 依赖边 |
+| Spring Security + Spring Session JDBC | 7.2.x / 4.2.x（Boot BOM） | Cookie 会话、CSRF、方法级权限；会话存 PostgreSQL `platform` schema；不使用 JWT/Redis |
+| 持久化 | Spring Data JPA + Hibernate ORM/Spatial 7（Boot BOM）+ JdbcClient | 聚合写模型用 JPA，搜索/读模型用 JdbcClient；不引入 MyBatis |
+| API | REST `/api/v1` + RFC 9457 ProblemDetail + OpenAPI 3.1 | springdoc-openapi 3.3.0；稳定业务错误码；无 WebSocket/SSE（MVP 用轮询/手动刷新） |
+| Maven | 3.9.9 + Maven Wrapper | 当前已安装 3.9.9；Task 3.1 生成 Wrapper 并提交 |
+| 其他库 | Flyway（Boot BOM）、Caffeine、TwelveMonkeys 3.15.3、AWS SDK v2 S3 2.58.x | 迁移、进程内缓存、图像校验/重编码、RustFS S3 客户端 |
 
 **模块边界设计基线（Task 1.4 已通过用户验收；详见 `docs/architecture/MODULE_BOUNDARIES.md`）**
 
@@ -508,36 +509,37 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 - 开放馆藏只接入明确 CC0/公有领域且满足逐条权利字段的对象；Open-Meteo Free API 仅非商业；OSM 衍生数据需 ODbL 合规评审；
 - 所有外部来源须关联 `SourceRecord`，所有外部媒体须关联有效 `RightsRecord`，所有 API key 只经环境变量/安全配置提供。
 
-### 9.4 数据库与基础设施方案（待验证）
+### 9.4 数据库与基础设施方案（Task 1.7 已定基线）
 
-| 组件 | 候选方案 | 用途与说明 |
+| 组件 | 选定方案 | 用途与说明 |
 | --- | --- | --- |
-| 关系数据库 + 空间扩展 | PostgreSQL + PostGIS | 业务数据、地理空间查询与索引 |
-| 缓存 | Redis | 缓存、会话辅助、热点查询等；没有明确需求不滥用 |
-| 对象存储 | S3 兼容对象存储（本地可用 MinIO） | 图片、视频及其他媒体资源 |
-| 容器化 | Docker / Docker Compose | 本地开发与部署环境（当前未安装，Task 3.5 / 3.7 决定方案） |
-| 反向代理 | Nginx 或合适方案 | 生产静态资源、反向代理与 HTTPS |
-| 部署 | 国内云服务器优先（正式部署时） | 需考虑国内网络、备案与对象存储/CDN 合规 |
+| 关系数据库 + 空间扩展 | PostgreSQL 18.7 + PostGIS 3.7.0 + pg_trgm | 单实例、每模块独立 schema（11 个模块 schema + `platform`）；无跨模块外键/JOIN；Flyway 迁移；PostGIS 地理查询；pg_trgm 搜索 |
+| 缓存 | Caffeine（进程内短 TTL）+ PostgreSQL 持久快照 | **MVP 不引入 Redis**；外部数据以数据库快照为主、Caffeine 仅辅助 |
+| 对象存储 | RustFS 1.x（S3 兼容、Apache 2.0） | 私有桶 `atlas-media`；替代已归档的 MinIO OSS；经 `ObjectStoragePort` + AWS SDK v2 访问 |
+| 容器化 | Docker Engine 24+ / Compose v2 | 本地运行 PostgreSQL/PostGIS 与 RustFS；当前开发机未安装，Task 3.5/3.7 必须安装验证，否则新增 ADR 记录降级 |
+| 反向代理 | MVP 不引入 Nginx；P2 生产部署再引入 | 开发用 Vite 代理；演示/单机生产-like 由 Spring Boot 同源托管 SPA |
+| 部署 | 国内云服务器优先（正式部署时，P2） | 需考虑国内网络、备案、对象存储/CDN 合规；Task 9.9 处理 |
 
 ### 9.5 消息与异步任务
 
-视实际需求引入 RabbitMQ、定时任务、异步数据更新和数据同步任务。没有实际业务需求前，不提前引入消息队列或分布式任务系统。
+- **MVP 不引入 RabbitMQ/Kafka 等消息队列**；搜索投影采用事务内同步应用事件保证撤回/暂停立即生效，通知/订阅为 P2，后续若启用基于 Spring Modulith 持久化事件或数据库轮询；
+- 外部数据通过模块内定时任务/导入脚本拉取并写持久快照，不在用户请求路径访问外部 API；同一来源用 advisory lock 防重叠。
 
 ### 9.6 部署与配置
 
-- 所有环境配置分离（本地、测试、生产），示例配置以 `.env.example` 形式提交，不提交真实密钥；
-- 后续需要正式部署时优先考虑国内云服务商兼容性；
-- Docker、Compose 与 Nginx 配置在阶段三和 Task 9.9 逐步建立；
-- 当前 Task 1.1 不创建数据库、不写 Docker 配置、不部署应用。
+- 所有环境配置分离（开发/测试/生产），示例配置以 `.env.example` 提交（只含占位），`.env` 与真实密钥不提交；必需配置缺失时启动失败并提示；
+- 首启 ADMIN 仅通过环境变量种子创建一次，不写日志；P1 外部源默认关闭，Open-Meteo 商业化配置拒绝启用；
+- Docker、Compose 在 Task 3.5/3.7 建立；Nginx/公网 HTTPS/备份/监控在 P2（Task 9.9）；
+- 本地开发拓扑：Vite 5173 代理 `/api` → Spring Boot 8080 + Compose PostgreSQL 5432 / RustFS 9000；演示 profile 由单 JAR 同源托管 SPA；
+- 当前 Task 1.7 不创建数据库、不写 Compose、不部署应用。
 
 ### 9.7 技术版本策略
 
-- 不允许盲目采用最新版本；
-- 每次确定依赖必须查询官方文档，检查稳定版本与相互兼容性；
-- 避免 Alpha、Beta 等非稳定版本进入正式主干，除非经过明确评估和用户认可；
-- 使用 Maven Wrapper、锁文件等方式固定版本；
-- 关键技术选择记录在 `docs/decisions/` 的 ADR 文档；
-- JDK 优先使用 LTS 版本，当前优先评估 JDK 25，但当前开发机仅有 JDK 21.0.5，工程初始化前需确认升级或采用兼容方案。
+- 以 `docs/architecture/version-matrix.csv` 为版本索引、`docs/decisions/ADR-0001` 为总策略：稳定最新线 + Spring Boot BOM 管理 + 最小依赖；
+- 不允许盲目采用最新版本；必须查询官方文档确认稳定/支持状态与兼容性；避免 Alpha/Beta/RC 进入主干（TypeScript 7.1 RC 已按此拒绝）；
+- Maven 不使用 `LATEST`/`RELEASE`/版本范围，npm 精确版本 + `package-lock.json`，Maven Wrapper 固定构建；
+- 补丁升级回填 `version-matrix.csv`；跨 minor/major 升级须新写/更新 ADR 并重跑完整测试；
+- JDK 基线为 25 LTS；Task 3.1 安装并验证，回退组合（Boot 4.1.4 + Modulith 2.1.3）需记录 ADR/WORKLOG。
 
 ---
 
@@ -690,7 +692,7 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 
 ## 15. 完整开发任务清单
 
-> 状态说明：任务初始均为「未开始」。Task 1.1、Task 1.2、Task 1.3、Task 1.4、Task 1.5 已分别经用户明确回复「继续执行1.2」「继续执行1.3」「继续1.4」「继续1.5」「继续1.6」验收，均标记为「已完成」；Task 1.6 待用户验收；其余任务保持「未开始」。
+> 状态说明：任务初始均为「未开始」。Task 1.1、Task 1.2、Task 1.3、Task 1.4、Task 1.5 已分别经用户明确回复「继续执行1.2」「继续执行1.3」「继续1.4」「继续1.5」「继续1.6」验收，均标记为「已完成」；Task 1.6 已通过验收并标记为「已完成」；Task 1.7 已交付并标记为「待用户验收」；其余任务保持「未开始」。
 
 ### 阶段一：产品定义与项目治理
 
@@ -701,8 +703,8 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 | 1.3 | 产品信息架构与全局导航体系设计 | 站点地图、导航模型、跨模块上下文与页面层级 | 已完成 |
 | 1.4 | 核心业务领域建模与模块边界确定 | 领域模型、限界上下文、模块职责与依赖规则 | 已完成 |
 | 1.5 | 外部数据来源、API 和版权合规研究 | 数据源清单、API/许可/署名/配额评估、合规结论 | 已完成 |
-| 1.6 | MVP 范围与各模块验收标准确定 | MVP 边界、优先级、可验证验收标准 | 待用户验收 |
-| 1.7 | 关键技术架构方案与 ADR 文档制定 | 架构方案、版本矩阵、关键技术 ADR | 未开始 |
+| 1.6 | MVP 范围与各模块验收标准确定 | MVP 边界、优先级、可验证验收标准 | 已完成 |
+| 1.7 | 关键技术架构方案与 ADR 文档制定 | 架构方案、版本矩阵、关键技术 ADR | 待用户验收 |
 
 ### 阶段二：视觉设计系统
 
@@ -825,12 +827,12 @@ NEXUS 数字孪生与智能建筑属于未来扩展方向；音乐展馆正式�
 ## 16. 项目当前阶段与当前任务
 
 - **当前阶段**：阶段一「产品定义与项目治理」；
-- **当前任务**：Task 1.6 MVP 范围与各模块验收标准确定；
+- **当前任务**：Task 1.7 关键技术架构方案与 ADR 文档制定；
 - **当前状态**：**待用户验收**；
-- **已完成任务**：Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定；Task 1.5 外部数据来源、API 和版权合规研究（均已明确验收）；
-- **本次交付范围（待验收）**：`docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `docs/product/mvp-acceptance-index.csv`，覆盖 MVP 边界、P0/P1/P2 优先级、种子内容最低下限、68 条验收标准（P0 64 条 + P1 4 条）、61 条路由的 48/1/12 启用/可选/隐藏划分、质量门禁与后续任务映射；
-- **下一项任务**：Task 1.7 关键技术架构方案与 ADR 文档制定（仅在 Task 1.6 经用户验收并明确同意后开始）；
-- **说明**：当前仍不包含完整前后端工程、数据库、Docker、业务代码、已接入的外部数据、最终品牌视觉/Tokens 或任何已上线功能。
+- **已完成任务**：Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定；Task 1.5 外部数据来源、API 和版权合规研究；Task 1.6 MVP 范围与各模块验收标准确定（均已明确验收）；
+- **本次交付范围（待验收）**：`docs/architecture/SYSTEM_ARCHITECTURE.md`、`docs/architecture/VERSION_MATRIX.md`、`docs/architecture/version-matrix.csv`（32 行）、`docs/decisions/README.md` 与 ADR-0001–ADR-0012，覆盖模块化单体包结构与边界强制、PostgreSQL schema 所有权、会话认证与首次建馆授予 CREATOR、REST/ProblemDetail、外部数据适配与降级、搜索投影一致性、收藏 EntityRef/SPI、媒体上传与版权/来源门禁、管理治理与审计、前端渲染与 WebGL 降级、本地 Compose 与测试/CI 门禁；
+- **下一项任务**：Task 1.8 Web 应用壳层与初始工程脚手架（仅在 Task 1.7 经用户验收并明确同意后开始）；
+- **说明**：当前仍不包含完整前后端工程、数据库、Docker、业务代码、已接入的外部数据、最终品牌视觉/Tokens 或任何已上线功能；当前开发机 JDK 21/Node 22 低于新基线、未安装 Docker，均已登记为 Task 3.1/3.5/3.7 前置事项（WORKLOG R-21/R-22）。
 
 ---
 
