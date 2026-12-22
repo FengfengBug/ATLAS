@@ -1,14 +1,12 @@
 .panel {
   position: relative;
   display: grid;
-  gap: 14px;
-  padding: clamp(24px, 3.6vw, 44px);
+  gap: var(--space-3-5);
+  padding: clamp(var(--space-6), 3.6vw, var(--space-11));
   border: 1px solid var(--line);
   border-left: 3px solid var(--world-accent);
-  border-radius: 4px var(--radius-md) var(--radius-md) 4px;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.36), transparent 45%),
-    rgba(238, 232, 219, 0.48);
+  border-radius: var(--radius-2xs) var(--radius-md) var(--radius-md) var(--radius-2xs);
+  background: var(--empty-panel-bg);
   overflow: hidden;
 }
 
@@ -18,9 +16,9 @@
   right: 18px;
   bottom: -18px;
   font-family: var(--font-serif);
-  font-size: clamp(5rem, 12vw, 9rem);
-  line-height: 1;
-  color: rgba(23, 35, 33, 0.055);
+  font-size: var(--type-watermark);
+  line-height: var(--leading-none);
+  color: var(--text-illustration);
   pointer-events: none;
 }
 
@@ -28,14 +26,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
+  gap: var(--space-2-5) var(--space-3-5);
 }
 
 .title {
   font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 2.4vw, 2rem);
-  font-weight: 600;
-  line-height: 1.25;
+  font-size: var(--type-h2);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
   color: var(--text);
 }
 
@@ -44,12 +42,12 @@
   z-index: 1;
   max-width: 68ch;
   color: var(--text-secondary);
-  font-size: 0.96rem;
-  line-height: 1.85;
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-relaxed);
 }
 
 .body p + p {
-  margin-top: 10px;
+  margin-top: var(--space-2-5);
 }
 
 .actions {
@@ -57,15 +55,15 @@
   z-index: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 8px;
+  gap: var(--space-2-5);
+  margin-top: var(--space-2);
 }
 
 .note {
-  margin-top: 2px;
+  margin-top: var(--space-0-5);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  line-height: 1.7;
+  font-size: var(--type-2xs);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-body);
 }

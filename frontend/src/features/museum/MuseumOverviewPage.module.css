@@ -1,10 +1,10 @@
 .page {
   min-height: calc(100vh - var(--topbar-height));
-  padding: clamp(26px, 4.2vw, 56px) var(--page-gutter) clamp(30px, 4.6vw, 56px);
+  padding: clamp(var(--space-6-5), 4.2vw, var(--space-14)) var(--page-gutter) clamp(var(--space-7-5), 4.6vw, var(--space-14));
   background:
-    radial-gradient(circle at 92% 2%, rgba(167, 97, 77, 0.13), transparent 30%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 420px),
-    var(--paper-50);
+    var(--museum-page-glow),
+    linear-gradient(180deg, var(--sheen-soft), transparent 420px),
+    var(--surface-canvas);
   color: var(--text);
 }
 
@@ -16,8 +16,8 @@
 .gates {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(12px, 1.6vw, 20px);
-  margin-top: clamp(24px, 3.4vw, 40px);
+  gap: clamp(var(--space-3), 1.6vw, var(--space-5));
+  margin-top: clamp(var(--space-6), 3.4vw, var(--space-10));
 }
 
 .gate {
@@ -25,7 +25,7 @@
   display: flex;
   flex-direction: column;
   min-height: 336px;
-  padding: clamp(20px, 2.4vw, 30px);
+  padding: clamp(var(--space-5), 2.4vw, var(--space-7-5));
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -44,33 +44,25 @@
 .gateReal {
   grid-column: span 7;
   min-height: 352px;
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.56), transparent 46%),
-    linear-gradient(155deg, #f2ecdf, #e6dccb);
+  background: var(--gate-real-bg);
 }
 
 .gateVirtual {
   grid-column: span 5;
-  background:
-    radial-gradient(circle at 86% 10%, rgba(208, 162, 107, 0.2), transparent 44%),
-    linear-gradient(155deg, #15292a, #0b1718);
-  border-color: rgba(241, 236, 223, 0.14);
+  background: var(--gate-virtual-bg);
+  border-color: var(--gate-virtual-border);
   color: var(--text-on-dark);
 }
 
 .gateFilm {
   grid-column: span 5;
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.5), transparent 48%),
-    linear-gradient(155deg, #eee7da, #e0d5c2);
+  background: var(--gate-film-bg);
 }
 
 .gateMusic {
   grid-column: span 7;
-  background:
-    radial-gradient(circle at 88% 16%, rgba(255, 255, 255, 0.35), transparent 40%),
-    linear-gradient(145deg, #ead9cb, #d7b5a0 78%, #cda18b);
-  border-color: rgba(138, 78, 60, 0.22);
+  background: var(--gate-music-bg);
+  border-color: var(--gate-music-border);
 }
 
 .gateTop {
@@ -79,19 +71,19 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .gateIndex {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2-5);
   color: inherit;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  line-height: 1.5;
+  font-size: var(--type-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--leading-ui);
   opacity: 0.7;
 }
 
@@ -102,7 +94,7 @@
   width: 42px;
   height: 42px;
   border: 1px solid currentColor;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   opacity: 0.68;
 }
 
@@ -115,28 +107,29 @@
   position: relative;
   z-index: 2;
   margin-top: auto;
-  padding-top: 28px;
+  padding-top: var(--space-7);
   max-width: 78%;
 }
 
 .gateTitle {
+  margin-top: var(--space-3-5);
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.6vw, 3.1rem);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: var(--type-h1-editorial);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
 }
 
 .gateDesc {
-  margin-top: 12px;
+  margin-top: var(--space-3);
   max-width: 40ch;
   color: var(--text-secondary);
-  font-size: 0.92rem;
-  line-height: 1.82;
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-relaxed);
 }
 
 .gateVirtual .gateDesc {
-  color: rgba(241, 236, 223, 0.76);
+  color: var(--text-on-dark-secondary);
 }
 
 .gateVirtual .gateTitle {
@@ -146,29 +139,29 @@
 .gateMeta {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
-  margin-top: 16px;
+  gap: var(--space-1-5) var(--space-3-5);
+  margin-top: var(--space-4);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.63rem;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
+  font-size: var(--type-3xs);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-ui);
   text-transform: uppercase;
 }
 
 .gateVirtual .gateMeta {
-  color: rgba(241, 236, 223, 0.5);
+  color: var(--text-on-dark-faint);
 }
 
 .gateAction {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 20px;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
   color: var(--text);
-  font-size: 0.86rem;
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: var(--type-ui);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-heading);
 }
 
 .gateVirtual .gateAction {
@@ -198,12 +191,12 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
-  margin-top: clamp(20px, 3vw, 30px);
-  padding: 16px 0 0;
+  gap: var(--space-3) var(--space-6);
+  margin-top: clamp(var(--space-5), 3vw, var(--space-7-5));
+  padding: var(--space-4) 0 0;
   color: var(--text-secondary);
-  font-size: 0.84rem;
-  line-height: 1.7;
+  font-size: var(--type-ui);
+  line-height: var(--leading-body);
 }
 
 .footnote strong {
@@ -212,7 +205,7 @@
 
 .footnote a {
   color: var(--text);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   text-decoration: underline;
   text-decoration-color: var(--ochre-500);
   text-underline-offset: 4px;
@@ -254,12 +247,12 @@
 
   .gate {
     min-height: 0;
-    padding: 22px;
+    padding: var(--space-5-5);
   }
 
   .gateBody {
     max-width: none;
-    padding-top: 26px;
+    padding-top: var(--space-6-5);
   }
 
   .gateArt {

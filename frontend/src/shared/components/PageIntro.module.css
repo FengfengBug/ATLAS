@@ -1,9 +1,9 @@
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(24px, 5vw, 72px);
+  gap: clamp(var(--space-6), 5vw, var(--space-18));
   align-items: end;
-  padding-bottom: clamp(28px, 4vw, 52px);
+  padding-bottom: clamp(var(--space-7), 4vw, var(--space-13));
   border-bottom: 1px solid var(--line);
 }
 
@@ -12,23 +12,23 @@
 }
 
 .title {
-  margin-top: 18px;
+  margin-top: var(--space-4-5);
   max-width: 16em;
   font-family: var(--font-serif);
-  font-size: clamp(2.35rem, 5.4vw, 5rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-size: var(--type-hero);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
   color: var(--text);
   text-wrap: balance;
 }
 
 .lede {
-  margin-top: 22px;
+  margin-top: var(--space-5-5);
   max-width: 64ch;
   color: var(--text-secondary);
-  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
-  line-height: 1.85;
+  font-size: var(--type-lede);
+  line-height: var(--leading-relaxed);
 }
 
 .aside {
@@ -36,22 +36,22 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-4);
   min-width: 152px;
-  padding-left: 22px;
+  padding-left: var(--space-5-5);
   border-left: 1px solid var(--line);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  line-height: 1.7;
+  font-size: var(--type-xs);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-body);
   text-transform: uppercase;
 }
 
 @media (max-width: 767px) {
   .intro {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: var(--space-5);
   }
 
   .aside {
@@ -59,9 +59,9 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-start;
-    gap: 10px 18px;
+    gap: var(--space-2-5) var(--space-4-5);
     min-width: 0;
-    padding: 14px 0 0;
+    padding: var(--space-3-5) 0 0;
     border-left: 0;
     border-top: 1px solid var(--line);
   }

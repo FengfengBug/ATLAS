@@ -69,7 +69,7 @@ export function AdminHomePage() {
         </Link>
       </section>
 
-      <div className={styles.cardMuted} style={{ padding: 20, borderRadius: 12, border: '1px dashed var(--line)', display: 'flex', gap: 12 }}>
+      <div className={styles.cardMuted}>
         <LockIcon size={18} />
         <p className={styles.note}>
           P1 的「来源与版权台账」（/admin/sources）尚未交付，按可见性规则不在此处暴露入口；P2 后台分区同样不进入导航。

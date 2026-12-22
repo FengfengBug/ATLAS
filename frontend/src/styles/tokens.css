@@ -1,96 +1,576 @@
+/* ============================================================
+   ATLAS Design Tokens — The Living Mineral Atlas
+   Task 2.2 · 单一事实来源：tokens.css
+   ------------------------------------------------------------------
+   Token tiers:
+     1. Primitives  — raw palette, alpha ramp, data-viz ramps
+     2. Semantic    — surface, text, line, action, status, world
+     3. Material    — glass, sheen, scene gradients, illustration stops
+     4. Typography  — families, weights, sizes, leading, tracking, measure
+     5. Spacing     — 4px-based scale with 2px half steps, layout geometry
+     6. Shape       — radii and border/control geometry
+     7. Elevation   — shadows and focus ring
+     8. Motion      — durations and easings
+   ------------------------------------------------------------------
+   Rules:
+     - Components MUST consume semantic/material/typography/spacing tokens.
+     - Raw colors, shadows, radii, durations and easings live ONLY in this file.
+     - Compare all text combinations against WCAG 2.2 AA before changing values.
+     - Glass is reserved for control layers; reduced transparency degrades to opaque.
+   ============================================================ */
+
 :root {
   color-scheme: light;
 
-  /* Ink & mineral */
+  /* ==========================================================
+     1. PRIMITIVES — mineral palette
+     ========================================================== */
+
+  /* Ink */
   --ink-950: #081112;
   --ink-900: #0c1718;
   --ink-800: #132324;
   --ink-700: #1b3131;
   --ink-600: #2a4442;
   --ink-500: #3c5854;
+  --ink-400: #46524e;
+  --ink-300: #5f6a64;
 
   /* Paper */
   --paper-25: #fbf9f4;
   --paper-50: #f5f1e8;
+  --paper-75: #f1ecdf;
   --paper-100: #eee8db;
   --paper-200: #e2d9c7;
   --paper-300: #d0c4ae;
 
   /* Mineral green */
+  --mineral-800: #163b37;
   --mineral-700: #1f4945;
+  --mineral-600: #28605a;
   --mineral-500: #2f6b64;
+  --mineral-400: #5b9088;
   --mineral-300: #8db2aa;
+  --mineral-200: #b6d2cc;
   --mineral-100: #dbe8e4;
 
-  /* Warm ochre */
+  /* Warm ochre — ochre-700 is the AA text-safe ochre on paper */
+  --ochre-800: #6f4a24;
+  --ochre-700: #855b2c;
   --ochre-600: #9a6a34;
   --ochre-500: #bb8649;
   --ochre-400: #d0a26b;
   --ochre-300: #e3c69c;
+  --ochre-200: #ecd8bd;
   --ochre-100: #f2e5d2;
 
-  /* Clay & slate */
+  /* Clay */
+  --clay-700: #6f3f31;
   --clay-600: #8a4e3c;
   --clay-500: #a7614d;
+  --clay-400: #be7c66;
   --clay-300: #d6a696;
+  --clay-200: #e8c8bb;
+  --clay-100: #f3e3dc;
+
+  /* Slate blue */
+  --slate-700: #34445c;
   --slate-600: #475a75;
   --slate-500: #5d7190;
+  --slate-400: #7789a4;
   --slate-300: #a9b6c9;
+  --slate-200: #ced7e3;
+  --slate-100: #e4eaf1;
 
-  /* Semantic text */
+  /* Alpha primitives — ink on paper (used for overlays, borders, dots) */
+  --ink-a03: rgba(23, 35, 33, 0.03);
+  --ink-a04: rgba(23, 35, 33, 0.04);
+  --ink-a05: rgba(23, 35, 33, 0.05);
+  --ink-a055: rgba(23, 35, 33, 0.055);
+  --ink-a06: rgba(23, 35, 33, 0.06);
+  --ink-a065: rgba(23, 35, 33, 0.065);
+  --ink-a07: rgba(23, 35, 33, 0.07);
+  --ink-a08: rgba(23, 35, 33, 0.08);
+  --ink-a10: rgba(23, 35, 33, 0.1);
+  --ink-a12: rgba(23, 35, 33, 0.12);
+  --ink-a14: rgba(23, 35, 33, 0.14);
+  --ink-a18: rgba(23, 35, 33, 0.18);
+  --ink-a28: rgba(23, 35, 33, 0.28);
+
+  /* Alpha primitives — paper on dark (stage layers, rails, dark chrome) */
+  --paper-a06: rgba(241, 236, 223, 0.06);
+  --paper-a07: rgba(241, 236, 223, 0.07);
+  --paper-a09: rgba(241, 236, 223, 0.09);
+  --paper-a10: rgba(241, 236, 223, 0.1);
+  --paper-a12: rgba(241, 236, 223, 0.12);
+  --paper-a14: rgba(241, 236, 223, 0.14);
+  --paper-a16: rgba(241, 236, 223, 0.16);
+  --paper-a32: rgba(241, 236, 223, 0.32);
+  --paper-a34: rgba(241, 236, 223, 0.34);
+  --paper-a42: rgba(241, 236, 223, 0.42);
+  --paper-a46: rgba(241, 236, 223, 0.46);
+  --paper-a48: rgba(241, 236, 223, 0.48);
+  --paper-a50: rgba(241, 236, 223, 0.5);
+  --paper-a52: rgba(241, 236, 223, 0.52);
+  --paper-a60: rgba(241, 236, 223, 0.6);
+  --paper-a62: rgba(241, 236, 223, 0.62);
+  --paper-a68: rgba(241, 236, 223, 0.68);
+  --paper-a70: rgba(241, 236, 223, 0.7);
+  --paper-a76: rgba(241, 236, 223, 0.76);
+  --paper-a86: rgba(241, 236, 223, 0.86);
+
+  /* Alpha primitives — white sheen on paper / plaster / plaster gates */
+  --white-a22: rgba(255, 255, 255, 0.22);
+  --white-a32: rgba(255, 255, 255, 0.32);
+  --white-a35: rgba(255, 255, 255, 0.35);
+  --white-a36: rgba(255, 255, 255, 0.36);
+  --white-a42: rgba(255, 255, 255, 0.42);
+  --white-a46: rgba(255, 255, 255, 0.46);
+  --white-a50: rgba(255, 255, 255, 0.5);
+  --white-a55: rgba(255, 255, 255, 0.55);
+  --white-a56: rgba(255, 255, 255, 0.56);
+
+  /* ==========================================================
+     2. SEMANTIC — surfaces, text, lines, action, status
+     ========================================================== */
+
+  /* Surfaces */
+  --surface-canvas: var(--paper-50);
+  --surface-raised: var(--paper-25);
+  --surface-sunken: var(--paper-100);
+  --surface-inverse: var(--ink-900);
+  --surface-card: rgba(251, 249, 244, 0.58);
+  --surface-card-medium: rgba(251, 249, 244, 0.62);
+  --surface-card-strong: rgba(251, 249, 244, 0.66);
+  --surface-panel: rgba(251, 249, 244, 0.72);
+  --surface-paper-veil: rgba(238, 232, 219, 0.55);
+  --surface-paper-tint: rgba(238, 232, 219, 0.48);
+  --surface-hover-subtle: var(--ink-a04);
+  --surface-hover: var(--ink-a06);
+  --surface-active: var(--ink-a07);
+  --surface-on-dark-subtle: var(--paper-a06);
+  --surface-on-dark-hover: var(--paper-a14);
+  --surface-control-rest: var(--white-a32);
+  --surface-control-hover: var(--white-a56);
+  --surface-control-active: var(--white-a55);
+  --surface-field-subtle: var(--ink-a05);
+  --surface-field-hover: var(--ink-a10);
+  --surface-search-panel: rgba(238, 232, 219, 0.42);
+  --surface-search-hover: var(--white-a50);
+  --surface-search-active: var(--ink-a065);
+
+  /* Text — light surfaces */
   --text: #172321;
-  --text-secondary: #46524e;
-  --text-muted: #6b756f;
-  --text-on-dark: #f1ecdf;
+  --text-secondary: var(--ink-400);
+  --text-muted: var(--ink-300);
+  --text-inverse: var(--paper-25);
+  --text-illustration: var(--ink-a055);
+
+  /* Text — dark surfaces (solid tokens for copy; opacity ramp only for hierarchy) */
+  --text-on-dark: var(--paper-75);
+  --text-on-dark-strong: var(--paper-a86);
+  --text-on-dark-secondary: var(--paper-a76);
+  --text-on-dark-soft: var(--paper-a68);
   --text-on-dark-muted: #a9bbb5;
+  --text-on-dark-quiet: var(--paper-a62);
+  --text-on-dark-faint: rgba(241, 236, 223, 0.56);
+  --text-on-dark-ghost: var(--paper-a42);
 
   /* Lines */
-  --line: rgba(23, 35, 33, 0.14);
-  --line-strong: rgba(23, 35, 33, 0.28);
-  --line-on-dark: rgba(241, 236, 223, 0.16);
-  --line-on-dark-strong: rgba(241, 236, 223, 0.32);
+  --line: var(--ink-a14);
+  --line-strong: var(--ink-a28);
+  --line-on-dark: var(--paper-a16);
+  --line-on-dark-strong: var(--paper-a32);
 
-  /* Liquid glass — only for shell chrome, search overlay and scene dock */
+  /* Action roles */
+  --action-primary-bg: var(--ink-900);
+  --action-primary-fg: var(--paper-25);
+  --action-primary-border: var(--ink-900);
+  --action-primary-hover-bg: var(--mineral-700);
+  --action-primary-hover-border: var(--mineral-700);
+  --action-accent-bg: var(--ochre-300);
+  --action-accent-fg: var(--ink-950);
+  --action-accent-border: var(--ochre-300);
+  --action-accent-hover-bg: var(--paper-25);
+  --action-accent-hover-border: var(--paper-25);
+  --action-ghost-fg: var(--text);
+  --action-ghost-border: var(--line-strong);
+  --action-ghost-hover-bg: var(--ink-a04);
+  --action-on-dark-bg: var(--paper-a06);
+  --action-on-dark-fg: var(--text-on-dark);
+  --action-on-dark-border: var(--line-on-dark-strong);
+  --action-on-dark-hover-bg: var(--paper-a14);
+  --action-on-dark-hover-border: var(--text-on-dark);
+
+  /* Accessible accent text on paper */
+  --accent-ochre: var(--ochre-700);
+  --accent-clay: var(--clay-600);
+  --accent-slate: var(--slate-600);
+  --accent-mineral: var(--mineral-700);
+
+  /* Data-status semantics (color + label + shape; never color alone) */
+  --status-live-fg: var(--mineral-700);
+  --status-live-bg: rgba(47, 107, 100, 0.08);
+  --status-live-border: rgba(31, 73, 69, 0.32);
+  --status-delayed-fg: var(--ochre-700);
+  --status-delayed-bg: rgba(187, 134, 73, 0.1);
+  --status-delayed-border: rgba(154, 106, 52, 0.34);
+  --status-historical-fg: var(--slate-600);
+  --status-historical-bg: rgba(93, 113, 144, 0.1);
+  --status-historical-border: rgba(71, 90, 117, 0.34);
+  --status-demo-fg: var(--clay-600);
+  --status-demo-bg: rgba(167, 97, 77, 0.09);
+  --status-demo-border: rgba(138, 78, 60, 0.34);
+  --status-pending-fg: var(--text-secondary);
+  --status-pending-bg: var(--ink-a04);
+  --status-pending-border: var(--line-strong);
+
+  /* Chip aliases kept semantic for component reuse */
+  --status-preview-fg: var(--status-live-fg);
+  --status-preview-bg: var(--status-live-bg);
+  --status-preview-border: var(--status-live-border);
+  --status-curated-fg: var(--ochre-700);
+  --status-curated-bg: var(--status-delayed-bg);
+  --status-curated-border: var(--status-delayed-border);
+  --status-soon-fg: var(--status-demo-fg);
+  --status-soon-bg: var(--status-demo-bg);
+  --status-soon-border: var(--status-demo-border);
+  --status-on-dark-fg: var(--ochre-300);
+  --status-on-dark-bg: rgba(227, 198, 156, 0.08);
+  --status-on-dark-border: rgba(227, 198, 156, 0.35);
+
+  /* Focus and selection */
+  --focus: var(--ochre-600);
+  --focus-on-dark: var(--ochre-300);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+  --selection-bg: var(--ochre-300);
+  --selection-fg: var(--ink-950);
+
+  /* ==========================================================
+     3. MATERIAL — glass, sheen, scenes, illustration
+     ========================================================== */
+
+  /* Liquid glass — control layers only (max 1–2 layers per view) */
   --glass: rgba(247, 243, 234, 0.72);
   --glass-strong: rgba(248, 245, 238, 0.9);
-  --glass-border: rgba(255, 255, 255, 0.46);
+  --glass-border: var(--white-a46);
   --glass-dark: rgba(10, 22, 23, 0.62);
-  --glass-dark-border: rgba(241, 236, 223, 0.16);
+  --glass-dark-border: var(--paper-a16);
+  --glass-blur: 18px;
+  --glass-saturate: 138%;
+  --scrim-search: rgba(6, 14, 15, 0.56);
 
-  /* Elevation */
-  --shadow-soft: 0 18px 45px rgba(8, 17, 18, 0.12);
-  --shadow-panel: 0 28px 80px rgba(4, 10, 11, 0.35);
-  --shadow-dock: 0 14px 40px rgba(2, 9, 10, 0.34);
+  /* Light sheen / paper atmosphere */
+  --sheen-soft: var(--white-a22);
+  --sheen-subtle: var(--white-a36);
+  --sheen-medium: var(--white-a42);
+  --sheen-strong: var(--white-a56);
+  --paper-art-panel-bg:
+    linear-gradient(140deg, var(--sheen-medium), transparent 48%),
+    var(--world-soft),
+    var(--surface-paper-veil);
 
-  --focus: #b57a3c;
-  --focus-on-dark: #e3c69c;
+  /* Atlas stage */
+  --atlas-stage-bg:
+    radial-gradient(1100px 720px at 72% 40%, rgba(47, 107, 100, 0.5), transparent 62%),
+    radial-gradient(720px 520px at 6% 94%, rgba(187, 134, 73, 0.13), transparent 66%),
+    linear-gradient(158deg, #0e1d1e 0%, #091415 56%, #060f10 100%);
+  --atlas-grid-dot: var(--paper-a16);
+  --atlas-orbit-mask: radial-gradient(ellipse at 72% 42%, rgba(0, 0, 0, 0.85), transparent 68%);
+  --atlas-orbit-border: rgba(227, 198, 156, 0.14);
+  --atlas-orbit-shadow:
+    0 0 0 70px rgba(227, 198, 156, 0.028),
+    0 0 0 150px rgba(227, 198, 156, 0.018);
+  --atlas-horizon-rule: linear-gradient(90deg, rgba(227, 198, 156, 0.7), rgba(227, 198, 156, 0));
+  --globe-glow: radial-gradient(circle at 42% 36%, rgba(208, 162, 107, 0.26), rgba(47, 107, 100, 0.16) 44%, transparent 68%);
+  --globe-glow-blur: 22px;
 
-  /* Typography */
+  /* Music stage */
+  --music-stage-bg:
+    radial-gradient(circle at 80% 30%, rgba(208, 162, 107, 0.25), transparent 40%),
+    radial-gradient(circle at 10% 100%, rgba(47, 107, 100, 0.36), transparent 46%),
+    linear-gradient(152deg, #182f30 0%, #0c1a1b 58%, #081314 100%);
+  --music-grid-dot: var(--paper-a16);
+  --music-orbit-mask: radial-gradient(ellipse at 80% 40%, #000, transparent 68%);
+  --music-orbit-border: rgba(227, 198, 156, 0.16);
+  --music-orbit-shadow: 0 0 0 56px rgba(227, 198, 156, 0.03);
+
+  /* Museum overview gates */
+  --museum-page-glow: radial-gradient(circle at 92% 2%, rgba(167, 97, 77, 0.13), transparent 30%);
+  --gate-real-bg:
+    linear-gradient(145deg, var(--sheen-strong), transparent 46%),
+    linear-gradient(155deg, #f2ecdf, #e6dccb);
+  --gate-virtual-bg:
+    radial-gradient(circle at 86% 10%, rgba(208, 162, 107, 0.2), transparent 44%),
+    linear-gradient(155deg, #15292a, #0b1718);
+  --gate-virtual-border: var(--paper-a14);
+  --gate-film-bg:
+    linear-gradient(145deg, var(--white-a50), transparent 48%),
+    linear-gradient(155deg, #eee7da, #e0d5c2);
+  --gate-music-bg:
+    radial-gradient(circle at 88% 16%, var(--white-a35), transparent 40%),
+    linear-gradient(145deg, #ead9cb, #d7b5a0 78%, #cda18b);
+  --gate-music-border: rgba(138, 78, 60, 0.22);
+
+  /* Shell chrome */
+  --rail-bg:
+    radial-gradient(circle at 50% 0%, rgba(208, 162, 107, 0.14), transparent 38%),
+    linear-gradient(180deg, #0c1718 0%, #0a1415 100%);
+  --rail-border: var(--paper-a10);
+  --rail-divider: linear-gradient(180deg, transparent, rgba(227, 198, 156, 0.3) 30%, transparent 78%);
+  --rail-separator: linear-gradient(180deg, transparent, var(--paper-a06) 30%, transparent);
+  --rail-item-bg: var(--paper-a07);
+  --rail-item-active-bg: var(--paper-a09);
+  --admin-shell-bg:
+    linear-gradient(180deg, rgba(208, 162, 107, 0.07), transparent 26%),
+    #0f1c1d;
+  --admin-border: var(--paper-a12);
+
+  /* Feedback / utility materials */
+  --error-page-glow: radial-gradient(circle at 80% 15%, rgba(208, 162, 107, 0.16), transparent 34%);
+  --empty-panel-bg:
+    linear-gradient(135deg, var(--sheen-subtle), transparent 45%),
+    var(--surface-paper-tint);
+  --skeleton-shimmer: linear-gradient(90deg, var(--ink-a08), var(--ink-a03), var(--ink-a08));
+  --mask-opaque: #000000;
+  --mask-fade-85: rgba(0, 0, 0, 0.85);
+
+  /* Illustration stops (SVG-only; not UI text tokens) */
+  --globe-stop-1: #4b8178;
+  --globe-stop-2: #2a5a55;
+  --globe-stop-3: #123333;
+  --globe-stop-4: #061213;
+  --globe-shadow: #020a0b;
+  --globe-highlight: #f1dfc2;
+  --globe-night: #041011;
+  --music-disc-1: #3b6762;
+  --music-disc-2: #142c2c;
+  --music-disc-3: #081314;
+
+  /* Data visualization — categorical palettes (marks ≥ 3:1 on their surface) */
+  --viz-light-1: #2f6b64;
+  --viz-light-2: #9a6a34;
+  --viz-light-3: #475a75;
+  --viz-light-4: #8a4e3c;
+  --viz-light-5: #4f7040;
+  --viz-light-6: #725287;
+  --viz-light-7: #8a6a1f;
+  --viz-light-8: #2f6b7c;
+  --viz-dark-1: #68b3a8;
+  --viz-dark-2: #d8a564;
+  --viz-dark-3: #91a8cb;
+  --viz-dark-4: #d99580;
+  --viz-dark-5: #a8c58d;
+  --viz-dark-6: #c0a5d1;
+  --viz-dark-7: #e0c166;
+  --viz-dark-8: #85bccb;
+
+  /* Data visualization — sequential and diverging ramps */
+  --viz-seq-1: #dbe8e4;
+  --viz-seq-2: #b6d2cc;
+  --viz-seq-3: #8db2aa;
+  --viz-seq-4: #5b9088;
+  --viz-seq-5: #2f6b64;
+  --viz-seq-6: #1f4945;
+  --viz-seq-7: #163b37;
+  --viz-div-neg-3: #8a4e3c;
+  --viz-div-neg-2: #be7c66;
+  --viz-div-neg-1: #e8c8bb;
+  --viz-div-mid: #fbf9f4;
+  --viz-div-pos-1: #b6d2cc;
+  --viz-div-pos-2: #5b9088;
+  --viz-div-pos-3: #1f4945;
+
+  /* ==========================================================
+     4. TYPOGRAPHY
+     ========================================================== */
+
+  /* Families — system-first, no remote font requests; open-source fallbacks are OFL-1.1 */
   --font-serif: "Noto Serif SC", "Source Han Serif SC", "STZhongsong", "Songti SC", "SimSun", Georgia, "Times New Roman", serif;
   --font-sans: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", system-ui, -apple-system, sans-serif;
   --font-mono: "Cascadia Code", "SFMono-Regular", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+  --font-feature-tabular: "tnum" 1, "lnum" 1;
 
-  /* Shell geometry */
+  /* Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Static micro/UI scale */
+  --type-4xs: 0.56rem;
+  --type-3xs: 0.62rem;
+  --type-2xs: 0.68rem;
+  --type-xs: 0.72rem;
+  --type-sm: 0.8rem;
+  --type-ui: 0.875rem;
+  --type-body-sm: 0.94rem;
+  --type-body: 1rem;
+  --type-body-lg: 1.125rem;
+  --type-h4: 1.3rem;
+  --type-h3: 1.5rem;
+
+  /* Fluid heading scale */
+  --type-lede: clamp(0.96rem, 1.2vw, 1.06rem);
+  --type-h2: clamp(1.45rem, 2.4vw, 2rem);
+  --type-h2-wide: clamp(1.8rem, 4vw, 2.6rem);
+  --type-h1-compact: clamp(1.9rem, 3.6vw, 3.2rem);
+  --type-h1-editorial: clamp(2rem, 3.6vw, 3.1rem);
+  --type-h1: clamp(2.3rem, 5.2vw, 4.8rem);
+  --type-h1-wide: clamp(2.65rem, 5.3vw, 4.3rem);
+  --type-hero: clamp(2.35rem, 5.4vw, 5rem);
+  --type-hero-compact: clamp(2.55rem, 10.4vw, 4rem);
+  --type-hero-compact-sm: clamp(2.35rem, 10vw, 3.6rem);
+  --type-display: clamp(2.9rem, 5.6vw, 5.45rem);
+  --type-error-code: clamp(3.5rem, 8vw, 6.5rem);
+  --type-watermark: clamp(5rem, 12vw, 9rem);
+  --type-watermark-xl: clamp(6rem, 17vw, 13rem);
+
+  /* Leading */
+  --leading-watermark: 0.88;
+  --leading-none: 1;
+  --leading-tight: 1.08;
+  --leading-title: 1.2;
+  --leading-heading: 1.35;
+  --leading-ui: 1.5;
+  --leading-copy: 1.65;
+  --leading-body: 1.7;
+  --leading-relaxed: 1.8;
+  --leading-loose: 1.9;
+
+  /* Tracking */
+  --tracking-display: -0.035em;
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0;
+  --tracking-ui: 0.03em;
+  --tracking-label: 0.08em;
+  --tracking-wide: 0.12em;
+  --tracking-widest: 0.16em;
+  --tracking-brand: 0.24em;
+
+  /* Measures */
+  --measure-prose: 68ch;
+  --measure-lede: 60ch;
+  --measure-title: 18em;
+
+  /* ==========================================================
+     5. SPACING & LAYOUT
+     ========================================================== */
+
+  /* 4px base with 2px half steps (px value in comment) */
+  --space-0: 0;
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-4-5: 18px;
+  --space-5: 20px;
+  --space-5-5: 22px;
+  --space-6: 24px;
+  --space-6-5: 26px;
+  --space-7: 28px;
+  --space-7-5: 30px;
+  --space-8: 32px;
+  --space-8-5: 34px;
+  --space-9: 36px;
+  --space-9-5: 38px;
+  --space-10: 40px;
+  --space-10-5: 42px;
+  --space-11: 44px;
+  --space-11-5: 46px;
+  --space-12: 48px;
+  --space-12-5: 50px;
+  --space-13: 52px;
+  --space-13-5: 54px;
+  --space-14: 56px;
+  --space-14-5: 58px;
+  --space-15: 60px;
+  --space-15-5: 62px;
+  --space-16: 64px;
+  --space-16-5: 66px;
+  --space-17: 68px;
+  --space-17-5: 70px;
+  --space-18: 72px;
+  --space-19: 76px;
+  --space-20: 80px;
+  --space-22: 88px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Shell & layout geometry */
   --rail-width: 78px;
   --topbar-height: 64px;
   --mobile-top-height: 56px;
   --mobile-bar-height: 68px;
   --content-max: 1280px;
+  --content-wide: 1480px;
+  --content-medium: 1120px;
+  --content-form: 680px;
+  --content-reading: 720px;
+  --content-narrow: 560px;
   --page-gutter: clamp(20px, 4.2vw, 64px);
+  --page-padding-block-start: clamp(26px, 4.2vw, 56px);
+  --page-padding-block-end: clamp(30px, 4.6vw, 56px);
+  --section-gap-sm: clamp(22px, 3vw, 32px);
+  --section-gap-md: clamp(24px, 3vw, 34px);
+  --section-gap-lg: clamp(28px, 4vw, 44px);
+  --touch-target: 44px;
 
+  /* ==========================================================
+     6. SHAPE
+     ========================================================== */
+
+  --radius-3xs: 2px;
+  --radius-2xs: 4px;
   --radius-xs: 8px;
   --radius-sm: 12px;
   --radius-md: 18px;
   --radius-lg: 28px;
+  --radius-xl: 36px;
   --radius-pill: 999px;
+  --radius-round: 50%;
+
+  --border-hairline: 1px;
+  --control-height-sm: 36px;
+  --control-height-md: 44px;
+
+  /* ==========================================================
+     7. ELEVATION
+     ========================================================== */
+
+  --shadow-soft: 0 18px 45px rgba(8, 17, 18, 0.12);
+  --shadow-panel: 0 28px 80px rgba(4, 10, 11, 0.35);
+  --shadow-dock: 0 14px 40px rgba(2, 9, 10, 0.34);
+  --shadow-card: 0 12px 32px rgba(8, 17, 18, 0.05);
+  --shadow-card-hover: 0 10px 26px rgba(8, 17, 18, 0.05);
+  --shadow-rail-active: 0 8px 22px rgba(0, 0, 0, 0.28);
+  --shadow-field-focus: inset 0 -2px 0 var(--world-accent);
+  --shadow-focus-ring: 0 0 0 4px var(--world-soft);
+  --shadow-card-focus: 0 0 0 2px var(--world-soft), var(--shadow-card-hover);
+
+  /* ==========================================================
+     8. MOTION (foundation tokens; detailed choreography lands in Task 2.6)
+     ========================================================== */
 
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-linear: linear;
+  --dur-instant: 0.001ms;
   --dur-fast: 160ms;
   --dur-medium: 300ms;
   --dur-slow: 560ms;
+  --dur-shimmer: 1.6s;
 
-  /* World theme — overridden by [data-world] */
+  /* ==========================================================
+     WORLD THEME — overridden by [data-world]
+     ========================================================== */
+
   --world-accent: var(--ochre-500);
   --world-soft: rgba(187, 134, 73, 0.12);
   --world-deep: var(--mineral-700);
@@ -105,19 +585,19 @@
 [data-world="roam"] {
   --world-accent: var(--ochre-500);
   --world-soft: rgba(187, 134, 73, 0.13);
-  --world-deep: #6f4c28;
+  --world-deep: var(--ochre-800);
 }
 
 [data-world="museum"] {
   --world-accent: var(--clay-500);
   --world-soft: rgba(167, 97, 77, 0.12);
-  --world-deep: #6f3f31;
+  --world-deep: var(--clay-700);
 }
 
 [data-world="chronicle"] {
   --world-accent: var(--slate-500);
   --world-soft: rgba(93, 113, 144, 0.13);
-  --world-deep: #34445c;
+  --world-deep: var(--slate-700);
 }
 
 [data-world="system"] {
@@ -130,6 +610,19 @@
   --world-accent: var(--mineral-300);
   --world-soft: rgba(141, 178, 170, 0.12);
   --world-deep: var(--ink-800);
+}
+
+/* Reduced transparency: degrade glass to opaque paper/ink with zero blur */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--paper-50);
+    --glass-strong: var(--paper-25);
+    --glass-border: var(--line);
+    --glass-dark: var(--ink-900);
+    --glass-dark-border: var(--line-on-dark);
+    --glass-blur: 0px;
+    --glass-saturate: 100%;
+  }
 }
 
 @media (max-width: 899px) {

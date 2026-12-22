@@ -77,7 +77,7 @@ export function SearchPage() {
               </Link>
             </div>
 
-            <section style={{ marginTop: 'clamp(22px, 3vw, 32px)' }} aria-label="内容搜索结果空态">
+            <section className={styles.resultSection} aria-label="内容搜索结果空态">
               <EmptyStatePanel
                 index="Q"
                 statusTone="pending"
@@ -102,7 +102,7 @@ export function SearchPage() {
             </section>
 
             {matches.length > 0 ? (
-              <section aria-labelledby="shell-matches-title" style={{ marginTop: 'clamp(24px, 3vw, 34px)' }}>
+              <section aria-labelledby="shell-matches-title" className={styles.matchSection}>
                 <div className={editorial.sectionHead}>
                   <h2 id="shell-matches-title">壳层导航匹配</h2>
                   <span>Shell Routes Only · 非内容搜索结果</span>

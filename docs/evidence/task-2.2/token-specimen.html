@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ATLAS Design Token Specimen — Task 2.2</title>
+  <link rel="stylesheet" href="../../../frontend/src/styles/tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: var(--surface-canvas);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: var(--type-body-sm);
+      line-height: var(--leading-relaxed);
+      padding: var(--space-10) var(--space-12) var(--space-8);
+    }
+    .sheet { max-width: 1440px; margin: 0 auto; }
+    .top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-8);
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      margin: 0 0 var(--space-3);
+      font-family: var(--font-mono);
+      font-size: var(--type-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-widest);
+      color: var(--accent-ochre);
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: var(--type-h2-wide);
+      font-weight: var(--weight-semibold);
+      line-height: var(--leading-tight);
+      letter-spacing: var(--tracking-display);
+    }
+    .lede { margin: var(--space-3) 0 0; color: var(--text-secondary); max-width: var(--measure-lede); }
+    .meta {
+      flex: none;
+      display: grid;
+      gap: var(--space-1-5);
+      font-family: var(--font-mono);
+      font-size: var(--type-2xs);
+      letter-spacing: var(--tracking-label);
+      color: var(--text-muted);
+      text-align: right;
+      text-transform: uppercase;
+    }
+    .meta strong { color: var(--text); font-weight: var(--weight-semibold); }
+    .grid { display: grid; gap: var(--space-5); margin-top: var(--space-6); }
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface-raised);
+    }
+    .family { padding: var(--space-4); border-right: 1px solid var(--line); }
+    .family:last-child { border-right: 0; }
+    .familyName {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: var(--space-3);
+      font-family: var(--font-mono); font-size: var(--type-2xs);
+      letter-spacing: var(--tracking-label); text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .familyName b { color: var(--text); font-weight: var(--weight-semibold); }
+    .stops { display: flex; height: 54px; border-radius: var(--radius-xs); overflow: hidden; border: 1px solid var(--line); }
+    .stops span { flex: 1; }
+    .familyNote { margin: var(--space-2) 0 0; font-size: var(--type-2xs); color: var(--text-muted); font-family: var(--font-mono); }
+    .columns { display: grid; grid-template-columns: 1.05fr 1.15fr 0.9fr; gap: var(--space-5); }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface-card);
+      padding: var(--space-5);
+    }
+    .panel h2 {
+      margin: 0 0 var(--space-4);
+      font-family: var(--font-mono);
+      font-size: var(--type-2xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .chip {
+      display: inline-flex; align-items: center; gap: var(--space-1-5);
+      min-height: var(--space-6); padding: var(--space-0-5) var(--space-2-5);
+      border: 1px solid currentColor; border-radius: var(--radius-pill);
+      font-size: var(--type-xs); font-weight: var(--weight-semibold); line-height: var(--leading-heading);
+    }
+    .chip::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-round); background: currentColor; }
+    .live { color: var(--status-live-fg); background: var(--status-live-bg); border-color: var(--status-live-border); }
+    .delayed { color: var(--status-delayed-fg); background: var(--status-delayed-bg); border-color: var(--status-delayed-border); }
+    .historical { color: var(--status-historical-fg); background: var(--status-historical-bg); border-color: var(--status-historical-border); }
+    .demo { color: var(--status-demo-fg); background: var(--status-demo-bg); border-color: var(--status-demo-border); }
+    .pending { color: var(--status-pending-fg); background: var(--status-pending-bg); border-color: var(--status-pending-border); }
+    .soon { color: var(--status-soon-fg); background: var(--status-soon-bg); border-color: var(--status-soon-border); }
+    .curated { color: var(--status-curated-fg); background: var(--status-curated-bg); border-color: var(--status-curated-border); }
+    .textSamples { display: grid; gap: var(--space-3); }
+    .sampleSerif { font-family: var(--font-serif); font-size: var(--type-h4); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
+    .sampleLede { color: var(--text-secondary); font-size: var(--type-body-sm); }
+    .sampleMuted { color: var(--text-muted); font-size: var(--type-sm); }
+    .sampleMono { font-family: var(--font-mono); font-size: var(--type-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-ochre); }
+    .swatchRow { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); margin-top: var(--space-4); }
+    .swatch { border-radius: var(--radius-xs); overflow: hidden; border: 1px solid var(--line); background: var(--surface-raised); }
+    .swatch i { display: block; height: 42px; }
+    .swatch span { display: block; padding: var(--space-1-5) var(--space-2); font-family: var(--font-mono); font-size: var(--type-4xs); color: var(--text-muted); }
+    .facts { display: grid; gap: var(--space-2-5); margin-top: var(--space-4); }
+    .fact { display: flex; justify-content: space-between; gap: var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: var(--type-2xs); }
+    .fact span { color: var(--text-muted); }
+    .fact strong { color: var(--text); font-weight: var(--weight-semibold); }
+    .materials { display: grid; grid-template-columns: 1.25fr 0.85fr 0.9fr; gap: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+    .stage {
+      position: relative; min-height: 220px; padding: var(--space-6);
+      background: var(--atlas-stage-bg); color: var(--text-on-dark); overflow: hidden;
+    }
+    .stage::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(var(--atlas-grid-dot) 1px, transparent 1px);
+      background-size: 26px 26px; opacity: 0.5;
+    }
+    .stageInner { position: relative; z-index: 1; }
+    .stage .kicker { font-family: var(--font-mono); font-size: var(--type-2xs); letter-spacing: var(--tracking-widest); color: var(--ochre-300); text-transform: uppercase; }
+    .stage h3 { margin: var(--space-3) 0; font-family: var(--font-serif); font-size: var(--type-h2); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
+    .stage p { margin: 0; color: var(--text-on-dark-secondary); font-size: var(--type-sm); max-width: 36ch; }
+    .glass {
+      position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--space-2);
+      margin-top: var(--space-5); padding: var(--space-2) var(--space-4);
+      border: 1px solid var(--glass-border); border-radius: var(--radius-pill);
+      background: var(--glass); color: var(--text);
+      font-size: var(--type-xs); font-weight: var(--weight-semibold);
+      box-shadow: var(--shadow-dock);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    }
+    .paper {
+      padding: var(--space-6); background:
+        radial-gradient(circle at 92% 2%, var(--world-soft), transparent 38%),
+        linear-gradient(180deg, var(--sheen-soft), transparent 320px),
+        var(--surface-canvas);
+      border-right: 1px solid var(--line); border-left: 1px solid var(--line);
+    }
+    .paper .kicker { font-family: var(--font-mono); font-size: var(--type-2xs); letter-spacing: var(--tracking-widest); color: var(--accent-ochre); text-transform: uppercase; }
+    .paper h3 { margin: var(--space-3) 0; font-family: var(--font-serif); font-size: var(--type-h4); font-weight: var(--weight-semibold); line-height: var(--leading-title); }
+    .paper p { margin: 0; color: var(--text-secondary); font-size: var(--type-sm); }
+    .paper .muted { margin-top: var(--space-3); color: var(--text-muted); font-size: var(--type-xs); font-family: var(--font-mono); }
+    .radiusPanel { padding: var(--space-6); background: var(--surface-raised); display: grid; align-content: center; gap: var(--space-3); }
+    .radiusRow { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-muted); }
+    .radiusRow i { display: block; width: 46px; height: 30px; border: 1px solid var(--line-strong); background: var(--surface-card); }
+    .radiusRow .r1 { border-radius: var(--radius-2xs); }
+    .radiusRow .r2 { border-radius: var(--radius-xs); }
+    .radiusRow .r3 { border-radius: var(--radius-md); }
+    .radiusRow .r4 { border-radius: var(--radius-pill); }
+    .footer {
+      display: flex; justify-content: space-between; gap: var(--space-5);
+      margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--line);
+      font-family: var(--font-mono); font-size: var(--type-2xs); color: var(--text-muted);
+      letter-spacing: var(--tracking-ui);
+    }
+    .footer strong { color: var(--text); font-weight: var(--weight-semibold); }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="top">
+      <div>
+        <p class="eyebrow">ATLAS · Design Token System / Task 2.2</p>
+        <h1>活态矿物图集</h1>
+        <p class="lede">经纬 × 地层 × 纸页。空间是舞台，纸张是阅览室，玻璃是控制层——以下全部色值、字号、间距与材质均来自单一 Token 文件 <code>tokens.css</code>。</p>
+      </div>
+      <div class="meta">
+        <span><strong>413</strong> tokens / 8 layers</span>
+        <span>WCAG 2.2 AA verified</span>
+        <span>2026-12-22</span>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="palette">
+        <div class="family">
+          <div class="familyName"><b>Ink</b><span>深墨</span></div>
+          <div class="stops">
+            <span style="background:var(--ink-950)"></span><span style="background:var(--ink-900)"></span><span style="background:var(--ink-800)"></span><span style="background:var(--ink-600)"></span><span style="background:var(--ink-400)"></span><span style="background:var(--ink-300)"></span>
+          </div>
+          <p class="familyNote">950 → 300</p>
+        </div>
+        <div class="family">
+          <div class="familyName"><b>Paper</b><span>暖纸</span></div>
+          <div class="stops">
+            <span style="background:var(--paper-25)"></span><span style="background:var(--paper-50)"></span><span style="background:var(--paper-75)"></span><span style="background:var(--paper-100)"></span><span style="background:var(--paper-200)"></span><span style="background:var(--paper-300)"></span>
+          </div>
+          <p class="familyNote">25 → 300</p>
+        </div>
+        <div class="family">
+          <div class="familyName"><b>Mineral</b><span>矿绿</span></div>
+          <div class="stops">
+            <span style="background:var(--mineral-800)"></span><span style="background:var(--mineral-700)"></span><span style="background:var(--mineral-500)"></span><span style="background:var(--mineral-400)"></span><span style="background:var(--mineral-300)"></span><span style="background:var(--mineral-100)"></span>
+          </div>
+          <p class="familyNote">800 → 100</p>
+        </div>
+        <div class="family">
+          <div class="familyName"><b>Ochre</b><span>赭石</span></div>
+          <div class="stops">
+            <span style="background:var(--ochre-800)"></span><span style="background:var(--ochre-700)"></span><span style="background:var(--ochre-600)"></span><span style="background:var(--ochre-500)"></span><span style="background:var(--ochre-400)"></span><span style="background:var(--ochre-100)"></span>
+          </div>
+          <p class="familyNote">800 → 100</p>
+        </div>
+        <div class="family">
+          <div class="familyName"><b>Clay</b><span>陶土</span></div>
+          <div class="stops">
+            <span style="background:var(--clay-700)"></span><span style="background:var(--clay-600)"></span><span style="background:var(--clay-500)"></span><span style="background:var(--clay-400)"></span><span style="background:var(--clay-300)"></span><span style="background:var(--clay-100)"></span>
+          </div>
+          <p class="familyNote">700 → 100</p>
+        </div>
+        <div class="family">
+          <div class="familyName"><b>Slate</b><span>石板蓝</span></div>
+          <div class="stops">
+            <span style="background:var(--slate-700)"></span><span style="background:var(--slate-600)"></span><span style="background:var(--slate-500)"></span><span style="background:var(--slate-400)"></span><span style="background:var(--slate-300)"></span><span style="background:var(--slate-100)"></span>
+          </div>
+          <p class="familyNote">700 → 100</p>
+        </div>
+      </div>
+
+      <div class="columns">
+        <section class="panel">
+          <h2>Status semantics · 颜色 + 文字 + 形状</h2>
+          <div class="chips">
+            <span class="chip live">实时 · 7.96:1</span>
+            <span class="chip delayed">延迟 · 4.81:1</span>
+            <span class="chip historical">历史 · 5.53:1</span>
+            <span class="chip demo">Demo · 5.18:1</span>
+            <span class="chip pending">待接入 · 6.71:1</span>
+            <span class="chip curated">策展 · 4.81:1</span>
+            <span class="chip soon">Coming Soon · 5.18:1</span>
+          </div>
+          <div class="facts">
+            <div class="fact"><span>--text-muted #5f6a64 / paper-50</span><strong>4.99:1 AA</strong></div>
+            <div class="fact"><span>--ochre-700 #855b2c / paper-50</span><strong>5.28:1 AA</strong></div>
+            <div class="fact"><span>--focus #9a6a34 / paper-50</span><strong>4.15:1 ≥3 non-text</strong></div>
+            <div class="fact"><span>--focus-on-dark / ink-950</span><strong>11.67:1</strong></div>
+            <div class="fact"><span>muted text on glass (synthetic)</span><strong>5.04:1 AA</strong></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Typography · 宋体标题 + 无衬线正文 + 等宽索引</h2>
+          <div class="textSamples">
+            <div class="sampleSerif">经纬之间，读懂文明。</div>
+            <div class="sampleLede">正文保持 1.7–1.9 行高，阅读宽度 68ch；纸面正文 #172321 对比度 14.34:1。</div>
+            <div class="sampleMuted">弱化文字使用 #5f6a64，不再落在 paper-200 等较深纸面上。</div>
+            <div class="sampleMono">FIG. 02 / GEO-ATLAS · TOKENIZED</div>
+          </div>
+          <div class="swatchRow">
+            <div class="swatch"><i style="background:var(--viz-light-1)"></i><span>viz L1</span></div>
+            <div class="swatch"><i style="background:var(--viz-light-2)"></i><span>viz L2</span></div>
+            <div class="swatch"><i style="background:var(--viz-light-3)"></i><span>viz L3</span></div>
+            <div class="swatch"><i style="background:var(--viz-light-4)"></i><span>viz L4</span></div>
+            <div class="swatch"><i style="background:var(--viz-dark-1)"></i><span>viz D1</span></div>
+            <div class="swatch"><i style="background:var(--viz-dark-2)"></i><span>viz D2</span></div>
+            <div class="swatch"><i style="background:var(--viz-dark-3)"></i><span>viz D3</span></div>
+            <div class="swatch"><i style="background:var(--viz-dark-4)"></i><span>viz D4</span></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Spacing &amp; Shape · 4px 网格 / 2px 半步</h2>
+          <div class="chips">
+            <span class="chip" style="color:var(--text-secondary);border-color:var(--line-strong)">4px</span>
+            <span class="chip" style="color:var(--text-secondary);border-color:var(--line-strong)">8px</span>
+            <span class="chip" style="color:var(--text-secondary);border-color:var(--line-strong)">12px</span>
+            <span class="chip" style="color:var(--text-secondary);border-color:var(--line-strong)">16px</span>
+            <span class="chip" style="color:var(--text-secondary);border-color:var(--line-strong)">24px</span>
+            <span class="chip" style="color:var(--text-secondary);border-color:var(--line-strong)">32px</span>
+            <span class="chip" style="color:var(--text-secondary);border-color:var(--line-strong)">44px touch</span>
+          </div>
+          <div class="facts">
+            <div class="fact"><span>--type-body</span><strong>1rem / 1.7</strong></div>
+            <div class="fact"><span>--type-h1</span><strong>clamp(2.3rem, 5.2vw, 4.8rem)</strong></div>
+            <div class="fact"><span>--measure-prose</span><strong>68ch</strong></div>
+            <div class="fact"><span>--touch-target</span><strong>44px</strong></div>
+            <div class="fact"><span>--dur-fast / medium</span><strong>160ms / 300ms</strong></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="materials">
+        <div class="stage">
+          <div class="stageInner">
+            <div class="kicker">Space is stage · ATLAS</div>
+            <h3>深墨矿绿舞台</h3>
+            <p>舞台材质使用 atlas-stage-bg、点阵与轨道环；深底小号文字最低 4.83:1，幽灵层仅装饰。</p>
+            <span class="glass">玻璃只用于控制层 · --glass</span>
+          </div>
+        </div>
+        <div class="paper">
+          <div class="kicker">Paper is reading room · GALLERY</div>
+          <h3>暖纸阅览室</h3>
+          <p>内容页用 paper-50 / raised / card 层级，正文 14.34:1，弱化字 4.99:1，强调赭石 5.28:1。</p>
+          <p class="muted">muted / glass 5.04:1 · ochre-700 5.28:1</p>
+        </div>
+        <div class="radiusPanel">
+          <div class="radiusRow"><i class="r1"></i><span>4px · radius-2xs</span></div>
+          <div class="radiusRow"><i class="r2"></i><span>8px · radius-xs</span></div>
+          <div class="radiusRow"><i class="r3"></i><span>18px · radius-md</span></div>
+          <div class="radiusRow"><i class="r4"></i><span>999px · radius-pill</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span><strong>Token source:</strong> frontend/src/styles/tokens.css</span>
+      <span><strong>Guard:</strong> frontend/src/tests/design-tokens.test.ts · 17 checks</span>
+      <span>Reduced transparency → opaque paper / ink · blur 0px</span>
+    </footer>
+  </main>
+</body>
+</html>

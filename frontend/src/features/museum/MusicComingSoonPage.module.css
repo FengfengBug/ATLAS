@@ -3,15 +3,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(250px, 0.72fr);
   align-items: center;
-  gap: clamp(22px, 4vw, 56px);
+  gap: clamp(var(--space-5-5), 4vw, var(--space-14));
   min-height: 490px;
-  padding: clamp(24px, 4.4vw, 58px);
+  padding: clamp(var(--space-6), 4.4vw, var(--space-14-5));
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background:
-    radial-gradient(circle at 80% 30%, rgba(208, 162, 107, 0.25), transparent 40%),
-    radial-gradient(circle at 10% 100%, rgba(47, 107, 100, 0.36), transparent 46%),
-    linear-gradient(152deg, #182f30 0%, #0c1a1b 58%, #081314 100%);
+  background: var(--music-stage-bg);
   color: var(--text-on-dark);
   box-shadow: var(--shadow-soft);
   isolation: isolate;
@@ -21,10 +18,10 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(241, 236, 223, 0.16) 1px, transparent 1px);
+  background-image: radial-gradient(var(--music-grid-dot) 1px, transparent 1px);
   background-size: 34px 34px;
-  -webkit-mask-image: radial-gradient(ellipse at 80% 40%, #000, transparent 68%);
-  mask-image: radial-gradient(ellipse at 80% 40%, #000, transparent 68%);
+  -webkit-mask-image: var(--music-orbit-mask);
+  mask-image: var(--music-orbit-mask);
   opacity: 0.38;
   pointer-events: none;
 }
@@ -36,9 +33,9 @@
   top: -210px;
   width: 520px;
   height: 520px;
-  border: 1px solid rgba(227, 198, 156, 0.16);
-  border-radius: 50%;
-  box-shadow: 0 0 0 56px rgba(227, 198, 156, 0.03);
+  border: 1px solid var(--music-orbit-border);
+  border-radius: var(--radius-round);
+  box-shadow: var(--music-orbit-shadow);
   pointer-events: none;
 }
 
@@ -51,17 +48,17 @@
 .badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
 }
 
 .title {
-  margin-top: 22px;
+  margin-top: var(--space-5-5);
   font-family: var(--font-serif);
-  font-size: clamp(2.6rem, 5.2vw, 5rem);
-  font-weight: 600;
-  line-height: 1.07;
-  letter-spacing: -0.03em;
+  font-size: var(--type-hero);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
   color: var(--paper-25);
 }
 
@@ -71,17 +68,17 @@
 
 .lede {
   max-width: 48ch;
-  margin-top: 20px;
-  color: rgba(241, 236, 223, 0.76);
-  font-size: clamp(0.95rem, 1.2vw, 1.04rem);
-  line-height: 1.92;
+  margin-top: var(--space-5);
+  color: var(--text-on-dark-secondary);
+  font-size: var(--type-lede);
+  line-height: var(--leading-loose);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
 }
 
 .art {
@@ -90,7 +87,7 @@
   min-width: 0;
   display: grid;
   justify-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .record {
@@ -101,50 +98,50 @@
 
 .caption {
   width: 100%;
-  padding-top: 10px;
+  padding-top: var(--space-2-5);
   border-top: 1px solid var(--line-on-dark);
-  color: rgba(241, 236, 223, 0.48);
+  color: var(--paper-a48);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.09em;
-  line-height: 1.6;
+  font-size: var(--type-3xs);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-copy);
   text-align: center;
   text-transform: uppercase;
 }
 
 .noteList {
-  margin-top: clamp(22px, 3vw, 32px);
+  margin-top: clamp(var(--space-5-5), 3vw, var(--space-8));
 }
 
 .noList {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
-  margin-top: 18px;
-  padding-top: 16px;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-4-5);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--line);
   color: var(--text-muted);
-  font-size: 0.82rem;
-  line-height: 1.7;
+  font-size: var(--type-sm);
+  line-height: var(--leading-body);
 }
 
 .noList strong {
   color: var(--text-secondary);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 @media (max-width: 899px) {
   .stage {
     grid-template-columns: 1fr;
     min-height: 0;
-    padding: 24px 20px 22px;
+    padding: var(--space-6) var(--space-5) var(--space-5-5);
     border-radius: var(--radius-md);
-    gap: 24px;
+    gap: var(--space-6);
   }
 
   .title {
-    font-size: clamp(2.35rem, 10vw, 3.6rem);
+    font-size: var(--type-hero-compact-sm);
   }
 
   .record {

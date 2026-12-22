@@ -25,6 +25,6 @@
   .frame {
     margin-left: 0;
     padding-top: var(--mobile-top-height);
-    padding-bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0));
   }
 }

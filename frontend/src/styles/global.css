@@ -6,7 +6,7 @@
 
 html {
   min-width: 320px;
-  background: var(--paper-50);
+  background: var(--surface-canvas);
   scroll-behavior: smooth;
 }
 
@@ -15,11 +15,11 @@ body {
   min-width: 320px;
   min-height: 100vh;
   overflow-x: clip;
-  background: var(--paper-50);
+  background: var(--surface-canvas);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -69,14 +69,14 @@ svg {
 }
 
 ::selection {
-  background: var(--ochre-300);
-  color: var(--ink-950);
+  background: var(--selection-bg);
+  color: var(--selection-fg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: var(--focus-ring-width) solid var(--focus);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-2xs);
 }
 
 [data-world="atlas"] :focus-visible,
@@ -89,7 +89,7 @@ svg {
   width: 1px;
   height: 1px;
   padding: 0;
-  margin: -1px;
+  margin: 0;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
@@ -98,19 +98,19 @@ svg {
 
 .skipLink {
   position: fixed;
-  top: 10px;
-  left: calc(var(--rail-width) + 18px);
+  top: var(--space-2-5);
+  left: calc(var(--rail-width) + var(--space-4-5));
   z-index: 200;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 20px;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-5);
   border-radius: var(--radius-pill);
   background: var(--ink-900);
   color: var(--text-on-dark);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-size: var(--type-body-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-ui);
   box-shadow: var(--shadow-panel);
   transform: translateY(-160%);
   transition: transform var(--dur-fast) var(--ease-out);
@@ -124,19 +124,19 @@ svg {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2-5);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.4;
+  font-size: var(--type-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  line-height: var(--leading-heading);
   text-transform: uppercase;
   color: var(--world-deep);
 }
 
 .eyebrow::before {
   content: "";
-  width: 22px;
+  width: var(--space-5-5);
   height: 1px;
   background: var(--world-accent);
   flex: none;
@@ -148,8 +148,8 @@ svg {
 
 .monoLabel {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
+  font-size: var(--type-xs);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -157,15 +157,15 @@ svg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 22px;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-5-5);
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.02em;
+  font-size: var(--type-body-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-ui);
   white-space: nowrap;
   transition:
     background-color var(--dur-fast) var(--ease-out),
@@ -183,61 +183,53 @@ svg {
 }
 
 .btn--primary {
-  background: var(--ink-900);
-  color: var(--paper-25);
-  border-color: var(--ink-900);
+  background: var(--action-primary-bg);
+  color: var(--action-primary-fg);
+  border-color: var(--action-primary-border);
 }
 
 .btn--primary:hover {
-  background: var(--mineral-700);
-  border-color: var(--mineral-700);
+  background: var(--action-primary-hover-bg);
+  border-color: var(--action-primary-hover-border);
 }
 
 .btn--accent {
-  background: var(--ochre-300);
-  color: var(--ink-950);
-  border-color: var(--ochre-300);
+  background: var(--action-accent-bg);
+  color: var(--action-accent-fg);
+  border-color: var(--action-accent-border);
 }
 
 .btn--accent:hover {
-  background: var(--paper-25);
-  border-color: var(--paper-25);
+  background: var(--action-accent-hover-bg);
+  border-color: var(--action-accent-hover-border);
 }
 
 .btn--ghost {
   background: transparent;
-  color: var(--text);
-  border-color: var(--line-strong);
+  color: var(--action-ghost-fg);
+  border-color: var(--action-ghost-border);
 }
 
 .btn--ghost:hover {
   border-color: var(--text);
-  background: rgba(23, 35, 33, 0.04);
+  background: var(--action-ghost-hover-bg);
 }
 
 .btn--ghostDark {
-  background: rgba(241, 236, 223, 0.06);
-  color: var(--text-on-dark);
-  border-color: var(--line-on-dark-strong);
+  background: var(--action-on-dark-bg);
+  color: var(--action-on-dark-fg);
+  border-color: var(--action-on-dark-border);
 }
 
 .btn--ghostDark:hover {
-  background: rgba(241, 236, 223, 0.14);
-  border-color: var(--text-on-dark);
+  background: var(--action-on-dark-hover-bg);
+  border-color: var(--action-on-dark-hover-border);
 }
 
 @supports (backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px)) {
   .glassSurface {
-    -webkit-backdrop-filter: blur(18px) saturate(138%);
-    backdrop-filter: blur(18px) saturate(138%);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  :root {
-    --glass: var(--paper-50);
-    --glass-strong: var(--paper-25);
-    --glass-dark: var(--ink-900);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   }
 }
 
@@ -249,9 +241,9 @@ svg {
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
+    animation-duration: var(--dur-instant) !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    transition-duration: var(--dur-instant) !important;
     scroll-behavior: auto !important;
   }
 
@@ -262,6 +254,6 @@ svg {
 
 @media (max-width: 899px) {
   .skipLink {
-    left: 12px;
+    left: var(--space-3);
   }
 }

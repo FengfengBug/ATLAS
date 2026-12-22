@@ -1,17 +1,17 @@
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 24px;
-  padding: 2px 10px 2px 8px;
+  gap: var(--space-1-5);
+  min-height: var(--space-6);
+  padding: var(--space-0-5) var(--space-2-5) var(--space-0-5) var(--space-2);
   border: 1px solid currentColor;
   border-radius: var(--radius-pill);
   background: transparent;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: 0.03em;
+  font-size: var(--type-xs);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-ui);
   white-space: nowrap;
 }
 
@@ -19,60 +19,60 @@
   width: 6px;
   height: 6px;
   flex: none;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: currentColor;
 }
 
 .preview {
-  color: var(--mineral-700);
-  background: rgba(47, 107, 100, 0.08);
-  border-color: rgba(31, 73, 69, 0.32);
+  color: var(--status-preview-fg);
+  background: var(--status-preview-bg);
+  border-color: var(--status-preview-border);
 }
 
 .pending {
-  color: var(--text-secondary);
-  background: rgba(23, 35, 33, 0.04);
-  border-color: var(--line-strong);
+  color: var(--status-pending-fg);
+  background: var(--status-pending-bg);
+  border-color: var(--status-pending-border);
 }
 
 .soon {
-  color: var(--clay-600);
-  background: rgba(167, 97, 77, 0.09);
-  border-color: rgba(138, 78, 60, 0.34);
+  color: var(--status-soon-fg);
+  background: var(--status-soon-bg);
+  border-color: var(--status-soon-border);
 }
 
 .curated {
-  color: var(--ochre-600);
-  background: rgba(187, 134, 73, 0.1);
-  border-color: rgba(154, 106, 52, 0.34);
+  color: var(--status-curated-fg);
+  background: var(--status-curated-bg);
+  border-color: var(--status-curated-border);
 }
 
 .live {
-  color: var(--mineral-700);
-  background: rgba(47, 107, 100, 0.08);
-  border-color: rgba(31, 73, 69, 0.32);
+  color: var(--status-live-fg);
+  background: var(--status-live-bg);
+  border-color: var(--status-live-border);
 }
 
 .delayed {
-  color: var(--ochre-600);
-  background: rgba(187, 134, 73, 0.1);
-  border-color: rgba(154, 106, 52, 0.34);
+  color: var(--status-delayed-fg);
+  background: var(--status-delayed-bg);
+  border-color: var(--status-delayed-border);
 }
 
 .historical {
-  color: var(--slate-600);
-  background: rgba(93, 113, 144, 0.1);
-  border-color: rgba(71, 90, 117, 0.34);
+  color: var(--status-historical-fg);
+  background: var(--status-historical-bg);
+  border-color: var(--status-historical-border);
 }
 
 .demo {
-  color: var(--clay-600);
-  background: rgba(167, 97, 77, 0.09);
-  border-color: rgba(138, 78, 60, 0.34);
+  color: var(--status-demo-fg);
+  background: var(--status-demo-bg);
+  border-color: var(--status-demo-border);
 }
 
 .onDark {
-  color: var(--ochre-300);
-  border-color: rgba(227, 198, 156, 0.35);
-  background: rgba(227, 198, 156, 0.08);
+  color: var(--status-on-dark-fg);
+  border-color: var(--status-on-dark-border);
+  background: var(--status-on-dark-bg);
 }

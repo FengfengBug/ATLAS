@@ -116,27 +116,27 @@ export function ChroniclePage() {
             <article className={styles.plainCard}>
               <span className={styles.indexLabel}>01 / PERIODS</span>
               <StatusChip tone="pending">待接入</StatusChip>
-              <h3 style={{ marginTop: 14 }}>文明与时期</h3>
+              <h3>文明与时期</h3>
               <p>现代区域与历史区域严格区分，时期与文明以来源记录为边界，不把推测写成事实。</p>
             </article>
 
             <article className={styles.plainCard}>
               <span className={styles.indexLabel}>02 / ENTITIES</span>
               <StatusChip tone="pending">待接入</StatusChip>
-              <h3 style={{ marginTop: 14 }}>事件与人物</h3>
+              <h3>事件与人物</h3>
               <p>事件详情与人物页只展示可核验的条目，并明确标注材料年代、历史记录与 Demo 的差异。</p>
             </article>
 
             <article className={styles.plainCard}>
               <span className={styles.indexLabel}>03 / EVIDENCE</span>
               <StatusChip tone="pending">待接入</StatusChip>
-              <h3 style={{ marginTop: 14 }}>关联与证据</h3>
+              <h3>关联与证据</h3>
               <p>编年不是孤立时间线：每个关联都回答「依据是什么、来自哪里、何时被记录」。</p>
             </article>
           </div>
         </section>
 
-        <section style={{ marginTop: 'clamp(28px, 4vw, 44px)' }} aria-label="CHRONICLE 当前空态">
+        <section className={styles.sectionBlock} aria-label="CHRONICLE 当前空态">
           <EmptyStatePanel
             index="04"
             statusTone="pending"

@@ -3,37 +3,37 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px 24px;
-  margin-top: clamp(48px, 7vw, 88px);
-  padding-top: 22px;
+  gap: var(--space-3-5) var(--space-6);
+  margin-top: clamp(var(--space-12), 7vw, var(--space-22));
+  padding-top: var(--space-5-5);
   border-top: 1px solid var(--line);
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--type-sm);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2-5);
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  font-size: var(--type-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-widest);
 }
 
 .brand small {
   color: var(--text-muted);
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0;
+  font-size: var(--type-xs);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-normal);
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: var(--space-2) var(--space-5);
 }
 
 .links a {

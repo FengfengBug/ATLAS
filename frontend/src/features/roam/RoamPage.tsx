@@ -43,7 +43,7 @@ function CityGridStudy() {
         />
 
         {/* Street blocks */}
-        <g transform="rotate(-9 210 170)" fill="rgba(251,249,244,0.58)" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.56">
+        <g transform="rotate(-9 210 170)" fill="var(--surface-card)" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.56">
           <rect x="48" y="70" width="74" height="52" rx="3" />
           <rect x="138" y="64" width="104" height="52" rx="3" />
           <rect x="258" y="74" width="98" height="44" rx="3" />
@@ -128,27 +128,27 @@ export function RoamPage() {
             <article className={styles.plainCard}>
               <span className={styles.indexLabel}>01 / DIRECTORY</span>
               <StatusChip tone="pending">待接入</StatusChip>
-              <h3 style={{ marginTop: 14 }}>城市与地点目录</h3>
+              <h3>城市与地点目录</h3>
               <p>按区域浏览城市，查看经核验的地点、分类与来源记录。检索与筛选将在真实城市数据接入后开放。</p>
             </article>
 
             <article className={styles.plainCard}>
               <span className={styles.indexLabel}>02 / MAP CANVAS</span>
               <StatusChip tone="pending">待接入</StatusChip>
-              <h3 style={{ marginTop: 14 }}>城市地图与场景</h3>
+              <h3>城市地图与场景</h3>
               <p>地图画布、图层切换与空间定位。渲染能力不可用时，会降级到列表与非 WebGL 呈现，而不是留下白屏。</p>
             </article>
 
             <article className={styles.plainCard}>
               <span className={styles.indexLabel}>03 / ROUTES &amp; NOTES</span>
               <StatusChip tone="pending">待接入</StatusChip>
-              <h3 style={{ marginTop: 14 }}>路线与城市笔记</h3>
+              <h3>路线与城市笔记</h3>
               <p>绘制路线、收藏地点、写下公开或私密笔记。登录、权限与内容审核边界尚未接入，因此暂不提供创建入口。</p>
             </article>
           </div>
         </section>
 
-        <section style={{ marginTop: 'clamp(28px, 4vw, 44px)' }} aria-label="ROAM 当前空态">
+        <section className={styles.sectionBlock} aria-label="ROAM 当前空态">
           <EmptyStatePanel
             index="02"
             statusTone="pending"

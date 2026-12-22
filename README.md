@@ -4,7 +4,7 @@
 > 一个以三维地球为入口，融合全球自然现象探索、城市探索、实体与虚拟艺术博物馆、影视文化展览以及历史文明叙事的交互式数字世界。
 
 [![阶段](https://img.shields.io/badge/阶段-2%20视觉设计系统-6b7f6b)](#开发阶段)
-[![状态](https://img.shields.io/badge/Task%202.1-待用户验收-b08a5e)](#当前项目状态)
+[![状态](https://img.shields.io/badge/Task%202.2-待用户验收-b08a5e)](#当前项目状态)
 [![License](https://img.shields.io/badge/许可-待确定-8a8f98)](#版权与数据说明)
 
 ---
@@ -22,10 +22,12 @@
 - **Task 1.6 MVP 范围与各模块验收标准确定** 已通过用户验收，状态为 **已完成**；
 - **Task 1.7 关键技术架构方案与 ADR 文档制定** 已通过用户验收，状态为 **已完成**（12 篇 ADR 已接受）；
 - **Task 1.8 Web 应用壳层与初始工程脚手架** 已通过用户验收，状态为 **已完成**；
-- **Task 2.1 品牌视觉方向与设计基准确定** 已交付，状态为 **待用户验收**；
+- **Task 2.1 品牌视觉方向与设计基准确定** 已通过用户验收，状态为 **已完成**；
+- **Task 2.2 色彩、字体、间距和材质设计 Token 建立** 已交付，状态为 **待用户验收**；
 - 已建立项目目录、治理文档、影视名单模板、16 个设计案例研究、可检索视觉参考索引、原创研究归纳图、产品信息架构与 61 条导航路由索引、领域模型/模块边界文档与索引、24 个外部数据来源的合规研究与注册表，MVP 范围与 68 条验收标准（64 条 P0 + 4 条 P1），系统总体架构方案、32 项技术栈版本矩阵与 12 篇架构决策记录（ADR）；
 - Task 1.8 已交付可运行的 React 19 + Vite 8 Web 应用壳层（48 条 P0 路由壳、桌面/平板/移动端导航、全局搜索浮层、独立管理后台壳层、错误边界、诚实空态与 WebGL 降级）与 Spring Boot 4.2.1 + Spring Modulith 2.2.0 后端骨架（仅 `/actuator/health`），并完成前端单元测试、后端测试、三视口 Playwright 端到端测试与视觉走查截图；
-- Task 2.1 已确定「活态矿物图集（The Living Mineral Atlas）」品牌视觉方向与「经纬 × 地层 × 纸页」核心公式，交付品牌视觉方向主文档、情绪板专册、模块视觉基准文档与 14 行结构化索引、8 张原创情绪图及资产说明；任务只新增设计文档与视觉资产，不修改代码与 Design Token；
+- Task 2.1 已确定「活态矿物图集（The Living Mineral Atlas）」品牌视觉方向与「经纬 × 地层 × 纸页」核心公式，交付品牌视觉方向主文档、情绪板专册、模块视觉基准文档与 14 行结构化索引、8 张原创情绪图及资产说明；
+- Task 2.2 已建立 413 个唯一 CSS Design Token（`frontend/src/styles/tokens.css`）并交付 `docs/design/DESIGN_TOKEN_SYSTEM.md` 规范与 Token 样例板；修复 `--text-muted`（`#5f6a64`，4.99:1）与赭石小字（`--ochre-700 #855b2c`，5.28:1）对比度问题，补齐状态语义、数据可视化、深/浅色舞台、玻璃降级与排版/间距/圆角/阴影/动效 Token；全部现有 CSS/TSX 硬编码颜色、字号、间距、圆角、时长已迁移清零并新增 17 项 Design Token 自动化测试；
 - **仍不包含**数据库、认证/权限、对象存储、外部数据接入、业务 API、真实内容数据或 Docker/Compose 环境；所有内容页保持诚实空态，不渲染虚构数据；
 - 后续任务将在用户逐项验收后按顺序推进。
 
@@ -96,7 +98,7 @@ npm run dev
 
 - 浏览器访问 <http://127.0.0.1:5173/>：根路径即 ATLAS 地球画布壳层；
 - 访问 <http://127.0.0.1:5173/about>：查看前端通过代理探测后端骨架的在线/离线状态；
-- 前端校验：`npm run typecheck`、`npm run lint`、`npm run test`（Vitest，28 项）、`npm run build`；
+- 前端校验：`npm run typecheck`、`npm run lint`、`npm run test`（Vitest，45 项，含 17 项 Design Token 测试）、`npm run build`；
 - 端到端与三视口视觉走查：`npm run test:e2e`（Playwright，3 视口 × 22 项 = 66 项；默认使用 Chromium，可先执行 `npx playwright install chromium`；本机已验证可用 `PW_CHANNEL=msedge` 复用已安装 Edge）；
 - 视觉走查截图与记录：`docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md`。
 
@@ -135,8 +137,8 @@ ATLAS/
 │
 └── docs/
     ├── WORKLOG.md               # 开发日志、环境记录与跨 AI 交接信息
-    ├── evidence/                # 任务证据（Task 1.8 三视口视觉走查截图、拼图与 live 联通截图）
-    ├── design/                  # 设计文档：Task 1.2 参考库、Task 1.3 信息架构、Task 2.1 品牌视觉方向/情绪板/模块视觉基准
+    ├── evidence/                # 任务证据（Task 1.8 三视口视觉走查截图、拼图与 live 联通截图；Task 2.2 Token 样例板）
+    ├── design/                  # 设计文档：Task 1.2 参考库、Task 1.3 信息架构、Task 2.1 品牌视觉方向/情绪板/模块视觉基准、Task 2.2 Design Token 系统
     ├── architecture/            # 领域模型、模块边界、系统总体架构、版本矩阵（Task 1.4 / 1.7）
     │   ├── SYSTEM_ARCHITECTURE.md  # Task 1.7 系统总体架构方案
     │   ├── VERSION_MATRIX.md       # Task 1.7 技术栈版本矩阵
@@ -158,7 +160,7 @@ ATLAS/
 项目按以下十个阶段推进，每个阶段拆分为独立子任务，逐项执行并由用户验收：
 
 1. **阶段一：产品定义与项目治理**（已完成，Task 1.1–1.8）
-2. **阶段二：视觉设计系统**（当前阶段，Task 2.1 待用户验收）
+2. **阶段二：视觉设计系统**（当前阶段，Task 2.2 待用户验收）
 3. **阶段三：工程基础设施**
 4. **阶段四：ATLAS 全球探索核心模块**
 5. **阶段五：ROAM 城市探索模块**
@@ -183,6 +185,8 @@ ATLAS/
 - [`docs/design/MOODBOARD.md`](docs/design/MOODBOARD.md)：Task 2.1 情绪板专册（8 张原创情绪图与视觉 DNA）；
 - [`docs/design/MODULE_VISUAL_BASELINE.md`](docs/design/MODULE_VISUAL_BASELINE.md)：Task 2.1 逐模块视觉基准与跨模块一致性规则；
 - [`docs/design/module-visual-baseline-index.csv`](docs/design/module-visual-baseline-index.csv)：14 行模块视觉基准结构化索引；
+- [`docs/design/DESIGN_TOKEN_SYSTEM.md`](docs/design/DESIGN_TOKEN_SYSTEM.md)：Task 2.2 Design Token 系统规范（分层、色板、状态、排版、间距、材质、对比度与迁移记录）；
+- [`docs/evidence/task-2.2/token-specimen-board.png`](docs/evidence/task-2.2/token-specimen-board.png)：Task 2.2 Token 样例板预览图（由 `token-specimen.html` 真实消费 `tokens.css` 渲染）；
 - [`assets/brand/README.md`](assets/brand/README.md)：Task 2.1 原创品牌情绪图资产登记与使用边界；
 - [`docs/design/VISUAL_REFERENCE_LIBRARY.md`](docs/design/VISUAL_REFERENCE_LIBRARY.md)：Task 1.2 视觉参考库总纲、16 案例矩阵、跨案例设计模式与模块启发；
 - [`docs/design/reference-cases/`](docs/design/reference-cases/)：按主题分类的 16 个详细案例卡片；
@@ -219,4 +223,4 @@ ATLAS/
 
 GitHub：<https://github.com/FengfengBug/ATLAS>
 
-> 当前仓库包含 Task 1.1 项目治理基线、Task 1.2 设计研究基线、Task 1.3 信息架构基线、Task 1.4 领域模型/模块边界基线、Task 1.5 外部数据来源与版权合规研究基线、Task 1.6 MVP 范围与验收标准、Task 1.7 系统架构方案/版本矩阵/12 篇 ADR、Task 1.8 Web 应用壳层与前后端初始工程骨架（已通过验收），以及 Task 2.1 品牌视觉方向、情绪板与模块视觉基准（待用户验收）。项目正在按任务清单逐步构建，所有未完成模块均未对外宣称可用。
+> 当前仓库包含 Task 1.1 项目治理基线、Task 1.2 设计研究基线、Task 1.3 信息架构基线、Task 1.4 领域模型/模块边界基线、Task 1.5 外部数据来源与版权合规研究基线、Task 1.6 MVP 范围与验收标准、Task 1.7 系统架构方案/版本矩阵/12 篇 ADR、Task 1.8 Web 应用壳层与前后端初始工程骨架（已通过验收），以及 Task 2.1 品牌视觉方向、情绪板与模块视觉基准（已完成）、Task 2.2 Design Token 系统与 CSS Token 迁移（待用户验收）。项目正在按任务清单逐步构建，所有未完成模块均未对外宣称可用。

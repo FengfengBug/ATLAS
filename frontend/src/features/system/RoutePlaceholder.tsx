@@ -44,7 +44,7 @@ export function RoutePlaceholder({ route }: { route: AtlasRoute }) {
           <p className="eyebrow">
             {getWorldShortName(route.world)} · {route.routeId} / {subpath.en}
           </p>
-          <h1 id="page-title" className={editorial.heroTitle} style={{ maxWidth: '18em' }}>
+          <h1 id="page-title" className={`${editorial.heroTitle} ${styles.placeholderTitle}`}>
             {route.pageName}
           </h1>
           <p className={editorial.heroLede}>

@@ -67,7 +67,7 @@ export function MuseumSectionPage({
           </div>
         </header>
 
-        <section style={{ marginTop: 'clamp(28px, 4vw, 44px)' }} aria-label={`${title}当前空态`}>
+        <section className={styles.sectionBlock} aria-label={`${title}当前空态`}>
           <EmptyStatePanel
             index={emptyIndex}
             statusTone={statusTone}

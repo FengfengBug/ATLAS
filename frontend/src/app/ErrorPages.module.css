@@ -2,10 +2,10 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: clamp(24px, 5vw, 56px) var(--page-gutter);
+  padding: clamp(var(--space-6), 5vw, var(--space-14)) var(--page-gutter);
   background:
-    radial-gradient(circle at 80% 15%, rgba(208, 162, 107, 0.16), transparent 34%),
-    var(--paper-50);
+    var(--error-page-glow),
+    var(--surface-canvas);
   color: var(--text);
 }
 
@@ -13,18 +13,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .homeLink {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2-5);
   min-height: 44px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  font-size: var(--type-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-widest);
 }
 
 .main {
@@ -34,17 +34,17 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(180px, 0.48fr);
   align-items: center;
-  gap: clamp(24px, 5vw, 80px);
-  padding: clamp(36px, 7vh, 80px) 0;
+  gap: clamp(var(--space-6), 5vw, var(--space-20));
+  padding: clamp(var(--space-9), 7vh, var(--space-20)) 0;
 }
 
 .code {
-  margin: 18px 0 6px;
+  margin: var(--space-4-5) 0 var(--space-1-5);
   font-family: var(--font-serif);
-  font-size: clamp(6rem, 17vw, 13rem);
-  font-weight: 600;
-  line-height: 0.88;
-  letter-spacing: -0.05em;
+  font-size: var(--type-watermark-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-watermark);
+  letter-spacing: var(--tracking-display);
   color: var(--ink-900);
 }
 
@@ -53,27 +53,27 @@
 }
 
 .title {
-  margin-top: 24px;
+  margin-top: var(--space-6);
   font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 3.6vw, 3.2rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-size: var(--type-h1-compact);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-tight);
 }
 
 .description {
   max-width: 54ch;
-  margin-top: 16px;
+  margin-top: var(--space-4);
   color: var(--text-secondary);
-  font-size: 0.98rem;
-  line-height: 1.85;
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-relaxed);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 26px;
+  gap: var(--space-2-5);
+  margin-top: var(--space-6-5);
 }
 
 .aside {
@@ -81,31 +81,31 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 22px;
-  padding-left: clamp(20px, 3vw, 34px);
+  gap: var(--space-5-5);
+  padding-left: clamp(var(--space-5), 3vw, var(--space-8-5));
   border-left: 1px solid var(--line);
 }
 
 .asideIndex {
   font-family: var(--font-serif);
-  font-size: clamp(3.5rem, 8vw, 6.5rem);
-  line-height: 1;
-  color: rgba(23, 35, 33, 0.12);
+  font-size: var(--type-error-code);
+  line-height: var(--leading-none);
+  color: var(--ink-a12);
 }
 
 .asideList {
   display: grid;
-  gap: 10px;
+  gap: var(--space-2-5);
 }
 
 .asideList a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 36px;
   color: var(--text-secondary);
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: var(--type-ui);
+  font-weight: var(--weight-semibold);
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
   text-underline-offset: 4px;
@@ -120,13 +120,13 @@
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 32px 20px;
+  padding: var(--space-8) var(--space-5);
   background: var(--paper-50);
 }
 
 .standaloneCard {
   width: min(600px, 100%);
-  padding: clamp(24px, 5vw, 48px);
+  padding: clamp(var(--space-6), 5vw, var(--space-12));
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--paper-25);
@@ -134,35 +134,35 @@
 }
 
 .standaloneCard h1 {
-  margin: 14px 0 12px;
+  margin: var(--space-3-5) 0 var(--space-3);
   font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  line-height: 1.2;
+  font-size: var(--type-h2-wide);
+  line-height: var(--leading-title);
 }
 
 .standaloneCard p {
   color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.8;
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-relaxed);
 }
 
 .standaloneActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 24px;
+  gap: var(--space-2-5);
+  margin-top: var(--space-6);
 }
 
 @media (max-width: 767px) {
   .main {
     grid-template-columns: 1fr;
     align-content: center;
-    gap: 32px;
+    gap: var(--space-8);
   }
 
   .aside {
     padding-left: 0;
-    padding-top: 22px;
+    padding-top: var(--space-5-5);
     border-left: 0;
     border-top: 1px solid var(--line);
   }

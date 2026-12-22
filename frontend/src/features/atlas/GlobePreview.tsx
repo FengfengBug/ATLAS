@@ -47,20 +47,20 @@ export function GlobePreview() {
         >
           <defs>
             <radialGradient id="atlas-sphere" cx="36%" cy="30%" r="78%">
-              <stop offset="0%" stopColor="#4b8178" />
-              <stop offset="34%" stopColor="#2a5a55" />
-              <stop offset="70%" stopColor="#123333" />
-              <stop offset="100%" stopColor="#061213" />
+              <stop offset="0%" stopColor="var(--globe-stop-1)" />
+              <stop offset="34%" stopColor="var(--globe-stop-2)" />
+              <stop offset="70%" stopColor="var(--globe-stop-3)" />
+              <stop offset="100%" stopColor="var(--globe-stop-4)" />
             </radialGradient>
             <radialGradient id="atlas-shade" cx="72%" cy="78%" r="72%">
-              <stop offset="0%" stopColor="#020a0b" stopOpacity="0.78" />
-              <stop offset="52%" stopColor="#020a0b" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#020a0b" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--globe-shadow)" stopOpacity="0.78" />
+              <stop offset="52%" stopColor="var(--globe-shadow)" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="var(--globe-shadow)" stopOpacity="0" />
             </radialGradient>
             <linearGradient id="atlas-rim" x1="80" y1="90" x2="520" y2="520" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#f1dfc2" stopOpacity="0.92" />
-              <stop offset="42%" stopColor="#d0a26b" stopOpacity="0.5" />
-              <stop offset="100%" stopColor="#d0a26b" stopOpacity="0.12" />
+              <stop offset="0%" stopColor="var(--globe-highlight)" stopOpacity="0.92" />
+              <stop offset="42%" stopColor="var(--ochre-400)" stopOpacity="0.5" />
+              <stop offset="100%" stopColor="var(--ochre-400)" stopOpacity="0.12" />
             </linearGradient>
             <clipPath id="atlas-globe-clip">
               <circle cx="300" cy="300" r="220" />
@@ -71,13 +71,13 @@ export function GlobePreview() {
           </defs>
 
           {/* Soft outer atmosphere (static) */}
-          <circle cx="300" cy="300" r="224" fill="#d0a26b" opacity="0.2" filter="url(#atlas-blur)" />
+          <circle cx="300" cy="300" r="224" fill="var(--ochre-400)" opacity="0.2" filter="url(#atlas-blur)" />
 
           {/* Orbital study lines */}
-          <g fill="none" stroke="#e3c69c">
+          <g fill="none" stroke="var(--ochre-300)">
             <ellipse cx="300" cy="300" rx="284" ry="86" transform="rotate(-19 300 300)" opacity="0.3" strokeWidth="1" strokeDasharray="2 8" />
             <ellipse cx="300" cy="300" rx="252" ry="62" transform="rotate(27 300 300)" opacity="0.18" strokeWidth="1" />
-            <circle cx="521" cy="220" r="2.4" fill="#e3c69c" opacity="0.72" stroke="none" />
+            <circle cx="521" cy="220" r="2.4" fill="var(--ochre-300)" opacity="0.72" stroke="none" />
           </g>
 
           {/* Sphere body */}
@@ -85,7 +85,7 @@ export function GlobePreview() {
           <circle cx="300" cy="300" r="220" fill="url(#atlas-shade)" />
 
           {/* Graticule clipped to sphere */}
-          <g clipPath="url(#atlas-globe-clip)" fill="none" stroke="#f1ecdf">
+          <g clipPath="url(#atlas-globe-clip)" fill="none" stroke="var(--text-on-dark)">
             <g transform="rotate(-18 300 300)" opacity="0.42" strokeWidth="0.9">
               <ellipse cx="300" cy="300" rx="36" ry="220" opacity="0.5" />
               <ellipse cx="300" cy="300" rx="88" ry="220" opacity="0.48" />
@@ -102,23 +102,23 @@ export function GlobePreview() {
               <path d="M 46 412 Q 300 444 554 412" />
             </g>
 
-            <g transform="rotate(-18 300 300)" fill="none" stroke="#e3c69c">
+            <g transform="rotate(-18 300 300)" fill="none" stroke="var(--ochre-300)">
               <ellipse cx="300" cy="300" rx="220" ry="220" opacity="0.6" strokeWidth="1" />
               <ellipse cx="300" cy="300" rx="138" ry="220" opacity="0.55" strokeWidth="0.9" />
               <ellipse cx="300" cy="300" rx="220" ry="56" opacity="0.48" strokeWidth="1" />
             </g>
 
             {/* Terminator wash */}
-            <path d="M 300 80 C 455 140 540 330 430 478 C 500 330 440 180 300 80 Z" fill="#041011" opacity="0.42" stroke="none" />
+            <path d="M 300 80 C 455 140 540 330 430 478 C 500 330 440 180 300 80 Z" fill="var(--globe-night)" opacity="0.42" stroke="none" />
           </g>
 
           {/* Rim highlight */}
           <circle cx="300" cy="300" r="220" fill="none" stroke="url(#atlas-rim)" strokeWidth="1.5" />
-          <path d="M 112 214 A 220 220 0 0 1 326 83" fill="none" stroke="#f5f1e8" strokeOpacity="0.4" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M 459 394 A 220 220 0 0 0 497 316" fill="none" stroke="#e3c69c" strokeOpacity="0.35" strokeWidth="1.4" strokeLinecap="round" />
+          <path d="M 112 214 A 220 220 0 0 1 326 83" fill="none" stroke="var(--paper-50)" strokeOpacity="0.4" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M 459 394 A 220 220 0 0 0 497 316" fill="none" stroke="var(--ochre-300)" strokeOpacity="0.35" strokeWidth="1.4" strokeLinecap="round" />
 
           {/* Small registration marks */}
-          <g fill="none" stroke="#e3c69c" opacity="0.58" strokeWidth="1">
+          <g fill="none" stroke="var(--ochre-300)" opacity="0.58" strokeWidth="1">
             <path d="M 300 48 v 16 M 292 56 h 16" />
             <path d="M 300 536 v 16 M 292 544 h 16" />
             <path d="M 48 300 h 16 M 56 292 v 16" />

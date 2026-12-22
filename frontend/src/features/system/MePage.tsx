@@ -63,7 +63,7 @@ export function MePage() {
                   <span>
                     {item.label}
                     <br />
-                    <small style={{ color: 'var(--text-muted)', fontSize: '0.7rem', fontFamily: 'var(--font-mono)' }}>
+                    <small className={styles.futurePath}>
                       {item.path}
                     </small>
                   </span>
@@ -71,7 +71,7 @@ export function MePage() {
                 </li>
               ))}
             </ul>
-            <div className={styles.accessCallout} style={{ marginTop: 18 }}>
+            <div className={styles.accessCallout}>
               <LockIcon size={17} />
               <span>个人内容仅在授权后对本人可见；公开分享行为会在后续权限任务中单独定义。</span>
             </div>

@@ -18,25 +18,25 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 0 clamp(16px, 3vw, 36px);
+  gap: var(--space-3-5);
+  padding: 0 clamp(var(--space-4), 3vw, var(--space-9));
   background: var(--ink-900);
   color: var(--text-on-dark);
-  border-bottom: 1px solid rgba(241, 236, 223, 0.12);
+  border-bottom: 1px solid var(--admin-border);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-width: 0;
 }
 
 .brandWord {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  font-size: var(--type-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-widest);
   color: var(--ochre-300);
 }
 
@@ -47,28 +47,28 @@
 }
 
 .title {
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: var(--type-ui);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-ui);
   white-space: nowrap;
 }
 
 .headerRight {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--space-3-5);
 }
 
 .backLink {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1-5);
   min-height: 36px;
-  padding: 0 4px;
-  border-radius: 4px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-2xs);
   color: var(--text-on-dark);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: var(--type-sm);
+  font-weight: var(--weight-semibold);
   white-space: nowrap;
   text-decoration: underline;
   text-decoration-color: var(--line-on-dark-strong);
@@ -92,45 +92,43 @@
   min-height: calc(100vh - 64px);
   display: flex;
   flex-direction: column;
-  padding: 26px 16px 18px;
-  background:
-    linear-gradient(180deg, rgba(208, 162, 107, 0.07), transparent 26%),
-    #0f1c1d;
+  padding: var(--space-6-5) var(--space-4) var(--space-4-5);
+  background: var(--admin-shell-bg);
   color: var(--text-on-dark);
 }
 
 .sideLabel {
-  padding: 0 10px;
-  margin-bottom: 18px;
+  padding: 0 var(--space-2-5);
+  margin-bottom: var(--space-4-5);
   color: var(--text-on-dark-muted);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.14em;
+  font-size: var(--type-3xs);
+  letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
 }
 
 .nav {
   display: grid;
-  gap: 6px;
+  gap: var(--space-1-5);
 }
 
 .navItem {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2-5);
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   border-radius: var(--radius-xs);
-  color: rgba(241, 236, 223, 0.7);
-  font-size: 0.86rem;
-  font-weight: 600;
+  color: var(--text-on-dark-soft);
+  font-size: var(--type-ui);
+  font-weight: var(--weight-semibold);
   transition:
     background-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out);
 }
 
 .navItem:hover {
-  background: rgba(241, 236, 223, 0.07);
+  background: var(--surface-on-dark-subtle);
   color: var(--text-on-dark);
 }
 
@@ -148,18 +146,18 @@
   margin-top: auto;
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 14px 12px;
+  gap: var(--space-2-5);
+  padding: var(--space-3-5) var(--space-3);
   border: 1px solid var(--line-on-dark);
   border-radius: var(--radius-xs);
   color: var(--text-on-dark-muted);
-  font-size: 0.74rem;
-  line-height: 1.65;
+  font-size: var(--type-xs);
+  line-height: var(--leading-copy);
 }
 
 .sideNote svg {
   flex: none;
-  margin-top: 2px;
+  margin-top: var(--space-0-5);
   color: var(--ochre-300);
 }
 
@@ -167,7 +165,7 @@
   min-width: 0;
   width: 100%;
   max-width: 1240px;
-  padding: clamp(22px, 4vw, 52px);
+  padding: clamp(var(--space-5-5), 4vw, var(--space-13));
   outline: none;
 }
 
@@ -179,12 +177,12 @@
   .header {
     position: static;
     flex-wrap: wrap;
-    padding: 10px 14px;
-    gap: 8px 12px;
+    padding: var(--space-2-5) var(--space-3-5);
+    gap: var(--space-2) var(--space-3);
   }
 
   .headerRight {
-    gap: 10px;
+    gap: var(--space-2-5);
   }
 
   .body {
@@ -194,7 +192,7 @@
   .side {
     position: static;
     min-height: 0;
-    padding: 10px 12px;
+    padding: var(--space-2-5) var(--space-3);
     border-bottom: 1px solid var(--line);
   }
 
@@ -205,19 +203,19 @@
 
   .nav {
     display: flex;
-    gap: 6px;
+    gap: var(--space-1-5);
     overflow-x: auto;
-    padding-bottom: 2px;
+    padding-bottom: var(--space-0-5);
   }
 
   .navItem {
     flex: none;
     min-height: 42px;
-    padding: 0 14px;
+    padding: 0 var(--space-3-5);
     white-space: nowrap;
   }
 
   .main {
-    padding: 22px 16px 36px;
+    padding: var(--space-5-5) var(--space-4) var(--space-9);
   }
 }

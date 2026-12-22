@@ -27,14 +27,14 @@ function BuildingArt() {
 function VirtualArt() {
   return (
     <svg className={styles.gateArt} viewBox="0 0 160 160" fill="none" aria-hidden="true">
-      <g stroke="#f1ecdf" strokeWidth="1.2" opacity="0.72">
+      <g stroke="var(--text-on-dark)" strokeWidth="1.2" opacity="0.72">
         <path d="M80 20 134 50v60l-54 30-54-30V50l54-30Z" />
         <path d="M80 20v60m0 0 54-30M80 80 26 50m54 30v60" opacity="0.55" />
         <path d="M54 35 134 80M26 80l54-30M54 125l54-30M26 110l54 30" opacity="0.33" />
       </g>
-      <g stroke="#e3c69c" strokeWidth="1.2">
+      <g stroke="var(--ochre-300)" strokeWidth="1.2">
         <circle cx="80" cy="80" r="12" />
-        <circle cx="80" cy="80" r="3" fill="#e3c69c" stroke="none" />
+        <circle cx="80" cy="80" r="3" fill="var(--ochre-300)" stroke="none" />
         <path d="M124 30v16M116 38h16" />
       </g>
     </svg>
@@ -117,7 +117,7 @@ export function MuseumOverviewPage() {
             <BuildingArt />
             <div className={styles.gateBody}>
               <StatusChip tone="pending">数据待接入</StatusChip>
-              <h2 className={styles.gateTitle} style={{ marginTop: 14 }}>
+              <h2 className={styles.gateTitle}>
                 真实场馆
               </h2>
               <p className={styles.gateDesc}>
@@ -147,7 +147,7 @@ export function MuseumOverviewPage() {
               <StatusChip tone="curated" onDark>
                 用户策展 · 虚拟展馆
               </StatusChip>
-              <h2 className={styles.gateTitle} style={{ marginTop: 14 }}>
+              <h2 className={styles.gateTitle}>
                 虚拟展馆
               </h2>
               <p className={styles.gateDesc}>
@@ -175,7 +175,7 @@ export function MuseumOverviewPage() {
             <FilmArt />
             <div className={styles.gateBody}>
               <StatusChip tone="pending">名单待配置</StatusChip>
-              <h2 className={styles.gateTitle} style={{ marginTop: 14 }}>
+              <h2 className={styles.gateTitle}>
                 影视展馆
               </h2>
               <p className={styles.gateDesc}>
@@ -202,7 +202,7 @@ export function MuseumOverviewPage() {
             <MusicArt />
             <div className={styles.gateBody}>
               <StatusChip tone="soon">Coming Soon</StatusChip>
-              <h2 className={styles.gateTitle} style={{ marginTop: 14 }}>
+              <h2 className={styles.gateTitle}>
                 音乐展馆
               </h2>
               <p className={styles.gateDesc}>

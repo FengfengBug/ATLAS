@@ -14,12 +14,12 @@
 | 英文副标题 | A Living Atlas of Earth, Places & Culture. |
 | 项目绝对路径 | `D:\Project\Java\ATLAS` |
 | GitHub 仓库 | <https://github.com/FengfengBug/ATLAS>（public，Task 1.1 按用户补充指令创建） |
-| 项目版本阶段 | 阶段二：视觉设计系统（项目治理基线 v0.3.0，Task 2.1 待用户验收） |
-| 当前任务编号 | **Task 2.1 品牌视觉方向与设计基准确定** |
+| 项目版本阶段 | 阶段二：视觉设计系统（项目治理基线 v0.3.1，Task 2.2 待用户验收） |
+| 当前任务编号 | **Task 2.2 色彩、字体、间距和材质设计 Token 建立** |
 | 当前任务状态 | **待用户验收** |
-| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定；Task 1.5 外部数据来源、API 和版权合规研究；Task 1.6 MVP 范围与各模块验收标准确定；Task 1.7 关键技术架构方案与 ADR 文档制定（12 篇 ADR 已接受）；Task 1.8 Web 应用壳层与初始工程脚手架（用户 2026-12-22 回复「继续执行2.1」视为验收通过） |
-| 下一项任务 | Task 2.2 色彩、字体、间距和材质设计 Token 建立（**未开始**；仅在 Task 2.1 经用户验收并同意后开始） |
-| 当前可运行产品 | Task 1.8 已通过用户验收：前端 Web 应用壳层（React 19 + Vite 8，48 条 P0 路由壳、搜索浮层、三视口响应式壳层、独立管理后台壳层）与后端 Spring Boot 4.2.1 + Modulith 2.2.0 最小健康检查骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向文档与原创情绪图，未改代码；仍无数据库、无业务数据、无认证、无外部数据接入 |
+| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定；Task 1.5 外部数据来源、API 和版权合规研究；Task 1.6 MVP 范围与各模块验收标准确定；Task 1.7 关键技术架构方案与 ADR 文档制定（12 篇 ADR 已接受）；Task 1.8 Web 应用壳层与初始工程脚手架（用户 2026-12-22 回复「继续执行2.1」视为验收通过）；Task 2.1 品牌视觉方向与设计基准确定（用户 2026-12-22 回复「继续2.2」视为验收通过） |
+| 下一项任务 | Task 2.3 导航、布局和基础交互组件设计（**未开始**；仅在 Task 2.2 经用户验收并同意后开始） |
+| 当前可运行产品 | Task 1.8 已通过用户验收：前端 Web 应用壳层（React 19 + Vite 8，48 条 P0 路由壳、搜索浮层、三视口响应式壳层、独立管理后台壳层）与后端 Spring Boot 4.2.1 + Modulith 2.2.0 最小健康检查骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向文档与原创情绪图；Task 2.2 已将现有壳层样式迁移为 413 个 Design Token 并新增 17 项测试，未改后端与业务；仍无数据库、无业务数据、无认证、无外部数据接入 |
 
 ---
 
@@ -35,8 +35,9 @@
 | 1.6 | MVP 范围与各模块验收标准确定 | 已完成 |
 | 1.7 | 关键技术架构方案与 ADR 文档制定 | 已完成 |
 | 1.8 | Web 应用壳层与初始工程脚手架（阶段一衔接任务，纳入后总任务 80 项） | 已完成 |
-| 2.1 | 品牌视觉方向与设计基准确定 | **待用户验收** |
-| 2.2–9.10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
+| 2.1 | 品牌视觉方向与设计基准确定 | 已完成 |
+| 2.2 | 色彩、字体、间距和材质设计 Token 建立 | **待用户验收** |
+| 2.3–9.10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
 
 > 状态规则：开始前改「进行中」；完成后改「待用户验收」；只有用户明确接受上一任务后，才改为「已完成」并进入下一任务。AI 不得自行宣布任务已完成。
 
@@ -74,7 +75,8 @@
 15. **Task 1.6 MVP 范围与验收基线（已通过用户验收）**：`docs/product/MVP_SCOPE_AND_ACCEPTANCE.md` 与 `mvp-acceptance-index.csv` 定义 68 条验收项（P0 64、P1 4）；61 条受控路由中 48 条 P0 启用、1 条 P1（`AD03` 只读来源台账）、12 条 P2 隐藏；种子下限为 ≥3 城市（≥2 国、每城 ≥6 地点）、≥4 真实场馆、≥8 件 CC0/公有领域作品（≥2 开放来源）、≥2 个真实导览（每个 ≥3 作品）、≥3 文明/≥6 事件/≥4 人物/≥3 时期；影视真实名单保持为空；`CREATOR` 为 MVP 简化能力角色（首次创建虚拟展馆时服务端授予，Task 8.2 复核）；现有 79 项任务编号与顺序不变，P2 不进入 MVP 导航。
 16. **Task 1.7 架构方案与 ADR 基线（已通过用户验收）**：采用模块化单体 + 外层 `app` 组合根、11 模块独立 PostgreSQL schema（无跨模块 FK/JOIN）、JDK 25 LTS + Spring Boot 4.2.1 + Spring Modulith 2.2.0、Spring Session JDBC + Cookie 会话（无 JWT/Redis）、RustFS 1.x 私有桶（替代 MinIO OSS）、PostgreSQL `pg_trgm` 同步事务搜索投影、外部数据持久快照+Caffeine+按源降级、MapLibre 与 R3F 不同页分工+无 WebGL 等价 DOM 视图、本地 Compose + Testcontainers/Playwright 测试门禁；12 篇 ADR（ADR-0001–ADR-0012）记录全部决策，39 条模块依赖边不变；两项跨模块事务白名单（首次建馆授予 CREATOR、管理员治理+审计）。
 17. **Task 1.8 Web 应用壳层与初始工程脚手架（已通过用户验收）**：前端落地 React 19.3.1 / TypeScript 6.0.3 / Vite 8.4.5 / React Router 8.5.5 / TanStack Query 5.108.9 / Motion 15.0.3，采用暖纸编辑式页面 + ATLAS 深色球体几何舞台 + 克制液态玻璃（仅 ContextBar、搜索浮层、场景 Dock），实现 48 条 P0 路由壳（P1 AD03 与 12 条 P2 不暴露）、桌面 WorldRail / ContextBar 与移动端顶栏/底栏、搜索浮层（Ctrl/⌘+K、Esc 焦点还原）、独立管理后台壳层、错误边界与 403/404/500、无 WebGL 静态降级、诚实空态；后端落地单 Maven 模块 Spring Boot 4.2.1 + Spring Modulith 2.2.0 + JDK 25 骨架，含 `app` 开放模块、`shared` 共享模块与 11 个模块 `api`/`internal` 包骨架，仅暴露 `/actuator/health`，不接数据库/认证/业务 API；JDK 25（Temurin 25.0.5.1+2）已安装，Node 24.15.0 可显式调用；Task 1.8 写入 `PROJECT_GUIDE.md` 后任务总数为 80 项；用户 2026-12-22 回复「继续执行2.1」视为验收通过。
-18. **Task 2.1 品牌视觉方向与设计基准（待用户验收）**：选定「活态矿物图集（The Living Mineral Atlas）」为最终方向，核心视觉公式为「经纬 × 地层 × 纸页」；对比 A 活态矿物图集（28/30，选定）/ B 沙漠田野手记（22/30，辅语言）/ C 空灵潮汐仪器（20/30，辅语言）；输出 `BRAND_VISUAL_DIRECTION.md`、`MOODBOARD.md`、`MODULE_VISUAL_BASELINE.md`、14 行 `module-visual-baseline-index.csv`、8 张原创情绪图与资产说明；沿用 Task 1.8 暖纸编辑/矿绿深墨舞台/克制玻璃，并发现登记 Task 2.2 必须修正的对比度问题（`--text-muted` 在 `paper-50` 上 4.23:1、`--ochre-600` 4.15:1）；Task 2.1 不改前端/后端代码与 Design Token。
+18. **Task 2.1 品牌视觉方向与设计基准（已完成）**：选定「活态矿物图集（The Living Mineral Atlas）」为最终方向，核心视觉公式为「经纬 × 地层 × 纸页」；对比 A 活态矿物图集（28/30，选定）/ B 沙漠田野手记（22/30，辅语言）/ C 空灵潮汐仪器（20/30，辅语言）；输出 `BRAND_VISUAL_DIRECTION.md`、`MOODBOARD.md`、`MODULE_VISUAL_BASELINE.md`、14 行 `module-visual-baseline-index.csv`、8 张原创情绪图与资产说明；沿用 Task 1.8 暖纸编辑/矿绿深墨舞台/克制玻璃，并发现登记 Task 2.2 必须修正的对比度问题（`--text-muted` 在 `paper-50` 上 4.23:1、`--ochre-600` 4.15:1）；Task 2.1 不改前端/后端代码与 Design Token；用户 2026-12-22 回复「继续2.2」视为验收通过。
+19. **Task 2.2 Design Token 系统（待用户验收）**：`frontend/src/styles/tokens.css` 重写为 8 层 413 个唯一 Token（Primitives / Semantic / Material / Typography / Spacing / Shape / Elevation / Motion），单一事实来源；延续暖纸 + 深墨舞台 + 矿绿/赭石/陶土/石板蓝世界强调，玻璃仅控制层（blur 18px、saturate 138%，`prefers-reduced-transparency` 降级为不透明纸/墨）；`--text-muted` 改为 `#5f6a64`（paper-50 4.99:1）、赭石语义文字/状态改为 `--ochre-700 #855b2c`（5.28:1）、`--focus` 用 `--ochre-600 #9a6a34`（非文字 4.15:1）、深底焦点 `--ochre-300`（11.67:1）；7 类状态 Chip 合成背景 4.81–7.96:1、深底文字 0.56 以上 ≥4.83:1；新增 `--viz-light/dark-1..8` 分类色板（浅底 ≥4.15、深底 ≥7.79）与连续/发散色阶；字体采用系统栈 + OFL 1.1 开源回退，不加载第三方 CDN/二进制；全部 22 个非 token CSS 与 41 个 TSX 原始颜色/字号/间距/圆角/阴影/模糊/动效字面量清零；新增 17 项 `design-tokens.test.ts` 门禁、`DESIGN_TOKEN_SYSTEM.md` 与 Token 样例板；不实现 Task 2.3+ 组件/原型/业务。
 
 ---
 
@@ -294,16 +296,18 @@
 | R-23 | 首次建馆授予 CREATOR（`app`）与管理员治理+审计（`admin`）是两项跨模块本地事务白名单 | 若后续新增跨模块事务例外会侵蚀模块边界/数据所有权 | 仅允许这两项；新增必须新写 ADR 并更新架构测试；其他跨模块写入走各自事务+事件/补偿 |
 | R-24 | RustFS 1.x 较新，S3 兼容细节、容器镜像稳定性与测试工具支持需实测 | 可能阻塞 Task 3.7 上传与媒体代理链路 | `ObjectStoragePort` 隔离；Task 3.7 固定 tag/digest 并验证 Put/Get/Delete/Head/List/path-style；失败时新 ADR 评估替代 |
 | R-25 | 本机 Playwright Chromium 浏览器二进制下载较慢，Task 1.8 使用系统已安装 Microsoft Edge（`PW_CHANNEL=msedge`）完成端到端与截图验证 | 若新环境未安装 Playwright 浏览器且未设置 `PW_CHANNEL=msedge`，`npm run test:e2e` 会提示缺少浏览器 | 已在 `playwright.config.ts` 支持 `PW_CHANNEL` 覆盖；CI 或新机器先运行 `npx playwright install chromium`；Task 3.8 固化 CI |
+| R-26 | Task 2.2 字体采用系统栈 + OFL 1.1 回退声明，未自托管/打包字体二进制，也未加载第三方 CDN | 不同操作系统/设备可能出现宋体、无衬线、等宽字形与度量差异；若后续自行引入字体文件，可能涉及许可登记或性能问题 | 当前不随仓库分发字体；后续任务如需自托管，优先选择 Noto Serif SC / JetBrains Mono 的 OFL 1.1 woff2 子集并登记许可、来源与 `font-display: swap`；跨平台一致性列入 Task 2.3/2.9 检查 |
+| R-27 | Task 2.2 的 `--text-muted`（`#5f6a64`）与 `--ochre-700`（`#855b2c`）在 `paper-200` 上对比度为 4.01/4.24，未达小号正文 AA 4.5:1 | 若把弱化文字或赭石小字放在 `paper-200`/`ochre-200` 等较深纸面，仍会不达标 | 已在 `DESIGN_TOKEN_SYSTEM.md` 明确使用边界；较深纸面改用 `--text` / `--text-secondary`，Task 2.3 组件与 Task 2.9 无障碍检查继续复测 |
 
 ---
 
 ## 9. 下一步接手提示（给下一位 AI）
 
-1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/design/BRAND_VISUAL_DIRECTION.md`、`docs/design/MOODBOARD.md`、`docs/design/MODULE_VISUAL_BASELINE.md`、`docs/design/module-visual-baseline-index.csv`、`docs/design/INFORMATION_ARCHITECTURE.md`；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP/架构/数据来源时分别读对应基线文档与索引；Task 1.8 壳层现状见 `docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md` 与 `frontend/`；
-2. **当前 Task 2.1 状态为「待用户验收」**：等待用户检查并确认；不要开始 Task 2.2，除非用户明确表示验收通过；
-3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 2.1 状态改为「已完成」，启动 Task 2.2 前先将 Task 2.2 标记为「进行中」并同步文档；
-4. 若用户要求修改 Task 2.1：仅修改 `docs/design/BRAND_VISUAL_DIRECTION.md`、`MOODBOARD.md`、`MODULE_VISUAL_BASELINE.md`、`module-visual-baseline-index.csv`、`assets/brand/` 与对应状态文档并重新汇报，不进入 Task 2.2；若涉及品牌方向级决策变更，需同步评估对 Task 1.8 壳层与后续 Task 2.2–2.9 的影响；
-5. Task 2.2 以 Task 2.1 为直接输入：沿用工作色板/字体角色/材质方向并完成最终 Design Token；**必须修复 Task 2.1 审查发现的对比度问题**（`--text-muted` 4.23:1、`--ochre-600` 4.15:1，小号文字未达 AA），补齐深/浅色、玻璃合成背景与数据图层色板，字体授权与加载需确认；Task 2.1 不提前写 Token/组件代码，Task 2.2 也不得开始后续组件/原型的越界实现；
+1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/design/BRAND_VISUAL_DIRECTION.md`、`docs/design/MOODBOARD.md`、`docs/design/MODULE_VISUAL_BASELINE.md`、`docs/design/module-visual-baseline-index.csv`、`docs/design/DESIGN_TOKEN_SYSTEM.md`、`docs/design/INFORMATION_ARCHITECTURE.md`；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP/架构/数据来源时分别读对应基线文档与索引；Task 1.8 壳层现状见 `docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md` 与 `frontend/`；Token 实现以 `frontend/src/styles/tokens.css` 为唯一事实来源；
+2. **当前 Task 2.2 状态为「待用户验收」**：等待用户检查并确认；不要开始 Task 2.3，除非用户明确表示验收通过；
+3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 2.2 状态改为「已完成」，启动 Task 2.3 前先将 Task 2.3 标记为「进行中」并同步文档；
+4. 若用户要求修改 Task 2.2：仅修改 Token、现有样式迁移、`design-tokens.test.ts`、设计规范与样例板并重新运行全量前端/后端校验与重新汇报，不进入 Task 2.3；不得改动受保护 CSV 与影视名单；若新增/调整 Token 导致对比度、既有壳层或测试变化，需同步更新规范文档与证据；
+5. Task 2.3 以 Task 2.2 为直接输入：从 `tokens.css` 与 `DESIGN_TOKEN_SYSTEM.md` 消费语义/排版/间距/形状/阴影/动效 Token，建立导航、布局和基础交互组件规范与实现；不得绕过 Token 写硬编码颜色/字号/间距/圆角/时长；玻璃仍限控制层，不提前实现 Task 2.4 Liquid Glass 组件效果、Task 2.5 动态背景、Task 2.6 动画编排或 Task 2.7/2.8 三维原型；
 6. Task 3.1/3.3/3.5/3.7 的关键前置：
    - JDK 25（Temurin 25.0.5.1+2）已安装、Node 24.15.0 已验证，但 Agent 默认 PATH 可能命中 Node 22，需固化显式路径并核对版本证据（R-03/R-22）；
    - 安装/验证 Docker Desktop + WSL2 并跑通 Compose PostgreSQL 18/PostGIS + RustFS（R-21，用户已授权后续任务按需自行安装）；失败须新 ADR，不得静默改用 H2；
@@ -897,7 +901,7 @@
 
 ---
 
-## 17. Task 2.1 品牌视觉方向与设计基准确定（待用户验收）
+## 17. Task 2.1 品牌视觉方向与设计基准确定（已完成）
 
 ### 17.1 任务信息
 
@@ -909,7 +913,7 @@
 | 任务目标 | 在 Task 1.2 视觉参考库、Task 1.3 信息架构与 Task 1.8 壳层基础上，比较并确定 ATLAS 品牌视觉方向，形成可指导后续视觉设计任务的原创情绪板、设计基准与模块视觉基准 |
 | 开始时间 | 2026-12-22（用户回复「继续执行2.1」，同时视为 Task 1.8 验收通过） |
 | 交付时间 | 2026-12-22 |
-| 当前状态 | **待用户验收** |
+| 当前状态 | **已完成**（交付时待用户验收；2026-12-22 用户回复「继续2.2」视为验收通过） |
 | 范围边界 | 仅品牌视觉方向、情绪板、模块视觉基准、结构化索引与原创品牌情绪图；不修改前端/后端代码、Design Token、组件库或任何业务功能；不进入 Task 2.2–2.9 |
 
 ### 17.2 完成内容
@@ -972,7 +976,7 @@
 ### 17.5 已知问题与限制
 
 - **情绪图性质**：8 张情绪板为 AI 辅助原创视觉方向示意，不是真实地球数据图、场馆照片、历史地图或最终 UI 截图；其中大陆/地图/建筑/器物为氛围示意，产品内真实数据与素材仍需按 Task 1.5 来源/授权规则接入；
-- **对比度遗留（Task 2.2 必改）**：Task 1.8 壳层中 `--text-muted`（4.23:1）与 `--ochre-600`（4.15:1）在 `paper-50` 上未达普通文字 AA；文档只登记工作建议值，未改 Token/组件代码，Task 2.2 必须在 Token 层修正并复测玻璃/半透明合成背景；
+- **对比度遗留（已由 Task 2.2 修复）**：Task 1.8 壳层中 `--text-muted`（4.23:1）与 `--ochre-600`（4.15:1）在 `paper-50` 上未达普通文字 AA；Task 2.1 只登记工作建议值、未改代码，Task 2.2 已在 Token 层修复（`#5f6a64` 4.99:1、`--ochre-700 #855b2c` 5.28:1、`--focus` 非文字 4.15:1）并复测玻璃/半透明合成背景；
 - **最终 Token 未定稿**：色阶数量/命名、语义 Token、间距/字号字重阶梯、圆角/阴影/模糊参数、数据图层色盲可辨色板均留待 Task 2.2；
 - **字体未最终选型**：当前只确定衬线/无衬线/等宽角色与系统回退方向；字体授权、子集、加载与性能需 Task 2.2 确认，且不得使用未授权字体或第三方私有 CDN；
 - **品牌字标/图标未定稿**：本任务不制作最终 Logo，保留现有 `ATLAS` 文字标与星形/罗盘标记方向；
@@ -993,7 +997,119 @@
 
 ### 17.7 收尾确认
 
-- **Task 2.1 状态**：**待用户验收**（不自行宣布完成）；
-- **Git 同步**：Task 2.1 全部设计文档、原创情绪图与治理状态文档提交并推送至 `origin/main`，提交哈希见交付报告与 `git log`；
-- **待用户操作**：请审阅品牌视觉方向、三套方向比较、8 张原创情绪板与模块视觉基准，确认是否验收 Task 2.1；
-- **下一步**：除非用户明确验收 Task 2.1 并指示继续，不得开始 Task 2.2 色彩、字体、间距和材质设计 Token 建立，也不得提前修改前端/后端代码、Token 或实现后续任务内容。
+- **Task 2.1 状态**：**已完成**（交付时「待用户验收」，2026-12-22 用户回复「继续2.2」视为验收通过）；
+- **Git 同步**：Task 2.1 全部设计文档、原创情绪图与治理状态文档已提交并推送至 `origin/main`（提交 `3025ce6`）；
+- **用户操作**：已通过验收并指示继续 Task 2.2；
+- **下一步**：Task 2.2 已按用户指示启动并交付，保持「待用户验收」；Task 2.3 须待 Task 2.2 验收通过后开始。
+
+---
+
+## 18. Task 2.2 色彩、字体、间距和材质设计 Token 建立（待用户验收）
+
+### 18.1 任务信息
+
+| 字段 | 内容 |
+| --- | --- |
+| 任务编号 | Task 2.2 |
+| 任务名称 | 色彩、字体、间距和材质设计 Token 建立 |
+| 阶段 | 阶段二：视觉设计系统 |
+| 任务目标 | 在 Task 2.1 品牌方向「活态矿物图集 / The Living Mineral Atlas」与 Task 1.8 前端壳层基础上，交付完整 Design Token 规范与可复用 CSS 变量，修正遗留对比度问题，并清理前端散落的硬编码颜色、圆角、阴影、材质参数和动效参数 |
+| 开始时间 | 2026-12-22（用户回复「继续2.2」，同时视为 Task 2.1 验收通过） |
+| 交付时间 | 2026-12-22 |
+| 当前状态 | **待用户验收** |
+| 范围边界 | 仅 Design Token 规范、`tokens.css`、现有壳层 CSS/TSX 的 Token 化迁移、Token 自动化测试、Token 样例板与治理状态同步；不实现导航/组件库（Task 2.3）、Liquid Glass 组件效果（Task 2.4）、动态背景（Task 2.5）、动画编排（Task 2.6）、三维地球/展馆原型（Task 2.7/2.8）或任何业务功能；不改后端/API/数据库/认证 |
+
+### 18.2 完成内容
+
+1. **状态与治理同步（Task 2.1 → Task 2.2）**：
+   - 用户回复「继续2.2」视为 Task 2.1 验收通过；`PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件将 Task 2.1 标记为「已完成」，将 Task 2.2 交付状态标记为「待用户验收」；
+   - 任务总表保持 80 项，状态更新为 9 项已完成、Task 2.2 待用户验收、70 项未开始；受保护文件 `docs/product/mvp-acceptance-index.csv`、`docs/design/navigation-route-index.csv`、`docs/design/module-visual-baseline-index.csv`、`assets/references/visual-reference-index.csv` 与 `data/curation/film-tv-list.txt` 未修改；
+2. **Design Token 分层架构（`frontend/src/styles/tokens.css`，413 个唯一 Token）**：
+   - 1) Primitives：Ink/Paper/Mineral/Ochre/Clay/Slate 完整尺度与 `--ink-a*`、`--paper-a*`、`--white-a*` 透明度原语，以及 `--viz-light/dark-1..8`、`--viz-seq-1..7`、`--viz-div-*` 数据可视化色板；
+   - 2) Semantic：`--surface-*`、`--text-*`（含深底 7 级文字）、`--line-*`、`--action-*`、`--status-*`、`--focus*`、`--selection-*` 与 `[data-world]` 世界主题；
+   - 3) Material：玻璃（`--glass*`、`--scrim-*`、blur/saturate）、ATLAS 舞台、地球预览、MUSIC 舞台、MUSEUM 四馆门区、WorldRail/Admin 壳层、纸感高光、空态/骨架/错误页与 SVG illustration stops；
+   - 4) Typography：字体栈、字重、25 个静态/流式字号、行高、字距与行宽；系统字体优先 + OFL 1.1 开源回退（Noto Serif SC / Source Han Serif SC / Cascadia Code / JetBrains Mono），不加载第三方 CDN、不打包字体二进制；
+   - 5) Spacing：4px 网格 + 2px 半步，共 42 个 `--space-*` 与壳层/内容几何（rail/topbar/mobile bar/content 宽度/page gutter/section gap/touch target）；
+   - 6) Shape：9 个圆角、边框与控件高度；7) Elevation：9 个阴影与焦点环；8) Motion：`--dur-instant/fast/medium/slow/shimmer` 与 `--ease-out/spring/linear`；
+   - 9) 降级：`@media (prefers-reduced-transparency: reduce)` 将玻璃降级为不透明纸/墨并将 `--glass-blur` 归零、`--glass-saturate` 归 100%；`@media (max-width: 899px)` 将 `--rail-width` 设为 0；`prefers-reduced-motion` 使用 `--dur-instant`；
+3. **对比度遗留修复（Task 2.1 必改项）**：
+   - `--text-muted` 由 `#6b756f`（4.23:1）改为 `--ink-300 #5f6a64`：对 `paper-50` 4.99:1、`paper-25` 5.35:1、`paper-100` 4.61:1、玻璃（`--glass` 0.72 叠 `paper-50`）5.04:1；
+   - 赭石语义文字/状态由 `--ochre-600` 改为新增 `--ochre-700 #855b2c`：对 `paper-50` 5.28:1、`paper-25` 5.65:1、`paper-100` 4.87:1、`ochre-100` 4.79:1；`--focus` 仍使用 `--ochre-600 #9a6a34`（对 `paper-50` 4.15:1，满足非文字 3:1），深底焦点 `--focus-on-dark` 使用 `--ochre-300 #e3c69c`（对 `ink-950` 11.67:1）；
+   - 状态 Chip 合成背景对比度：live 7.96:1、delayed 4.81:1、historical 5.53:1、demo 5.18:1、curated 4.81:1、soon 5.18:1、pending 6.71:1、on-dark 叠 music 舞台 7.23:1；状态仍强制颜色 + 文案 + 形状；
+   - 深底文字新增 `--text-on-dark-faint`（0.56，4.83–5.61:1，可用于小号正文）与 `--text-on-dark-ghost`（0.42，3.36–3.64:1，仅装饰/水印）；
+   - 数据可视化 8 色分类色板浅底 4.15–6.24:1（均 ≥3:1 图形要求）、深底 7.79–10.91:1；文档明确 `--viz-light-2` 等浅底色仅作 marks，不用于小号文字；
+4. **硬编码迁移与清理**：
+   - `global.css`、`StatusChip.module.css` 重写；其余 CSS Modules 经脚本 + 人工复核迁移，场景渐变/遮罩改场景材质 Token，阴影/圆角/字号/行高/字距/字重/间距/时长/缓动改对应 Token；`ContextBar` 负 margin 改为 `calc(var(--space-1) * -1)`、系统页卡片阴影/焦点与剩余 rgba 改为语义 Token；
+   - TSX：`GlobePreview.tsx`、`MusicComingSoonPage.tsx`、`MuseumOverviewPage.tsx`、`RoamPage.tsx` 的 SVG 原始颜色改 `var(--*)`；`BrandMark.tsx` 重写并新增 `BrandMark.module.css`；`AdminPages`、`ChroniclePage`、`RoamPage`、`MuseumOverviewPage`、`MuseumSectionPage`、`MePage`、`RoutePlaceholder`、`SearchPage` 的硬编码内联布局/字号/宽度改为 CSS Module 类或 Token 变量（`SearchPage` 仅保留 Token 化 `style={{ color: 'var(--text)' }}`）；
+   - 统计：`tokens.css` 之外 22 个 CSS 文件（含 `global.css` 与新增 `BrandMark.module.css`）原始颜色、字号、间距、圆角、阴影颜色、blur、时长/缓动字面量清零；41 个 TSX 无 `#hex`/`rgba()` 原始色；
+5. **自动化测试与证据**：
+   - 新增 `frontend/src/tests/design-tokens.test.ts`（17 项）：Token 家族/必需值、对比度（文本/状态/深底/玻璃合成/焦点/数据色板）、字体无 CDN/@import、reduced-transparency 与 reduced-motion 降级、非 Token CSS 原始字面量清零、CSS/TSX 变量引用存在性、TSX 无原始颜色与内联布局值；
+   - 新增 `docs/design/DESIGN_TOKEN_SYSTEM.md`（v0.1.0）：完整 Token 规范、8 层结构、世界主题、状态语义、数据色板、字体授权/加载政策、间距/形状/阴影/玻璃降级、对比度审计、迁移记录、已知限制与门禁说明；
+   - 新增 `docs/evidence/task-2.2/token-specimen.html` 与 `token-specimen-board.png`（1600×1180 渲染截图，实际加载 `tokens.css` 展示色板、状态、排版、间距、材质与对比度）；
+   - Playwright `visual.spec` 运行时会重写 `docs/evidence/task-1.8/visual/*`；已检查迁移后首页/展馆/搜索/后台截图无明显回归后执行 `git checkout -- docs/evidence/task-1.8/visual` 恢复历史证据，当前该目录无 diff。
+
+### 18.3 新增与修改文件
+
+| 路径 | 类型 | 说明 |
+| --- | --- | --- |
+| `frontend/src/styles/tokens.css` | 修改（重写） | 413 个唯一 Token、8 层结构、世界主题、材质、排版、间距、圆角、阴影、动效与降级 |
+| `frontend/src/styles/global.css` | 修改（重写） | 全局基础样式、焦点/选区/动作/玻璃/降级 Token 化 |
+| `frontend/src/shared/components/StatusChip.module.css` | 修改 | 状态 Chip 改为 `--status-*` 语义 Token 并修复对比度 |
+| `frontend/src/shared/components/BrandMark.module.css` | 新增 | 品牌字标 tone 样式使用 Token，移除 TSX 原始 hex 与内联样式 |
+| `frontend/src/shared/components/BrandMark.tsx` | 修改 | 重写字标结构与样式引用 |
+| `frontend/src/tests/design-tokens.test.ts` | 新增 | 17 项 Design Token 自动化门禁 |
+| `frontend/src/app/AppShell.module.css`、`frontend/src/app/ErrorPages.module.css` | 修改 | 壳层与错误页 Token 化 |
+| `frontend/src/features/admin/AdminPages.module.css`、`AdminShell.module.css`、`AdminPages.tsx` | 修改 | 后台页面/壳层 Token 化，移除内联布局样式 |
+| `frontend/src/features/atlas/AtlasHomePage.module.css`、`GlobePreview.module.css`、`GlobePreview.tsx` | 修改 | ATLAS 首页与地球预览样式 Token 化，SVG 颜色 Token 化 |
+| `frontend/src/features/museum/MuseumOverviewPage.module.css`、`MuseumOverviewPage.tsx`、`MuseumSectionPage.tsx`、`MuseumTabs.module.css`、`MusicComingSoonPage.module.css`、`MusicComingSoonPage.tsx` | 修改 | 展馆总览/分馆/音乐 Coming Soon 样式与内联样式 Token 化，SVG 颜色 Token 化 |
+| `frontend/src/features/shell/ContextBar.module.css`、`MobileBars.module.css`、`SearchOverlay.module.css`、`WorldRail.module.css` | 修改 | 壳层控制层样式 Token 化 |
+| `frontend/src/features/roam/RoamPage.tsx`、`frontend/src/features/chronicle/ChroniclePage.tsx` | 修改 | 移除内联/原始 SVG 颜色并改 `editorial.sectionBlock` 等类 |
+| `frontend/src/features/system/MePage.tsx`、`RoutePlaceholder.tsx`、`SearchPage.tsx`、`SystemPages.module.css` | 修改 | 移除内联间距/字号/宽度，改 CSS Module 类与 Token |
+| `frontend/src/shared/components/{EmptyStatePanel,PageFooter,PageIntro,PageLoading}.module.css`、`frontend/src/shared/styles/editorial.module.css` | 修改 | 共享组件与编辑排版样式 Token 化 |
+| `docs/design/DESIGN_TOKEN_SYSTEM.md` | 新增 | Task 2.2 Design Token 系统规范 |
+| `docs/evidence/task-2.2/token-specimen.html`、`token-specimen-board.png` | 新增 | 真实消费 `tokens.css` 的 Token 样例板与渲染截图 |
+| `README.md`、`PROJECT_GUIDE.md`、`AGENTS.md`、`docs/WORKLOG.md` | 修改 | Task 2.1 转已完成、Task 2.2 转待用户验收，任务表、基线、风险与交接同步 |
+
+### 18.4 校验结果
+
+| 校验项 | 结果 |
+| --- | --- |
+| Token 统计 | `tokens.css` 413 个唯一 Token；`--space-*` 42、`--type-*` 25、`--status-*` 27、`--viz-*` 30、`--font-*` 4、`--shadow-*` 9；全量 `[data-world]`/媒体查询覆写不新增名称 |
+| 对比度审计 | 自动复算通过：`--text-muted` paper-50 4.99、`paper-25` 5.35、`paper-100` 4.61、玻璃合成 5.04；`--ochre-700` paper-50 5.28、`paper-25` 5.65、`paper-100` 4.87、`ochre-100` 4.79；状态 4.81–7.96、on-dark 7.23；深底 faint 4.83–5.61；`--focus` 4.15、`--focus-on-dark` 11.67；viz light 4.15–6.24、viz dark 7.79–10.91 |
+| 硬编码审计 | 非 token CSS 原始颜色 0、原始字号/行高/字距/字重 0、px 间距 0、圆角字面量 0、阴影颜色 0、blur 字面量 0（`@supports` feature query 除外）、时长/缓动字面量 0；TSX 无 `#hex`/`rgba()`，无内联布局数值（保留 Token 化 `color: var(--text)`）；所有 `var(--*)` 引用存在（运行时 `--tilt-x/--tilt-y` 白名单） |
+| 类型与 Lint | `tsc --noEmit` 0 error；`eslint .` 0 error |
+| 单元测试 | Vitest **45/45 通过**（7 个测试文件，其中 `design-tokens.test.ts` 17 项全部通过） |
+| 端到端测试 | Playwright `PW_CHANNEL=msedge` **66/66 passed**（三视口路由响应式、搜索、降级与视觉走查；`/actuator/health` 代理 ECONNREFUSED 为后端未启动时的预期警告） |
+| 生产构建 | `vite build` 成功（656 modules，主 CSS 64.04 kB / gzip 12.43 kB） |
+| 后端回归 | `mvn -B -ntp test` **6/6 passed**（后端与 API 未改动） |
+| 证据与保护文件 | Token 样例板 PNG 1600×1180 已渲染并实图复核；`docs/evidence/task-1.8/visual/*` 已恢复无 diff；受保护 CSV 与 `film-tv-list.txt` 未改动 |
+| 文档与 Git 检查 | Markdown 相对链接可解析、UTF-8 无 BOM/LF；`git diff --check` 通过；Task 2.2 产物与状态文档提交并推送至 `origin/main`（提交哈希见交付报告与 `git log`） |
+
+### 18.5 已知问题与限制
+
+- **字体二进制未自托管**：当前采用系统栈 + OFL 1.1 回退声明，不请求 CDN、不随仓库分发字体；跨平台字形/度量会有差异。后续若自托管，优先 Noto Serif SC / JetBrains Mono 的 OFL 1.1 woff2 子集并登记许可与来源（R-26）；
+- **较深纸面上的使用边界**：`--text-muted` 在 `paper-200` 上 4.01:1、`--ochre-700` 在 `paper-200` 上 4.24:1，不达小号正文 AA；使用规则已写入规范，较深纸面改用 `--text` / `--text-secondary`（R-27）；
+- **局部几何 px 与运行时变量**：间距、排版、颜色、圆角、阴影颜色、模糊、动效时长已清零；组件宽度/最小高度/1px 边框/media 查询/点阵尺寸等非间距几何 px 按组件需要保留，留待组件任务继续收敛；`--tilt-x`/`--tilt-y` 为 GlobePreview 鼠标倾斜运行时变量，不是设计 Token；
+- **无像素级截图 diff**：本任务用三视口 Playwright 视觉截图、无横向溢出断言与人工目检，不引入 screenshot diff 基线；Task 2.9 再做专项响应式、无障碍扫描；
+- **范围边界**：本任务不实现基础组件库、Liquid Glass 组件效果、动态背景、滚动/动画编排或三维原型；当前壳层视觉行为在 Token 化后保持既有结构，仅个别卡片标题上间距、阴影/边框视觉有细微收敛；
+- **无需 Docker**：本任务不新增数据库/后端/Compose 依赖，Docker 仍未安装，按既定授权留待 Task 3.5/3.7 需要时执行。
+
+### 18.6 验收标准对照
+
+| 验收关注点 | 状态 |
+| --- | --- |
+| 建立完整 Design Token 规范与可复用 CSS 变量 | 已交付：`tokens.css` 413 个唯一 Token / 8 层 + `DESIGN_TOKEN_SYSTEM.md` + Token 样例板 |
+| 修复 `--text-muted` 与赭石小字 AA 对比度问题 | 已交付：`--text-muted #5f6a64` 4.99:1、`--ochre-700 #855b2c` 5.28:1、`--focus #9a6a34` 4.15:1（非文字）并自动复测 |
+| 补齐深/浅色、玻璃合成背景与数据图层色板 | 已交付：深底 7 级文字、玻璃合成对比度、8 色分类 + 连续/发散数据色板与使用规则 |
+| 清理硬编码颜色、字号、间距、圆角、阴影、材质与动效 | 已完成：22 个非 token CSS 与 TSX 原始颜色/布局/动效字面量清零，自动化门禁持续约束 |
+| 字体授权与加载策略明确 | 已交付：系统栈 + OFL 1.1 回退，无 CDN/@font-face/字体二进制；后续自托管规则写入规范 |
+| 验证视觉与功能不回归 | 已验证：tsc/eslint 0、Vitest 45/45、Playwright 66/66、Vite build 成功、后端 6/6；历史 Task 1.8 视觉证据恢复 |
+| 不提前实现 Task 2.3+ 或业务功能 | 已遵守：未实现组件库、Liquid Glass 组件、动态背景、动画编排、三维原型或业务功能 |
+| 状态文档、提交推送与交付 | 已同步并待提交收尾（提交哈希与工作区状态见交付报告与 `git log`） |
+
+### 18.7 收尾确认
+
+- **Task 2.2 状态**：**待用户验收**（不自行宣布完成）；
+- **Git 同步**：Task 2.2 全部 Token、样式迁移、测试、规范、样例板与治理状态文档提交并推送至 `origin/main`（提交哈希见交付报告与 `git log`）；
+- **待用户操作**：请审阅 `docs/design/DESIGN_TOKEN_SYSTEM.md`、`docs/evidence/task-2.2/token-specimen-board.png` 与现有壳层 Token 化结果，确认是否验收 Task 2.2；
+- **下一步**：除非用户明确验收 Task 2.2 并指示继续，不得开始 Task 2.3 导航、布局和基础交互组件设计，也不得提前实现组件库、Liquid Glass 组件、动态背景、三维原型或业务功能。

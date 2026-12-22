@@ -15,16 +15,16 @@ function SoundStudy() {
     >
       <defs>
         <radialGradient id="music-disc" cx="38%" cy="32%" r="76%">
-          <stop offset="0%" stopColor="#3b6762" />
-          <stop offset="64%" stopColor="#142c2c" />
-          <stop offset="100%" stopColor="#081314" />
+          <stop offset="0%" stopColor="var(--music-disc-1)" />
+          <stop offset="64%" stopColor="var(--music-disc-2)" />
+          <stop offset="100%" stopColor="var(--music-disc-3)" />
         </radialGradient>
       </defs>
 
-      <circle cx="160" cy="160" r="142" fill="#d0a26b" opacity="0.13" />
-      <circle cx="160" cy="160" r="128" fill="url(#music-disc)" stroke="rgba(227,198,156,0.5)" strokeWidth="1.2" />
+      <circle cx="160" cy="160" r="142" fill="var(--ochre-400)" opacity="0.13" />
+      <circle cx="160" cy="160" r="128" fill="url(#music-disc)" stroke="var(--ochre-300)" strokeOpacity="0.5" strokeWidth="1.2" />
 
-      <g fill="none" stroke="#e3c69c" strokeOpacity="0.4" strokeWidth="0.9">
+      <g fill="none" stroke="var(--ochre-300)" strokeOpacity="0.4" strokeWidth="0.9">
         <circle cx="160" cy="160" r="116" />
         <circle cx="160" cy="160" r="104" />
         <circle cx="160" cy="160" r="92" />
@@ -32,16 +32,16 @@ function SoundStudy() {
         <circle cx="160" cy="160" r="68" />
       </g>
 
-      <circle cx="160" cy="160" r="56" fill="#0c1a1b" stroke="#e3c69c" strokeOpacity="0.55" strokeWidth="1.1" />
-      <circle cx="160" cy="160" r="34" fill="none" stroke="#e3c69c" strokeOpacity="0.45" strokeWidth="1" />
-      <circle cx="160" cy="160" r="10" fill="#e3c69c" />
+      <circle cx="160" cy="160" r="56" fill="var(--ink-900)" stroke="var(--ochre-300)" strokeOpacity="0.55" strokeWidth="1.1" />
+      <circle cx="160" cy="160" r="34" fill="none" stroke="var(--ochre-300)" strokeOpacity="0.45" strokeWidth="1" />
+      <circle cx="160" cy="160" r="10" fill="var(--ochre-300)" />
 
-      <g fill="none" stroke="#f1ecdf" strokeOpacity="0.58" strokeLinecap="round">
+      <g fill="none" stroke="var(--text-on-dark)" strokeOpacity="0.58" strokeLinecap="round">
         <path d="M24 184c22-38 34 38 56 0s34 38 56 0 34 38 56 0 34 38 56 0 30 28 48 4" strokeWidth="1.4" />
         <path d="M40 214c18-22 26 22 44 0s26 22 44 0 26 22 44 0 26 22 44 0 26 22 44 0" strokeWidth="1" strokeOpacity="0.38" />
       </g>
 
-      <g fill="none" stroke="#e3c69c" strokeWidth="1" opacity="0.65">
+      <g fill="none" stroke="var(--ochre-300)" strokeWidth="1" opacity="0.65">
         <path d="M284 34v18M275 43h18" />
         <path d="M36 70v14M29 77h14" />
       </g>
