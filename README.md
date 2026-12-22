@@ -4,7 +4,7 @@
 > 一个以三维地球为入口，融合全球自然现象探索、城市探索、实体与虚拟艺术博物馆、影视文化展览以及历史文明叙事的交互式数字世界。
 
 [![阶段](https://img.shields.io/badge/阶段-1%20产品定义与项目治理-6b7f6b)](#开发阶段)
-[![状态](https://img.shields.io/badge/Task%201.3-待用户验收-b08a5e)](#当前项目状态)
+[![状态](https://img.shields.io/badge/Task%201.4-待用户验收-b08a5e)](#当前项目状态)
 [![License](https://img.shields.io/badge/许可-待确定-8a8f98)](#版权与数据说明)
 
 ---
@@ -16,8 +16,9 @@
 - 阶段一「产品定义与项目治理」已启动；
 - **Task 1.1 项目目录初始化与开发基线建立** 已通过用户验收，状态为 **已完成**；
 - **Task 1.2 优秀设计案例研究与视觉参考库建立** 已通过用户验收，状态为 **已完成**；
-- **Task 1.3 产品信息架构与全局导航体系设计** 已执行完毕，当前状态为 **待用户验收**；
-- 已建立项目目录、治理文档、影视名单模板、16 个设计案例研究、可检索视觉参考索引、原创研究归纳图，以及产品信息架构与 61 条导航路由索引；
+- **Task 1.3 产品信息架构与全局导航体系设计** 已通过用户验收，状态为 **已完成**；
+- **Task 1.4 核心业务领域建模与模块边界确定** 已执行完毕，当前状态为 **待用户验收**；
+- 已建立项目目录、治理文档、影视名单模板、16 个设计案例研究、可检索视觉参考索引、原创研究归纳图、产品信息架构与 61 条导航路由索引，以及领域模型/模块边界文档与索引；
 - **尚无**可运行的 Web 应用、后端服务、数据库、部署环境或演示地址；
 - 后续任务将在用户逐项验收后按顺序推进。
 
@@ -91,7 +92,7 @@ ATLAS/
 └── docs/
     ├── WORKLOG.md               # 开发日志、环境记录与跨 AI 交接信息
     ├── design/                  # 设计文档：视觉参考库、16 个案例卡片、信息架构与 61 条导航路由索引（视觉规范待 Task 2.x）
-    ├── architecture/            # 领域模型、系统架构、数据与接口设计
+    ├── architecture/            # 领域模型、模块边界、系统架构、数据与接口设计（Task 1.4 已产出领域模型与模块边界）
     ├── decisions/               # 架构决策记录（ADR）
     └── research/
         └── REFERENCES.md        # 官方技术文档与初始研究参考索引
@@ -103,7 +104,7 @@ ATLAS/
 
 项目按以下十个阶段推进，每个阶段拆分为独立子任务，逐项执行并由用户验收：
 
-1. **阶段一：产品定义与项目治理**（当前阶段，Task 1.3 待用户验收，Task 1.4–1.7 未开始）
+1. **阶段一：产品定义与项目治理**（当前阶段，Task 1.4 待用户验收，Task 1.5–1.7 未开始）
 2. **阶段二：视觉设计系统**
 3. **阶段三：工程基础设施**
 4. **阶段四：ATLAS 全球探索核心模块**
@@ -127,6 +128,10 @@ ATLAS/
 - [`docs/design/reference-cases/`](docs/design/reference-cases/)：按主题分类的 16 个详细案例卡片；
 - [`docs/design/INFORMATION_ARCHITECTURE.md`](docs/design/INFORMATION_ARCHITECTURE.md)：Task 1.3 产品信息架构、五层导航模型、跨模块上下文矩阵与页面原型；
 - [`docs/design/navigation-route-index.csv`](docs/design/navigation-route-index.csv)：61 条受控导航路由索引（页面原型、权限、URL 状态与归属任务）；
+- [`docs/architecture/DOMAIN_MODEL.md`](docs/architecture/DOMAIN_MODEL.md)：Task 1.4 限界上下文、领域对象、通用语言、跨上下文引用与领域事件；
+- [`docs/architecture/MODULE_BOUNDARIES.md`](docs/architecture/MODULE_BOUNDARIES.md)：Task 1.4 模块职责、公开接口、数据所有权、依赖规则与跨模块协作；
+- [`docs/architecture/domain-model-index.csv`](docs/architecture/domain-model-index.csv)：36 个聚合/投影对象的结构化索引；
+- [`docs/architecture/module-dependency-index.csv`](docs/architecture/module-dependency-index.csv)：39 条允许模块依赖边及只读/治理范围（已通过无环校验）；
 - [`assets/references/README.md`](assets/references/README.md)：参考素材库版权与维护规则、结构化索引与原创视觉归纳图说明；
 - [`docs/research/REFERENCES.md`](docs/research/REFERENCES.md)：官方技术文档与初始研究参考索引；
 - [`data/curation/film-tv-list.txt`](data/curation/film-tv-list.txt)：影视展馆名单模板（请由用户手动填写）。
@@ -146,4 +151,4 @@ ATLAS/
 
 GitHub：<https://github.com/FengfengBug/ATLAS>
 
-> 当前仓库包含 Task 1.1 项目治理基线、Task 1.2 设计研究基线与 Task 1.3 信息架构基线。项目正在按任务清单逐步构建，所有未完成模块均未对外宣称可用。
+> 当前仓库包含 Task 1.1 项目治理基线、Task 1.2 设计研究基线、Task 1.3 信息架构基线与 Task 1.4 领域模型/模块边界基线（待用户验收）。项目正在按任务清单逐步构建，所有未完成模块均未对外宣称可用。

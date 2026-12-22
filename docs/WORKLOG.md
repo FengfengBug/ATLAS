@@ -14,11 +14,11 @@
 | 英文副标题 | A Living Atlas of Earth, Places & Culture. |
 | 项目绝对路径 | `D:\Project\Java\ATLAS` |
 | GitHub 仓库 | <https://github.com/FengfengBug/ATLAS>（public，Task 1.1 按用户补充指令创建） |
-| 项目版本阶段 | 阶段一：产品定义与项目治理（项目治理基线 v0.1.3） |
-| 当前任务编号 | **Task 1.3 产品信息架构与全局导航体系设计** |
+| 项目版本阶段 | 阶段一：产品定义与项目治理（项目治理基线 v0.1.4） |
+| 当前任务编号 | **Task 1.4 核心业务领域建模与模块边界确定** |
 | 当前任务状态 | **待用户验收** |
-| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立（用户 2026-12-22 回复「继续执行1.3」视为验收通过） |
-| 下一项任务 | Task 1.4 核心业务领域建模与模块边界确定（**未开始**；仅 Task 1.3 经用户验收并同意后开始） |
+| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计（用户 2026-12-22 回复「继续1.4」视为验收通过） |
+| 下一项任务 | Task 1.5 外部数据来源、API 和版权合规研究（**未开始**；仅 Task 1.4 经用户验收并同意后开始） |
 | 当前可运行产品 | 无。当前只有目录与文档，不存在前后端工程、数据库或部署环境 |
 
 ---
@@ -29,8 +29,8 @@
 | --- | --- | --- |
 | 1.1 | 项目目录初始化与开发基线建立 | 已完成 |
 | 1.2 | 优秀设计案例研究与视觉参考库建立 | 已完成 |
-| 1.3 | 产品信息架构与全局导航体系设计 | **待用户验收** |
-| 1.4 | 核心业务领域建模与模块边界确定 | 未开始 |
+| 1.3 | 产品信息架构与全局导航体系设计 | 已完成 |
+| 1.4 | 核心业务领域建模与模块边界确定 | **待用户验收** |
 | 1.5 | 外部数据来源、API 和版权合规研究 | 未开始 |
 | 1.6 | MVP 范围与各模块验收标准确定 | 未开始 |
 | 1.7 | 关键技术架构方案与 ADR 文档制定 | 未开始 |
@@ -49,7 +49,7 @@
 | 数据库 | PostgreSQL + PostGIS；Redis（按需缓存/会话辅助）；S3 兼容对象存储（本地可评估 MinIO） | 尚未安装或初始化，Task 3.5 / 3.7 处理 |
 | 消息与异步 | RabbitMQ、定时任务、异步数据更新仅在出现真实业务需求后引入 | 未引入，不做预设 |
 | 部署 | Docker / Docker Compose、Nginx 或合适反向代理；正式部署时优先考虑国内云服务商 | 尚未建立；当前机器未检测到 Docker |
-| 架构模式 | 模块化单体（Modular Monolith），清晰前后端 API 边界 | 已确定方向，具体业务边界在 Task 1.4 |
+| 架构模式 | 模块化单体（Modular Monolith），清晰前后端 API 边界 | 方向已定；Task 1.4 已形成 11 个限界上下文 + `shared` 共享内核、11 个业务/支撑模块的边界提案（待用户验收）；最终技术实现与 ADR 在 Task 1.7 |
 
 ---
 
@@ -65,6 +65,9 @@
 8. **视觉与交互是一等要求**：拒绝管理后台模板、廉价霓虹、过度粒子、全站玻璃和无意义动画；前端必须实际运行并视觉检查。
 9. **Task 1.1 仅建立初始化基线**：只做环境真实检查、目录、治理文档、影视名单模板、参考索引与用户补充要求的 GitHub 仓库创建；不提前创建完整前后端工程、数据库或 Docker 环境。
 10. **GitHub 仓库按用户补充要求创建**：`https://github.com/FengfengBug/ATLAS`（public）。正式分支、提交、PR 与版本管理规范仍属于 Task 3.2，保持「未开始」。
+11. **Task 1.4 领域建模基线（待用户验收）**：11 个限界上下文 + `shared` 共享内核；核心探索 4 个（`atlas`/`roam`/`museum`/`chronicle`），支撑/通用 7 个（`identity`/`media`/`collection`/`community`/`notification`/`search`/`admin`）；35 个聚合根 + 1 个只读搜索投影。
+12. **领域边界与真实性规则模型化**：`media` 统一拥有 `MediaAsset`/`RightsRecord`/`SourceRecord`；`museum.real`/`museum.virtual`/`museum.film` 严格隔离，音乐仅 Coming Soon 无领域模型；`Chronicle` 历史地点/时间不使用现代区域边界；`collection` 只存 `EntityRef` 与展示快照；`community` 独立承接评论/评分/关注。
+13. **模块依赖单向无环**：`shared` → `identity`/`media` → 核心上下文（`museum` → `roam` → `atlas`/`chronicle`）→ 下游支撑（`collection`/`community`/`notification`/`search`）→ `admin`；核心只读端口仅 `atlas → roam`、`roam → museum`、`chronicle → roam` 三条；禁止跨模块直表/跨模块写事务。
 
 ---
 
@@ -259,20 +262,23 @@
 | R-08 | `PROJECT_GUIDE.md` 中的技术版本与部分候选来源为方向性基线，尚未经官方文档逐项验证 | 后续 ADR/工程初始化前需验证版本兼容性，避免出现文档承诺与实际不一致 | Task 1.7 / 3.1 |
 | R-09 | 视觉参考库的评分与优先级是研究判断，部分制作方奖项/数据为自述，链接未做逐站可用性审计 | 不应把评分当作验收或选型唯一依据；对外引用奖项前需复核官方记录，Task 2.1 需实际体验 P0 案例后再定品牌方向 | Task 2.1 及后续设计任务 |
 | R-10 | 原创研究归纳图由 AI 生成，仅表达研究归纳而非真实网站或最终品牌稿 | 不得作为最终品牌视觉、界面截图或对外宣称的「获奖案例」；Task 2.1 需另行比较并定稿 2–3 套品牌视觉方向 | Task 2.1 |
-| R-11 | Task 1.3 的 61 条路由、URL 参数与上下文包是 IA 级草案，尚未与领域模型、最终 API 与 MVP 对齐 | 若直接编码可能产生实体边界、slug 或权限守卫偏差；Task 1.4 / 1.6 / 1.7 / 3.3 必须复核并同步更新 `INFORMATION_ARCHITECTURE.md` 与 `navigation-route-index.csv` | Task 1.4 / 1.6 / 1.7 / 3.3 |
-| R-12 | 路由索引包含后续阶段能力（社区 `/u/:handle`、后台 `/admin`、展馆工作台等），当前尚无实现 | 可能误把「已规划」当作「已可用」；Task 1.6 必须明确 MVP 可见范围，代码实现前不得在公开导航暴露未实现入口（仅保留已批准的 MUSEUM 音乐 Coming Soon） | Task 1.6 及对应模块任务 |
+| R-11 | Task 1.3 的 61 条路由、URL 参数与上下文包是 IA 级草案；Task 1.4 已按实体归属对齐领域对象边界，但 slug/ID 主键策略、最终 API 与 MVP 仍待确认 | 若直接编码可能产生 URL 主键、权限守卫或字段边界偏差；Task 1.6 / 1.7 / 3.3 必须复核并同步更新 `INFORMATION_ARCHITECTURE.md`、`navigation-route-index.csv` 与领域索引 | Task 1.6 / 1.7 / 3.3 |
+| R-12 | 路由索引包含后续阶段能力（社区公开主页、后台、展馆工作台等），当前尚无实现 | 可能误把「已规划」当作「已可用」；Task 1.6 必须明确 MVP 可见范围，代码实现前不得在公开导航暴露未实现入口（仅保留已批准的 MUSEUM 音乐 Coming Soon） | Task 1.6 及对应模块任务 |
 | R-13 | 移动端复杂拖拽编辑、沉浸场景降级与 `prefers-reduced-transparency` 的实际表现尚未验证 | 信息架构中的移动端限制与降级规则需要在原型阶段实测，不能只凭文档判断 | Task 2.7 / 2.8 / 2.9 / 9.5 |
+| R-14 | Task 1.4 的模块依赖与数据所有权目前仅由架构文档和 `module-dependency-index.csv` 约束，尚无工程级架构测试强制 | 后续编码若绕过规则会形成隐式跨模块耦合；Task 1.7 需决定强制工具，Task 3.4 必须落地架构测试并纳入检查 | Task 1.7 / 3.4 |
+| R-15 | `Comment`/`Rating` 开放目标类型、`Search`/`Notification` 后续扩展事件边界、聚合 ID 与 `slug` 策略尚未最终冻结 | 可能影响 Task 8.4 / 8.6 与 API 契约；后续任务变更需同步更新 `DOMAIN_MODEL.md`/`MODULE_BOUNDARIES.md` 与依赖索引并复核无环 | Task 1.6 / 1.7 / 8.4 / 8.6 |
 
 ---
 
 ## 9. 下一步接手提示（给下一位 AI）
 
-1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/design/VISUAL_REFERENCE_LIBRARY.md`、`docs/design/INFORMATION_ARCHITECTURE.md` 与 `docs/design/navigation-route-index.csv`；
-2. 当前 Task 1.3 状态为「待用户验收」：**不要开始 Task 1.4**，除非用户明确表示验收通过并同意继续；
-3. 用户验收后：将 `PROJECT_GUIDE.md` 与 `docs/WORKLOG.md` 中 Task 1.3 状态改为「已完成」，更新当前任务为 Task 1.4「核心业务领域建模与模块边界确定」，并先标记「进行中」；
-4. 若用户要求修改 Task 1.3，只修改信息架构总纲、路由索引与对应状态文档并重新汇报，不进入 Task 1.4；
-5. Task 1.4 开始时必须以 `INFORMATION_ARCHITECTURE.md` 第 2.2 节实体归属与第 6 节上下文包为输入，但不得把 IA 路由参数直接当成最终数据库/API 模型；
-6. Task 1.5 / 1.6 / 1.7 / 2.3 / 3.3 开始前需复核 R-11–R-13，并保持「不暴露未实现入口」「真实/虚拟/Demo 标识不可省略」「无 WebGL 仍可导航」三条底线。
+1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/architecture/DOMAIN_MODEL.md`、`docs/architecture/MODULE_BOUNDARIES.md`、`docs/architecture/domain-model-index.csv`、`docs/architecture/module-dependency-index.csv`；涉及界面/路由时再读 `docs/design/INFORMATION_ARCHITECTURE.md` 与 `docs/design/navigation-route-index.csv`；
+2. 当前 Task 1.4 状态为「待用户验收」：**不要开始 Task 1.5**，除非用户明确表示验收通过并同意继续；
+3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md` 与 `docs/WORKLOG.md` 中 Task 1.4 状态改为「已完成」，更新当前任务为 Task 1.5「外部数据来源、API 和版权合规研究」，并先标记「进行中」；
+4. 若用户要求修改 Task 1.4，只修改架构文档、两个索引与对应状态文档并重新汇报，不进入 Task 1.5；
+5. Task 1.5 开始时必须以 `DOMAIN_MODEL.md` 的 `SourceRecord`/`RightsRecord`/`DataStatus` 与 `film-tv-list.txt` 规则、以及 `MODULE_BOUNDARIES.md` 的模块边界为输入，核实数据来源、API 条款、版权与署名；
+6. Task 1.5 / 1.6 / 1.7 / 3.4 开始前需复核 R-11–R-15；Task 3.4 必须把模块依赖 CSV 变成架构测试；任何新增跨模块依赖/事件先更新索引并重新校验无环；
+7. 保持三条底线不放松：不暴露未实现入口、真实/虚拟/影视/Demo 标识不可省略、无 WebGL 仍可导航；Task 1.4 额外确立：无有效 `RightsRecord` 不得公开媒体、无 `SourceRecord` 不得发布事实型内容、音乐/NEXUS 不建模。
 
 ---
 
@@ -364,7 +370,94 @@
 
 ### 11.7 收尾确认
 
-- **Task 1.3 状态**：**待用户验收**；
-- **下一步**：等待用户验收 Task 1.3；用户明确表示继续后，才将 Task 1.3 改为「已完成」并开始 **Task 1.4 核心业务领域建模与模块边界确定**；
+- **Task 1.3 状态**：**待用户验收**（交付时点）；
+- **验收结果**：2026-12-22 用户回复「继续1.4」视为验收通过，Task 1.3 状态更新为「已完成」（见第 12 节收尾记录）；
 - **Git 同步**：Task 1.3 产物与状态文档已提交并推送至 `origin/main`，详细提交见 `git log`；
-- **注意**：在 Task 1.3 验收前，不得开始 Task 1.4，不得更新 `frontend/`、`backend/`、`infra/` 为工程内容。
+- **注意**：Task 1.3 验收后已按制度进入 Task 1.4；Task 1.4 验收前不得开始 Task 1.5，不得更新 `frontend/`、`backend/`、`infra/` 为工程内容。
+
+---
+
+## 12. Task 1.4 执行记录与收尾
+
+### 12.1 任务信息
+
+- **任务编号**：Task 1.4
+- **任务名称**：核心业务领域建模与模块边界确定
+- **阶段**：阶段一：产品定义与项目治理
+- **开始执行时间**：2026-12-22 18:37（UTC+8）
+- **开始状态**：进行中
+- **执行完成时间**：2026-12-22 18:49（UTC+8，收尾校验阶段）
+- **执行完成状态**：**待用户验收**
+- **边界**：仅完成限界上下文、领域模型、模块职责、数据所有权与依赖规则设计；未进入 Task 1.5，未创建 Java 工程、数据库、Docker、API 代码或正式 ADR。
+
+### 12.2 实际完成内容
+
+- 建立 **11 个限界上下文 + 1 个共享内核**的领域模型：
+  - 核心探索上下文 4 个：`atlas`、`roam`、`museum`、`chronicle`；
+  - 支撑/通用上下文 7 个：`identity`、`media`、`collection`、`community`、`notification`、`search`、`admin`；
+  - `shared` 共享内核只放地理/时间/引用/错误/事件信封等值对象，不含业务实体；
+- 形成 **35 个聚合根 + 1 个只读搜索投影**（共 36 个对象），包括 `User`、`MediaAsset`、`RightsRecord`、`SourceRecord`、`DataLayer`、`ObservationBatch`、`NaturalEvent`、`Region`、`CustomLayerPreset`、`City`、`Place`、`Route`、`ExplorationNote`、`Venue`、`Exhibition`、`RealWork`、`VirtualPavilion`、`VirtualWork`、`FilmWork`、`HistoricalPeriod`、`Civilization`、`HistoricalEvent`、`HistoricalPerson`、`HistoricalPlace`、`Topic`、`Collection`、`ExplorationRecord`、`Comment`、`Rating`、`Follow`、`Subscription`、`Notification`、`SearchDocument`、`ModerationCase`、`AuditEntry`、`OperationSetting`；
+- 明确实体归属与边界：ATLAS 区域、ROAM 城市地点、MUSEUM 真实场馆/虚拟展馆/影视作品、CHRONICLE 历史地点是不同语义对象，通过 `EntityRef`/ID 只读引用连接，不合并成共享表、不复制权威实体；
+- 明确 **MUSEUM 三个隔离子域**：`museum.real`、`museum.virtual`、`museum.film`；`museum.music` 只保留 Coming Soon，无领域模型；NEXUS 不建模；
+- 将真实性与版权底线写入领域模型与不变量：`DataStatus` 四态、`SourceRecord`/`RightsRecord`/`MediaAsset` 分离、真实场馆与用户虚拟展馆分型、影视作品仅由 `film-tv-list.txt` 同步、无授权媒体使用占位、历史时间近似/争议与边界说明、重要治理操作写 `AuditEntry`；
+- 定义跨上下文 `EntityRef` 公共类型表、初始可评论/评分目标、10 条核心不变量（INV-01–INV-10）、主要领域事件与事件信封约定、聚合事务与乐观并发规则；
+- 形成 `MODULE_BOUNDARIES.md`：11 个业务/支撑模块 + `shared` 的职责、公开接口、不负责事项、数据所有权、权限/可见性与审计边界；
+- 确定模块依赖图与 39 条允许依赖边（`module-dependency-index.csv`）：`shared` → `identity`/`media` → 核心探索上下文（`museum` → `roam` → `atlas`/`chronicle`）→ `collection`/`community`/`notification`/`search` → `admin`；核心只读端口仅 `atlas → roam`、`roam → museum`、`chronicle → roam` 三条；
+- 定义四种跨模块协作方式（只读查询端口、公开应用服务编排、集成事件、应用层 SPI 适配）、业务链路映射、四层内部包结构约定、后续架构测试强制方案与 ADR 交接事项。
+
+### 12.3 本次新增/修改文件
+
+| 文件 | 变更 |
+| --- | --- |
+| `docs/architecture/DOMAIN_MODEL.md` | **新增**：限界上下文、通用语言、35 个聚合根 + 1 个投影、上下文映射、EntityRef、不变量、领域事件与验收对照 |
+| `docs/architecture/MODULE_BOUNDARIES.md` | **新增**：模块职责、公开接口、依赖规则、数据所有权、跨模块协作、内部结构与边界强制约定 |
+| `docs/architecture/domain-model-index.csv` | **新增**：36 个聚合/投影对象的结构化索引（13 字段） |
+| `docs/architecture/module-dependency-index.csv` | **新增**：39 条允许模块依赖边（8 字段，DAG 无环） |
+| `docs/architecture/.gitkeep` | **移除**：目录已有正式设计文档，与既有任务清理占位规则一致 |
+| `docs/design/INFORMATION_ARCHITECTURE.md` | 验收后状态同步为「已完成（Task 1.3 已经用户验收）」 |
+| `PROJECT_GUIDE.md` | 版本 v0.1.4、Task 1.3 已完成、Task 1.4 待用户验收、第 9.3 节更新为 Task 1.4 模块边界提案（待验收）、第 16 节更新本次交付范围 |
+| `AGENTS.md` | 当前基线更新：Task 1.1–1.3 已完成、Task 1.4 待用户验收、Task 1.5–9.10 未开始；下一步等待验收 Task 1.4 |
+| `README.md` | 更新状态徽标与项目状态、目录说明、文档导航（新增 4 个架构文件）、仓库说明 |
+| `docs/WORKLOG.md` | 同步验收状态、Task 1.4 快照/记录、新增决策 11–13、风险 R-11 更新与 R-14/R-15、下一步交接与第 12 节 |
+
+### 12.4 校验结果
+
+| 校验项 | 结果 |
+| --- | --- |
+| 领域索引 CSV | 通过：36 行、13 字段、36 个唯一 `entity_id`；无空字段；35 个聚合根 + 1 个只读投影；归并 `museum.*` 子域后正好 11 个限界上下文 |
+| 模块依赖 CSV | 通过：39 行、8 字段、39 个唯一 `edge_id`、无重复边、无自环、模块名全部合法 |
+| 依赖图无环校验 | 通过：Kahn 拓扑校验 12 个节点全部出队，无环；合法依赖先行顺序示例：`shared → identity → media → museum → roam → atlas → chronicle → collection → community → notification → search → admin` |
+| 文档一致性 | 通过：`DOMAIN_MODEL.md` 与 `MODULE_BOUNDARIES.md` 中 11 个上下文、36 个对象、39 条依赖边与两份 CSV 一致；11 个模块代码均在文档中说明 |
+| Markdown 结构 | 通过：全部 Markdown 代码围栏成对；相对链接断链 0（15 个 Markdown 文件检查）；Mermaid 语法已人工核对 |
+| 文件编码/换行 | 通过：新增与修改的架构文件为 UTF-8、无 BOM、LF、无替换字符、末尾有换行 |
+| 任务清单状态 | 通过：79 项任务中 3 项已完成（Task 1.1–1.3）、1 项待用户验收（Task 1.4）、75 项未开始 |
+| 越界检查 | 通过：`frontend/`、`backend/`、`infra/` 仍仅含 `.gitkeep`；`docs/decisions/` 仍仅含 `.gitkeep`（未提前写 ADR）；`data/curation/film-tv-list.txt` 仍无非注释行；未新增业务代码或依赖 |
+| Git 检查 | `git diff --check` 通过；产物与状态文档提交并推送至 `origin/main` 后工作区干净 |
+
+### 12.5 已知问题与限制
+
+- 本次输出是待验收的领域模型与模块边界设计基线，不是最终数据库/API/代码架构；正式 ADR 与实现约束在 Task 1.7 固化；
+- 聚合 ID 生成策略、数据库 schema/表前缀物理实现、事件传输/outbox、搜索索引实现、认证与会话方案仍待 Task 1.7 决定；
+- `Comment`/`Rating` 的最终目标类型、审核流程与 `ExplorationRecord` 隐私/保留策略待 Task 8.4 / 8.7 / 8.3 细化；
+- `VirtualPavilion` 与真实地点/场馆关联的审核状态机待 Task 6.12 细化；
+- 模块依赖与边界尚无工程级架构测试强制，必须在 Task 3.4 落地并接入检查（R-14）；
+- 默认收藏集、通知、搜索等跨模块快照均为最终一致，API/MVP 需在 Task 1.6 / 1.7 复核可见性延迟与降级（R-11 / R-15）。
+
+### 12.6 验收标准对照
+
+| 验收关注点 | 状态 |
+| --- | --- |
+| 领域模型完整（通用语言、聚合、值对象、不变量） | 已完成（`DOMAIN_MODEL.md` + `domain-model-index.csv`） |
+| 限界上下文清晰且与 IA 实体归属一致 | 已完成（11 个上下文 + 共享内核；权威页面归属对齐） |
+| 模块职责明确且无重叠/遗漏 | 已完成（`MODULE_BOUNDARIES.md` 第 2 节；新增 Media/Community/Search/Admin 职责界定） |
+| 依赖规则可检查、单向无环 | 已完成（第 3 节 + 39 条依赖 CSV + DAG 校验） |
+| 数据所有权与跨模块协作规则明确 | 已完成（第 4、5、7、8 节） |
+| 真实/虚拟/影视/音乐与 Demo/版权/来源边界守住 | 已完成（第 4.5 节、INV-01–INV-06；音乐仅占位、影视仅名单驱动） |
+| 未提前进入 Task 1.5、未创建工程/数据库 | 已完成（仅新增架构文档与索引） |
+
+### 12.7 收尾确认
+
+- **Task 1.4 状态**：**待用户验收**；
+- **下一步**：等待用户验收 Task 1.4；用户明确表示继续后，才将 Task 1.4 改为「已完成」并开始 **Task 1.5 外部数据来源、API 和版权合规研究**；
+- **Git 同步**：Task 1.4 产物与状态文档已提交并推送至 `origin/main`，详细提交见 `git log`；
+- **注意**：在 Task 1.4 验收前，不得开始 Task 1.5，不得更新 `frontend/`、`backend/`、`infra/` 为工程内容，不得提前写入 ADR 或数据库设计。

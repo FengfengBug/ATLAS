@@ -3,7 +3,7 @@
 > 文档编号：ATLAS-DESIGN-IA-001\
 > 版本：v0.1.0（Task 1.3 交付）\
 > 建立日期：2026-12-22\
-> 当前状态：待用户验收\
+> 当前状态：已完成（Task 1.3 已经用户验收）\
 > 所属任务：Task 1.3 产品信息架构与全局导航体系设计\
 > 上游依据：`PROJECT_GUIDE.md` 第 2、4、5、6、8 节；`docs/design/VISUAL_REFERENCE_LIBRARY.md` 第 0、3、5、6 节\
 > 配套索引：`docs/design/navigation-route-index.csv`（61 条受控路由草案）
