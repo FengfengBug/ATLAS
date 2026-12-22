@@ -1,8 +1,9 @@
 # ATLAS 参考资料与研究索引（REFERENCES）
 
-> 维护文件：`docs/research/REFERENCES.md`  
-> 初次建立：2026-12-22（Task 1.1）  
-> 说明：本文件记录官方技术文档、设计平台与公开案例研究，供后续 Task 1.2、1.5、1.7 及视觉/工程任务使用。  
+> 维护文件：`docs/research/REFERENCES.md`\
+> 初次建立：2026-12-22（Task 1.1）\
+> 最近更新：2026-12-22（Task 1.2 补充索引说明）\
+> 说明：本文件记录官方技术文档、设计平台与公开案例研究入口；**Task 1.2 已将其扩展为完整的 16 案例视觉参考库**，请优先阅读 [`../design/VISUAL_REFERENCE_LIBRARY.md`](../design/VISUAL_REFERENCE_LIBRARY.md)、`docs/design/reference-cases/` 与 `assets/references/visual-reference-index.csv`。本文件继续作为官方技术文档与初始研究索引保留。\
 > **重要边界**：参考链接仅用于学习设计与技术方法，不代表已取得任何图片、视频、模型、商标或数据的使用授权；任何素材进入 `assets/licensed/` 前必须单独核验许可与署名要求。
 
 ---

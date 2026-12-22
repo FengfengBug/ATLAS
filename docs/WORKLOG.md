@@ -15,10 +15,10 @@
 | 项目绝对路径 | `D:\Project\Java\ATLAS` |
 | GitHub 仓库 | <https://github.com/FengfengBug/ATLAS>（public，Task 1.1 按用户补充指令创建） |
 | 项目版本阶段 | 阶段一：产品定义与项目治理（项目治理基线 v0.1.0） |
-| 当前任务编号 | **Task 1.1 项目目录初始化与开发基线建立** |
+| 当前任务编号 | **Task 1.2 优秀设计案例研究与视觉参考库建立** |
 | 当前任务状态 | **待用户验收** |
-| 已完成任务 | 无（Task 1.1 尚待用户验收，未改为「已完成」） |
-| 下一项任务 | Task 1.2 优秀设计案例研究与视觉参考库建立（**未开始**；仅用户明确验收并同意后开始） |
+| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立（用户 2026-12-22 回复「继续执行1.2」视为验收通过） |
+| 下一项任务 | Task 1.3 产品信息架构与全局导航体系设计（**未开始**；仅 Task 1.2 经用户验收并同意后开始） |
 | 当前可运行产品 | 无。当前只有目录与文档，不存在前后端工程、数据库或部署环境 |
 
 ---
@@ -27,8 +27,8 @@
 
 | 任务 | 名称 | 状态 |
 | --- | --- | --- |
-| 1.1 | 项目目录初始化与开发基线建立 | **待用户验收** |
-| 1.2 | 优秀设计案例研究与视觉参考库建立 | 未开始 |
+| 1.1 | 项目目录初始化与开发基线建立 | 已完成 |
+| 1.2 | 优秀设计案例研究与视觉参考库建立 | **待用户验收** |
 | 1.3 | 产品信息架构与全局导航体系设计 | 未开始 |
 | 1.4 | 核心业务领域建模与模块边界确定 | 未开始 |
 | 1.5 | 外部数据来源、API 和版权合规研究 | 未开始 |
@@ -102,7 +102,7 @@
 
 ---
 
-## 6. Task 1.1 执行记录
+## 6. Task 1.1 执行记录（历史）
 
 ### 6.1 任务信息
 
@@ -121,7 +121,7 @@
 | --- | --- |
 | `AGENTS.md` | 未来 AI 入口规则、阅读顺序、单任务与验收制度、交接检查清单 |
 | `README.md` | 项目简介、愿景、模块、技术栈概览、目录说明、开发阶段与当前真实状态 |
-| `PROJECT_GUIDE.md` | 完整项目开发说明书、设计/技术/数据/安全/工程规范、跨 AI 协作与完整 79 项任务清单（Task 1.1 为待用户验收，其余未开始） |
+| `PROJECT_GUIDE.md` | 完整项目开发说明书、设计/技术/数据/安全/工程规范、跨 AI 协作与完整 79 项任务清单（Task 1.1 执行时状态；现已由用户验收为已完成，见 6.6） |
 | `.gitignore` | 环境密钥、IDE、依赖、构建产物、缓存与临时文件忽略规则 |
 | `.editorconfig` | UTF-8、LF、缩进与语言格式约定 |
 | `data/curation/film-tv-list.txt` | 用户手动填写的影视展馆名单模板；UTF-8；初始名单为空，仅注释说明与格式示例 |
@@ -141,7 +141,7 @@
 - 仓库级 Git 身份：仅在本仓库设置 `user.name=FengfengBug`、`user.email=336442376+FengfengBug@users.noreply.github.com`，未修改全局 Git 身份；
 - 边界说明：本次仅为同步 Task 1.1 基线做最小 Git 初始化；正式的分支、提交、PR 与版本管理规范仍属于 **Task 3.2（未开始）**。
 
-### 6.5 验收标准对照
+### 6.5 验收标准对照（Task 1.1 执行时点）
 
 | 验收项 | 状态 |
 | --- | --- |
@@ -154,14 +154,92 @@
 | `WORKLOG.md` 已建立并正确记录环境与执行状态 | 已完成 |
 | `REFERENCES.md` 已建立 | 已完成 |
 | 所有任务状态初始正确（仅 Task 1.1 待验收） | 已完成 |
-| 文档内容无明显相互矛盾 | 已完成（核对当前状态、任务清单与 README/AGENTS/WORKLOG 表述；79 项任务：Task 1.1 待用户验收，其余 78 项未开始） |
+| 文档内容无明显相互矛盾 | 已完成（当时核对；79 项任务为 Task 1.1 待验收、其余 78 项未开始，后于 6.6 由用户验收 Task 1.1） |
 | 中文无乱码、文件可正常打开 | 已完成（8 个文本文件均严格按 UTF-8 解码成功，无 BOM、无替换字符，LF 换行） |
 | 所有目录和文件已通过实际检查 | 已完成（目录、文件清单、影视名单为空、Git 状态与远程推送均已检查） |
 | GitHub 仓库已创建 | 已完成（public；`main` 分支已推送，初始提交 `802260a`） |
 
+### 6.6 用户验收（2026-12-22）
+
+- 用户明确回复「继续执行1.2」，按验收制度视为接受 Task 1.1 的执行结果；
+- Task 1.1 状态由「待用户验收」更新为 **「已完成」**；
+- 按规则开始下一项 **Task 1.2 优秀设计案例研究与视觉参考库建立**，并先标记为「进行中」。
+
 ---
 
-## 7. 已知风险与待解决问题
+## 7. Task 1.2 执行记录
+
+### 7.1 任务信息
+
+- **任务编号**：Task 1.2
+- **任务名称**：优秀设计案例研究与视觉参考库建立
+- **阶段**：阶段一：产品定义与项目治理
+- **开始执行时间**：2026-12-22 18:06（UTC+8）
+- **开始状态**：进行中
+- **执行完成时间**：2026-12-22 18:16（UTC+8）
+- **执行完成状态**：**待用户验收**
+- **边界**：仅完成设计案例研究、模式提炼、视觉参考库与来源/版权记录，以及对应文档状态同步；未进入 Task 1.3，未编写业务工程代码。
+
+### 7.2 研究方法与产出结构
+
+- 采用「总纲 + 分类案例卡片 + 结构化索引 + 原创视觉归纳图 + 素材库规则」五层结构；
+- 筛选并研究 **16 个案例**，划分为 5 类：地球与时间数据叙事（4）、文明与地点叙事（3）、博物馆与沉浸式展览（5）、城市与建筑空间（1）、材质与界面交互（3）；
+- 每个案例记录：名称、机构/创作者、类型、主要链接、证据链接、设计亮点、可借鉴交互、对 ATLAS 的原则迁移、风险/限制、版权状态；
+- 按内部 1–5 分启发式评估空间性、时间性、交互性、视觉度、可迁移性、证据度，并划分 P0（7 个）/ P1（8 个）/ P2（1 个）优先级；
+- 提炼 **11 个跨案例设计模式（P01–P11）**，覆盖地球即入口、时间轴主交互、分层揭示、WebGL 与 DOM/SVG 分工、真实性透明、编辑设计、Liquid Glass 克制使用、滚动镜头驱动、上下文连续性、性能降级、微交互阈值；
+- 形成对 ATLAS、ROAM、MUSEUM（真实/虚拟/影视/音乐入口）、CHRONICLE、Global 的模块化设计启发与反模式/禁区清单。
+
+### 7.3 本次新增文件
+
+| 文件 | 作用 |
+| --- | --- |
+| `docs/design/VISUAL_REFERENCE_LIBRARY.md` | Task 1.2 总纲：研究方法、分类与评分矩阵、11 个跨案例模式、视觉语言发现、模块设计启发、风险禁区、Task 2.1 / 1.5 衔接 |
+| `docs/design/reference-cases/earth-and-time.md` | E01–E04：NASA Eyes on the Earth、earth.nullschool.net、Google Earth Timelapse、Shopify Live Globe 2025 |
+| `docs/design/reference-cases/civilization-and-place.md` | C01–C03：The Museum of the World、Persepolis Reimagined、In the footsteps of Battuta |
+| `docs/design/reference-cases/museum-and-exhibition.md` | M01–M05：UNESCO 被盗文化财产虚拟博物馆、Deep Beauty、Monet 100、100 Lost Species、Noomo Labs — The Jellyfish |
+| `docs/design/reference-cases/city-and-architecture.md` | R01：Likova（建筑、互动场地规划与周边地图） |
+| `docs/design/reference-cases/material-and-interaction.md` | I01–I03：Apple Liquid Glass / HIG、iyO 3D 爆炸视图、Heidelberg CCUS |
+| `assets/references/visual-reference-index.csv` | 16 个案例的结构化索引（14 列：ID、标题、创作者、年份/奖项、链接、类别、标签、模块、动效强度、玻璃使用、视觉基调、优先级、版权状态等） |
+| `assets/references/README.md` | 参考素材库版权边界、来源登记、入库流程与维护规则；当前仅登记 1 张原创归纳图 |
+| `assets/references/atlas-visual-synthesis-board.jpg` | 原创研究归纳示意（Mineral / Desert / Ethereal 三栏），**非网站截图、非最终品牌稿**，无第三方素材 |
+
+### 7.4 本次修改/清理的文件
+
+| 文件 | 变更 |
+| --- | --- |
+| `docs/research/REFERENCES.md` | 顶部补充 Task 1.2 扩展说明与视觉参考库入口，保留原有官方技术文档与初始参考 |
+| `PROJECT_GUIDE.md` | Task 1.1 → 已完成；Task 1.2 → 待用户验收；更新文档版本 v0.1.2、当前任务与状态 |
+| `AGENTS.md` | 更新当前基线：Task 1.1 已完成、Task 1.2 待用户验收、Task 1.3 未开始 |
+| `README.md` | 更新当前状态、目录说明与文档导航，增加视觉参考库入口与 Task 1.2 产物说明 |
+| `docs/WORKLOG.md` | 补充用户验收记录、Task 1.2 执行记录、校验结果、风险与交接提示 |
+| `docs/design/.gitkeep`、`assets/references/.gitkeep` | 目录已有实质内容，移除本项目自建的占位文件 |
+
+### 7.5 实际执行的校验与结果
+
+| 校验项 | 结果 |
+| --- | --- |
+| 索引 CSV 解析（Python `csv.DictReader`） | 通过：16 行、14 个字段、16 个唯一 ID；所有必填字段非空 |
+| 优先级/分类分布 | P0=7、P1=8、P2=1；地球与时间=4、文明与地点=3、博物馆与展览=5、城市与建筑=1、材质与界面=3 |
+| 案例卡片与索引一致性 | 通过：5 个分类文件共 16 个案例标题 ID（E01–E04、C01–C03、M01–M05、R01、I01–I03），与 CSV 16 个 ID 完全一致，无缺失/多余 |
+| URL 格式与数量 | 通过：设计文档 + 素材库 README/CSV 共 55 个唯一 URL，均为合法 `http/https` 地址、无格式错误 |
+| 相对 Markdown 链接 | 通过：全仓库相对链接检查无断链（最终校验结果见第 10 节） |
+| 原创归纳图 | 已下载并核对为 JPEG（文件头 `FFD8`），大小 454,853 字节，2730×1536；不含文字/Logo/截图；文档与 CSV 中文件名已统一为 `.jpg` |
+| 版权边界 | 通过：未下载、未打包任何第三方网站截图、视频、模型或字体；仅保存链接、文字分析与 1 张原创 AI 归纳图，来源已在 `assets/references/README.md` 登记 |
+| UTF-8 / BOM / 换行 / 代码围栏 | 通过：全部新增与修改文本文件严格 UTF-8 解码成功，无 BOM、无替换字符，LF 换行，Markdown 代码围栏成对 |
+| 任务清单状态 | 通过：79 项任务中 Task 1.1 已完成、Task 1.2 待用户验收、其余 77 项未开始 |
+| 越界检查 | 通过：`frontend/`、`backend/`、`infra/` 仍仅含 `.gitkeep`，未创建 React/Spring Boot 工程、数据库或 Docker 配置 |
+
+### 7.6 已知问题与限制
+
+- 评分矩阵为内部研究判断，不是官方评分或无障碍/性能审计结论；
+- 个别奖项与数据来自制作方页面自述（如 Noomo、Likova），已在卡片与 CSV 中标注来源；
+- 案例链接与奖项信息核对日期为 2026-12-22，未逐站做登录/地区限制下的可用性审计，后续使用前需再次核验；
+- 本任务未保存第三方截图，视觉参考库以链接、文字卡片和 1 张原创归纳图构成；这符合公开仓库版权边界，但后续 Task 2.1 若制作内部情绪板，需要按 `assets/references/README.md` 规则管理素材；
+- 本任务未定稿品牌视觉、色彩 Token、字体或组件实现，均留待 Task 2.1 / 2.2。
+
+---
+
+## 8. 已知风险与待解决问题
 
 | 编号 | 风险 / 问题 | 影响 | 建议处理时机 |
 | --- | --- | --- | --- |
@@ -169,33 +247,33 @@
 | R-02 | 未安装 pnpm 与 Docker | 前端包管理器与本地容器环境尚不能执行；可评估 npm 或安装 pnpm，Docker 在 Task 3.5 / 3.7 决定 | Task 3.1 / 3.5 / 3.7 |
 | R-03 | Node.js 当前 PATH 指向 sandbox_runtime 内置版本，系统另有 Node 安装路径 | 后续工程初始化需确认真实可复现的 Node/npm 路径与版本，避免运行环境不一致 | Task 3.1 / 3.3 |
 | R-04 | Git 全局 `user.name` / `user.email` 未配置 | 本地提交需配置仓库级身份；本次仅在 ATLAS 仓库内配置，不修改全局配置 | 已在仓库级处理 / Task 3.2 规范 |
-| R-05 | GitHub 仓库为 public，而项目尚在治理阶段、许可协议未确定 | 当前仅含治理文档与空模板，无敏感信息；若需转 private 或添加 LICENSE 由用户决定 | 立即由用户知悉 / 后续治理任务 |
-| R-06 | 设计参考中的案例图片/视频/商标未核验再分发许可 | 当前仅记录链接与文字研究，不下载、不打包第三方图片；Task 1.2 建视觉参考库时须记录来源与许可 | Task 1.2 / 1.5 / 6.9 |
+| R-05 | GitHub 仓库为 public，而项目尚在治理阶段、许可协议未确定 | 当前仅含治理文档、参考索引与原创归纳图；若需转 private、补充 LICENSE 或移除归纳图由用户决定 | 立即由用户知悉 / 后续治理任务 |
+| R-06 | 设计参考中的案例图片/视频/商标再分发许可未核验 | Task 1.2 已采用「仅链接 + 文字卡片 + 1 张原创归纳图」策略，未打包任何第三方素材；后续若需截图/模型，必须按 `assets/references/README.md` 登记许可与使用范围，授权素材另入 `assets/licensed/` | 已建立规则 / 后续 Task 1.5、2.x、6.9 |
 | R-07 | 外部数据源、API 条款、TMDB 图片条款与真实场馆/历史资料尚未核实 | 当前未接入任何外部数据，也未编造内容；后续接入前必须完成 Task 1.5 与相关模块研究 | Task 1.5 及后续模块任务 |
 | R-08 | `PROJECT_GUIDE.md` 中的技术版本与部分候选来源为方向性基线，尚未经官方文档逐项验证 | 后续 ADR/工程初始化前需验证版本兼容性，避免出现文档承诺与实际不一致 | Task 1.7 / 3.1 |
+| R-09 | 视觉参考库的评分与优先级是研究判断，部分制作方奖项/数据为自述，链接未做逐站可用性审计 | 不应把评分当作验收或选型唯一依据；对外引用奖项前需复核官方记录，Task 2.1 需实际体验 P0 案例后再定品牌方向 | Task 2.1 及后续设计任务 |
+| R-10 | 原创研究归纳图由 AI 生成，仅表达研究归纳而非真实网站或最终品牌稿 | 不得作为最终品牌视觉、界面截图或对外宣称的「获奖案例」；Task 2.1 需另行比较并定稿 2–3 套品牌视觉方向 | Task 2.1 |
 
 ---
 
-## 8. 下一步接手提示（给下一位 AI）
+## 9. 下一步接手提示（给下一位 AI）
 
-1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件；
-2. 当前 Task 1.1 状态为「待用户验收」：**不要开始 Task 1.2**，除非用户明确表示验收通过并同意继续；
-3. 用户验收后：将 `PROJECT_GUIDE.md` 任务清单中 Task 1.1 状态改为「已完成」，更新本文件当前快照/任务状态，再开始 Task 1.2；
-4. 若用户要求修改 Task 1.1，只修改当前任务相关内容并重新汇报；
-5. Task 1.2 是「优秀设计案例研究与视觉参考库建立」，不提前做信息架构、领域建模或工程初始化。
+1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/design/VISUAL_REFERENCE_LIBRARY.md`；
+2. 当前 Task 1.2 状态为「待用户验收」：**不要开始 Task 1.3**，除非用户明确表示验收通过并同意继续；
+3. 用户验收后：将 `PROJECT_GUIDE.md` 与 `docs/WORKLOG.md` 中 Task 1.2 状态改为「已完成」，更新当前任务为 Task 1.3「产品信息架构与全局导航体系设计」，并先标记「进行中」；
+4. 若用户要求修改 Task 1.2，只修改当前任务相关内容（卡片、总纲、索引、归纳图、来源记录）并重新汇报，不进入 Task 1.3；
+5. Task 1.2 的结论已交给 Task 2.1：P0 案例为 E01、E02、E03、C01、C02、M01、I01；不得在 Task 1.3 提前定稿色彩 Token、组件实现或工程代码；
+6. 保持版权边界：参考库不得打包未核验许可的第三方截图、视频、模型、字体或图片。
 
 ---
 
-## 9. 收尾记录
+## 10. 收尾记录（Task 1.2）
 
-- **本地 Git**：已初始化 `main` 分支；仓库级身份为 `FengfengBug <336442376+FengfengBug@users.noreply.github.com>`；`core.autocrlf=false`；
-- **初始提交**：`802260a` — `chore: initialize ATLAS governance baseline (Task 1.1)`，包含 16 个文件（8 个文档/配置/名单文件，含 `film-tv-list.txt`；另 8 个为空目录 `.gitkeep`）；
-- **GitHub 推送**：已成功推送至 `origin/main`（<https://github.com/FengfengBug/ATLAS>），远程仓库为 public，创建时 `autoInit=false`；
-- **远程仓库创建结果**：成功（id: `1506917651`，由 GitHub 连接器返回）；
-- **文件清单检查**：所有 Task 1.1 要求的核心文件与目录均存在；`frontend/`、`backend/`、`infra/` 等当前仅含 `.gitkeep`，没有提前创建工程代码；
-- **UTF-8 校验**：`AGENTS.md`、`README.md`、`PROJECT_GUIDE.md`、`.gitignore`、`.editorconfig`、`data/curation/film-tv-list.txt`、`docs/WORKLOG.md`、`docs/research/REFERENCES.md` 全部通过严格 UTF-8 解码，无 BOM、无替换字符（`U+FFFD`），LF 换行；
-- **影视名单校验**：`film-tv-list.txt` 共 13 行，全部为注释/空行，非注释行数 = 0，未添加任何真实影视作品；
-- **任务清单校验**：共 79 项任务，编号无缺失/多余；状态统计为「待用户验收」1 项（Task 1.1）、「未开始」78 项；
-- **Markdown/内容校验**：任务抬头、README、AGENTS、WORKLOG 与 PROJECT_GUIDE 的当前任务状态均为「待用户验收」，无「Task 1.1 已完成」的矛盾表述；`REFERENCES.md` 包含全部要求的官方资料链接与 9 个设计案例研究；
-- **最终确认**：Task 1.1 保持 **「待用户验收」**，未将自身标记为「已完成」；在用户明确验收并同意前，不开始 Task 1.2；
-- **收尾说明**：本收尾记录将在最终校验后随文档同步提交并推送至 `origin/main`。
+- **Task 1.2 状态**：待用户验收；
+- **新增文件**：`docs/design/VISUAL_REFERENCE_LIBRARY.md`、`docs/design/reference-cases/` 下 5 个分类文件、`assets/references/visual-reference-index.csv`、`assets/references/README.md`、`assets/references/atlas-visual-synthesis-board.jpg`；
+- **移除占位**：`docs/design/.gitkeep`、`assets/references/.gitkeep`；
+- **更新文件**：`docs/research/REFERENCES.md`、`PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、`docs/WORKLOG.md`；
+- **任务清单状态**：79 项任务编号完整；Task 1.1 已完成（1 项）、Task 1.2 待用户验收（1 项）、其余 77 项未开始；
+- **主要校验**：CSV 16 行/14 字段/16 唯一 ID；16 个案例标题 ID 与 CSV 完全一致；55 个唯一 URL 格式合法；相对 Markdown 链接无断链；全部文本严格 UTF-8、LF、无 BOM；代码围栏成对；无越界工程代码；
+- **Git 同步**：Task 1.2 产物与文档状态已提交并推送至 `origin/main`（<https://github.com/FengfengBug/ATLAS>），详细提交记录见 `git log`；
+- **最终确认**：Task 1.2 保持 **「待用户验收」**，未标记「已完成」；在用户明确验收并同意前，不开始 Task 1.3。
