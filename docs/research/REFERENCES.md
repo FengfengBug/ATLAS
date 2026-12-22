@@ -2,8 +2,8 @@
 
 > 维护文件：`docs/research/REFERENCES.md`\
 > 初次建立：2026-12-22（Task 1.1）\
-> 最近更新：2026-12-22（Task 1.2 补充索引说明）\
-> 说明：本文件记录官方技术文档、设计平台与公开案例研究入口；**Task 1.2 已将其扩展为完整的 16 案例视觉参考库**，请优先阅读 [`../design/VISUAL_REFERENCE_LIBRARY.md`](../design/VISUAL_REFERENCE_LIBRARY.md)、`docs/design/reference-cases/` 与 `assets/references/visual-reference-index.csv`。本文件继续作为官方技术文档与初始研究索引保留。\
+> 最近更新：2026-12-22（Task 1.5 补充外部数据来源与版权合规定位）\
+> 说明：本文件记录官方技术文档、设计平台与公开案例研究入口；**Task 1.2 已将其扩展为完整的 16 案例视觉参考库**，请优先阅读 [`../design/VISUAL_REFERENCE_LIBRARY.md`](../design/VISUAL_REFERENCE_LIBRARY.md)、`docs/design/reference-cases/` 与 `assets/references/visual-reference-index.csv`。**Task 1.5 已新增外部数据来源与版权合规研究**，请优先阅读 [`DATA_SOURCES_AND_COMPLIANCE.md`](DATA_SOURCES_AND_COMPLIANCE.md) 与 [`data-source-registry.csv`](data-source-registry.csv)；本文件继续作为官方技术文档与初始研究索引保留。\
 > **重要边界**：参考链接仅用于学习设计与技术方法，不代表已取得任何图片、视频、模型、商标或数据的使用授权；任何素材进入 `assets/licensed/` 前必须单独核验许可与署名要求。
 
 ---
@@ -242,8 +242,27 @@
 - [ ] 为每个入选案例补充可核验的截图/录屏来源、访问日期与许可说明（不把未授权截图打包进仓库）；
 - [ ] 研究 Awwwards 与 CSS Design Awards 更多「文化/博物馆/地图/数据叙事」分类案例，建立可筛选视觉参考库；
 - [ ] 核实 JDK 25、Spring Boot 4.x/3.5.x、React 19、React Three Fiber 9、MapLibre GL JS 等版本兼容矩阵；
-- [ ] 核实自然数据、地理数据、历史资料、真实场馆、影视元数据与图片资源的具体许可、署名、配额与国内访问条件；
+- [ ] 核实自然数据、地理数据、历史资料、真实场馆、影视元数据与图片资源的具体许可、署名、配额与国内访问条件；**2026-12-22 Task 1.5 已形成首轮结论与注册表（待用户验收）**，国内网络可达性仍需部署前实测；
 - [ ] 所有最终架构决策形成 `docs/decisions/` 下的 ADR 文档。
+
+---
+
+## 6. Task 1.5 外部数据来源与版权合规研究入口
+
+> 完整结论、条款评估、配额/缓存策略、分模块合规结论与验收对照见 [`DATA_SOURCES_AND_COMPLIANCE.md`](DATA_SOURCES_AND_COMPLIANCE.md)；结构化来源注册表见 [`data-source-registry.csv`](data-source-registry.csv)（24 个来源 × 21 字段）。
+
+| 类别 | 入口 | 用途 |
+| --- | --- | --- |
+| 总纲 | [`DATA_SOURCES_AND_COMPLIANCE.md`](DATA_SOURCES_AND_COMPLIANCE.md) | 研究结论、分模块合规要求、密钥/缓存/占位策略与后续任务清单 |
+| 注册表 | [`data-source-registry.csv`](data-source-registry.csv) | 机器可读来源清单、许可/署名/配额/缓存/决策 |
+| 地球与自然数据 | <https://eonet.gsfc.nasa.gov/docs/v3>；<https://earthquake.usgs.gov/fdsnws/event/1/>；<https://nasa-gibs.github.io/gibs-api-docs/>；<https://www.naturalearthdata.com/about/terms-of-use/> | EONET、USGS、NASA GIBS、Natural Earth 官方文档与条款 |
+| 气象 | <https://open-meteo.com/en/terms>；<https://open-meteo.com/en/license>；<https://open-meteo.com/en/pricing> | Open-Meteo 非商业限制、CC BY 4.0 与配额 |
+| 地图与路线 | <https://openfreemap.org/tos/>；<https://www.openstreetmap.org/copyright>；<https://operations.osmfoundation.org/policies/nominatim/>；<https://github.com/Project-OSRM/osrm-backend/wiki/Demo-server> | OpenFreeMap、OSM ODbL、Nominatim 与 OSRM Demo 政策 |
+| 博物馆开放馆藏 | <https://www.metmuseum.org/about-the-met/policies-and-documents/open-access>；<https://api.artic.edu/docs/>；<https://www.si.edu/openaccess>；<https://www.clevelandart.org/open-access>；<https://pro.europeana.eu/page/apis> | Met、AIC、Smithsonian、Cleveland、Europeana 的开放/条款入口 |
+| 影视条款 | <https://www.themoviedb.org/documentation/api/terms-of-use> | TMDB 拒绝接入依据 |
+| 历史与知识 | <https://www.wikidata.org/wiki/Wikidata:Licensing>；<https://www.mediawiki.org/wiki/API:Etiquette>；<https://www.loc.gov/legal/>；<https://whc.unesco.org/en/terms-and-conditions/> | Wikidata、MediaWiki、Library of Congress、UNESCO 参考入口 |
+
+> 注意：本文件及注册表仅作为研究记录，不代表已取得任何数据、图片或影视素材授权；所有外部接入必须在对应模块任务中重新核对官方条款并完成 `SourceRecord`/`RightsRecord`。
 
 ---
 

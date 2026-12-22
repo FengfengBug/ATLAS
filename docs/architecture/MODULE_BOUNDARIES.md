@@ -3,7 +3,7 @@
 > 文档编号：ATLAS-ARCH-MODULE-001\
 > 版本：v0.1.0（Task 1.4 交付）\
 > 建立日期：2026-12-22\
-> 当前状态：待用户验收\
+> 当前状态：已完成（Task 1.4 已经用户验收）\
 > 所属任务：Task 1.4 核心业务领域建模与模块边界确定\
 > 上游依据：`PROJECT_GUIDE.md` 第 5、9.3、10 节；`docs/architecture/DOMAIN_MODEL.md`\
 > 配套文件：`docs/architecture/domain-model-index.csv`、`docs/architecture/module-dependency-index.csv`\

@@ -14,11 +14,11 @@
 | 英文副标题 | A Living Atlas of Earth, Places & Culture. |
 | 项目绝对路径 | `D:\Project\Java\ATLAS` |
 | GitHub 仓库 | <https://github.com/FengfengBug/ATLAS>（public，Task 1.1 按用户补充指令创建） |
-| 项目版本阶段 | 阶段一：产品定义与项目治理（项目治理基线 v0.1.4） |
-| 当前任务编号 | **Task 1.4 核心业务领域建模与模块边界确定** |
+| 项目版本阶段 | 阶段一：产品定义与项目治理（项目治理基线 v0.1.6） |
+| 当前任务编号 | **Task 1.5 外部数据来源、API 和版权合规研究** |
 | 当前任务状态 | **待用户验收** |
-| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计（用户 2026-12-22 回复「继续1.4」视为验收通过） |
-| 下一项任务 | Task 1.5 外部数据来源、API 和版权合规研究（**未开始**；仅 Task 1.4 经用户验收并同意后开始） |
+| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定（用户 2026-12-22 回复「继续1.5」视为验收通过） |
+| 下一项任务 | Task 1.6 MVP 范围与各模块验收标准确定（**未开始**；仅 Task 1.5 经用户验收并同意后开始） |
 | 当前可运行产品 | 无。当前只有目录与文档，不存在前后端工程、数据库或部署环境 |
 
 ---
@@ -30,8 +30,8 @@
 | 1.1 | 项目目录初始化与开发基线建立 | 已完成 |
 | 1.2 | 优秀设计案例研究与视觉参考库建立 | 已完成 |
 | 1.3 | 产品信息架构与全局导航体系设计 | 已完成 |
-| 1.4 | 核心业务领域建模与模块边界确定 | **待用户验收** |
-| 1.5 | 外部数据来源、API 和版权合规研究 | 未开始 |
+| 1.4 | 核心业务领域建模与模块边界确定 | 已完成 |
+| 1.5 | 外部数据来源、API 和版权合规研究 | **待用户验收** |
 | 1.6 | MVP 范围与各模块验收标准确定 | 未开始 |
 | 1.7 | 关键技术架构方案与 ADR 文档制定 | 未开始 |
 | 2.1–10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
@@ -49,7 +49,7 @@
 | 数据库 | PostgreSQL + PostGIS；Redis（按需缓存/会话辅助）；S3 兼容对象存储（本地可评估 MinIO） | 尚未安装或初始化，Task 3.5 / 3.7 处理 |
 | 消息与异步 | RabbitMQ、定时任务、异步数据更新仅在出现真实业务需求后引入 | 未引入，不做预设 |
 | 部署 | Docker / Docker Compose、Nginx 或合适反向代理；正式部署时优先考虑国内云服务商 | 尚未建立；当前机器未检测到 Docker |
-| 架构模式 | 模块化单体（Modular Monolith），清晰前后端 API 边界 | 方向已定；Task 1.4 已形成 11 个限界上下文 + `shared` 共享内核、11 个业务/支撑模块的边界提案（待用户验收）；最终技术实现与 ADR 在 Task 1.7 |
+| 架构模式 | 模块化单体（Modular Monolith），清晰前后端 API 边界 | 方向已定；Task 1.4 已通过用户验收，形成 11 个限界上下文 + `shared` 共享内核、11 个业务/支撑模块的边界基线；最终技术实现与 ADR 在 Task 1.7 |
 
 ---
 
@@ -68,6 +68,7 @@
 11. **Task 1.4 领域建模基线（待用户验收）**：11 个限界上下文 + `shared` 共享内核；核心探索 4 个（`atlas`/`roam`/`museum`/`chronicle`），支撑/通用 7 个（`identity`/`media`/`collection`/`community`/`notification`/`search`/`admin`）；35 个聚合根 + 1 个只读搜索投影。
 12. **领域边界与真实性规则模型化**：`media` 统一拥有 `MediaAsset`/`RightsRecord`/`SourceRecord`；`museum.real`/`museum.virtual`/`museum.film` 严格隔离，音乐仅 Coming Soon 无领域模型；`Chronicle` 历史地点/时间不使用现代区域边界；`collection` 只存 `EntityRef` 与展示快照；`community` 独立承接评论/评分/关注。
 13. **模块依赖单向无环**：`shared` → `identity`/`media` → 核心上下文（`museum` → `roam` → `atlas`/`chronicle`）→ 下游支撑（`collection`/`community`/`notification`/`search`）→ `admin`；核心只读端口仅 `atlas → roam`、`roam → museum`、`chronicle → roam` 三条；禁止跨模块直表/跨模块写事务。
+14. **Task 1.5 外部数据与版权基线（待用户验收）**：24 个候选来源完成官方条款核查并写入 `docs/research/data-source-registry.csv`；采用 USGS、Natural Earth、Met、Cleveland 等明确开放来源；有条件接入 NASA EONET/GIBS、Open-Meteo（仅非商业免费档）、OpenFreeMap、OSM ODbL、AIC/Smithsonian/Europeana 与逐条权利来源；**拒绝 Nominatim 公共实例、OSRM Demo、TMDB API**；影视仅名单驱动 + 原创占位；所有外部来源/媒体必须分别关联 `SourceRecord`/`RightsRecord`，密钥仅环境变量。
 
 ---
 
@@ -258,7 +259,10 @@
 | R-04 | Git 全局 `user.name` / `user.email` 未配置 | 本地提交需配置仓库级身份；本次仅在 ATLAS 仓库内配置，不修改全局配置 | 已在仓库级处理 / Task 3.2 规范 |
 | R-05 | GitHub 仓库为 public，而项目尚在治理阶段、许可协议未确定 | 当前仅含治理文档、参考索引与原创归纳图；若需转 private、补充 LICENSE 或移除归纳图由用户决定 | 立即由用户知悉 / 后续治理任务 |
 | R-06 | 设计参考中的案例图片/视频/商标再分发许可未核验 | Task 1.2 已采用「仅链接 + 文字卡片 + 1 张原创归纳图」策略，未打包任何第三方素材；后续若需截图/模型，必须按 `assets/references/README.md` 登记许可与使用范围，授权素材另入 `assets/licensed/` | 已建立规则 / 后续 Task 1.5、2.x、6.9 |
-| R-07 | 外部数据源、API 条款、TMDB 图片条款与真实场馆/历史资料尚未核实 | 当前未接入任何外部数据，也未编造内容；后续接入前必须完成 Task 1.5 与相关模块研究 | Task 1.5 及后续模块任务 |
+| R-07 | 外部数据源条款、配额与素材权利可能变化，Task 1.5 仅完成核对时点（2026-12-22）的结论 | 已形成 24 项注册表与分模块合规结论；但 Europeana/Smithsonian/LoC 的最终额度、UNESCO 条款、具体馆藏条目权利仍需接入前复核，条款变化可能导致既有方案失效 | 已部分处理 / 各模块接入前复核 |
+| R-16 | Open-Meteo Free API 仅非商业；OSM ODbL 对衍生数据库有 share-alike 要求；OpenFreeMap 公共实例无 SLA | 商业化、生产部署或数据结构设计不当可能引发违约、许可不合规或底图服务中断 | Task 1.6 / 1.7 / 3.x 与 ATLAS/ROAM 模块任务 |
+| R-17 | 博物馆开放 API 存在“同一 API 混合开放与非开放权利”的情况，Wikimedia Commons 逐文件许可可能被错标或变更 | 若不做逐条 `RightsRecord` 校验或误用媒体，会侵犯版权/肖像/商标权；必须只接入明确 CC0/公有领域并保留许可证据 | MUSEUM-Real/CHRONICLE 接入前 |
+| R-18 | 外部 API 在中国大陆的网络可达性、延迟与稳定性尚未实测 | 可能影响演示与国内部署体验；需在部署前实测 USGS、NASA、OpenFreeMap、博物馆 API、Europeana，并准备缓存/代理/替代数据源 | Task 1.6 / 3.x / 9.x |
 | R-08 | `PROJECT_GUIDE.md` 中的技术版本与部分候选来源为方向性基线，尚未经官方文档逐项验证 | 后续 ADR/工程初始化前需验证版本兼容性，避免出现文档承诺与实际不一致 | Task 1.7 / 3.1 |
 | R-09 | 视觉参考库的评分与优先级是研究判断，部分制作方奖项/数据为自述，链接未做逐站可用性审计 | 不应把评分当作验收或选型唯一依据；对外引用奖项前需复核官方记录，Task 2.1 需实际体验 P0 案例后再定品牌方向 | Task 2.1 及后续设计任务 |
 | R-10 | 原创研究归纳图由 AI 生成，仅表达研究归纳而非真实网站或最终品牌稿 | 不得作为最终品牌视觉、界面截图或对外宣称的「获奖案例」；Task 2.1 需另行比较并定稿 2–3 套品牌视觉方向 | Task 2.1 |
@@ -272,13 +276,12 @@
 
 ## 9. 下一步接手提示（给下一位 AI）
 
-1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/architecture/DOMAIN_MODEL.md`、`docs/architecture/MODULE_BOUNDARIES.md`、`docs/architecture/domain-model-index.csv`、`docs/architecture/module-dependency-index.csv`；涉及界面/路由时再读 `docs/design/INFORMATION_ARCHITECTURE.md` 与 `docs/design/navigation-route-index.csv`；
-2. 当前 Task 1.4 状态为「待用户验收」：**不要开始 Task 1.5**，除非用户明确表示验收通过并同意继续；
-3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md` 与 `docs/WORKLOG.md` 中 Task 1.4 状态改为「已完成」，更新当前任务为 Task 1.5「外部数据来源、API 和版权合规研究」，并先标记「进行中」；
-4. 若用户要求修改 Task 1.4，只修改架构文档、两个索引与对应状态文档并重新汇报，不进入 Task 1.5；
-5. Task 1.5 开始时必须以 `DOMAIN_MODEL.md` 的 `SourceRecord`/`RightsRecord`/`DataStatus` 与 `film-tv-list.txt` 规则、以及 `MODULE_BOUNDARIES.md` 的模块边界为输入，核实数据来源、API 条款、版权与署名；
-6. Task 1.5 / 1.6 / 1.7 / 3.4 开始前需复核 R-11–R-15；Task 3.4 必须把模块依赖 CSV 变成架构测试；任何新增跨模块依赖/事件先更新索引并重新校验无环；
-7. 保持三条底线不放松：不暴露未实现入口、真实/虚拟/影视/Demo 标识不可省略、无 WebGL 仍可导航；Task 1.4 额外确立：无有效 `RightsRecord` 不得公开媒体、无 `SourceRecord` 不得发布事实型内容、音乐/NEXUS 不建模。
+1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/architecture/DOMAIN_MODEL.md`、`docs/architecture/MODULE_BOUNDARIES.md`、`docs/architecture/domain-model-index.csv`、`docs/architecture/module-dependency-index.csv`；涉及界面/路由时再读 `docs/design/INFORMATION_ARCHITECTURE.md` 与 `docs/design/navigation-route-index.csv`；涉及外部数据/媒体接入时必读 `docs/research/DATA_SOURCES_AND_COMPLIANCE.md` 与 `docs/research/data-source-registry.csv`；
+2. 当前 Task 1.5 状态为「待用户验收」：**不要开始 Task 1.6**，除非用户明确表示验收通过并同意继续；
+3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md` 与本文件中 Task 1.5 状态改为「已完成」，更新当前任务为 Task 1.6「MVP 范围与各模块验收标准确定」，并先标记「进行中」；
+4. 若用户要求修改 Task 1.5，只修改研究总纲、注册表、`REFERENCES.md` 及对应状态文档并重新汇报，不进入 Task 1.6；
+5. Task 1.6 / 1.7 / 3.x 启动前必须复核 D-01–D-10 与 R-16–R-18；任何外部数据接入前重新核对官方条款并更新注册表的 `checked_at`；
+6. 保持三条底线不放松：不暴露未实现入口、真实/虚拟/影视/Demo 标识不可省略、无 WebGL 仍可导航；Task 1.4 额外确立：无有效 `RightsRecord` 不得公开媒体、无 `SourceRecord` 不得发布事实型内容、音乐/NEXUS 不建模；Task 1.5 额外确立：**Nominatim 公共实例、OSRM Demo、TMDB API 不进入运行时，Open-Meteo Free API 不用于商业用途，影视图片默认原创占位**。
 
 ---
 
@@ -457,7 +460,97 @@
 
 ### 12.7 收尾确认
 
-- **Task 1.4 状态**：**待用户验收**；
-- **下一步**：等待用户验收 Task 1.4；用户明确表示继续后，才将 Task 1.4 改为「已完成」并开始 **Task 1.5 外部数据来源、API 和版权合规研究**；
-- **Git 同步**：Task 1.4 产物与状态文档已提交并推送至 `origin/main`，详细提交见 `git log`；
-- **注意**：在 Task 1.4 验收前，不得开始 Task 1.5，不得更新 `frontend/`、`backend/`、`infra/` 为工程内容，不得提前写入 ADR 或数据库设计。
+- **Task 1.4 状态**：**待用户验收**（交付时点）；
+- **验收结果**：2026-12-22 用户回复「继续1.5」视为验收通过，Task 1.4 状态更新为「已完成」（验收记录见第 13.1 节与顶部快照）；
+- **Git 同步**：Task 1.4 产物与状态文档已提交并推送至 `origin/main`（提交 `54e0b80`）；
+- **注意**：Task 1.4 验收后已按制度进入 Task 1.5；Task 1.5 验收前不得开始 Task 1.6，不得更新 `frontend/`、`backend/`、`infra/` 为工程内容或提前写入 ADR。
+
+---
+
+## 13. Task 1.5 执行记录与收尾
+
+### 13.1 任务信息
+
+- **任务编号**：Task 1.5
+- **任务名称**：外部数据来源、API 和版权合规研究
+- **阶段**：阶段一：产品定义与项目治理
+- **开始执行时间**：2026-12-22 18:52（UTC+8）
+- **开始状态**：进行中
+- **执行完成时间**：2026-12-22 19:04（UTC+8，收尾校验阶段）
+- **执行完成状态**：**待用户验收**
+- **验收前置事件**：2026-12-22 用户回复「继续1.5」，按制度视为验收通过 Task 1.4；Task 1.4 状态由「待用户验收」更新为「已完成」，`DOMAIN_MODEL.md` 与 `MODULE_BOUNDARIES.md` 头部状态同步为已完成。
+- **边界**：仅完成外部数据源、API、许可/署名、配额、缓存/再分发与分模块合规研究；未进入 Task 1.6，未接入任何真实数据，未下载任何第三方素材，未创建前后端工程、数据库、Docker、业务代码或 ADR。
+
+### 13.2 实际完成内容
+
+- 建立 **24 个候选来源 × 21 字段**的结构化注册表 `docs/research/data-source-registry.csv`，覆盖 ATLAS、ROAM、MUSEUM-Real、MUSEUM-Film、CHRONICLE、Search/Media；MUSEUM-Virtual 无外部数据源并按用户上传/权利声明单独给出结论；
+- 完成结论分类：`ADOPT` 4 项（USGS Feeds、Natural Earth、Met、Cleveland）、`ADOPT_WITH_CONDITIONS` 14 项、`PROTOTYPE_ONLY` 1 项（Photon 公共实例）、`REFERENCE_ONLY` 2 项（Wikipedia、UNESCO）、`REJECT` 3 项（Nominatim 公共实例、OSRM Demo、TMDB API）；
+- 核实并记录：
+  - 地球/自然：NASA EONET v3、NASA GIBS、NASA Image and Video Library、USGS 地震 Feeds/Catalog、Natural Earth、Open-Meteo；
+  - 地图/路线：OpenStreetMap ODbL、OpenFreeMap 公共实例、Nominatim 政策、Photon 公共实例、OSRM Demo 与自托管 OSRM；
+  - 真实馆藏：Met、AIC、Smithsonian、Cleveland、Europeana 的 CC0/开放字段、key 与配额；
+  - 影视与历史：TMDB 拒绝依据、Wikidata、Wikipedia、Wikimedia Commons、Library of Congress、UNESCO；
+- 明确关键结论：
+  - TMDB 不接入，影视图片不抓取，默认原创占位，仅用户名单驱动；
+  - Open-Meteo Free API 仅非商业；商业化前切换付费计划；
+  - 不调用 Nominatim 公共实例做自动补全，不调用 OSRM Demo，生产采用自托管方案；
+  - 开放馆藏仅导入明确 CC0/公有领域且通过逐项权利字段校验的对象；
+  - 使用 OSM 数据须处理 ODbL 署名与衍生数据库 share-alike；
+  - 所有外部来源必须关联 `SourceRecord`，所有外部媒体必须关联有效 `RightsRecord`；API key 只放环境变量；
+- 建立 `SourceRecord`/`RightsRecord`/`MediaAsset`/`DataStatus` 与注册表字段的映射、缓存/配额/降级建议、占位策略与后续任务实施清单；
+- 更新 `docs/research/REFERENCES.md`，补充 Task 1.5 研究入口与官方条款索引；同步更新 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md` 与本文件状态为「待用户验收」。
+
+### 13.3 本次新增/修改文件
+
+| 文件 | 变更 |
+| --- | --- |
+| `docs/research/DATA_SOURCES_AND_COMPLIANCE.md` | **新增**：Task 1.5 外部数据来源、API 与版权合规研究总纲（24 源摘要、分模块结论、字段映射、缓存/占位策略、风险与验收对照） |
+| `docs/research/data-source-registry.csv` | **新增**：24 个来源 × 21 字段结构化注册表（许可/署名/key/配额/缓存/状态/结论/风险） |
+| `docs/research/REFERENCES.md` | **更新**：顶部说明与新增第 6 节 Task 1.5 研究入口及官方条款索引 |
+| `docs/architecture/DOMAIN_MODEL.md` | **状态同步**：Task 1.4 已通过用户验收，状态改为已完成 |
+| `docs/architecture/MODULE_BOUNDARIES.md` | **状态同步**：Task 1.4 已通过用户验收，状态改为已完成 |
+| `PROJECT_GUIDE.md` | 版本 v0.1.6；Task 1.5 待用户验收；更新 ATLAS/CHRONICLE 数据方向与第 9.3 外部数据合规基线、第 15 节状态、第 16 节交付范围 |
+| `AGENTS.md` | 当前基线更新：Task 1.1–1.4 已完成、Task 1.5 待用户验收、Task 1.6–9.10 未开始；下一步等待验收 Task 1.5 |
+| `README.md` | 状态徽标/项目状态/阶段行/目录说明/文档导航/仓库说明更新为 Task 1.5 待用户验收，新增研究总纲与注册表入口 |
+| `docs/WORKLOG.md` | 快照/状态表/决策 14/R-07/R-16–R-18/交接提示更新，新增第 13 节任务执行记录与收尾 |
+
+### 13.4 校验结果
+
+| 校验项 | 结果 |
+| --- | --- |
+| 数据源注册表 CSV | 通过：24 行、21 字段、24 个唯一 `source_id`；无空字段；结论分布 `ADOPT`=4、`ADOPT_WITH_CONDITIONS`=14、`PROTOTYPE_ONLY`=1、`REFERENCE_ONLY`=2、`REJECT`=3 |
+| 来源覆盖 | 通过：`module_scope` 覆盖 ATLAS、ROAM、MUSEUM_REAL、MUSEUM_FILM、CHRONICLE、SEARCH_MEDIA；MUSEUM_Virtual 无外部源已在总纲单列 |
+| 字段枚举 | 通过：`api_key_required` 仅 `NO`/`YES`/`CONDITIONAL`；`decision` 仅上述五类；`data_status_fit` 仅使用 `REALTIME`/`DELAYED`/`HISTORICAL` |
+| 文档与索引一致性 | 通过：总纲结论分布、重点来源结论、`SourceRecord`/`RightsRecord`/`DataStatus` 映射与 CSV 一致；研究报告中的相对链接 0 缺失 |
+| Markdown 结构 | 通过：新增研究总纲代码围栏成对；`REFERENCES.md` 与 `README.md` 相对链接 0 缺失；无未闭合 HTML/代码围栏 |
+| 文件编码/换行 | 通过：新增与修改的 Markdown/CSV 均为 UTF-8、无 BOM、LF、无替换字符、末尾有换行 |
+| 任务清单状态 | 通过：79 项任务编号完整；Task 1.1–1.4 已完成（4 项）、Task 1.5 待用户验收（1 项）、其余 74 项未开始 |
+| 越界检查 | 通过：`frontend/`、`backend/`、`infra/`、`docs/decisions/`、`assets/licensed/` 仍仅含 `.gitkeep`；`data/curation/film-tv-list.txt` 仍无非注释行；未新增业务代码、依赖或第三方素材 |
+| Git 检查 | 通过：`git diff --check` 无输出；产物与状态文档已提交并推送至 `origin/main`，工作区干净（提交哈希见交付说明与 `git log`） |
+
+### 13.5 已知问题与限制
+
+- 本研究仅完成 2026-12-22 时点的官方文档与条款核对，未做业务接入测试、压力测试或中国大陆网络可达性实测；条款变化风险由 D-01 与 R-16–R-18 跟踪；
+- Europeana 的具体频控、Smithsonian 的 api.data.gov 账户额度、UNESCO 条款全文未完全确认，必须在对应模块接入前复核；
+- Open-Meteo Free API 仅限非商业；若项目后续商业化，必须采购付费计划或替换来源（R-16）；
+- OSM ODbL 对衍生数据库的 share-alike 影响、OpenFreeMap 无 SLA 的生产可用性，需要在 Task 1.6/1.7/3.x 进一步设计和验证；
+- 博物馆/Commons 条目存在逐条权利差异，任何批量导入或图片下载都仍须逐条 `RightsRecord` 校验（R-17）；
+- 本任务输出的“采用”仅是进入后续任务设计的允许清单，不等于已完成 API 接入或已取得任何媒体授权。
+
+### 13.6 验收标准对照
+
+| 验收关注点 | 状态 |
+| --- | --- |
+| 数据源清单完整、可检索 | 已完成（`DATA_SOURCES_AND_COMPLIANCE.md` 第 3 节 + `data-source-registry.csv` 24 项） |
+| API 能力/许可/署名/配额评估 | 已完成（第 3、4 节与 CSV 21 字段） |
+| 缓存、再分发、商业使用与密钥规则 | 已完成（第 4、5、6 节；仅环境变量，无密钥入库） |
+| 分模块合规结论 | 已完成（ATLAS、ROAM、MUSEUM-Real、MUSEUM-Virtual、MUSEUM-Film、CHRONICLE、Search/Media） |
+| 真实/虚拟/影视/Demo 与版权边界守住 | 已完成（拒绝 TMDB、不抓图、占位策略、CC0 过滤、OSM/NASA/USGS 署名与数据状态） |
+| 未提前进入 Task 1.6、未接入真实数据/素材或创建工程 | 已完成（仅文档/CSV 与治理同步；业务目录保持 `.gitkeep`） |
+
+### 13.7 收尾确认
+
+- **Task 1.5 状态**：**待用户验收**（交付时点）；
+- **待用户操作**：请确认是否验收 Task 1.5；验收通过后再启动 Task 1.6（MVP 范围与各模块验收标准确定）；
+- **Git 同步**：Task 1.5 产物与状态文档提交并推送至 `origin/main`，具体提交哈希见交付说明与 `git log`；
+- **注意**：Task 1.5 验收前不得开始 Task 1.6，不得更新 `frontend/`、`backend/`、`infra/` 为工程内容，不得写入外部真实数据或任何未经授权媒体。

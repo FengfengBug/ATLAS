@@ -1,12 +1,12 @@
 # ATLAS 项目开发说明书（PROJECT_GUIDE）
 
-> 文档版本：v0.1.4（Task 1.4 待用户验收）\
+> 文档版本：v0.1.6（Task 1.5 待用户验收）\
 > 更新日期：2026-12-22\
 > 适用项目：ATLAS — A Living Atlas of Earth, Places & Culture.\
 > 项目路径：`D:\Project\Java\ATLAS`\
 > GitHub 仓库：<https://github.com/FengfengBug/ATLAS>\
 > 当前阶段：阶段一「产品定义与项目治理」\
-> 当前任务：Task 1.4 核心业务领域建模与模块边界确定\
+> 当前任务：Task 1.5 外部数据来源、API 和版权合规研究\
 > 当前状态：**待用户验收**
 
 本文档是 ATLAS 项目的长期事实来源。任何 AI 模型、开发者或协作者在开始工作前，都必须先阅读本文档、`AGENTS.md`、`docs/WORKLOG.md` 以及相关设计与架构资料，不得依赖某个模型的聊天记忆恢复项目上下文。
@@ -104,12 +104,14 @@ ATLAS 希望把「地球上的地点」与「时间中的文明」组织为同�
 - 数据图层必须标注来源、更新时间、数据延迟和 Demo 标识（如适用）；
 - 初期不追求实现所有自然现象，先建立可用的数据与图层体系，再逐层扩展。
 
-**数据方向（待 Task 1.5 核实）**
+**数据方向（Task 1.5 已完成首轮核实，待用户验收；详见 `docs/research/DATA_SOURCES_AND_COMPLIANCE.md` 与 `data-source-registry.csv`）**
 
-- 地震：USGS Earthquake Hazards Program 等公开接口；
-- 气象：NOAA/NCEP GFS、ECMWF Open Data、Open-Meteo 等候选来源及其使用条款；
-- 地理底图与边界：Natural Earth、OpenStreetMap、MapLibre 兼容数据源等，逐项核实许可与署名；
-- 所有最终选型必须记录在 `docs/research/` 与 ADR 中。
+- 地震：USGS GeoJSON Feeds（近实时）与 USGS Earthquake Catalog API（历史/条件查询），公有领域，无 key；
+- 自然事件与影像：NASA EONET v3（策展事件）与 NASA GIBS（卫星影像/图层），按 NASA/EONET 条款署名并区分策展延迟；
+- 气象：Open-Meteo Free API 仅用于非商业场景并标注 CC BY 4.0；商业使用前必须切换付费计划；
+- 地理底图与边界：Natural Earth（公有领域静态底图）、OpenFreeMap 公共实例（MVP，需署名且准备降级）、OSM 数据（ODbL，衍生数据库需合规评审）；
+- 地理编码与路线：不调用 Nominatim 公共实例做自动补全、不调用 OSRM Demo；生产采用自托管路线/索引方案；
+- 所有最终选型必须记录在 `docs/research/` 与 ADR 中，任何未核实来源不得接入。
 
 ### 4.2 ROAM：城市探索与文化漫游
 
@@ -209,7 +211,7 @@ ATLAS 希望把「地球上的地点」与「时间中的文明」组织为同�
 
 - 历史资料必须具有可信来源和出处，不能凭空编造历史事实；
 - 时间范围、纪年方式、地域边界争议、学术观点差异应有记录和必要说明；
-- 初始数据选型待 Task 1.5 研究，可能评估 UNESCO、大英博物馆、大都会博物馆、World History Encyclopedia 等公开资料及其使用条款，但未经核实不得直接接入或搬运。
+- 初始数据选型已由 Task 1.5 完成首轮核实（待用户验收）：优先 Met、AIC、Cleveland、Smithsonian、Europeana 的 CC0/开放馆藏与 Library of Congress 逐条权利明确条目；Wikipedia 仅作检索线索，UNESCO 仅作人工核验/外链；未核实权利的内容不得接入或搬运，详见 `docs/research/DATA_SOURCES_AND_COMPLIANCE.md`。
 
 ### 4.5 NEXUS：数字孪生与智能建筑（未来扩展）
 
@@ -257,7 +259,7 @@ ATLAS 希望把「地球上的地点」与「时间中的文明」组织为同�
 ### 5.3 边界原则
 
 - 模块之间通过清晰的应用服务接口或领域事件协作，不直接跨越业务边界读写对方内部表；
-- 初期采用模块化单体，Task 1.4 已形成限界上下文与模块边界设计提案（待用户验收），正式架构方案在 Task 1.7 形成 ADR；
+- 初期采用模块化单体，Task 1.4 的限界上下文与模块边界设计已通过用户验收，正式架构方案在 Task 1.7 形成 ADR；
 - 所有模块共享同一用户、搜索、收藏与资源体系，避免出现多套账户、多套收藏或多套内容库。
 
 ---
@@ -492,12 +494,19 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 | Maven（含 Maven Wrapper） | 构建与依赖管理 | 固定版本，保证可复现构建 |
 | OpenAPI | 接口文档 | 接口契约与联调文档 |
 
-**模块边界设计基线（Task 1.4 提案，待用户验收；详见 `docs/architecture/MODULE_BOUNDARIES.md`）**
+**模块边界设计基线（Task 1.4 已通过用户验收；详见 `docs/architecture/MODULE_BOUNDARIES.md`）**
 
 - **核心探索上下文**：Atlas（全球自然探索）、Roam（城市探索）、Museum（内部隔离 `real` 真实场馆 / `virtual` 用户虚拟展馆 / `film` 影视展馆；音乐仅 Coming Soon 占位）、Chronicle（历史与文明）；
 - **基础与支撑上下文**：Identity（账户与身份）、Media（媒体资产、版权记录与来源记录）、Collection（收藏与个人探索记录）、Community（评论、评分与关注）、Notification（订阅与通知）、Search（可重建搜索投影）、Admin（后台治理与审计）；
 - **共享内核**：只放地理/时间/引用/错误/事件信封等值对象，不放业务实体；
 - 模块化单体、单向无环依赖、跨模块只读查询/应用服务/领域事件/SPI 协作，详细规则与 `module-dependency-index.csv` 见 `docs/architecture/`。
+
+**外部数据来源与版权合规基线（Task 1.5 待用户验收；详见 `docs/research/DATA_SOURCES_AND_COMPLIANCE.md` 与 `data-source-registry.csv`）**
+
+- 24 个候选来源已按 `ADOPT` / `ADOPT_WITH_CONDITIONS` / `PROTOTYPE_ONLY` / `REFERENCE_ONLY` / `REJECT` 分类，记录许可、署名、key、配额、缓存与再分发要求；
+- 拒绝运行时接入：Nominatim 公共实例、OSRM Demo、TMDB API；影视馆仅使用用户名单与原创占位，不抓取海报/剧照；
+- 开放馆藏只接入明确 CC0/公有领域且满足逐条权利字段的对象；Open-Meteo Free API 仅非商业；OSM 衍生数据需 ODbL 合规评审；
+- 所有外部来源须关联 `SourceRecord`，所有外部媒体须关联有效 `RightsRecord`，所有 API key 只经环境变量/安全配置提供。
 
 ### 9.4 数据库与基础设施方案（待验证）
 
@@ -681,7 +690,7 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 
 ## 15. 完整开发任务清单
 
-> 状态说明：任务初始均为「未开始」。Task 1.1、Task 1.2、Task 1.3 已分别经用户明确回复「继续执行1.2」「继续执行1.3」「继续1.4」验收，均标记为「已完成」；Task 1.4 已完成执行，状态为「待用户验收」；其余任务保持「未开始」。
+> 状态说明：任务初始均为「未开始」。Task 1.1、Task 1.2、Task 1.3、Task 1.4 已分别经用户明确回复「继续执行1.2」「继续执行1.3」「继续1.4」「继续1.5」验收，均标记为「已完成」；Task 1.5 已交付并标记为「待用户验收」；其余任务保持「未开始」。
 
 ### 阶段一：产品定义与项目治理
 
@@ -690,8 +699,8 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 | 1.1 | 项目目录初始化与开发基线建立 | 环境检查、基础目录、治理文档、影视名单模板、参考资料 | 已完成 |
 | 1.2 | 优秀设计案例研究与视觉参考库建立 | 案例研究、设计模式提炼、视觉参考库与来源记录 | 已完成 |
 | 1.3 | 产品信息架构与全局导航体系设计 | 站点地图、导航模型、跨模块上下文与页面层级 | 已完成 |
-| 1.4 | 核心业务领域建模与模块边界确定 | 领域模型、限界上下文、模块职责与依赖规则 | 待用户验收 |
-| 1.5 | 外部数据来源、API 和版权合规研究 | 数据源清单、API/许可/署名/配额评估、合规结论 | 未开始 |
+| 1.4 | 核心业务领域建模与模块边界确定 | 领域模型、限界上下文、模块职责与依赖规则 | 已完成 |
+| 1.5 | 外部数据来源、API 和版权合规研究 | 数据源清单、API/许可/署名/配额评估、合规结论 | 待用户验收 |
 | 1.6 | MVP 范围与各模块验收标准确定 | MVP 边界、优先级、可验证验收标准 | 未开始 |
 | 1.7 | 关键技术架构方案与 ADR 文档制定 | 架构方案、版本矩阵、关键技术 ADR | 未开始 |
 
@@ -816,12 +825,12 @@ NEXUS 数字孪生与智能建筑属于未来扩展方向；音乐展馆正式�
 ## 16. 项目当前阶段与当前任务
 
 - **当前阶段**：阶段一「产品定义与项目治理」；
-- **当前任务**：Task 1.4 核心业务领域建模与模块边界确定；
-- **当前状态**：待用户验收；
-- **已完成任务**：Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计（均已明确验收）；
-- **本次已完成范围**：建立 `docs/architecture/DOMAIN_MODEL.md`（11 个限界上下文、35 个聚合根 + 1 个搜索投影、通用语言、不变量与领域事件）、`docs/architecture/MODULE_BOUNDARIES.md`（11 个业务/支撑模块 + `shared` 共享内核的职责、公开接口、数据所有权、依赖与协作规则）、`docs/architecture/domain-model-index.csv`（36 个对象索引）与 `docs/architecture/module-dependency-index.csv`（39 条允许依赖边，DAG 无环校验通过），并同步更新治理状态文档；
-- **下一项任务**：Task 1.5 外部数据来源、API 和版权合规研究（仅在 Task 1.4 经用户验收并明确同意后开始）；
-- **说明**：当前仍不包含完整前后端工程、数据库、Docker、业务代码、最终品牌视觉/Tokens 或任何已上线功能。
+- **当前任务**：Task 1.5 外部数据来源、API 和版权合规研究；
+- **当前状态**：**待用户验收**；
+- **已完成任务**：Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定（均已明确验收）；
+- **本次交付范围**：`docs/research/DATA_SOURCES_AND_COMPLIANCE.md`（研究总纲与分模块合规结论）、`docs/research/data-source-registry.csv`（24 个来源 × 21 字段），并同步 `docs/research/REFERENCES.md`、`PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、`docs/WORKLOG.md`；
+- **下一项任务**：Task 1.6 MVP 范围与各模块验收标准确定（仅在 Task 1.5 经用户验收并明确同意后开始）；
+- **说明**：当前仍不包含完整前后端工程、数据库、Docker、业务代码、已接入的外部数据、最终品牌视觉/Tokens 或任何已上线功能。
 
 ---
 
