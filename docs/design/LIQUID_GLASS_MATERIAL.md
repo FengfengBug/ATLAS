@@ -1,8 +1,8 @@
 # ATLAS Liquid Glass 材质与组件效果规范
 
-> 文档版本：v0.1.0（Task 2.4）\
+> 文档版本：v0.1.1（Task 2.4；2026-12-23 用户验收通过，Task 2.5 边界已同步）\
 > 更新日期：2026-12-23\
-> 状态：待用户验收\
+> 状态：已完成（用户 2026-12-23 回复「确认验收，继续2.5」验收通过）\
 > 上游依据：[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)、[模块视觉基准](./MODULE_VISUAL_BASELINE.md)、[导航、布局与基础组件规范](./NAVIGATION_AND_COMPONENTS.md)、[参考案例：材质与交互](./reference-cases/material-and-interaction.md)。\
 > 实现基线：[`tokens.css`](../../frontend/src/styles/tokens.css)、[`global.css`](../../frontend/src/styles/global.css)、[`useGlassSpotlight.ts`](../../frontend/src/shared/hooks/useGlassSpotlight.ts)、[`SceneDock.tsx`](../../frontend/src/shared/components/SceneDock.tsx)、[`ContextBar.tsx`](../../frontend/src/features/shell/ContextBar.tsx)、[`MobileBars.tsx`](../../frontend/src/features/shell/MobileBars.tsx)、[`SearchOverlay.tsx`](../../frontend/src/features/shell/SearchOverlay.tsx)、[`AppShell.tsx`](../../frontend/src/app/AppShell.tsx)。\
 > 视觉样例：[Task 2.4 材质样例板](../evidence/task-2.4/material-specimen.html)（截图 [`material-specimen-board.png`](../evidence/task-2.4/material-specimen-board.png)）。\

@@ -7,6 +7,7 @@ import { CloseIcon, SearchIcon } from '../../shared/components/Icons';
 import { IconButton } from '../../shared/components/IconButton';
 import { Kbd } from '../../shared/components/Kbd';
 import { useGlassSpotlight } from '../../shared/hooks/useGlassSpotlight';
+import { emitLightFieldInput } from '../../shared/light/lightFieldBus';
 import styles from './SearchOverlay.module.css';
 
 export function SearchOverlay() {
@@ -152,7 +153,11 @@ export function SearchOverlay() {
                 className={styles.input}
                 type="search"
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  const nextQuery = event.target.value;
+                  setQuery(nextQuery);
+                  if (nextQuery.length > 0) emitLightFieldInput(nextQuery.length);
+                }}
                 placeholder="搜索壳层页面、世界或路径…"
                 autoComplete="off"
                 aria-controls="shell-search-results"

@@ -14,12 +14,12 @@
 | 英文副标题 | A Living Atlas of Earth, Places & Culture. |
 | 项目绝对路径 | `D:\Project\Java\ATLAS` |
 | GitHub 仓库 | <https://github.com/FengfengBug/ATLAS>（public，Task 1.1 按用户补充指令创建） |
-| 项目版本阶段 | 阶段二：视觉设计系统（项目治理基线 v0.3.4，Task 2.4 待用户验收） |
-| 当前任务编号 | **Task 2.4 Liquid Glass 材质和组件效果实现** |
+| 项目版本阶段 | 阶段二：视觉设计系统（项目治理基线 v0.3.5，Task 2.5 待用户验收） |
+| 当前任务编号 | **Task 2.5 动态背景和光场交互原型** |
 | 当前任务状态 | **待用户验收** |
-| 已完成任务 | Task 1.1–1.8 已完成；Task 2.1 品牌视觉方向与设计基准（用户 2026-12-22 回复「继续2.2」验收通过）；Task 2.2 Design Token 系统（用户 2026-12-23 回复「继续2.3」验收通过）；Task 2.3 导航、布局和基础交互组件（用户 2026-12-23 回复「通过，继续2.4」验收通过） |
-| 下一项任务 | Task 2.5 动态背景和光场交互原型（**未开始**；仅在 Task 2.4 经用户验收并同意后开始） |
-| 当前可运行产品 | Task 1.8 已通过用户验收：前端 Web 应用壳层（React 19 + Vite 8，48 条 P0 路由壳、搜索浮层、三视口响应式壳层、独立管理后台壳层）与后端 Spring Boot 4.2.1 + Modulith 2.2.0 最小健康检查骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向文档与原创情绪图；Task 2.2 已将现有壳层样式迁移为 Design Token（Task 2.4 校准后共 428 个唯一 Token）；Task 2.3 已交付导航/布局/基础组件规范与共享组件（已完成）；Task 2.4 已交付 Liquid Glass 材质规范、材质样例板、性能审计、`useGlassSpotlight` 与壳层/组件玻璃落地（待用户验收），未改后端与业务；仍无数据库、无业务数据、无认证、无外部数据接入 |
+| 已完成任务 | Task 1.1–1.8 已完成；Task 2.1 品牌视觉方向与设计基准；Task 2.2 Design Token 系统；Task 2.3 导航、布局和基础交互组件；Task 2.4 Liquid Glass 材质和组件效果（用户 2026-12-23 回复「确认验收，继续2.5」验收通过） |
+| 下一项任务 | Task 2.6 滚动、视差与完整动效编排（**未开始**；仅在 Task 2.5 经用户验收并同意后开始） |
+| 当前可运行产品 | Task 1.8 已通过用户验收：前端 Web 应用壳层（React 19 + Vite 8，48 条 P0 路由壳、搜索浮层、三视口响应式壳层、独立管理后台壳层）与后端 Spring Boot 4.2.1 + Modulith 2.2.0 最小健康检查骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向文档与原创情绪图；Task 2.2 已将现有壳层样式迁移为 Design Token（Task 2.5 校准后共 438 个唯一 Token）；Task 2.3 已交付导航/布局/基础组件规范与共享组件（已完成）；Task 2.4 已交付 Liquid Glass 材质规范、材质样例板、性能审计、`useGlassSpotlight` 与壳层/组件玻璃落地（已完成）；Task 2.5 已交付动态背景与光场规范、样例板、性能审计、WebGL1 光场 Shader/引擎/输入总线、`LightField` 组件与 10 个光场 Token（待用户验收），未改后端与业务；仍无数据库、无业务数据、无认证、无外部数据接入 |
 
 ---
 
@@ -38,8 +38,9 @@
 | 2.1 | 品牌视觉方向与设计基准确定 | 已完成 |
 | 2.2 | 色彩、字体、间距和材质设计 Token 建立 | 已完成 |
 | 2.3 | 导航、布局和基础交互组件设计 | 已完成 |
-| 2.4 | Liquid Glass 材质和组件效果实现 | **待用户验收** |
-| 2.5–9.10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
+| 2.4 | Liquid Glass 材质和组件效果实现 | 已完成 |
+| 2.5 | 动态背景和光场交互原型 | **待用户验收** |
+| 2.6–9.10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
 
 > 状态规则：开始前改「进行中」；完成后改「待用户验收」；只有用户明确接受上一任务后，才改为「已完成」并进入下一任务。AI 不得自行宣布任务已完成。
 
@@ -80,7 +81,8 @@
 18. **Task 2.1 品牌视觉方向与设计基准（已完成）**：选定「活态矿物图集（The Living Mineral Atlas）」为最终方向，核心视觉公式为「经纬 × 地层 × 纸页」；对比 A 活态矿物图集（28/30，选定）/ B 沙漠田野手记（22/30，辅语言）/ C 空灵潮汐仪器（20/30，辅语言）；输出 `BRAND_VISUAL_DIRECTION.md`、`MOODBOARD.md`、`MODULE_VISUAL_BASELINE.md`、14 行 `module-visual-baseline-index.csv`、8 张原创情绪图与资产说明；沿用 Task 1.8 暖纸编辑/矿绿深墨舞台/克制玻璃，并发现登记 Task 2.2 必须修正的对比度问题（`--text-muted` 在 `paper-50` 上 4.23:1、`--ochre-600` 4.15:1）；Task 2.1 不改前端/后端代码与 Design Token；用户 2026-12-22 回复「继续2.2」视为验收通过。
 19. **Task 2.2 Design Token 系统（已完成）**：`frontend/src/styles/tokens.css` 重写为 8 层 413 个唯一 Token（Primitives / Semantic / Material / Typography / Spacing / Shape / Elevation / Motion），单一事实来源；延续暖纸 + 深墨舞台 + 矿绿/赭石/陶土/石板蓝世界强调，玻璃仅控制层（blur 18px、saturate 138%，`prefers-reduced-transparency` 降级为不透明纸/墨）；`--text-muted` 改为 `#5f6a64`（paper-50 4.99:1）、赭石语义文字/状态改为 `--ochre-700 #855b2c`（5.28:1）、`--focus` 用 `--ochre-600 #9a6a34`（非文字 4.15:1）、深底焦点 `--ochre-300`（11.67:1）；7 类状态 Chip 合成背景 4.81–7.96:1、深底文字 0.56 以上 ≥4.83:1；新增 `--viz-light/dark-1..8` 分类色板（浅底 ≥4.15、深底 ≥7.79）与连续/发散色阶；字体采用系统栈 + OFL 1.1 开源回退，不加载第三方 CDN/二进制；全部 22 个非 token CSS 与 41 个 TSX 原始颜色/字号/间距/圆角/阴影/模糊/动效字面量清零；新增 17 项 `design-tokens.test.ts` 门禁、`DESIGN_TOKEN_SYSTEM.md` 与 Token 样例板；不实现 Task 2.3+ 组件/原型/业务；用户 2026-12-23 回复「继续2.3」视为验收通过。
 20. **Task 2.3 导航、布局与基础组件（已完成）**：壳层切换点定为 `900px`（<900px 使用移动顶栏/底栏，≥900px 使用 WorldRail + ContextBar）；WorldRail 保持手动折叠不做、创建入口不加、激活项三重视觉编码（文字/矿绿标记/背景 + `aria-current`）；ContextBar 使用 `ContextBreadcrumb`（≤4 级全显、>4 级首级 + `…` 展开 + 末两级）；移动顶栏在非世界首页显示「返回{世界名}首页」，底栏保留 5 项；基础组件统一为 `Button` / `ButtonLink` / `ButtonAnchor`（primary/accent/ghost/ghostDark、md 44px / sm 36px）、`IconButton`（必填 `label`）、`Kbd`、`ModuleTabs`（最多 5 项，MuseumTabs 改薄封装）、`SceneDock`、`PageFrame`；旧 `.btn` 全局类清零并全页面迁移；新增 `docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/evidence/task-2.3/` 样例板与 8 项 `components.test.tsx`；不改后端、路由结构与业务边界；用户 2026-12-23 回复「通过，继续2.4」验收通过。
-21. **Task 2.4 Liquid Glass 材质与组件效果（待用户验收）**：采用 CSS `backdrop-filter` + 分层渐变 + 指针高光路线，不采用 SVG 位移滤镜或 WebGL 折射，不宣称复刻 Apple 原生材质；`--glass` 由 0.72 校准为 `rgba(247, 243, 234, 0.82)`，新增 sheen/refraction/pointer/spot/inner 与 bar 阴影共 15 个 Token（总 Token 428）；`global.css` 的 `.glassSurface` 由基底 + `::before` 折射/sheen + `::after` 指针径向高光 + `@supports` 模糊组成，伪层 `z-index:-1`、`pointer-events:none`；`useGlassSpotlight` 以 ref + 单次 rAF 写 CSS 变量，无 React state、无循环动画，在 reduced-motion / reduced-transparency / coarse pointer / touch 下禁用；`SceneDock` 新增 `tone="light|dark"`，首页切 `tone="dark"` 并配 `StatusChip onDark`；`ContextBar`、`MobileBars`、`SearchOverlay`、按钮/键帽/标签页接入内高光与文字对比度修正；搜索打开时 `AppShell` 写 `data-search-open="true"` 暂停壳层模糊、只保留 `.glassOverlay` 1 层；≤899px 关闭 `#main-content .glassSurface` 模糊，保证任意视图可见模糊 ≤2 层；三层降级（`@supports not` 不透明纸/墨、`prefers-reduced-transparency` 关模糊与伪层、`prefers-reduced-motion`/粗指针关高光）；可读性实测浅色玻璃最坏深底正文 9.86:1 / 次级 4.97:1，深色玻璃仅深舞台且次级 ≥8.04:1，玻璃正文禁用 `--text-muted`；新增 `LIQUID_GLASS_MATERIAL.md`、`docs/evidence/task-2.4/` 材质样例板（1600×2544）与 `performance-audit.json`（3 轮 × 2.4s：静止/交互 0 长任务、0 超 33ms 帧、布局 0）；Vitest 59/59、Playwright 81 条中 77 通过 / 4 条仅桌面测试跳过、Vite build 成功、Maven 6/6；不提前实现 Task 2.5+。
+21. **Task 2.4 Liquid Glass 材质与组件效果（已完成）**：采用 CSS `backdrop-filter` + 分层渐变 + 指针高光路线，不采用 SVG 位移滤镜或 WebGL 折射，不宣称复刻 Apple 原生材质；`--glass` 由 0.72 校准为 `rgba(247, 243, 234, 0.82)`，新增 sheen/refraction/pointer/spot/inner 与 bar 阴影共 15 个 Token（Task 2.4 后总 Token 428）；`global.css` 的 `.glassSurface` 由基底 + `::before` 折射/sheen + `::after` 指针径向高光 + `@supports` 模糊组成，伪层 `z-index:-1`、`pointer-events:none`；`useGlassSpotlight` 以 ref + 单次 rAF 写 CSS 变量，无 React state、无循环动画，在 reduced-motion / reduced-transparency / coarse pointer / touch 下禁用；`SceneDock` 新增 `tone="light|dark"`，首页切 `tone="dark"` 并配 `StatusChip onDark`；`ContextBar`、`MobileBars`、`SearchOverlay`、按钮/键帽/标签页接入内高光与文字对比度修正；搜索打开时 `AppShell` 写 `data-search-open="true"` 暂停壳层模糊、只保留 `.glassOverlay` 1 层；≤899px 关闭 `#main-content .glassSurface` 模糊，保证任意视图可见模糊 ≤2 层；三层降级（`@supports not` 不透明纸/墨、`prefers-reduced-transparency` 关模糊与伪层、`prefers-reduced-motion`/粗指针关高光）；可读性实测浅色玻璃最坏深底正文 9.86:1 / 次级 4.97:1，深色玻璃仅深舞台且次级 ≥8.04:1，玻璃正文禁用 `--text-muted`；新增 `LIQUID_GLASS_MATERIAL.md`、`docs/evidence/task-2.4/` 材质样例板（1600×2544）与 `performance-audit.json`（3 轮 × 2.4s：静止/交互 0 长任务、0 超 33ms 帧、布局 0）；Vitest 59/59、Playwright 81 条中 77 通过 / 4 条仅桌面测试跳过、Vite build 成功、Maven 6/6；用户 2026-12-23 回复「确认验收，继续2.5」验收通过。
+22. **Task 2.5 动态背景与光场交互原型（待用户验收）**：采用 WebGL1（GLSL ES 1.00）单全屏 quad 片元 Shader，无新依赖；仅作用于 ATLAS 首页 `.stage` 最底层（`z-index: 0`、`aria-hidden`、`pointer-events: none`、`contain: layout paint`），不新增 `.glassSurface` 或模糊层；调色来自 4 个新 Token（ink `#081112`、cool `#2f6b64`、warm `#d0a26b`、strata `#e3c69c`），Shader 输出 clamp 至 `vec3(0.62, 0.58, 0.46)`（含半粒噪点最坏值 0.627/0.587/0.467）；新增 10 个光场 Token（总 Token 438），运行时变量白名单新增 `--light-pointer-x/y/speed`、`--light-scroll`、`--light-input`；性能预算为 30fps 绘制上限（`LIGHT_FIELD_FRAME_CAP`）、≤360,000 后备像素（`LIGHT_FIELD_MAX_PIXELS`）、DPR ≤1.25，页面隐藏/舞台不可见即停 rAF，`webglcontextlost` 降级；canvas opacity 0.82 + 90° 遮罩（strong 0.88 → mid 0.78 @46% → soft 0.72，≤899px mobile 0.80）保证最坏边界下正文 7.19:1、次级 7.34:1、最弱 `--text-on-dark-faint` 4.73:1、ghost 3.34:1；输入响应为指针视差 + 短时 flare、滚动纵向相位 + 矿层漂移、`SearchOverlay` 非空输入触发事件总线 → 同心纹 ripple；遥测写本地白名单 CSS 变量与 `data-light-signal`（idle|pointer|scroll|input），每 100ms 最多一次；能力检测顺序 `prefers-reduced-motion` → `prefers-reduced-transparency` → WebGL，五类静态降级（no-webgl / reduced-motion / reduced-transparency / shader-error / context-lost），静态路径不创建 canvas；真实 Edge 159 headless 验证 WebGL1 ANGLE RTX 4060 Laptop 进入 shader 模式、缓冲 765×470（359,550 px）、CSS 1362×836；新增 `lightField.test.tsx` 6 项、`design-tokens.test.ts` 两项（共 23）、`e2e/light-field.spec.ts` 18 条；性能审计 3 阶段 ×3 轮 ×2.4s：rAF 中位 165.2/164.7/165.2 fps，Shader 绘制 27.5/27.5/29.1 draws·s⁻¹（≤30），长任务 0/0/0，输入阶段 3 帧 >33ms 来自测试脚本高频输入/清空触发的搜索浮层重排；Vitest 67/67、Playwright 99 条中 93 通过 / 6 跳过、Vite build 674 modules、Maven 6/6；新增 `DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`docs/evidence/task-2.5/` 光场样例板（1600×2580）与 `performance-audit.json`；不提前实现 Task 2.6 动效编排、Task 2.7–2.8 三维原型或业务功能。
 
 ---
 
@@ -303,16 +305,17 @@
 | R-26 | Task 2.2 字体采用系统栈 + OFL 1.1 回退声明，未自托管/打包字体二进制，也未加载第三方 CDN | 不同操作系统/设备可能出现宋体、无衬线、等宽字形与度量差异；若后续自行引入字体文件，可能涉及许可登记或性能问题 | 当前不随仓库分发字体；后续任务如需自托管，优先选择 Noto Serif SC / JetBrains Mono 的 OFL 1.1 woff2 子集并登记许可、来源与 `font-display: swap`；跨平台一致性列入 Task 2.3/2.9 检查 |
 | R-27 | Task 2.2 的 `--text-muted`（`#5f6a64`）与 `--ochre-700`（`#855b2c`）在 `paper-200` 上对比度为 4.01/4.24，未达小号正文 AA 4.5:1 | 若把弱化文字或赭石小字放在 `paper-200`/`ochre-200` 等较深纸面，仍会不达标 | 已在 `DESIGN_TOKEN_SYSTEM.md` 明确使用边界；较深纸面改用 `--text` / `--text-secondary`，Task 2.3 组件继续按白名单/深底 Token 使用，Task 2.9 无障碍检查继续复测 |
 | R-28 | Task 2.4 玻璃性能审计仅在桌面 headless Edge（165Hz 输出、16 核）3 轮短时采样，未覆盖低端移动设备、Safari/Firefox 与高 DPI 场景 | 不能把“0 长任务、0 掉帧”外推为所有设备保证；性能不当可能出现在低端 GPU 或多层模糊滥用时 | 保持每视图 ≤2 层模糊的 E2E 门禁；Task 2.5/2.6 新增玻璃或动效必须重跑 `material.spec.ts` 与性能采样；Task 2.9 补真机/跨浏览器走查，必要时调整 `--glass-blur` 或关闭内容区玻璃 |
+| R-29 | Task 2.5 光场性能审计仅在桌面 headless Edge（165Hz、RTX 4060 Laptop、1440×900 DPR 1）采样，且没有 Safari/Firefox、集成显卡、低端手机与高 DPR 真机数据；`searchInputPulse` 阶段 3 个 >33ms 帧来自自动化高频输入/清空触发的搜索浮层重排，未在真实用户节奏下单独隔离测量 | 不能把 27.5–29.1 draws·s⁻¹、长任务 0 外推为所有设备保证；若后续放宽像素/帧率上限或叠加新循环，低端 GPU 可能掉帧；WebGL 上下文丢失目前只降级不自动重建 | 保持 `design-tokens.test.ts` 与 `light-field.spec.ts` 对帧率、像素、输出边界和降级路径的门禁；Task 2.6 不得新增玻璃层或同类高频 rAF/指针内联样式写入；Task 2.9 补真机与跨浏览器走查，必要时降低 `LIGHT_FIELD_MAX_PIXELS` / `LIGHT_FIELD_FRAME_CAP` |
 
 ---
 
 ## 9. 下一步接手提示（给下一位 AI）
 
-1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/design/BRAND_VISUAL_DIRECTION.md`、`docs/design/MOODBOARD.md`、`docs/design/MODULE_VISUAL_BASELINE.md`、`docs/design/module-visual-baseline-index.csv`、`docs/design/DESIGN_TOKEN_SYSTEM.md`、`docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/design/LIQUID_GLASS_MATERIAL.md`、`docs/design/INFORMATION_ARCHITECTURE.md`；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP/架构/数据来源时分别读对应基线文档与索引；Task 1.8 壳层现状见 `docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md` 与 `frontend/`；Token 实现以 `frontend/src/styles/tokens.css` 为唯一事实来源；共享组件位于 `frontend/src/shared/components/`，玻璃材质入口为 `frontend/src/styles/global.css` 与 `frontend/src/shared/hooks/useGlassSpotlight.ts`；
-2. **当前 Task 2.4 状态为「待用户验收」**：等待用户检查并确认；不要开始 Task 2.5，除非用户明确表示验收通过；
-3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 2.4 状态改为「已完成」，启动 Task 2.5 前先将 Task 2.5 标记为「进行中」并同步文档；
-4. 若用户要求修改 Task 2.4：仅修改玻璃材质/组件效果、可读性与性能证据、相关测试与 `LIQUID_GLASS_MATERIAL.md` / `material-specimen.html` 并重新运行全量前端/后端校验、性能采样与重新汇报，不进入 Task 2.5；不得改动受保护 CSV 与影视名单；任何新增/调整样式须继续消费 Token、保持 ≤2 层模糊预算并通过 `design-tokens.test.ts`、`components.test.tsx` 与 `material.spec.ts`；
-5. Task 2.5 以 Task 2.4 为直接输入：在 `LIQUID_GLASS_MATERIAL.md`、`NAVIGATION_AND_COMPONENTS.md`、`tokens.css` 与 `DESIGN_TOKEN_SYSTEM.md` 的约束下实现动态背景和光场交互原型；动态背景不得新增 `.glassSurface` 模糊层、不得突破每视图 ≤2 层模糊预算，必须支持 `prefers-reduced-motion` 与无 WebGL 降级；不提前实现 Task 2.6 动画编排、Task 2.7/2.8 三维原型或业务功能；
+1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/design/BRAND_VISUAL_DIRECTION.md`、`docs/design/MOODBOARD.md`、`docs/design/MODULE_VISUAL_BASELINE.md`、`docs/design/module-visual-baseline-index.csv`、`docs/design/DESIGN_TOKEN_SYSTEM.md`、`docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/design/LIQUID_GLASS_MATERIAL.md`、`docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`docs/design/INFORMATION_ARCHITECTURE.md`；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP/架构/数据来源时分别读对应基线文档与索引；Task 1.8 壳层现状见 `docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md` 与 `frontend/`；Token 实现以 `frontend/src/styles/tokens.css` 为唯一事实来源；共享组件位于 `frontend/src/shared/components/`，玻璃材质入口为 `frontend/src/styles/global.css` 与 `frontend/src/shared/hooks/useGlassSpotlight.ts`，光场入口为 `frontend/src/shared/light/` 与 `frontend/src/shared/components/LightField.tsx`；
+2. **当前 Task 2.5 状态为「待用户验收」**：等待用户检查并确认；不要开始 Task 2.6，除非用户明确表示验收通过；
+3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 2.5 状态改为「已完成」，启动 Task 2.6 前先将 Task 2.6 标记为「进行中」并同步文档；
+4. 若用户要求修改 Task 2.5：仅修改光场 Shader/引擎/输入总线、`LightField` 组件、10 个光场 Token、可读性与性能证据、相关测试与 `DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md` / `light-field-specimen.html` 并重新运行全量前端/后端校验、性能采样与重新汇报，不进入 Task 2.6；不得改动受保护 CSV 与影视名单；任何调整须继续保持 30fps 上限、≤360k 像素、最坏输出 clamp、五类降级与 ≤2 层玻璃预算，并通过 `design-tokens.test.ts`、`lightField.test.tsx`、`light-field.spec.ts` 与 `material.spec.ts`；
+5. Task 2.6 以 Task 2.4/Task 2.5 为直接输入：在 `LIQUID_GLASS_MATERIAL.md`、`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`NAVIGATION_AND_COMPONENTS.md`、`tokens.css` 与 `DESIGN_TOKEN_SYSTEM.md` 的约束下实现滚动阻尼、视差与完整动效编排；不得新增 `.glassSurface` 模糊层或突破每视图 ≤2 层模糊预算，不得叠加同类高频 rAF/指针内联样式写入；必须支持 `prefers-reduced-motion` 与降级；不提前实现 Task 2.7/2.8 三维原型或业务功能；
 6. Task 3.1/3.3/3.5/3.7 的关键前置：
    - JDK 25（Temurin 25.0.5.1+2）已安装、Node 24.15.0 已验证，但 Agent 默认 PATH 可能命中 Node 22，需固化显式路径并核对版本证据（R-03/R-22）；
    - 安装/验证 Docker Desktop + WSL2 并跑通 Compose PostgreSQL 18/PostGIS + RustFS（R-21，用户已授权后续任务按需自行安装）；失败须新 ADR，不得静默改用 H2；
@@ -1228,7 +1231,7 @@
 
 ---
 
-## 20. Task 2.4 Liquid Glass 材质和组件效果实现（待用户验收）
+## 20. Task 2.4 Liquid Glass 材质和组件效果实现（已完成，交付时待用户验收）
 
 ### 20.1 任务信息
 
@@ -1307,7 +1310,95 @@
 
 ### 20.7 收尾确认
 
-- **Task 2.4 状态**：**待用户验收**（AI 不自行宣布完成）；
-- **Git 同步**：Task 2.4 代码、样式、测试、材质规范、样例板、性能证据与治理状态文档已提交并推送至 `origin/main`（提交哈希见交付报告与 `git log`）；
-- **待用户操作**：请审阅 `docs/design/LIQUID_GLASS_MATERIAL.md`、`docs/evidence/task-2.4/material-specimen-board.png` 与壳层/组件材质效果，确认是否验收 Task 2.4；
-- **下一步**：除非用户明确验收 Task 2.4 并指示继续，不得开始 Task 2.5 动态背景和光场交互原型，也不得提前实现动画编排、三维原型或业务功能。
+- **Task 2.4 状态**：**已完成**（交付时待用户验收；2026-12-23 用户回复「确认验收，继续2.5」验收通过）；
+- **Git 同步**：Task 2.4 代码、样式、测试、材质规范、样例板、性能证据与治理状态文档已提交并推送至 `origin/main`（`933c949 feat(design): complete task 2.4 liquid glass material and component effects`）；
+- **验收结果**：用户已确认通过并授权进入 Task 2.5；`LIQUID_GLASS_MATERIAL.md` 状态在 Task 2.5 启动时同步为已完成；
+- **后续**：Task 2.5 已按用户指示启动，详见 §21。
+
+---
+
+## 21. Task 2.5 动态背景和光场交互原型（待用户验收）
+
+### 21.1 任务信息
+
+| 字段 | 内容 |
+| --- | --- |
+| 任务编号 | Task 2.5 |
+| 任务名称 | 动态背景和光场交互原型 |
+| 阶段 | 阶段二：视觉设计系统 |
+| 任务目标 | 在 Task 2.4 Liquid Glass 材质与 Task 2.2 Design Token 基线之上，交付服务 ATLAS 首页内容、不妨碍文字阅读的 Shader 背景与鼠标/输入/滚动响应原型，并完成性能、可读性、降级与文档证据 |
+| 开始时间 | 2026-12-23（用户回复「确认验收，继续2.5」，同时视为 Task 2.4 验收通过） |
+| 交付时间 | 2026-12-23 |
+| 当前状态 | **待用户验收** |
+| 范围边界 | 仅 ATLAS 首页舞台 WebGL1 光场 Shader/引擎/输入总线/组件/遮罩、10 个光场 Token、SearchOverlay 输入脉冲、可读性/性能/降级验证、样例板与规范；不实现 Task 2.6 完整动效编排、Task 2.7–2.8 三维原型/展馆或任何业务功能；不改后端/API/数据库/认证，不修改受保护 CSV 与影视名单 |
+
+### 21.2 完成内容
+
+- **技术路线**：采用 WebGL1（GLSL ES 1.00）单全屏 quad 片元 Shader，无新依赖；不采用全屏粒子、多 pass 后处理或 WebGL2 特性，避免填充率与刷新率失控。Shader 只作为 ATLAS 首页 `.stage` 最底层（`z-index: 0`、`aria-hidden="true"`、`pointer-events: none`、`contain: layout paint`），不新增 `.glassSurface` 或 `backdrop-filter` 模糊层。
+- **Shader（`frontend/src/shared/light/lightFieldShader.ts`）**：顶点阶段为覆盖全屏的 `TRIANGLE_STRIP`；片元阶段包含双噪声域扭曲、低频冷暖光斑（左下冷矿绿 / 右上暖赭石）、细矿层 strata 线、指针速度短时 flare、输入同心纹 ripple、时间量化到 10Hz 的轻颗粒与暗角；颜色全部读取 `:root` Token（ink `#081112`、cool `#2f6b64`、warm `#d0a26b`、strata `#e3c69c`）；输出 clamp 至 `vec3(0.62, 0.58, 0.46)`，最坏常量 `LIGHT_FIELD_WORST_CASE_RGB = [0.627, 0.587, 0.467]`；常量 `LIGHT_FIELD_MAX_PIXELS = 360000`、`LIGHT_FIELD_MAX_DPR = 1.25`、`LIGHT_FIELD_FRAME_CAP = 30`、`LIGHT_FIELD_FRAME_INTERVAL_MS = 1000 / 30`。
+- **输入事件总线（`frontend/src/shared/light/lightFieldBus.ts`）**：`LIGHT_FIELD_INPUT_EVENT = 'atlas:light-field-input'`；`emitLightFieldInput(length)` 将长度夹到 1–120 后派发；`subscribeLightFieldInput(handler)` 返回取消订阅函数；`SearchOverlay` 查询非空时派发，不改变搜索过滤、焦点陷阱或路由语义。
+- **WebGL 引擎（`frontend/src/shared/light/lightFieldEngine.ts`）**：`mountLightField({ canvas, root, onContextLost })` 返回 cleanup 或 `null`；`computeLightFieldBufferSize(cssW, cssH, dpr)` 使用 `floor` + 循环递减严格保证 `width * height <= 360000`；读取 `:root` Token 调色板，编译/链接/缓冲/调色板失败安全返回 `null`；请求 `powerPreference: 'low-power'`、关闭 antialias/depth/stencil 与混合；30fps 限帧；监听 `pointermove`（忽略 touch）、`pointerup`、`blur`、`pointerleave`、`scroll`、`resize`、`ResizeObserver`、`IntersectionObserver`、`visibilitychange`；`webglcontextlost` 阻止默认、停止循环并通知降级；卸载清理所有监听与 rAF。
+- **`LightField` 组件与遮罩（`LightField.tsx` / `LightField.module.css`）**：能力检测顺序 `prefers-reduced-motion` → `prefers-reduced-transparency` → `detectWebGLSupport()`；挂钩两个媒体查询 `change` 动态重算；挂载失败降级 `static/shader-error`，上下文丢失降级 `static/context-lost`；DOM 输出 `data-testid="light-field"`、`aria-hidden="true"`、`data-light-field-mode="shader|static"`、`data-light-field-reason`、`data-light-frame-cap="30"`（仅 shader），shader 时单 `<canvas data-light-canvas="true">`，static 时为 `<div data-light-static>`，始终有 `<div data-light-veil="true">`。canvas/静态层 `opacity: var(--light-field-opacity)` 0.82；遮罩 90° 渐变 strong 0.88 → mid 0.78 @46% → soft 0.72，≤899px 切换 `--light-field-veil-mobile` 0.80；`prefers-reduced-transparency` 下 canvas opacity 0 双保险。
+- **Token 扩充（`tokens.css`，428→438，+10）**：`--light-field-ink #081112`、`--light-field-cool #2f6b64`、`--light-field-warm #d0a26b`、`--light-field-strata #e3c69c`、`--light-field-opacity: 0.82`、`--light-field-veil-strong rgba(8,17,18,0.88)`、`--light-field-veil-mid rgba(8,17,18,0.78)`、`--light-field-veil-soft rgba(8,17,18,0.72)`、`--light-field-veil-mobile rgba(8,17,18,0.8)`、`--light-field-fallback-bg`（两层径向渐变）；`design-tokens.test.ts` 运行时变量白名单新增 `--light-pointer-x`、`--light-pointer-y`、`--light-pointer-speed`、`--light-scroll`、`--light-input`。
+- **首页集成**：`AtlasHomePage.tsx` 在 `.stage` 首位渲染 `<LightField />`，facts 新增第 4 项 `Light field / 光场` → `Shader 光场原型 · 可静态降级`；`AtlasHomePage.module.css` 为 `.stage` 增加 `isolation: isolate`，`.stage::before/::after` z-index 1、`.stageInner` 与 `.cornerMark` z-index 2、`.dockWrap` z-index 3；`.facts` 改为 2×2 网格，避免四项信息出现孤立尾项。
+- **可读性（真实计算 + 自动断言）**：最坏 Shader RGB 以 opacity 0.82 叠 `ink-950`，再叠各遮罩 alpha，最弱 soft 0.72 下 `--text-on-dark` 7.19:1、`--text-on-dark-strong` 8.93:1、`--text-on-dark-secondary` 7.34:1、`--text-on-dark-soft` 6.21:1、`--text-on-dark-muted` 6.76:1、`--text-on-dark-quiet` 5.44:1、`--text-on-dark-faint` 4.73:1、`--text-on-dark-ghost` 3.34:1；mid/strong/mobile 更高（见规范 §3.2）。`design-tokens.test.ts` 新增两项断言（Token 完整性与低强度预算；最坏光场下全部深色文字 ≥4.5:1、ghost ≥3:1）。
+- **真实浏览器验证**：生产 preview 在 Edge 159 headless（WebGL1 ANGLE，NVIDIA RTX 4060 Laptop GPU，D3D11）进入 `shader` 模式；1440×900 下 canvas 缓冲 765×470（359,550 px）、CSS 1362×836；指针移动、搜索输入、页面滚动分别驱动 `data-light-signal="pointer|input|scroll"` 与对应遥测变量；reduced-motion、no-webgl 注入均进入 `static` 且无 canvas；无控制台错误。
+- **性能审计（`docs/evidence/task-2.5/performance-audit.json`）**：Edge 159 headless、1440×900 DPR 1、16 逻辑核/16GB、生产 Vite preview、3 阶段 ×3 轮 ×2.4s，拦截 `WebGLRenderingContext.prototype.drawArrays` 统计真实绘制：
+  - 静止基线：rAF 中位 165.2 fps，Shader 绘制 27.5 draws·s⁻¹，最差单帧 6.8ms，>33ms 帧 0，长任务 0，Task/Script 82.4/11.9ms，RecalcStyle/Layout 1.43/0ms，heap 7.63MB；
+  - 指针扫过舞台：rAF 中位 164.7 fps，Shader 绘制 27.5 draws·s⁻¹，最差单帧 30.2ms，>33ms 帧 0，长任务 0，Task/Script 205.9/24.4ms，RecalcStyle/Layout 34.78/0.33ms，heap 6.64MB；
+  - 搜索输入脉冲：rAF 中位 165.2 fps，Shader 绘制 29.1 draws·s⁻¹，最差单帧 84.8ms，>33ms 帧 3、>50ms 帧 2（测试脚本高频输入/清空触发的搜索浮层重排），长任务 0，Task/Script 235.9/45.3ms，RecalcStyle/Layout 9.34/11.05ms，heap 7.61MB。
+- **视觉证据**：`docs/evidence/task-2.5/light-field-specimen.html` 内嵌与生产同源的 GLSL 与 Token 变量，实时渲染可交互光场并显示遥测，包含 5 状态降级条、技术路线对比、预算护栏、调色板与遮罩、最坏可读性表、输入响应契约、性能摘要与范围边界；导出 `light-field-specimen-board.png`（CSS 高度 2579.515625，PNG 1600×2580），脚本检查 `overflow: 0`、`clipped: []`、无控制台错误。
+- **测试与构建**：Vitest 67/67 通过（9 文件；`design-tokens` 23、`lightField` 6、`components` 10、`shell` 10、`search` 5、`routeManifest` 5、`webgl` 4、`api` 3、`errorBoundary` 1）；Playwright 全量 99 条中 93 通过 / 6 跳过（新增 `light-field.spec.ts` 6 条 ×3 项目 = 18 条，16 通过 / 2 跳过；原 Task 2.4 与壳层回归 81 条 77 通过 / 4 跳过）；Vite build 成功 674 modules（主 CSS 65.45 kB / gzip 12.94 kB；`AtlasHomePage` CSS 8.67 kB / gzip 2.27 kB、JS 20.87 kB / gzip 7.67 kB；入口 JS 141.86 kB / gzip 47.88 kB）；Maven 后端回归 6/6。
+- **文档同步**：新增 `docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`（v0.1.0，待用户验收，10 节）；更新 `DESIGN_TOKEN_SYSTEM.md`、`LIQUID_GLASS_MATERIAL.md`（状态同步为已完成并注明 Task 2.5 边界）、`README.md`、`PROJECT_GUIDE.md`（v0.3.5）、`AGENTS.md`、本文件。
+
+### 21.3 增改文件
+
+- **新增（代码/测试）**：`frontend/src/shared/light/lightFieldShader.ts`；`frontend/src/shared/light/lightFieldEngine.ts`；`frontend/src/shared/light/lightFieldBus.ts`；`frontend/src/shared/components/LightField.tsx`；`frontend/src/shared/components/LightField.module.css`；`frontend/src/tests/lightField.test.tsx`；`frontend/e2e/light-field.spec.ts`；
+- **修改（代码/样式/测试）**：`frontend/src/styles/tokens.css`；`frontend/src/tests/design-tokens.test.ts`；`frontend/src/features/atlas/AtlasHomePage.tsx`；`frontend/src/features/atlas/AtlasHomePage.module.css`；`frontend/src/features/shell/SearchOverlay.tsx`；
+- **新增（规范/证据）**：`docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`；`docs/evidence/task-2.5/light-field-specimen.html`；`docs/evidence/task-2.5/light-field-specimen-board.png`；`docs/evidence/task-2.5/performance-audit.json`；
+- **修改（规范/治理文档）**：`docs/design/DESIGN_TOKEN_SYSTEM.md`；`docs/design/LIQUID_GLASS_MATERIAL.md`；`README.md`；`PROJECT_GUIDE.md`；`AGENTS.md`；`docs/WORKLOG.md`；
+- **未修改（受保护）**：`docs/product/mvp-acceptance-index.csv`、`docs/design/navigation-route-index.csv`、`docs/design/module-visual-baseline-index.csv`、`assets/references/visual-reference-index.csv`、`data/curation/film-tv-list.txt`、`docs/evidence/task-1.8/visual/*`；后端代码未改。
+
+### 21.4 校验结果
+
+- `tsc --noEmit`：0 error；
+- `eslint .`：0 error；
+- Vitest：**67/67 通过**（9 文件：`design-tokens` 23、`lightField` 6、`components` 10、`shell` 10、`search` 5、`routeManifest` 5、`webgl` 4、`api` 3、`errorBoundary` 1）；
+- Vite build：成功（674 modules；主 CSS 65.45 kB / gzip 12.94 kB）；
+- Playwright 全量：**99 条，93 通过，6 跳过**（跳过项均为非桌面项目的仅桌面精细指针测试；Task 2.5 新增 18 条中 16 通过 / 2 跳过；`/actuator/health` ECONNREFUSED 为后端未启动的预期警告）；运行结束后已 `git checkout -- docs/evidence/task-1.8/visual` 恢复受保护视觉证据；
+- Maven 后端回归（JDK 25，`mvn -B -ntp test`）：**6/6 通过**；
+- 光场样例板复核：1600×2580 PNG，`overflow: 0`、`clipped: []`，实时 WebGL 渲染与遥测正常，无控制台错误；
+- 性能审计：3 阶段 ×3 轮 ×2.4s，Shader 绘制 27.5 / 27.5 / 29.1 draws·s⁻¹（上限 30），长任务 0 / 0 / 0；静止/指针 >33ms 帧 0；输入阶段 3 帧 >33ms 已在规范与 JSON 如实标注；
+- 文档终检：UTF-8 无 BOM、LF、末尾换行、代码围栏成对、相对链接可解析、Markdown 无新增尾随空格（历史 README/AGENTS 硬换行除外）、`git diff --check` 通过（见收尾记录）。
+
+### 21.5 已知问题
+
+- 光场仅验证 Edge / Chromium（Edge 159 headless，Windows，RTX 4060 Laptop），未覆盖 Safari、Firefox、集成显卡、低端手机与高 DPR 真机；Task 2.9 需补跨浏览器/真机走查（R-29）；
+- 性能审计为桌面 headless 3 阶段 ×3 轮短时采样，不能外推为所有设备保证；`searchInputPulse` 的 3 个慢帧来自自动化脚本高频输入/清空触发的搜索浮层重排，不是光场绘制，真实用户节奏下未单独隔离测量；
+- 光场仅作用于 ATLAS 首页舞台，不提供全局背景开关或用户偏好面板（仅遵循系统媒体查询）；搜索输入是当前唯一业务信号原型，事件总线为进程内 `window` 事件；
+- `webglcontextlost` 后进入静态光场，不实现上下文自动重建，用户刷新或媒体偏好改变可重新检测；
+- 高 DPR 屏幕按 1.25 上限与 360,000 像素截断，实际渲染低于物理分辨率，视觉依靠柔和光场与遮罩掩盖；后续若提高预算需重算性能与可读性；
+- 前端 E2E 运行后仍会重写 Task 1.8 受保护视觉截图，已按流程恢复；后续运行全量 E2E 必须重复该恢复步骤；
+- 无未决用户问题。
+
+### 21.6 验收标准对照
+
+| 验收关注点 | 状态 |
+| --- | --- |
+| Shader 背景原型 | 已交付：WebGL1 单 quad 片元 Shader（双噪声域、冷暖光斑、矿层、flare、ripple、量化颗粒、输出 clamp），真实浏览器进入 `shader` 模式 |
+| 鼠标/输入/滚动响应 | 已交付：指针视差 + speed flare、滚动纵向相位 + 矿层漂移、SearchOverlay 非空输入脉冲；遥测仅写本地白名单 CSS 变量与 `data-light-signal` |
+| 服务内容、不妨碍阅读 | 已交付并复算：仅作首页舞台最底层；最坏 Shader + soft 0.72 遮罩下正文 7.19:1、次级 7.34:1、最弱文字 4.73:1、ghost 3.34:1；`design-tokens.test.ts` 自动断言 |
+| `prefers-reduced-motion` 与无 WebGL 降级 | 已交付：reduced-motion 优先于 WebGL 检测、不创建 canvas；no-webgl / reduced-transparency / shader-error / context-lost 均进入静态渐变 + 遮罩；单测与三视口 E2E 覆盖 |
+| 不得无节制粒子/高频重渲染 | 已交付：无粒子；单 canvas；30fps 上限、≤360,000 像素、DPR ≤1.25；页面隐藏/舞台不可见即停 rAF；实测 Shader 绘制 27.5 / 27.5 / 29.1 draws·s⁻¹，长任务 0 |
+| 性能、可读性与降级验证 | 已交付：`performance-audit.json`、`lightField.test.tsx`、`light-field.spec.ts`、`design-tokens.test.ts`、`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md` 第 3/5/6 节 |
+| 不新增玻璃层 | 已遵守：光场不是 `.glassSurface`，无 `backdrop-filter`；`light-field.spec.ts` 与 `material.spec.ts` 断言静止 2 / 搜索 1 / 其他 ≤2 层不回归 |
+| 不提前实现 Task 2.6+ 或业务功能 | 已遵守：未实现完整动画编排、三维原型/展馆或业务功能；未改后端/API/DB |
+| 回归与质量门禁 | 已通过：tsc/eslint 0、Vitest 67/67、Playwright 99 条（93 通过 / 6 跳过）、Vite build 成功、Maven 6/6 |
+| 状态文档、提交推送与交付 | 状态文档已同步，提交并推送 `origin/main`；通过 `present_files` 交付规范文档、样例板 HTML 与性能 JSON，通过 `<RichMediaCard>` 交付样例板 PNG；等待用户验收 |
+
+### 21.7 收尾确认
+
+- **Task 2.5 状态**：**待用户验收**（交付时为待用户验收；AI 不自行宣布完成）；
+- **Git 同步**：Task 2.5 代码、样式、测试、规范、样例板、性能证据与治理状态文档提交并推送至 `origin/main`（提交信息：`feat(design): complete task 2.5 dynamic background and light field prototype`，详细哈希见 `git log`）；
+- **验收结果**：等待用户检查并确认；用户验收通过后，才将 Task 2.5 更新为「已完成」并启动 Task 2.6；
+- **后续**：Task 2.6 滚动阻尼、视差与动画系统尚未开始，不提前实现。

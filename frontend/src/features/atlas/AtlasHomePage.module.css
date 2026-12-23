@@ -1,5 +1,6 @@
 .stage {
   position: relative;
+  isolation: isolate;
   min-height: calc(100vh - var(--topbar-height));
   display: flex;
   flex-direction: column;
@@ -12,6 +13,7 @@
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background-image: radial-gradient(var(--atlas-grid-dot) 1px, transparent 1px);
   background-size: 46px 46px;
   -webkit-mask-image: var(--atlas-orbit-mask);
@@ -23,6 +25,7 @@
 .stage::after {
   content: "";
   position: absolute;
+  z-index: 1;
   top: -44%;
   right: -18%;
   width: min(980px, 76vw);
@@ -35,7 +38,7 @@
 
 .stageInner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   flex: 1;
   width: 100%;
   max-width: 1480px;
@@ -97,7 +100,7 @@
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4-5) var(--space-5-5);
   margin: clamp(var(--space-7-5), 4.4vh, var(--space-12)) 0 0;
   padding-top: var(--space-5);
@@ -151,7 +154,7 @@
   position: absolute;
   top: 22px;
   right: var(--page-gutter);
-  z-index: 1;
+  z-index: 2;
   color: var(--text-on-dark-ghost);
   font-family: var(--font-mono);
   font-size: var(--type-3xs);
@@ -161,7 +164,7 @@
 
 .dockWrap {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;

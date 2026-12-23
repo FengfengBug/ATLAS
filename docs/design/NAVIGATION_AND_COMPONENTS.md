@@ -1,8 +1,8 @@
 # ATLAS 导航、布局与基础组件规范
 
-> 文档版本：v0.1.1（Task 2.3 交付；Task 2.4 同步）\
+> 文档版本：v0.1.2（Task 2.3 交付；Task 2.4 同步材质；Task 2.5 同步 SearchOverlay 输入光场信号）\
 > 更新日期：2026-12-23\
-> 状态：已完成（用户 2026-12-23 验收通过；Task 2.4 已同步材质规则）\
+> 状态：已完成（用户 2026-12-23 验收通过；Task 2.4 材质与 Task 2.5 光场边界已同步）\
 > 上游依据：[信息架构](./INFORMATION_ARCHITECTURE.md)、[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[模块视觉基准](./MODULE_VISUAL_BASELINE.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)、[Liquid Glass 材质规范](./LIQUID_GLASS_MATERIAL.md)。\
 > 实现基线：`frontend/src/shared/components/`、`frontend/src/shared/styles/editorial.module.css`、`frontend/src/features/shell/`、`frontend/src/features/museum/MuseumTabs.tsx`、`frontend/src/features/atlas/AtlasHomePage.tsx`。\
 > 视觉样例：[Task 2.3 组件样例板](../evidence/task-2.3/component-specimen.html)。
@@ -143,6 +143,7 @@ Task 2.3 把 Task 2.1 的品牌方向和 Task 2.2 的设计 Token 落成一套�
 - 底部键位：使用共享 `Kbd` 标注 Esc / Enter / Tab。
 - 动效：Motion 进出场时长由 `useReducedMotion` 控制，减少动态偏好下为 0；后续 Task 2.6 统一编排时保持该语义。
 - 材质（Task 2.4 更新）：面板使用 `.glassSurface.glassOverlay` + `data-glass-tone="light"`，是浮层打开时唯一保留模糊的玻璃层；`AppShell` 写入 `data-search-open="true"` 后壳层玻璃暂停模糊。面板同时挂载 `panelRef`（焦点陷阱）与 spotlight ref，通过合并回调保证焦点陷阱覆盖输入框与关闭按钮；`--text-muted` 占位符/结果路径/页脚改用 `--text-secondary` 或 `--text`。
+- 光场信号（Task 2.5 更新）：查询非空时调用 `emitLightFieldInput(query.length)` 派发 `atlas:light-field-input`，由首页 `LightField` 订阅并产生输入脉冲；不改变过滤、结果渲染、焦点陷阱、Esc 关闭或路由跳转语义；不新增玻璃层。详见 [`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`](./DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md)。
 
 ### 2.8 沉浸导航契约（ReturnChip / ImmersiveExit）
 

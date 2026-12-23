@@ -1,6 +1,6 @@
 # ATLAS Design Token System — 活态矿物图集
 
-> 版本：v0.1.1（Task 2.2 交付；Task 2.4 材质校准）\
+> 版本：v0.1.2（Task 2.2 交付；Task 2.4 材质校准；Task 2.5 光场 Token）\
 > 更新日期：2026-12-23\
 > 所属任务：Task 2.2 色彩、字体、间距和材质设计 Token 建立\
 > 上游依据：[`BRAND_VISUAL_DIRECTION.md`](BRAND_VISUAL_DIRECTION.md)、[`MODULE_VISUAL_BASELINE.md`](MODULE_VISUAL_BASELINE.md)、[`MOODBOARD.md`](MOODBOARD.md)\
@@ -11,7 +11,7 @@
 
 ## 0. 一页结论
 
-1. **唯一入口**：全部 Design Token 集中在 `frontend/src/styles/tokens.css`，共 **428 个唯一 CSS 自定义属性**（Task 2.4 新增 15 个玻璃光学/阴影 Token），按 8 层组织：原始色阶 → 语义色 → 材质/场景 → 排版 → 间距/布局 → 形状 → 阴影 → 动效。
+1. **唯一入口**：全部 Design Token 集中在 `frontend/src/styles/tokens.css`，共 **438 个唯一 CSS 自定义属性**（Task 2.4 新增 15 个玻璃光学/阴影 Token；Task 2.5 新增 10 个光场调色/遮罩/降级 Token），按 8 层组织：原始色阶 → 语义色 → 材质/场景 → 排版 → 间距/布局 → 形状 → 阴影 → 动效。
 2. **视觉公式落地**：沿用 Task 2.1「**经纬 × 地层 × 纸页**」与「**空间是舞台，纸张是阅览室，玻璃是控制层**」。暖纸与深墨承担 60% 主表面，矿物绿/赭石/陶土/石板蓝承担世界强调与语义，玻璃仅限控制层。
 3. **修复两处遗留对比度问题**：
    - `--text-muted`：`#6b756f`（4.23:1）→ **`#5f6a64`**（在 `paper-50` 上 **4.99:1**）；
@@ -253,6 +253,25 @@
 | 纸感与反馈 | `--paper-art-panel-bg`、`--sheen-soft/subtle/medium/strong`、`--empty-panel-bg`、`--skeleton-shimmer`、`--error-page-glow` | 高光叠层、空态面板、骨架屏、错误页 |
 | 品牌字标 | `BrandMark.module.css` 直接组合 `--ochre-300`、`--mineral-700`、`--paper-50`、`--ink-900`、`--text-on-dark` | 不再使用内联样式与原始 hex |
 
+### 5.5 光场动态背景（Task 2.5，仅 ATLAS 首页舞台底层）
+
+> Task 2.5 新增 10 个 `--light-field-*` Token（总 Token 438）；完整 Shader、交互、可读性与降级规范见 [`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`](./DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md)。光场不是 `.glassSurface`，不新增 `backdrop-filter` 模糊层。
+
+| Token | 值 | 用途 |
+| --- | --- | --- |
+| `--light-field-ink` | `#081112` | Shader 底色（与 `ink-950` 同值） |
+| `--light-field-cool` | `#2f6b64` | 左下冷矿绿光斑 |
+| `--light-field-warm` | `#d0a26b` | 右上暖赭石光斑 |
+| `--light-field-strata` | `#e3c69c` | 细矿层线 |
+| `--light-field-opacity` | `0.82` | canvas / 静态降级层 opacity |
+| `--light-field-veil-strong` | `rgba(8, 17, 18, 0.88)` | 遮罩强区（90°，顶部/文字密集区） |
+| `--light-field-veil-mid` | `rgba(8, 17, 18, 0.78)` | 遮罩过渡区（46%） |
+| `--light-field-veil-soft` | `rgba(8, 17, 18, 0.72)` | 遮罩弱区（底部/光场露出区） |
+| `--light-field-veil-mobile` | `rgba(8, 17, 18, 0.8)` | ≤899px 移动端遮罩 |
+| `--light-field-fallback-bg` | 两层径向渐变 | 静态降级背景（无 WebGL / reduced-motion / reduced-transparency / shader-error / context-lost） |
+
+运行时遥测变量（非设计 Token，`design-tokens.test.ts` 白名单）：`--light-pointer-x`、`--light-pointer-y`、`--light-pointer-speed`、`--light-scroll`、`--light-input`；输入/滚动/指针信号同时写 DOM 属性 `data-light-signal="idle|pointer|scroll|input"`，每 100ms 最多更新一次。
+
 ---
 
 ## 6. 动效基础 Token
@@ -311,6 +330,10 @@
 | `--focus`（`ochre-600`） / `paper-50` | 4.15:1（非文字 ≥3:1） |
 | `--focus-on-dark`（`ochre-300`） / `ink-950` | 11.67:1 |
 
+### 7.3 光场最坏情况（Task 2.5）
+
+最坏 Shader 输出 RGB（`0.627 / 0.587 / 0.467`）以 `--light-field-opacity: 0.82` 叠 `ink-950`，再叠 90° 遮罩；最弱 `--light-field-veil-soft: 0.72` 区域下：`--text-on-dark` **7.19:1**、`--text-on-dark-strong` 8.93:1、`--text-on-dark-secondary` 7.34:1、`--text-on-dark-soft` 6.21:1、`--text-on-dark-muted` 6.76:1、`--text-on-dark-quiet` 5.44:1、`--text-on-dark-faint` **4.73:1**、`--text-on-dark-ghost` **3.34:1**；其余区域（mid 0.78 / strong 0.88 / mobile 0.80）更高。正文全部 ≥4.5:1、ghost ≥3:1，由 `design-tokens.test.ts` 自动断言。
+
 ---
 
 ## 8. 迁移与实现记录
@@ -318,7 +341,7 @@
 ### 8.1 统计
 
 - CSS 文件共 **28 个**（1 个 `tokens.css` + 27 个页面/模块/全局样式）；TSX 文件 49 个。
-- `tokens.css` 共 **428 个唯一 Token 声明**（`--space-*` 42 个、`--type-*` 25 个、`--status-*` 27 个、`--viz-*` 30 个；Task 2.4 新增/校准玻璃光学与阴影 Token 15 个）。
+- `tokens.css` 共 **438 个唯一 Token 声明**（`--space-*` 42 个、`--type-*` 25 个、`--status-*` 27 个、`--viz-*` 30 个；Task 2.4 新增/校准玻璃光学与阴影 Token 15 个；Task 2.5 新增光场 Token 10 个）。
 - 迁移前非 token CSS 有 **99 个唯一原始颜色值 / 126 次出现**；迁移后全部为 **0**。
 - TSX 原始颜色全部清零（`GlobePreview`、`MusicComingSoonPage`、`MuseumOverviewPage`、`RoamPage`、`BrandMark`）；`BrandMark` 抽出 `BrandMark.module.css`；`AdminPages`、`Chronicle`、`Roam`、`MuseumOverview`、`MuseumSectionPage`、`MePage`、`RoutePlaceholder`、`SearchPage` 内联间距/字号/宽度改为 CSS Module 类或 Token；`SearchPage` 仅保留使用 Token 的 `style={{ color: 'var(--text)' }}`。
 
@@ -329,6 +352,7 @@
 | `frontend/src/styles/tokens.css` | 全量重写：8 层 Token 架构、对比度修复、数据色板、场景材质、字体/间距/圆角/阴影/动效、世界主题、reduced-transparency 降级 |
 | `frontend/src/styles/global.css` | 壳层基础样式 Token 化；焦点、选区、按钮动作、玻璃、reduced-motion 与移动端 skip link 统一 |
 | `frontend/src/styles/tokens.css`、`global.css`、`frontend/src/shared/hooks/useGlassSpotlight.ts`（Task 2.4） | `--glass` alpha 0.82 校准；新增 sheen/refraction/pointer/spot/inner/shadow 光学 Token；`.glassSurface` 伪元素层、dark tone、指针高光、层级预算与三层降级；完整说明见 [`LIQUID_GLASS_MATERIAL.md`](./LIQUID_GLASS_MATERIAL.md) |
+| `frontend/src/styles/tokens.css`、`frontend/src/shared/light/**`、`frontend/src/shared/components/LightField.{tsx,module.css}`（Task 2.5） | 新增 `--light-field-*` 10 个光场 Token（调色、canvas opacity、90° 遮罩三档/移动端、静态降级背景）；`LightField` 仅作 ATLAS 首页舞台底层，不新增 `.glassSurface`/模糊层；完整说明见 [`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`](./DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md) |
 | `frontend/src/shared/components/StatusChip.module.css` | 全部状态 Chip 改为 `--status-*` 语义 Token；修复小字对比度 |
 | `frontend/src/shared/styles/editorial.module.css` | 页面/卡片/图版 Token 化；新增 `.sectionBlock`、`.plainCard h3` 统一间距 |
 | `frontend/src/features/{atlas,museum,shell,admin,system,roam,chronicle}/**/*.module.css` | 场景渐变、边框、阴影、圆角、动效、排版、间距全部 Token 化；各页面原始颜色清零 |
@@ -347,7 +371,8 @@
 3. 字体栈与无第三方 CDN（`@import` / `http(s)://`）；
 4. `prefers-reduced-transparency` 与 `prefers-reduced-motion` 降级；
 5. `tokens.css` 之外 CSS 不得出现原始颜色、px 间距、字号/字重/行高/字距、圆角（`var(--radius-*)` / `0` / `inherit` 例外）、阴影颜色、blur、时长与缓动字面量；
-6. 所有 CSS/TSX 中引用的 `var(--*)` 必须定义（仅白名单运行时局部变量 `--tilt-x` / `--tilt-y`）；TSX 不得出现 `#hex`/`rgba()` 或硬编码内联布局值。
+6. 所有 CSS/TSX 中引用的 `var(--*)` 必须定义（仅白名单运行时局部变量 `--tilt-x` / `--tilt-y` / `--light-pointer-x` / `--light-pointer-y` / `--light-pointer-speed` / `--light-scroll` / `--light-input`）；TSX 不得出现 `#hex`/`rgba()` 或硬编码内联布局值；
+7. **Task 2.5 新增**：`--light-field-*` 10 个 Token 完整存在；最坏 Shader RGB × opacity 0.82 × 遮罩 soft/mid/strong/mobile 下全部深色文字 ≥4.5:1、`--text-on-dark-ghost` ≥3:1；光场不引入新的原始颜色或模糊字面量。
 
 ---
 
@@ -355,9 +380,9 @@
 
 - **字体二进制未自托管**：当前依赖系统字体 + OFL 回退声明，Windows 开发机展示为系统宋体/微软雅黑/Cascadia/Consolas 等；未下载或打包字体文件，因此不涉及新增许可文件，但跨平台视觉会有差异。后续若需统一，按 3.1 的 OFL 自托管策略实施并登记许可。
 - **无像素级视觉回归**：本任务通过三视口 Playwright 视觉截图、布局无横向溢出断言与人工视觉走查验证，不引入 screenshot diff 基线；Task 2.9 再做专项响应式与无障碍扫描。
-- **Token 不能代替组件规范**：Task 2.3 负责导航/布局/基础交互组件；Task 2.4 负责 Liquid Glass 组件效果与性能；Task 2.5/2.6 负责动态背景、光场、滚动与动画编排；本任务只冻结基础 Token。
-- **局部运行时变量**：`GlobePreview` 的 `--tilt-x` / `--tilt-y` 是鼠标倾斜响应的运行时自定义属性，不是设计 Token，测试已白名单。
-- **Token 规模**：`tokens.css` 约 670 行、428 个变量，压缩前体积可控（构建后主 CSS gzip 约 12.8 kB）；后续若增加主题需继续复用原语并运行测试门禁。
+- **Token 不能代替组件规范**：Task 2.3 负责导航/布局/基础交互组件；Task 2.4 负责 Liquid Glass 组件效果与性能；Task 2.5 负责动态背景与光场交互原型（已交付，待用户验收）；Task 2.6 负责滚动与完整动画编排，尚未开始；本任务只冻结基础 Token。
+- **局部运行时变量**：`GlobePreview` 的 `--tilt-x` / `--tilt-y` 是鼠标倾斜响应的运行时自定义属性，不是设计 Token，测试已白名单；Task 2.5 的 `--light-pointer-x/y/speed`、`--light-scroll`、`--light-input` 同属运行时遥测变量，测试已白名单。
+- **Token 规模**：`tokens.css` 约 618 行、438 个变量，压缩前体积可控（Task 2.5 构建后主 CSS gzip 约 12.94 kB）；后续若增加主题需继续复用原语并运行测试门禁。
 
 ---
 
@@ -367,9 +392,9 @@
 | --- | --- |
 | TypeScript 类型检查 `tsc --noEmit` | 通过（0 error） |
 | ESLint `eslint .` | 通过（0 error） |
-| Vitest | **59 / 59 通过**（8 个测试文件；`design-tokens.test.ts` 21 项含 Task 2.4 新增 4 项玻璃可读性/降级断言） |
-| Playwright E2E（Edge，三视口） | **81 条：77 通过，4 跳过**（跳过项为 tablet/mobile 上仅桌面精细指针执行的 2 条测试；含新增 `material.spec.ts` 15 条） |
-| Vite production build | 成功（669 modules，主 CSS 65.02 kB / gzip 12.82 kB） |
+| Vitest | **67 / 67 通过**（9 个测试文件；`design-tokens.test.ts` 23 项，含 Task 2.4 4 项玻璃可读性/降级断言与 Task 2.5 2 项光场 Token/最坏可读性断言） |
+| Playwright E2E（Edge，三视口） | **99 条：93 通过，6 跳过**（跳过项为 tablet/mobile 上仅桌面精细指针执行的测试；含 `material.spec.ts` 15 条与 Task 2.5 `light-field.spec.ts` 18 条） |
+| Vite production build | 成功（674 modules，主 CSS 65.45 kB / gzip 12.94 kB） |
 | 后端 Maven 测试 | 6 / 6 通过（后端未改动，仅回归确认） |
 | 硬编码清零 | `tokens.css` 之外 27 个 CSS 零原始颜色/字号/间距/圆角/阴影颜色/模糊/时长字面量（圆角允许 `inherit`）；TSX 零原始颜色；保护 CSV/名单未改动 |
 
@@ -380,7 +405,8 @@
 - [`BRAND_VISUAL_DIRECTION.md`](BRAND_VISUAL_DIRECTION.md)：方向、色彩/字体/材质/版式基准与反模式
 - [`MOODBOARD.md`](MOODBOARD.md)：情绪板与视觉 DNA
 - [`MODULE_VISUAL_BASELINE.md`](MODULE_VISUAL_BASELINE.md)：14 模块/层视觉基准
-- [`LIQUID_GLASS_MATERIAL.md`](LIQUID_GLASS_MATERIAL.md)：Task 2.4 Liquid Glass 材质、可读性、层级预算与性能证据
+- [`LIQUID_GLASS_MATERIAL.md`](LIQUID_GLASS_MATERIAL.md)：Task 2.4 Liquid Glass 材质、可读性、层级预算与性能证据（已完成）
+- [`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`](DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md)：Task 2.5 动态背景与光场 Shader、交互、可读性、降级与性能证据
 - [`NAVIGATION_AND_COMPONENTS.md`](NAVIGATION_AND_COMPONENTS.md)：Task 2.3 导航、布局与基础组件规范
 - [`frontend/src/styles/tokens.css`](../../frontend/src/styles/tokens.css)：Token 实现
 - [`frontend/src/tests/design-tokens.test.ts`](../../frontend/src/tests/design-tokens.test.ts)：设计系统自动门禁

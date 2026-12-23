@@ -3,7 +3,7 @@
 > 本文件适用于所有接手 ATLAS 项目的 AI 编程助手、Agent 与自动化协作工具。  
 > 项目根目录：`D:\Project\Java\ATLAS`  
 > GitHub 仓库：<https://github.com/FengfengBug/ATLAS>  
-> 最后更新：2026-12-23（Task 2.4 待用户验收）
+> 最后更新：2026-12-23（Task 2.5 待用户验收）
 
 ---
 
@@ -79,11 +79,12 @@
 - Task 1.7：`已完成`（用户回复「继续1.8」视为验收通过；12 篇 ADR 已更新为「已接受」；交付 `docs/architecture/SYSTEM_ARCHITECTURE.md`、`VERSION_MATRIX.md`、`version-matrix.csv`、`docs/decisions/README.md` 与 ADR-0001–ADR-0012）；
 - Task 1.8：`已完成`（用户回复「继续执行2.1」视为验收通过；Web 应用壳层与初始工程脚手架；阶段一衔接任务，纳入后任务清单共 80 项，原 1.1–9.10 编号与顺序不变）；
 - Task 2.1：`已完成`（用户回复「继续2.2」视为验收通过；交付 `docs/design/BRAND_VISUAL_DIRECTION.md`、`MOODBOARD.md`、`MODULE_VISUAL_BASELINE.md`、`module-visual-baseline-index.csv`、`assets/brand/` 8 张原创情绪图与说明）；
-- Task 2.2：`已完成`（用户 2026-12-23 回复「继续2.3」视为验收通过；交付重写后的 `frontend/src/styles/tokens.css`（Task 2.2 为 413 个唯一 Token / 8 层，Task 2.4 校准后为 428 个）、Token 化的 `global.css`/全部 CSS Modules/TSX、`frontend/src/tests/design-tokens.test.ts`、`docs/design/DESIGN_TOKEN_SYSTEM.md` 与 `docs/evidence/task-2.2/` Token 样例板）；
+- Task 2.2：`已完成`（用户 2026-12-23 回复「继续2.3」视为验收通过；交付重写后的 `frontend/src/styles/tokens.css`（Task 2.2 为 413 个唯一 Token / 8 层，Task 2.4 校准后为 428 个，Task 2.5 校准后为 438 个）、Token 化的 `global.css`/全部 CSS Modules/TSX、`frontend/src/tests/design-tokens.test.ts`、`docs/design/DESIGN_TOKEN_SYSTEM.md` 与 `docs/evidence/task-2.2/` Token 样例板）；
 - Task 2.3：`已完成`（用户 2026-12-23 回复「通过，继续2.4」验收通过；交付 `docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/evidence/task-2.3/` 组件样例板、共享组件 `Button` / `ButtonLink` / `ButtonAnchor` / `IconButton` / `Kbd` / `ContextBreadcrumb` / `ModuleTabs` / `SceneDock` / `PageFrame`、`frontend/src/tests/components.test.tsx` 及现有页面/壳层迁移；组件测试在 Task 2.4 扩充至 10 项）；
-- Task 2.4：`待用户验收`（Liquid Glass 材质和组件效果实现；交付 `docs/design/LIQUID_GLASS_MATERIAL.md`、`docs/evidence/task-2.4/` 材质样例板与性能审计 JSON、`frontend/src/shared/hooks/useGlassSpotlight.ts`、`tokens.css`/`global.css` 玻璃光学材质、壳层与组件落地、`frontend/e2e/material.spec.ts` 15 条三视口测试；Vitest 共 59 项、Playwright 81 条中 77 通过 / 4 条仅桌面测试跳过）；
-- Task 2.5–9.10：`未开始`；
-- 下一步：等待用户验收 Task 2.4；除非用户明确确认并指示继续，不得开始 Task 2.5，也不得提前实现动态背景、完整动画编排、三维原型或业务功能。
+- Task 2.4：`已完成`（用户 2026-12-23 回复「确认验收，继续2.5」验收通过；交付 `docs/design/LIQUID_GLASS_MATERIAL.md`、`docs/evidence/task-2.4/` 材质样例板与性能审计 JSON、`frontend/src/shared/hooks/useGlassSpotlight.ts`、`tokens.css`/`global.css` 玻璃光学材质、壳层与组件落地、`frontend/e2e/material.spec.ts` 15 条三视口测试）；
+- Task 2.5：`待用户验收`（动态背景和光场交互原型；已交付 `docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`docs/evidence/task-2.5/` 光场样例板（1600×2580）与性能审计 JSON、`frontend/src/shared/light/`（Shader / 引擎 / 输入总线）、`frontend/src/shared/components/LightField.tsx` / `.module.css`、`tokens.css` 10 个光场 Token（428→438）、`AtlasHomePage` 分层集成、`SearchOverlay` 输入脉冲、`lightField.test.tsx` 6 项、`design-tokens.test.ts` 两项与 `e2e/light-field.spec.ts` 18 条三视口测试；Vitest 67/67、Playwright 99 条中 93 通过 / 6 跳过、后端回归 6/6；不实现 Task 2.6 完整动画编排、Task 2.7/2.8 三维原型或业务功能）；
+- Task 2.6–9.10：`未开始`；
+- 下一步：等待用户验收 Task 2.5；验收通过前不得开始 Task 2.6，也不得把 Task 2.5 自行标为「已完成」。
 
 ---
 
@@ -118,20 +119,21 @@
 
 ---
 
-## 7. 当前阶段特别约束（Task 2.4 待验收）
+## 7. 当前阶段特别约束（Task 2.5 待验收）
 
-Task 2.4 已交付 Liquid Glass 材质与组件效果（`.glassSurface` 四层光学材质、`--glass` 0.82、深色 `SceneDock`、`useGlassSpotlight` 指针高光、≤2 层模糊预算与三层降级）；在用户验收并明确进入 Task 2.5 前，不得：
+Task 2.5 已交付动态背景与光场交互原型（WebGL1 单全屏 quad 片元 Shader、30fps 限帧、≤360,000 像素缓冲、DPR ≤1.25、输出 clamp 至 `vec3(0.62, 0.58, 0.46)`、可读性遮罩、指针/滚动/搜索输入响应、五类静态降级、ATLAS 首页舞台集成，不新增玻璃/模糊层）；在用户验收并明确进入 Task 2.6 前，不得：
 
-- 提前实现动态背景与光场原型（Task 2.5）、滚动/动画编排（Task 2.6）、三维地球/展馆原型（Task 2.7/2.8）或其他后续任务；
+- 提前实现滚动阻尼/视差/完整动效编排（Task 2.6）、三维地球/展馆原型（Task 2.7/2.8）或其他后续任务；
 - 把初始壳层扩展为业务实现、数据库、认证权限、对象存储或外部数据接入；
 - 提前实现音乐展馆播放/音乐库/音乐管理或 NEXUS 数字孪生；
 - 下载影视图片或编造影视名单；
 - 修改 `tokens.css` Token 值或新增硬编码颜色/字号/间距/圆角/动效而不重新运行 `frontend/src/tests/design-tokens.test.ts` 与全量测试；
 - 新增第 3 层可见玻璃模糊、把玻璃铺进内容卡片/列表/表格，或把 `--glass-dark` 叠到浅色纸面/赭石背景（详见 `docs/design/LIQUID_GLASS_MATERIAL.md`）；
+- 提高 `--light-field-opacity`（>0.85）、Shader 输出 clamp、降低遮罩 alpha、放宽 `LIGHT_FIELD_FRAME_CAP`（>30）或 `LIGHT_FIELD_MAX_PIXELS`（>360,000）、或新增全屏粒子/高频重渲染而不更新 `DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`design-tokens.test.ts`、`light-field.spec.ts` 与性能审计；
 - 把尚未实现的功能写成「已完成」、真实地图/实时数据或对外宣称已上线；
-- 自行把 Task 2.4 标为「已完成」或开始 Task 2.5。
+- 自行把 Task 2.5 标为「已完成」或开始 Task 2.6。
 
-Task 2.4 的产出是材质规范（`docs/design/LIQUID_GLASS_MATERIAL.md`）、材质样例板与性能审计（`docs/evidence/task-2.4/`）、共享 Hook `useGlassSpotlight`、`tokens.css`/`global.css` 玻璃光学材质与壳层/组件落地、`frontend/e2e/material.spec.ts` 15 条与 Design Token/组件测试补充；不改变后端、路由结构、业务边界、`docs/product/mvp-acceptance-index.csv`、`docs/design/navigation-route-index.csv`、`docs/design/module-visual-baseline-index.csv`、`assets/references/visual-reference-index.csv` 与 `data/curation/film-tv-list.txt`（保持为空）。后续组件/原型任务须继续消费 Token、保持玻璃预算并通过测试门禁。
+Task 2.5 的产出是规范（`docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`）、光场样例板与性能审计（`docs/evidence/task-2.5/`）、`frontend/src/shared/light/`、`LightField` 组件与遮罩、`tokens.css` 10 个光场 Token、ATLAS 首页集成、`SearchOverlay` 输入脉冲、`frontend/src/tests/lightField.test.tsx` 与 `frontend/e2e/light-field.spec.ts` 18 条；不改变后端、API、数据库、路由结构、搜索语义与业务边界，也不修改 `docs/product/mvp-acceptance-index.csv`、`docs/design/navigation-route-index.csv`、`docs/design/module-visual-baseline-index.csv`、`assets/references/visual-reference-index.csv` 与 `data/curation/film-tv-list.txt`（保持为空）。后续组件/原型任务须继续消费 Token、保持玻璃预算与光场预算并通过测试门禁。
 
 ---
 

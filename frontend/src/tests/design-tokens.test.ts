@@ -2,6 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  LIGHT_FIELD_FRAME_CAP,
+  LIGHT_FIELD_MAX_PIXELS,
+  LIGHT_FIELD_WORST_CASE_RGB,
+} from '../shared/light/lightFieldShader';
 
 const srcRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tokensCss = readFileSync(path.join(srcRoot, 'styles', 'tokens.css'), 'utf8');
@@ -110,7 +115,15 @@ function listFiles(dir: string, extension: string): string[] {
 const cssFiles = listFiles(srcRoot, '.css');
 const nonTokenCssFiles = cssFiles.filter((filePath) => path.basename(filePath) !== 'tokens.css');
 const tsxFiles = listFiles(srcRoot, '.tsx');
-const localRuntimeVars = new Set(['--tilt-x', '--tilt-y']);
+const localRuntimeVars = new Set([
+  '--tilt-x',
+  '--tilt-y',
+  '--light-pointer-x',
+  '--light-pointer-y',
+  '--light-pointer-speed',
+  '--light-scroll',
+  '--light-input',
+]);
 
 describe('Design Tokens — 架构与语义完整性', () => {
   it('保留完整原始色阶并补全尺度', () => {
@@ -193,6 +206,16 @@ describe('Design Tokens — 架构与语义完整性', () => {
       '--shadow-glass-bar',
       '--shadow-glass-bar-top',
       '--atlas-stage-bg',
+      '--light-field-ink',
+      '--light-field-cool',
+      '--light-field-warm',
+      '--light-field-strata',
+      '--light-field-opacity',
+      '--light-field-veil-strong',
+      '--light-field-veil-mid',
+      '--light-field-veil-soft',
+      '--light-field-veil-mobile',
+      '--light-field-fallback-bg',
       '--music-stage-bg',
       '--rail-bg',
       '--admin-shell-bg',
@@ -439,6 +462,52 @@ describe('Design Tokens — Liquid Glass 材质可读性与层级', () => {
     expect(globalCss).toContain('.glassSurface::after');
     expect(globalCss).toContain('[data-search-open="true"] .glassSurface:not(.glassOverlay)');
     expect(globalCss).toMatch(/@media \(prefers-reduced-transparency: reduce\)[\s\S]*backdrop-filter: none;/);
+  });
+});
+
+describe('Design Tokens — Task 2.5 动态背景光场安全边界', () => {
+  it('光场 Token 完整且保持低强度预算', () => {
+    expect(resolveToken('--light-field-ink')).toBe('#081112');
+    expect(resolveToken('--light-field-cool')).toBe('#2f6b64');
+    expect(resolveToken('--light-field-warm')).toBe('#d0a26b');
+    expect(resolveToken('--light-field-strata')).toBe('#e3c69c');
+    const opacity = Number(declarations.get('--light-field-opacity'));
+    expect(opacity).toBeGreaterThan(0.6);
+    expect(opacity).toBeLessThanOrEqual(0.85);
+    expect(colorOf('--light-field-veil-strong')[3]).toBeGreaterThanOrEqual(0.85);
+    expect(colorOf('--light-field-veil-mid')[3]).toBeGreaterThanOrEqual(0.75);
+    expect(colorOf('--light-field-veil-soft')[3]).toBeGreaterThanOrEqual(0.7);
+    expect(LIGHT_FIELD_FRAME_CAP).toBeLessThanOrEqual(30);
+    expect(LIGHT_FIELD_MAX_PIXELS).toBeLessThanOrEqual(400_000);
+  });
+
+  it('最坏光场与遮罩合成下所有深色舞台文字保持 AA', () => {
+    const ink = colorOf('--light-field-ink');
+    const opacity = Number(declarations.get('--light-field-opacity'));
+    const worstField: RGBA = [
+      LIGHT_FIELD_WORST_CASE_RGB[0] * 255,
+      LIGHT_FIELD_WORST_CASE_RGB[1] * 255,
+      LIGHT_FIELD_WORST_CASE_RGB[2] * 255,
+      opacity,
+    ];
+    const veil = colorOf('--light-field-veil-soft');
+    const fieldOverInk = composite(worstField, ink);
+    const backdrop = composite(veil, fieldOverInk);
+    for (const token of [
+      '--text-on-dark',
+      '--text-on-dark-strong',
+      '--text-on-dark-secondary',
+      '--text-on-dark-soft',
+      '--text-on-dark-muted',
+      '--text-on-dark-quiet',
+      '--text-on-dark-faint',
+    ]) {
+      const foreground = colorOf(token);
+      const rendered = foreground[3] < 1 ? composite(foreground, backdrop) : foreground;
+      expect(contrast(rendered, backdrop), `${token} over worst light field`).toBeGreaterThanOrEqual(4.5);
+    }
+    const ghost = colorOf('--text-on-dark-ghost');
+    expect(contrast(composite(ghost, backdrop), backdrop)).toBeGreaterThanOrEqual(3);
   });
 });
 

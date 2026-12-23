@@ -297,6 +297,21 @@
     radial-gradient(1100px 720px at 72% 40%, rgba(47, 107, 100, 0.5), transparent 62%),
     radial-gradient(720px 520px at 6% 94%, rgba(187, 134, 73, 0.13), transparent 66%),
     linear-gradient(158deg, #0e1d1e 0%, #091415 56%, #060f10 100%);
+
+  /* Task 2.5 dynamic light field — ambient bed, bounded palette and readability veil */
+  --light-field-ink: #081112;
+  --light-field-cool: #2f6b64;
+  --light-field-warm: #d0a26b;
+  --light-field-strata: #e3c69c;
+  --light-field-opacity: 0.82;
+  --light-field-veil-strong: rgba(8, 17, 18, 0.88);
+  --light-field-veil-mid: rgba(8, 17, 18, 0.78);
+  --light-field-veil-soft: rgba(8, 17, 18, 0.72);
+  --light-field-veil-mobile: rgba(8, 17, 18, 0.8);
+  --light-field-fallback-bg:
+    radial-gradient(58% 70% at 76% 28%, rgba(208, 162, 107, 0.18), transparent 62%),
+    radial-gradient(64% 72% at 8% 86%, rgba(47, 107, 100, 0.24), transparent 66%);
+
   --atlas-grid-dot: var(--paper-a16);
   --atlas-orbit-mask: radial-gradient(ellipse at 72% 42%, rgba(0, 0, 0, 0.85), transparent 68%);
   --atlas-orbit-border: rgba(227, 198, 156, 0.14);

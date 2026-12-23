@@ -1,4 +1,5 @@
 import { useWebGLSupport } from '../../shared/hooks/useWebGLSupport';
+import { LightField } from '../../shared/components/LightField';
 import { SceneDock, SceneDockDivider, SceneDockItem, SceneDockLink } from '../../shared/components/SceneDock';
 import { StatusChip } from '../../shared/components/StatusChip';
 import {
@@ -21,6 +22,7 @@ export function AtlasHomePage() {
 
   return (
     <div className={styles.stage}>
+      <LightField />
       <span className={styles.cornerMark} aria-hidden="true">
         N 00°00′ / E 00°00′ · SHELL 0.1
       </span>
@@ -59,6 +61,10 @@ export function AtlasHomePage() {
             <div>
               <dt>Renderer / 渲染</dt>
               <dd data-testid="webgl-status">{renderingStatus}</dd>
+            </div>
+            <div>
+              <dt>Light field / 光场</dt>
+              <dd>Shader 光场原型 · 可静态降级</dd>
             </div>
           </dl>
         </section>

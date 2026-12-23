@@ -1,0 +1,48 @@
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+.canvas,
+.staticField,
+.veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas {
+  display: block;
+  opacity: var(--light-field-opacity);
+}
+
+.staticField {
+  background: var(--light-field-fallback-bg);
+  opacity: var(--light-field-opacity);
+}
+
+.veil {
+  background: linear-gradient(
+    90deg,
+    var(--light-field-veil-strong) 0%,
+    var(--light-field-veil-mid) 46%,
+    var(--light-field-veil-soft) 100%
+  );
+}
+
+@media (max-width: 899px) {
+  .veil {
+    background: var(--light-field-veil-mobile);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .canvas {
+    opacity: 0;
+  }
+}
