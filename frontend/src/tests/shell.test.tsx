@@ -38,8 +38,8 @@ describe('AppShell 与导航壳层', () => {
     expect(within(mobileNav).getAllByRole('link')).toHaveLength(5);
     expect(within(mobileNav).getByRole('link', { name: /^ATLAS 地球 —/ })).toHaveAttribute('aria-current', 'page');
 
-    expect(screen.getByTestId('globe-preview')).toBeInTheDocument();
-    expect(screen.getByTestId('webgl-status')).toHaveTextContent('WebGL 不可用');
+    expect(screen.getByTestId('globe-preview')).toHaveAttribute('data-atlas-globe', 'true');
+    expect(screen.getByTestId('webgl-status')).toHaveTextContent('WebGL 2 不可用');
     expect(screen.getByRole('group', { name: '场景控制壳层预览' })).toBeInTheDocument();
   });
 

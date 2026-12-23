@@ -98,7 +98,7 @@
 
 - **默认只引入 Motion for React**：承担页面切换、悬停、布局与拖拽反馈；
 - **GSAP + ScrollTrigger / Lenis 不纳入默认依赖**：只在 Task 2.x 原型证明确有复杂滚动叙事场景并经用户确认后引入；避免与 Motion 重复及滚动劫持无障碍问题；
-- **MapLibre 与 R3F 分工**：MapLibre 承担所有地理地图/地球，Three.js/R3F 只承担非地理的 MUSEUM 沉浸 3D 场景，且两套 WebGL 不在同一页面同时初始化；GSAP/Lenis 不用于绕过此规则。
+- **MapLibre 与 R3F 分工**：MapLibre 承担所有地理地图/地球，Three.js/R3F 只承担非地理的 MUSEUM 沉浸 3D 场景，且两套 WebGL 不在同一页面同时初始化；GSAP/Lenis 不用于绕过此规则。Task 2.7 已在 ATLAS 首页按需引入 `maplibre-gl@6.23.1`（`globe` 投影、显式 worker、无 WebGL 2 等价 fallback），并与光场通过 `suspended` 静态让位保持单 WebGL 上下文；Task 3.3 复核锁定与构建配置。
 
 ---
 

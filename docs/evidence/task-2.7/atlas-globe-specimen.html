@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ATLAS · Task 2.7 三维地球视觉原型样例板</title>
+    <link rel="stylesheet" href="../../../frontend/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../../frontend/src/styles/global.css" />
+    <style>
+      .board,
+      .board * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--ink-950);
+      }
+
+      body {
+        font-family: var(--font-sans);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .board {
+        width: 1600px;
+        padding: 34px 46px 26px;
+        background:
+          radial-gradient(circle at 94% 0%, rgba(47, 107, 100, 0.11), transparent 28%),
+          radial-gradient(circle at 2% 38%, rgba(187, 134, 73, 0.08), transparent 24%),
+          var(--paper-50);
+      }
+
+      .topline {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 36px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line-strong);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-2xs);
+        font-weight: var(--weight-semibold);
+        letter-spacing: var(--tracking-widest);
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 22px;
+        height: 1px;
+        background: var(--mineral-600);
+      }
+
+      h1 {
+        margin: 8px 0 0;
+        font-family: var(--font-serif);
+        font-size: 38px;
+        font-weight: var(--weight-semibold);
+        line-height: 1.1;
+        letter-spacing: var(--tracking-display);
+      }
+
+      .subtitle {
+        max-width: 880px;
+        margin: 9px 0 0;
+        color: var(--text-secondary);
+        font-size: var(--type-body);
+        line-height: 1.6;
+      }
+
+      .top-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 7px;
+        max-width: 560px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 27px;
+        padding: 0 11px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-pill);
+        background: var(--paper-25);
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .tag strong {
+        color: var(--text);
+      }
+
+      .section {
+        margin-top: 22px;
+      }
+
+      .sectionHead {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 10px;
+      }
+
+      .sectionHead h2 {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 21px;
+        font-weight: var(--weight-semibold);
+        letter-spacing: var(--tracking-tight);
+      }
+
+      .sectionHead span {
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-align: right;
+        text-transform: uppercase;
+      }
+
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .grid2.wideLeft {
+        grid-template-columns: 1.16fr 0.84fr;
+      }
+
+      .card {
+        padding: 20px 22px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--paper-25);
+      }
+
+      .card h3 {
+        margin: 0 0 12px;
+        font-family: var(--font-serif);
+        font-size: 17px;
+        font-weight: var(--weight-semibold);
+        letter-spacing: var(--tracking-tight);
+      }
+
+      .cardNote {
+        margin: 12px 0 0;
+        color: var(--text-secondary);
+        font-size: var(--type-xs);
+        line-height: 1.65;
+      }
+
+      code,
+      .codeInline {
+        font-family: var(--font-mono);
+        font-size: 0.94em;
+      }
+
+      .codeInline {
+        padding: 1px 5px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-2xs);
+        background: var(--paper-50);
+        color: var(--mineral-800);
+        white-space: nowrap;
+      }
+
+      .shot {
+        overflow: hidden;
+        border: 1px solid rgba(10, 25, 26, 0.22);
+        border-radius: var(--radius-xl);
+        background: var(--ink-950);
+        box-shadow: var(--shadow-card);
+      }
+
+      .shotBar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 11px 16px;
+        border-bottom: 1px solid rgba(241, 223, 194, 0.14);
+        color: var(--text-on-dark-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .shotBar strong {
+        color: var(--ochre-300);
+        font-weight: var(--weight-semibold);
+      }
+
+      .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .stateStrip {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .stateCard {
+        padding: 12px 13px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-25);
+      }
+
+      .stateCard code {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+      }
+
+      .stateCard strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: var(--type-xs);
+      }
+
+      .stateCard span {
+        display: block;
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.5;
+      }
+
+      .tableWrap {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--type-xs);
+        line-height: 1.5;
+      }
+
+      th {
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line-strong);
+        background: var(--paper-100);
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        font-weight: var(--weight-semibold);
+        letter-spacing: var(--tracking-label);
+        text-align: left;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        color: var(--text-secondary);
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      td strong {
+        color: var(--text);
+        font-weight: var(--weight-semibold);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 20px;
+        padding: 0 7px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-pill);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+        white-space: nowrap;
+      }
+
+      .pill.good {
+        border-color: rgba(31, 73, 69, 0.24);
+        background: rgba(31, 73, 69, 0.09);
+        color: var(--mineral-800);
+      }
+
+      .pill.warn {
+        border-color: rgba(133, 91, 44, 0.26);
+        background: rgba(208, 162, 107, 0.15);
+        color: var(--ochre-800);
+      }
+
+      .pill.stop {
+        border-color: rgba(111, 63, 49, 0.22);
+        background: rgba(111, 63, 49, 0.09);
+        color: var(--clay-700);
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: 1fr 26px 1fr 26px 1fr;
+        align-items: stretch;
+        gap: 0;
+        margin-top: 12px;
+      }
+
+      .flowNode {
+        padding: 11px 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-50);
+      }
+
+      .flowNode code {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+      }
+
+      .flowNode strong {
+        display: block;
+        margin-bottom: 3px;
+        font-size: var(--type-xs);
+      }
+
+      .flowNode span {
+        display: block;
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.5;
+      }
+
+      .flowArrow {
+        display: grid;
+        place-items: center;
+        color: var(--ochre-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-sm);
+      }
+
+      .guardGrid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .guard {
+        padding: 12px 13px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-50);
+      }
+
+      .guard b {
+        display: block;
+        margin-bottom: 4px;
+        font-family: var(--font-serif);
+        font-size: 24px;
+        font-weight: var(--weight-semibold);
+        line-height: 1;
+        color: var(--mineral-800);
+      }
+
+      .guard span {
+        display: block;
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.5;
+      }
+
+      .swatchGrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 9px;
+      }
+
+      .swatch {
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        gap: 9px;
+        align-items: center;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-50);
+      }
+
+      .swatchChip {
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(10, 25, 26, 0.16);
+        border-radius: var(--radius-sm);
+      }
+
+      .swatchMeta strong {
+        display: block;
+        font-size: var(--type-2xs);
+      }
+
+      .swatchMeta code {
+        display: block;
+        overflow: hidden;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .swatchNote {
+        grid-column: span 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 9px 10px;
+        border: 1px dashed var(--line-strong);
+        border-radius: var(--radius-md);
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.45;
+      }
+
+      .presetGrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 9px;
+        margin-top: 12px;
+      }
+
+      .preset {
+        padding: 10px 11px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-50);
+      }
+
+      .preset.active {
+        border-color: var(--ochre-600);
+        background: rgba(208, 162, 107, 0.13);
+      }
+
+      .preset strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: var(--type-xs);
+      }
+
+      .preset code {
+        display: block;
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+      }
+
+      .preset span {
+        display: block;
+        margin-top: 4px;
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.45;
+      }
+
+      .tierGrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .tier {
+        padding: 13px 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-50);
+      }
+
+      .tier.recommended {
+        border-color: var(--mineral-600);
+        background: rgba(47, 107, 100, 0.08);
+      }
+
+      .tierHead {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 7px;
+      }
+
+      .tierHead strong {
+        font-family: var(--font-mono);
+        font-size: var(--type-xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .tierHead b {
+        font-family: var(--font-serif);
+        font-size: 21px;
+        color: var(--mineral-800);
+      }
+
+      .tier p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.55;
+      }
+
+      .tier ul {
+        margin: 8px 0 0;
+        padding-left: 15px;
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.55;
+      }
+
+      .perfGrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .perfCard {
+        padding: 14px 15px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-25);
+      }
+
+      .perfCard header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 9px;
+      }
+
+      .perfCard header strong {
+        font-family: var(--font-serif);
+        font-size: 18px;
+      }
+
+      .perfCard header span {
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .perfNumbers {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .perfNumbers b {
+        font-family: var(--font-serif);
+        font-size: 34px;
+        line-height: 1;
+        color: var(--mineral-800);
+      }
+
+      .perfNumbers span {
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+      }
+
+      .barTrack {
+        height: 6px;
+        overflow: hidden;
+        border-radius: var(--radius-pill);
+        background: var(--paper-200);
+      }
+
+      .barFill {
+        height: 100%;
+        border-radius: var(--radius-pill);
+        background: linear-gradient(90deg, var(--mineral-700), var(--ochre-500));
+      }
+
+      .perfFoot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px 12px;
+        margin-top: 9px;
+        color: var(--text-muted);
+        font-size: var(--type-4xs);
+        line-height: 1.5;
+      }
+
+      .perfFoot b {
+        color: var(--text);
+        font-weight: var(--weight-semibold);
+      }
+
+      .metricTable {
+        margin-top: 12px;
+        padding: 0;
+      }
+
+      .metricTable .tableWrap {
+        border: 0;
+        border-radius: 0;
+      }
+
+      .metricTable .cardNote {
+        padding: 12px 16px 14px;
+        border-top: 1px solid var(--line);
+      }
+
+      .statRow {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .stat {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-25);
+      }
+
+      .stat b {
+        display: block;
+        margin-bottom: 3px;
+        font-family: var(--font-serif);
+        font-size: 22px;
+        line-height: 1.1;
+        color: var(--mineral-800);
+      }
+
+      .stat span {
+        display: block;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+        line-height: 1.45;
+        text-transform: uppercase;
+      }
+
+      .twoShots {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .shotCaption {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 12px 0;
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.45;
+      }
+
+      .shotCaption strong {
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .responsiveRow {
+        display: grid;
+        grid-template-columns: 1.14fr 0.93fr 0.82fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .cropPanel {
+        overflow: hidden;
+        border: 1px solid rgba(10, 25, 26, 0.24);
+        border-radius: var(--radius-lg);
+        background:
+          radial-gradient(circle at 50% 38%, rgba(47, 107, 100, 0.16), transparent 44%),
+          var(--ink-950);
+      }
+
+      .cropPanel .cropMeta {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 13px;
+        border-bottom: 1px solid rgba(241, 223, 194, 0.12);
+        color: var(--text-on-dark-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .cropPanel .cropMeta strong {
+        color: var(--ochre-300);
+      }
+
+      .cropPanel img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .contractList {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .contractList li {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-50);
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.55;
+      }
+
+      .contractList strong {
+        display: block;
+        margin-bottom: 2px;
+        color: var(--text);
+        font-size: var(--type-xs);
+      }
+
+      .scopeList {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--text-secondary);
+        font-size: var(--type-xs);
+        line-height: 1.7;
+      }
+
+      .scopeList.muted {
+        color: var(--text-muted);
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 22px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line-strong);
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="board">
+      <header class="topline">
+        <div>
+          <p class="eyebrow">TASK 2.7 · ATLAS 3D GLOBE PROTOTYPE</p>
+          <h1>把地球放回首页中央，<br />让轮廓、经纬与轨道先说话。</h1>
+          <p class="subtitle">
+            ATLAS 首页的可交互三维地球原型：MapLibre GL JS 6.23.1 的 globe 投影叠加本地 Natural Earth 1:110m 陆地轮廓与纯数学经纬网。无自动旋转、无虚构事件点；WebGL 2 不可用、模块失败或上下文丢失时切回等价静态几何视图，并与光场共享“单 WebGL 上下文”约束。
+          </p>
+        </div>
+        <div class="top-meta">
+          <span class="tag"><strong>MapLibre GL JS</strong> 6.23.1</span>
+          <span class="tag"><strong>Natural Earth</strong> 1:110m · Public Domain</span>
+          <span class="tag"><strong>1</strong> WebGL context / page</span>
+          <span class="tag"><strong>+13</strong> tokens · 450→463</span>
+          <span class="tag"><strong>+1</strong> dependency</span>
+          <span class="tag"><strong>3</strong> quality tiers</span>
+          <span class="tag"><strong>5</strong> fallback reasons</span>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>01 · 地球实景 / Live atlas globe</h2>
+          <span>1440×900 DPR 1 · Edge 159 headless · 生产构建预览</span>
+        </div>
+        <div class="shot">
+          <div class="shotBar">
+            <span><strong>LIVE</strong> · MapLibre GL 6.23 · Natural Earth 1:110m · 非实时事件数据</span>
+            <span>quality high · pixelRatio 1 · canvas 498×498 · 单 canvas</span>
+          </div>
+          <img src="screenshots/desktop-live.png" alt="ATLAS 首页桌面实景：左侧标题文案，右侧 MapLibre 三维地球与交互控件" />
+        </div>
+        <div class="stateStrip">
+          <div class="stateCard">
+            <code>live</code>
+            <strong>标准路径</strong>
+            <span>WebGL 2 可用 → 懒加载 MapLibre → 唯一 canvas；光场 suspend 为静态 globe-active。</span>
+          </div>
+          <div class="stateCard">
+            <code>loading</code>
+            <strong>加载中</strong>
+            <span>静态 SVG 几何预览先展示，按钮禁用；首帧即暂停光场，避免双上下文。</span>
+          </div>
+          <div class="stateCard">
+            <code>fallback · no-webgl2</code>
+            <strong>能力不足</strong>
+            <span>能力检测失败直接降级，不请求 MapLibre 动态块，也不初始化 WebGL2。</span>
+          </div>
+          <div class="stateCard">
+            <code>fallback · load / init / style</code>
+            <strong>加载或初始化失败</strong>
+            <span>错误边界与 MapLibre 错误事件收敛到等价静态视图，并露出“重试三维地球”。</span>
+          </div>
+          <div class="stateCard">
+            <code>fallback · context-lost</code>
+            <strong>上下文丢失</strong>
+            <span>preventDefault 后卸载 MapLibre、恢复单上下文；重试成功重新进入 live。</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section grid2 wideLeft">
+        <div class="card">
+          <h3>02 · 技术选型 / 为什么是 MapLibre globe</h3>
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>路线</th>
+                  <th>视觉 / 可达性</th>
+                  <th>性能 / 风险</th>
+                  <th>结论</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>MapLibre GL JS 6.23.1 globe + 本地 GeoJSON</strong></td>
+                  <td>真实球面投影与拖拽惯性，陆地轮廓和经纬网可控制；无障碍有 DOM 控件与等价静态视图</td>
+                  <td>独立懒加载块（压缩 313.9 KB JS + 145.6 KB worker + 10.4 KB CSS）；无 CDN、无瓦片网络依赖；支持单上下文与档位降级</td>
+                  <td><span class="pill good">采用</span></td>
+                </tr>
+                <tr>
+                  <td>Three.js / R3F 自建球体</td>
+                  <td>可高度自定义材质，但需自写地理投影、拖拽与标注体系</td>
+                  <td>引入第二套 WebGL 渲染栈，与 ADR-0011 单上下文和依赖克制冲突</td>
+                  <td><span class="pill stop">不采用</span></td>
+                </tr>
+                <tr>
+                  <td>MapLibre + 在线矢量瓦片 / 开放底图</td>
+                  <td>细节更多，但原型阶段引入外部网络与底图样式依赖</td>
+                  <td>离线不可用、资源归属复杂；易被误读为已接入真实地理数据</td>
+                  <td><span class="pill stop">不采用</span></td>
+                </tr>
+                <tr>
+                  <td>纯 SVG 静态球体</td>
+                  <td>可控、可读、零依赖，但无法提供真实球面拖拽与缩放</td>
+                  <td>极轻；作为 loading / 降级等价视图保留</td>
+                  <td><span class="pill warn">降级路径</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cardNote">
+            底图只包含 Natural Earth 1:110m 陆地轮廓（127 个 feature，138,160 bytes，Public Domain），不含城市、事件、坐标或国界；经纬网由 <code class="codeInline">createGraticuleGeoJson()</code> 纯数学生成（30° 网格 + 赤道/本初子午线 + 南北回归线）。MapLibre worker 通过 Vite <code class="codeInline">?url</code> + <code class="codeInline">setWorkerUrl()</code> 显式绑定，解决哈希 chunk 下 worker 相对路径失效问题；入口包不包含 MapLibre。
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>03 · 单上下文治理 / Single WebGL context</h3>
+          <div class="guardGrid">
+            <div class="guard"><b>1</b><span>任一时刻页面最多一套 WebGL 上下文；live 时实测 canvas 数恒为 1</span></div>
+            <div class="guard"><b>0</b><span>WebGL 2 不可用时请求的 MapLibre 动态块数量</span></div>
+            <div class="guard"><b>2</b><span>光场在三维地球 loading 起即 suspend，不探测 WebGL、不创建 canvas</span></div>
+            <div class="guard"><b>5</b><span>降级原因：no-webgl2 / load-error / init-error / style-error / context-lost</span></div>
+          </div>
+          <div class="flow">
+            <div class="flowNode">
+              <code>01 · detect</code>
+              <strong>WebGL2 能力检测</strong>
+              <span>只在浏览器端探测一次；失败直接静态视图，不触发 lazy import。</span>
+            </div>
+            <div class="flowArrow">→</div>
+            <div class="flowNode">
+              <code>02 · loading</code>
+              <strong>地球占用上下文</strong>
+              <span>React.lazy 拉取 AtlasGlobeCanvas；光场 suspended，静态让位。</span>
+            </div>
+            <div class="flowArrow">→</div>
+            <div class="flowNode">
+              <code>03 · live / fallback</code>
+              <strong>单路存活</strong>
+              <span>live 保留唯一 MapLibre canvas；失败或 context lost 卸载画布并恢复光场/静态视图。</span>
+            </div>
+          </div>
+          <p class="cardNote">
+            <code class="codeInline">AtlasHomePage</code> 首帧即以 <code class="codeInline">useState(webgl2Supported)</code> 决定光场让位；<code class="codeInline">LightField</code> 在 suspended 分支不调用 <code class="codeInline">getContext</code>。真实浏览器探针在首次加载与 context lost → 重试全程采样 <code class="codeInline">document.querySelectorAll('canvas')</code>，最大值保持 1；E2E 断言语义见 <code class="codeInline">atlas-globe.spec.ts</code>。
+          </p>
+        </div>
+      </section>
+
+      <section class="section grid2">
+        <div class="card">
+          <h3>04 · 矿物调色与镜头 / Palette &amp; camera presets</h3>
+          <div class="swatchGrid">
+            <div class="swatch">
+              <div class="swatchChip" style="background: var(--globe-map-water)"></div>
+              <div class="swatchMeta"><strong>Water</strong><code>--globe-map-water · #071314</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatchChip" style="background: var(--globe-map-land)"></div>
+              <div class="swatchMeta"><strong>Land</strong><code>--globe-map-land · #2b4f49</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatchChip" style="background: var(--globe-map-land-outline)"></div>
+              <div class="swatchMeta"><strong>Land outline</strong><code>--globe-map-land-outline</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatchChip" style="background: var(--globe-map-graticule)"></div>
+              <div class="swatchMeta"><strong>Graticule</strong><code>--globe-map-graticule</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatchChip" style="background: var(--globe-map-tropic)"></div>
+              <div class="swatchMeta"><strong>Tropic</strong><code>--globe-map-tropic</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatchChip" style="background: var(--globe-map-axis)"></div>
+              <div class="swatchMeta"><strong>Axis</strong><code>--globe-map-axis</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatchChip" style="background: var(--globe-map-sky)"></div>
+              <div class="swatchMeta"><strong>Sky</strong><code>--globe-map-sky · #0b2526</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatchChip" style="background: var(--globe-map-horizon)"></div>
+              <div class="swatchMeta"><strong>Horizon</strong><code>--globe-map-horizon · #2c5f59</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatchChip" style="background: var(--globe-map-fog)"></div>
+              <div class="swatchMeta"><strong>Fog</strong><code>--globe-map-fog · #0a191a</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatchChip" style="background: var(--globe-map-rim)"></div>
+              <div class="swatchMeta"><strong>Rim</strong><code>--globe-map-rim</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatchChip" style="background: var(--globe-map-shadow)"></div>
+              <div class="swatchMeta"><strong>Shadow</strong><code>--globe-map-shadow</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatchChip" style="background: var(--globe-map-sheen)"></div>
+              <div class="swatchMeta"><strong>Sheen</strong><code>--globe-map-sheen</code></div>
+            </div>
+            <div class="swatchNote">
+              <strong>13 个专用 Token</strong>
+              TS 通过 <code>getComputedStyle</code> 读取 9 个底图色，不在源码硬编码色值；另 4 个用于圆形舞台的边框、阴影、高光与暗部叠加。陆地/水域对比由单测断言 ≥ 2:1。
+            </div>
+          </div>
+          <div class="presetGrid">
+            <div class="preset active">
+              <strong>亚洲 · 默认</strong>
+              <code>[104, 24] · Z 1.35</code>
+              <span>东亚、南亚与东南亚视角；<code class="codeInline">aria-pressed="true"</code></span>
+            </div>
+            <div class="preset">
+              <strong>欧洲与非洲</strong>
+              <code>[20, 12] · Z 1.35</code>
+              <span>欧洲、地中海与非洲视角</span>
+            </div>
+            <div class="preset">
+              <strong>美洲</strong>
+              <code>[-82, 8] · Z 1.35</code>
+              <span>北美与南美视角</span>
+            </div>
+            <div class="preset">
+              <strong>全球</strong>
+              <code>[12, 14] · Z 0.95</code>
+              <span>整球概览，缩放范围 0.7–4.4</span>
+            </div>
+          </div>
+          <p class="cardNote">
+            镜头预设带 680ms <code class="codeInline">easeTo</code>（reduced-motion 下 duration=0）；缩放步长 0.55，夹取在 0.7–4.4；拖拽旋转与双指缩放可用，禁用 <code class="codeInline">scrollZoom</code> / <code class="codeInline">dragRotate</code> / <code class="codeInline">boxZoom</code> / <code class="codeInline">touchPitch</code>，不劫持页面滚动。相机读出由 <code class="codeInline">formatGlobeCoordinate()</code> 生成，如 <code class="codeInline">104.00°E · 24.00°N · Z 1.35</code>。
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>05 · 交互与无障碍契约 / Interaction &amp; a11y</h3>
+          <ul class="contractList">
+            <li>
+              <strong>键盘可达</strong>
+              画布 <code class="codeInline">role="region"</code> + 中文 <code class="codeInline">aria-label</code>；方向键/± 操作后预设自动转 <code class="codeInline">custom</code>。
+            </li>
+            <li>
+              <strong>触控目标 ≥ 44px</strong>
+              预设、缩放、重置、经纬网按钮均使用 <code class="codeInline">--touch-target</code>；禁用态明确。
+            </li>
+            <li>
+              <strong>状态与焦点</strong>
+              预设与经纬网用 <code class="codeInline">aria-pressed</code>；状态行 <code class="codeInline">role="status" aria-live="polite"</code>；焦点环使用深色高对比 Token。
+            </li>
+            <li>
+              <strong>减少动态</strong>
+              <code class="codeInline">prefers-reduced-motion</code> 下关闭按钮过渡、MapLibre fade 与相机动画，切换预设即时到位。
+            </li>
+            <li>
+              <strong>不显示伪造数据</strong>
+              不自动旋转、不渲染事件点/城市/国界；状态与底部署名明确“非实时事件数据”。
+            </li>
+            <li>
+              <strong>可见署名</strong>
+              控件下方保留：底图 Natural Earth 1:110m（Public Domain） · 渲染 MapLibre GL JS 6.23。
+            </li>
+          </ul>
+          <p class="cardNote">
+            无障碍与降级 E2E 覆盖三个项目：1440×900 桌面、768×1024 平板触控、390×844 手机。全部视口无横向溢出；静态降级视图为内联 SVG 几何球体 + 相同控制骨架 + 重试按钮；上下文丢失时自动切回静态视图并允许一键重试。
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>06 · 性能档位与预算 / Quality tiers &amp; budget</h2>
+          <span>先设备信号 → 再输入/视口 → 最后帧预算自动降档</span>
+        </div>
+        <div class="tierGrid">
+          <div class="tier">
+            <div class="tierHead"><strong>high</strong><b>DPR cap 2</b></div>
+            <p>桌面默认档：像素比上限 2，开启抗锯齿与 high-performance GPU 偏好，瓦片缓存上限 12。</p>
+            <ul>
+              <li>deviceMemory &gt; 4 且 hardwareConcurrency &gt; 4</li>
+              <li>非粗指针，视口 ≥ 1024，未开启省流</li>
+              <li>缩略图/探针：1440×900 DPR 1 → high</li>
+            </ul>
+          </div>
+          <div class="tier recommended">
+            <div class="tierHead"><strong>balanced</strong><b>DPR cap 1.5</b></div>
+            <p>平板与中端设备：≤4 GB 内存、≤4 逻辑核、粗指针或视口 &lt; 1024 时进入；像素比上限 1.5。</p>
+            <ul>
+              <li>768×1024 触控项目实测 balanced</li>
+              <li>保留抗锯齿与 12 瓦片缓存</li>
+              <li>页面仍只有 1 套 WebGL 上下文</li>
+            </ul>
+          </div>
+          <div class="tier">
+            <div class="tierHead"><strong>lite</strong><b>DPR cap 1.25</b></div>
+            <p>低端/省流/窄屏：saveData、≤2 GB 内存、≤2 逻辑核或视口 &lt; 600 直接进入；关闭抗锯齿、low-power、瓦片缓存上限 4。</p>
+            <ul>
+              <li>390×844 手机项目实测 lite</li>
+              <li>桌面注入 hardwareConcurrency=2 → lite</li>
+              <li>DPR 2 缓冲像素仅为 high 的 39.1%</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid2" style="margin-top: 12px">
+          <div class="card" style="padding: 16px 18px">
+            <h3 style="font-size: 15px; margin-bottom: 9px">运行时帧预算降档 / Frame-budget guard</h3>
+            <div class="statRow" style="margin-bottom: 0">
+              <div class="stat"><b>16</b><span>帧采样窗口</span></div>
+              <div class="stat"><b>28 ms</b><span>均值阈值</span></div>
+              <div class="stat"><b>high→balanced→lite</b><span>单向降档</span></div>
+              <div class="stat"><b>≤1.25</b><span>最低像素比</span></div>
+            </div>
+            <p class="cardNote">
+              <code class="codeInline">render</code> 事件以 ≥240ms 窗口采样 16 帧，均值超过 28ms 且页面可见时调用 <code class="codeInline">map.setPixelRatio(resolveGlobePixelRatio(dpr, next))</code> 并回调更新根属性；降到 lite 后不再降。可见性变化或离屏时 <code class="codeInline">map.stop()</code> 并标记 <code class="codeInline">data-globe-paused</code>，回到视口后 <code class="codeInline">triggerRepaint()</code>。
+            </p>
+          </div>
+          <div class="card" style="padding: 16px 18px">
+            <h3 style="font-size: 15px; margin-bottom: 9px">高分屏缓冲对比 / DPR 2 实测</h3>
+            <div class="tableWrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>上下文</th>
+                    <th>档位 / 像素比</th>
+                    <th>缓冲尺寸</th>
+                    <th>缓冲像素</th>
+                    <th>相对 high</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>DPR 2 · 默认设备</strong></td>
+                    <td>high / 2</td>
+                    <td>996×996</td>
+                    <td>992,016</td>
+                    <td><span class="pill good">100%</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>DPR 2 · hardwareConcurrency=2</strong></td>
+                    <td>lite / 1.25</td>
+                    <td>623×623</td>
+                    <td>388,129</td>
+                    <td><span class="pill warn">39.1%</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cardNote">CSS 舞台保持 498×498；降档只收缩后备缓冲与 GPU 偏好，不改变布局与交互。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>07 · 性能审计 / Production preview</h2>
+          <span>1440×900 · DPR 1 · Edge 159 headless · 3 轮 × 2.4s / 1.8s</span>
+        </div>
+        <div class="statRow">
+          <div class="stat"><b>637,750 B</b><span>首屏 JS transfer · 10 scripts</span></div>
+          <div class="stat"><b>469,862 B</b><span>懒加载地球块 + worker transfer</span></div>
+          <div class="stat"><b>−459,444 B</b><span>无 WebGL 2 降级节省的 JS transfer</span></div>
+          <div class="stat"><b>868 ms</b><span>FCP · TTFB 7.6 ms / Load 68.3 ms</span></div>
+        </div>
+        <div class="perfGrid">
+          <div class="perfCard">
+            <header><strong>静止基线</strong><span>idle</span></header>
+            <div class="perfNumbers"><b>165.1</b><span>rAF 中位 fps（3 轮）</span></div>
+            <div class="barTrack"><div class="barFill" style="width: 100%"></div></div>
+            <div class="perfFoot">
+              <span>最差单帧 <b>6.4 ms</b></span>
+              <span>P95 <b>6.2 ms</b></span>
+              <span>超 33ms 帧 <b>0</b></span>
+              <span>长任务 <b>0</b></span>
+              <span>heap <b>15.77 MB</b></span>
+            </div>
+          </div>
+          <div class="perfCard">
+            <header><strong>镜头与缩放操作</strong><span>interaction</span></header>
+            <div class="perfNumbers"><b>165.0</b><span>rAF 中位 fps（3 轮）</span></div>
+            <div class="barTrack"><div class="barFill" style="width: 100%"></div></div>
+            <div class="perfFoot">
+              <span>最差单帧 <b>6.2 ms</b></span>
+              <span>P95 <b>6.2 ms</b></span>
+              <span>超 33ms 帧 <b>0</b></span>
+              <span>长任务 <b>0</b></span>
+              <span>heap <b>16.90 MB</b></span>
+            </div>
+          </div>
+          <div class="perfCard">
+            <header><strong>操作后回落</strong><span>settledIdle</span></header>
+            <div class="perfNumbers"><b>165.3</b><span>rAF 中位 fps（3 轮）</span></div>
+            <div class="barTrack"><div class="barFill" style="width: 100%"></div></div>
+            <div class="perfFoot">
+              <span>最差单帧 <b>13.3 ms</b></span>
+              <span>P95 <b>6.2 ms</b></span>
+              <span>超 33ms 帧 <b>0</b></span>
+              <span>长任务 <b>0</b></span>
+              <span>heap <b>17.48 MB</b></span>
+            </div>
+          </div>
+        </div>
+        <div class="card metricTable">
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>阶段</th>
+                  <th>rAF 中位 FPS</th>
+                  <th>最差单帧</th>
+                  <th>P95 / P99</th>
+                  <th>超 33ms 帧</th>
+                  <th>Task / Script 中位</th>
+                  <th>Recalc Style / Layout 中位</th>
+                  <th>长任务</th>
+                  <th>heap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>idleBaseline</strong></td>
+                  <td>165.1</td>
+                  <td>6.4 ms</td>
+                  <td>6.20 / 6.30 ms</td>
+                  <td><span class="pill good">0</span></td>
+                  <td>58.1 / 10.9 ms</td>
+                  <td>0 ms / 0 ms（0 次 / 0 次）</td>
+                  <td><span class="pill good">0</span></td>
+                  <td>15.77 MB</td>
+                </tr>
+                <tr>
+                  <td><strong>interaction</strong></td>
+                  <td>165.0</td>
+                  <td>6.2 ms</td>
+                  <td>6.20 / 6.20 ms</td>
+                  <td><span class="pill good">0</span></td>
+                  <td>541.2 / 302.5 ms</td>
+                  <td>28.94 ms / 6.46 ms（302 次 / 41 次）</td>
+                  <td><span class="pill good">0</span></td>
+                  <td>16.90 MB</td>
+                </tr>
+                <tr>
+                  <td><strong>settledIdle</strong></td>
+                  <td>165.3</td>
+                  <td>13.3 ms</td>
+                  <td>6.20 / 6.30 ms</td>
+                  <td><span class="pill good">0</span></td>
+                  <td>44.5 / 8.4 ms</td>
+                  <td>0 ms / 0 ms（0 次 / 0 次）</td>
+                  <td><span class="pill good">0</span></td>
+                  <td>17.48 MB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cardNote">
+            测量口径：Playwright（Edge headless）+ CDP Performance 域 + PerformanceObserver(longtask) + requestAnimationFrame 采样 + 8ms canvas 计数；操作阶段每 260ms 点击一次镜头预设或缩放按钮，连续驱动 MapLibre <code class="codeInline">easeTo</code> 重绘。首屏资源：16 个子资源共 668,330 B transfer / 2,329,620 B decoded；其中 AtlasGlobeCanvas JS 313,874 B（decoded 1,127,735 B）、worker 145,570 B（decoded 506,836 B）、懒加载 CSS 10,418 B。无 WebGL 2 上下文只加载 8 个脚本（178,306 B transfer / 535,729 B decoded），零 MapLibre 请求；此时 canvas 数为 1 来自光场 Shader，地球根节点 canvas 数为 0。原始数据与局限见 <code class="codeInline">performance-audit.json</code>。
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>08 · 实景与降级对照 / Live states &amp; fallback</h2>
+          <span>真实 Edge headless 截图 · 无后期合成</span>
+        </div>
+        <div class="twoShots">
+          <div>
+            <div class="shot">
+              <div class="shotBar">
+                <span><strong>PRESET · 美洲</strong> · Aerial camera</span>
+                <span>readout 82.00°W · 8.00°N · Z 1.35</span>
+              </div>
+              <img src="screenshots/desktop-americas.png" alt="点击美洲预设后的 ATLAS 首页，地球显示美洲大陆，读出更新为西经 82 度北纬 8 度" />
+            </div>
+            <p class="shotCaption"><strong>live · preset</strong><span>预设按钮 aria-pressed 切换，easeTo 680ms；拖拽与键盘操作后标记为 custom。</span></p>
+          </div>
+          <div>
+            <div class="shot">
+              <div class="shotBar">
+                <span><strong>FALLBACK · NO-WEBGL2</strong> · Static geometry</span>
+                <span>0 MapLibre requests · 重试按钮可见</span>
+              </div>
+              <img src="screenshots/desktop-fallback.png" alt="WebGL 2 不可用时 ATLAS 首页显示静态几何球体降级视图、禁用控件与重试三维地球按钮" />
+            </div>
+            <p class="shotCaption"><strong>fallback · no-webgl2</strong><span>等价 SVG 几何球体 + 相同控制骨架；说明文案诚实标注“WebGL 2 不可用”。</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>09 · 三视口响应式 / Responsive globe</h2>
+          <span>组件裁切截图（隐藏固定移动底栏避免遮挡）· 真实布局与质量档位</span>
+        </div>
+        <div class="responsiveRow">
+          <div class="cropPanel">
+            <div class="cropMeta"><strong>desktop 1440×900</strong><span>high · high</span></div>
+            <img src="screenshots/desktop-globe.png" alt="桌面视口地球组件裁切：圆形 MapLibre 地球、读出、四个视角预设与动作按钮" />
+          </div>
+          <div class="cropPanel">
+            <div class="cropMeta"><strong>tablet 768×1024</strong><span>balanced · balanced</span></div>
+            <img src="screenshots/tablet-globe.png" alt="平板视口地球组件裁切：400px 宽圆形地球、视角按钮与经纬网开关" />
+          </div>
+          <div class="cropPanel">
+            <div class="cropMeta"><strong>mobile 390×844</strong><span>lite · lite</span></div>
+            <img src="screenshots/mobile-globe.png" alt="手机视口地球组件裁切：350px 宽圆形地球、视角按钮与动作按钮" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section grid2">
+        <div class="card">
+          <h3>10 · 属于 Task 2.7</h3>
+          <ul class="scopeList">
+            <li>ATLAS 首页基于 MapLibre GL JS 6.23.1 的可交互三维地球：本地陆地轮廓、纯数学经纬网、四套镜头预设、缩放/重置/经纬网开关、拖拽与键盘操作</li>
+            <li>13 个 <code class="codeInline">--globe-map-*</code> Token、矿物调色读取、圆形舞台高光/暗部补充与 450→463 Token 体系</li>
+            <li>单 WebGL 上下文治理：<code class="codeInline">React.lazy</code> + <code class="codeInline">setWorkerUrl</code>、WebGL2 能力检测、5 类降级、context lost 重试、与光场 <code class="codeInline">suspended</code> 协调</li>
+            <li>三档画质 + 帧预算自动降档、reduced-motion 零动画路径、a11y 语义与 44px 触控、三视口 E2E、真实性能审计、规范与样例板</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>11 · 不属于本任务 / 留待后续</h3>
+          <ul class="scopeList muted">
+            <li>Task 2.8 MUSEUM 沉浸式展馆视觉原型（不在本轮提前实现）</li>
+            <li>真实事件/城市/展馆/编年业务数据、API、认证、数据库与后台接入</li>
+            <li>城市图层、真实底图瓦片、搜索地理编码或任何虚构“实时”数据展示</li>
+            <li>不修改受保护索引 CSV、任务数据文件与视觉基准截图</li>
+          </ul>
+          <p class="cardNote">
+            证据链：<code class="codeInline">docs/design/ATLAS_GLOBE_PROTOTYPE.md</code> · <code class="codeInline">docs/evidence/task-2.7/performance-audit.json</code> · <code class="codeInline">frontend/e2e/atlas-globe.spec.ts</code> · <code class="codeInline">frontend/src/tests/atlasGlobe.test.tsx</code> · <code class="codeInline">frontend/src/assets/atlas/README.md</code>。
+          </p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Task 2.7 · ATLAS 3D globe visual prototype · 待用户验收</span>
+        <span>Evidence: docs/design/ATLAS_GLOBE_PROTOTYPE.md · performance-audit.json · screenshots/*.png · frontend/e2e/atlas-globe.spec.ts</span>
+      </footer>
+    </main>
+  </body>
+</html>

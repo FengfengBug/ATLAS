@@ -632,4 +632,41 @@ describe('Design Tokens — 降级策略与硬编码清零', () => {
     expect(motionCss).toContain('translate: none !important;');
     expect(tokensCss).toMatch(/@media \(prefers-reduced-motion: reduce\) \{[\s\S]*--motion-parallax-orbit: 0px/);
   });
+
+  it('Task 2.7 三维地球 Token、底图对比与单 WebGL 约束契约', () => {
+    const globeTokens = [
+      '--globe-map-water',
+      '--globe-map-land',
+      '--globe-map-land-outline',
+      '--globe-map-graticule',
+      '--globe-map-tropic',
+      '--globe-map-axis',
+      '--globe-map-sky',
+      '--globe-map-horizon',
+      '--globe-map-fog',
+      '--globe-map-rim',
+      '--globe-map-shadow',
+      '--globe-map-sheen',
+      '--globe-map-shade',
+    ];
+    for (const token of globeTokens) {
+      expect(declarations.has(token), `missing ${token}`).toBe(true);
+    }
+    expect(resolveToken('--globe-map-water')).toBe('#071314');
+    expect(resolveToken('--globe-map-land')).toBe('#2b4f49');
+    expect(contrast(colorOf('--globe-map-land'), colorOf('--globe-map-water'))).toBeGreaterThanOrEqual(2);
+    expect(colorOf('--globe-map-land-outline')[3]).toBeGreaterThan(0.3);
+    expect(colorOf('--globe-map-graticule')[3]).toBeGreaterThan(0.1);
+    expect(resolveToken('--globe-map-sheen')).toContain('radial-gradient');
+    expect(resolveToken('--globe-map-shade')).toContain('radial-gradient');
+
+    const globeComponent = readFileSync(path.join(srcRoot, 'features', 'atlas', 'AtlasGlobe.tsx'), 'utf8');
+    const globeCanvas = readFileSync(path.join(srcRoot, 'features', 'atlas', 'AtlasGlobeCanvas.tsx'), 'utf8');
+    expect(globeComponent).toContain("lazy(() => import('./AtlasGlobeCanvas'))");
+    expect(globeComponent).toContain('detectWebGL2Support');
+    expect(globeComponent).not.toContain('maplibre-gl');
+    expect(globeCanvas).toContain('setWorkerUrl(workerUrl)');
+    expect(globeCanvas).toContain("scrollZoom: false");
+    expect(globeCanvas).toContain("webglcontextlost");
+  });
 });

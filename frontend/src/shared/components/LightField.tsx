@@ -10,7 +10,8 @@ export type LightFieldStaticReason =
   | 'reduced-motion'
   | 'reduced-transparency'
   | 'shader-error'
-  | 'context-lost';
+  | 'context-lost'
+  | 'globe-active';
 
 type LightFieldCapability =
   | { mode: 'shader'; reason?: undefined }
@@ -39,17 +40,38 @@ function detectLightFieldCapability(): LightFieldCapability {
 
 interface LightFieldProps {
   className?: string;
+  /**
+   * Task 2.7: 当 ATLAS 首页的 MapLibre 三维地球占用 WebGL 上下文（加载或存活）时暂停光场画布，
+   * 保持 ADR-0011「同一页面任何时刻最多一套 WebGL 上下文」；降级时恢复。
+   */
+  suspended?: boolean;
+}
+
+function StaticLightField({
+  className,
+  reason,
+}: {
+  className?: string;
+  reason: LightFieldStaticReason;
+}) {
+  return (
+    <div
+      className={[styles.field, className].filter(Boolean).join(' ')}
+      data-testid="light-field"
+      data-light-field-mode="static"
+      data-light-field-reason={reason}
+      aria-hidden="true"
+    >
+      <div className={styles.staticField} data-light-static={reason} />
+      <div className={styles.veil} data-light-veil="true" />
+    </div>
+  );
 }
 
 /**
- * Task 2.5 dynamic light field prototype for the immersive ATLAS home stage.
- *
- * - WebGL shader atmosphere (30 fps cap, <= 360k backing pixels) when available
- * - Static CSS mineral fallback for no WebGL, reduced motion or reduced transparency
- * - Readability veil keeps every dark-stage text token at WCAG 2.2 AA or better
- * - Pure decoration: aria-hidden, pointer-events none, never a glass/blur layer
+ * 仅在光场确实持有 WebGL 通道时挂载；suspended 时不探测、不创建 canvas。
  */
-export function LightField({ className }: LightFieldProps) {
+function ActiveLightField({ className }: { className?: string }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [capability, setCapability] = useState<LightFieldCapability>(() => detectLightFieldCapability());
@@ -104,4 +126,26 @@ export function LightField({ className }: LightFieldProps) {
       <div className={styles.veil} data-light-veil="true" />
     </div>
   );
+}
+
+/**
+ * Task 2.5 dynamic light field prototype for the immersive ATLAS home stage.
+ *
+ * - WebGL shader atmosphere (30 fps cap, <= 360k backing pixels) when available
+ * - Static CSS mineral fallback for no WebGL, reduced motion, reduced transparency or globe-active
+ * - suspended 时不探测 WebGL、不创建 canvas，避免与 MapLibre 三维地球并发上下文
+ * - Readability veil keeps every dark-stage text token at WCAG 2.2 AA or better
+ * - Pure decoration: aria-hidden, pointer-events none, never a glass/blur layer
+ */
+export function LightField({ className, suspended = false }: LightFieldProps) {
+  if (suspended) {
+    // 用户偏好优先于「地球占用」：减少动态效果/透明度时仍如实标注无障碍降级原因。
+    const reason: LightFieldStaticReason = prefers('(prefers-reduced-motion: reduce)')
+      ? 'reduced-motion'
+      : prefers('(prefers-reduced-transparency: reduce)')
+        ? 'reduced-transparency'
+        : 'globe-active';
+    return <StaticLightField className={className} reason={reason} />;
+  }
+  return <ActiveLightField className={className} />;
 }

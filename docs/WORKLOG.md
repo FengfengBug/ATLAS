@@ -14,12 +14,12 @@
 | 英文副标题 | A Living Atlas of Earth, Places & Culture. |
 | 项目绝对路径 | `D:\Project\Java\ATLAS` |
 | GitHub 仓库 | <https://github.com/FengfengBug/ATLAS>（public，Task 1.1 按用户补充指令创建） |
-| 项目版本阶段 | 阶段二：视觉设计系统（项目治理基线 v0.3.6，Task 2.6 待用户验收） |
-| 当前任务编号 | **Task 2.6 滚动、视差与动效编排** |
+| 项目版本阶段 | 阶段二：视觉设计系统（项目治理基线 v0.3.7，Task 2.7 待用户验收） |
+| 当前任务编号 | **Task 2.7 ATLAS 三维地球视觉原型** |
 | 当前任务状态 | **待用户验收** |
-| 已完成任务 | Task 1.1–1.8 已完成；Task 2.1 品牌视觉方向与设计基准；Task 2.2 Design Token 系统；Task 2.3 导航、布局和基础交互组件；Task 2.4 Liquid Glass 材质和组件效果（用户 2026-12-23 回复「确认验收，继续2.5」验收通过）；Task 2.5 动态背景与光场交互原型（用户 2026-12-23 回复「继续2.6」验收通过） |
-| 下一项任务 | Task 2.7 ATLAS 三维地球视觉原型（**未开始**；仅在 Task 2.6 经用户验收并同意后开始） |
-| 当前可运行产品 | Task 1.8 已通过用户验收：前端 Web 应用壳层（React 19 + Vite 8，48 条 P0 路由壳、搜索浮层、三视口响应式壳层、独立管理后台壳层）与后端 Spring Boot 4.2.1 + Modulith 2.2.0 最小健康检查骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向文档与原创情绪图；Task 2.2 已将现有壳层样式迁移为 Design Token（Task 2.6 后共 450 个唯一 Token）；Task 2.3 已交付导航/布局/基础组件规范与共享组件（已完成）；Task 2.4 已交付 Liquid Glass 材质规范、材质样例板、性能审计、`useGlassSpotlight` 与壳层/组件玻璃落地（已完成）；Task 2.5 已交付动态背景与光场规范、样例板、性能审计与 WebGL1 光场（已完成）；Task 2.6 已交付滚动/视差/动效规范、样例板、性能审计、`motionPolicy.ts`/`motionEngine.ts`、`motion.css`、12 个动效 Token、路由视图/滚动进度条与 reveal/视差标记（Vitest 76/76，Playwright 117 条中 107 通过 / 10 跳过；待用户验收），未改后端与业务；仍无数据库、无业务数据、无认证、无外部数据接入 |
+| 已完成任务 | Task 1.1–1.8 已完成；Task 2.1 品牌视觉方向与设计基准；Task 2.2 Design Token 系统；Task 2.3 导航、布局和基础交互组件；Task 2.4 Liquid Glass 材质和组件效果（用户 2026-12-23 回复「确认验收，继续2.5」验收通过）；Task 2.5 动态背景与光场交互原型（用户 2026-12-23 回复「继续2.6」验收通过）；Task 2.6 滚动、视差与动效编排（用户 2026-12-23 回复「继续2.7」验收通过） |
+| 下一项任务 | Task 2.8 MUSEUM 沉浸式展馆视觉原型（**未开始**；仅在 Task 2.7 经用户验收并同意后开始） |
+| 当前可运行产品 | Task 1.8 已通过用户验收：前端 Web 应用壳层（React 19 + Vite 8，48 条 P0 路由壳、搜索浮层、三视口响应式壳层、独立管理后台壳层）与后端 Spring Boot 4.2.1 + Modulith 2.2.0 最小健康检查骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向文档与原创情绪图；Task 2.2 已将现有壳层样式迁移为 Design Token（Task 2.7 后共 463 个唯一 Token）；Task 2.3 已交付导航/布局/基础组件规范与共享组件（已完成）；Task 2.4 已交付 Liquid Glass 材质规范、材质样例板、性能审计、`useGlassSpotlight` 与壳层/组件玻璃落地（已完成）；Task 2.5 已交付动态背景与光场规范、样例板、性能审计与 WebGL1 光场（已完成）；Task 2.6 已交付滚动/视差/动效规范、样例板、性能审计、`motionPolicy.ts`/`motionEngine.ts`、`motion.css`、12 个动效 Token、路由视图/滚动进度条与 reveal/视差标记（已完成）；Task 2.7 已交付 MapLibre GL JS 6.23.1 `globe` 三维地球原型、本地 Public Domain Natural Earth 1:110m 陆地底图、13 个地球 Token、三档画质与性能降级、无 WebGL 2 等价 fallback、单 WebGL 上下文与光场静态让位联动、规范/样例板/截图/审计（Vitest 92/92，Playwright 138 条中 118 通过 / 20 跳过；待用户验收），未改后端与业务；仍无数据库、无业务数据、无认证、无外部数据接入 |
 
 ---
 
@@ -40,8 +40,9 @@
 | 2.3 | 导航、布局和基础交互组件设计 | 已完成 |
 | 2.4 | Liquid Glass 材质和组件效果实现 | 已完成 |
 | 2.5 | 动态背景和光场交互原型 | 已完成 |
-| 2.6 | 滚动阻尼、视差与动画系统 | **待用户验收** |
-| 2.7–9.10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
+| 2.6 | 滚动阻尼、视差与动画系统 | 已完成 |
+| 2.7 | ATLAS 三维地球视觉原型 | **待用户验收** |
+| 2.8–9.10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
 
 > 状态规则：开始前改「进行中」；完成后改「待用户验收」；只有用户明确接受上一任务后，才改为「已完成」并进入下一任务。AI 不得自行宣布任务已完成。
 
@@ -84,7 +85,7 @@
 20. **Task 2.3 导航、布局与基础组件（已完成）**：壳层切换点定为 `900px`（<900px 使用移动顶栏/底栏，≥900px 使用 WorldRail + ContextBar）；WorldRail 保持手动折叠不做、创建入口不加、激活项三重视觉编码（文字/矿绿标记/背景 + `aria-current`）；ContextBar 使用 `ContextBreadcrumb`（≤4 级全显、>4 级首级 + `…` 展开 + 末两级）；移动顶栏在非世界首页显示「返回{世界名}首页」，底栏保留 5 项；基础组件统一为 `Button` / `ButtonLink` / `ButtonAnchor`（primary/accent/ghost/ghostDark、md 44px / sm 36px）、`IconButton`（必填 `label`）、`Kbd`、`ModuleTabs`（最多 5 项，MuseumTabs 改薄封装）、`SceneDock`、`PageFrame`；旧 `.btn` 全局类清零并全页面迁移；新增 `docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/evidence/task-2.3/` 样例板与 8 项 `components.test.tsx`；不改后端、路由结构与业务边界；用户 2026-12-23 回复「通过，继续2.4」验收通过。
 21. **Task 2.4 Liquid Glass 材质与组件效果（已完成）**：采用 CSS `backdrop-filter` + 分层渐变 + 指针高光路线，不采用 SVG 位移滤镜或 WebGL 折射，不宣称复刻 Apple 原生材质；`--glass` 由 0.72 校准为 `rgba(247, 243, 234, 0.82)`，新增 sheen/refraction/pointer/spot/inner 与 bar 阴影共 15 个 Token（Task 2.4 后总 Token 428）；`global.css` 的 `.glassSurface` 由基底 + `::before` 折射/sheen + `::after` 指针径向高光 + `@supports` 模糊组成，伪层 `z-index:-1`、`pointer-events:none`；`useGlassSpotlight` 以 ref + 单次 rAF 写 CSS 变量，无 React state、无循环动画，在 reduced-motion / reduced-transparency / coarse pointer / touch 下禁用；`SceneDock` 新增 `tone="light|dark"`，首页切 `tone="dark"` 并配 `StatusChip onDark`；`ContextBar`、`MobileBars`、`SearchOverlay`、按钮/键帽/标签页接入内高光与文字对比度修正；搜索打开时 `AppShell` 写 `data-search-open="true"` 暂停壳层模糊、只保留 `.glassOverlay` 1 层；≤899px 关闭 `#main-content .glassSurface` 模糊，保证任意视图可见模糊 ≤2 层；三层降级（`@supports not` 不透明纸/墨、`prefers-reduced-transparency` 关模糊与伪层、`prefers-reduced-motion`/粗指针关高光）；可读性实测浅色玻璃最坏深底正文 9.86:1 / 次级 4.97:1，深色玻璃仅深舞台且次级 ≥8.04:1，玻璃正文禁用 `--text-muted`；新增 `LIQUID_GLASS_MATERIAL.md`、`docs/evidence/task-2.4/` 材质样例板（1600×2544）与 `performance-audit.json`（3 轮 × 2.4s：静止/交互 0 长任务、0 超 33ms 帧、布局 0）；Vitest 59/59、Playwright 81 条中 77 通过 / 4 条仅桌面测试跳过、Vite build 成功、Maven 6/6；用户 2026-12-23 回复「确认验收，继续2.5」验收通过。
 22. **Task 2.5 动态背景与光场交互原型（已完成）**：采用 WebGL1（GLSL ES 1.00）单全屏 quad 片元 Shader，无新依赖；仅作用于 ATLAS 首页 `.stage` 最底层（`z-index: 0`、`aria-hidden`、`pointer-events: none`、`contain: layout paint`），不新增 `.glassSurface` 或模糊层；调色来自 4 个新 Token（ink `#081112`、cool `#2f6b64`、warm `#d0a26b`、strata `#e3c69c`），Shader 输出 clamp 至 `vec3(0.62, 0.58, 0.46)`（含半粒噪点最坏值 0.627/0.587/0.467）；新增 10 个光场 Token（总 Token 438），运行时变量白名单新增 `--light-pointer-x/y/speed`、`--light-scroll`、`--light-input`；性能预算为 30fps 绘制上限（`LIGHT_FIELD_FRAME_CAP`）、≤360,000 后备像素（`LIGHT_FIELD_MAX_PIXELS`）、DPR ≤1.25，页面隐藏/舞台不可见即停 rAF，`webglcontextlost` 降级；canvas opacity 0.82 + 90° 遮罩（strong 0.88 → mid 0.78 @46% → soft 0.72，≤899px mobile 0.80）保证最坏边界下正文 7.19:1、次级 7.34:1、最弱 `--text-on-dark-faint` 4.73:1、ghost 3.34:1；输入响应为指针视差 + 短时 flare、滚动纵向相位 + 矿层漂移、`SearchOverlay` 非空输入触发事件总线 → 同心纹 ripple；遥测写本地白名单 CSS 变量与 `data-light-signal`（idle|pointer|scroll|input），每 100ms 最多一次；能力检测顺序 `prefers-reduced-motion` → `prefers-reduced-transparency` → WebGL，五类静态降级（no-webgl / reduced-motion / reduced-transparency / shader-error / context-lost），静态路径不创建 canvas；真实 Edge 159 headless 验证 WebGL1 ANGLE RTX 4060 Laptop 进入 shader 模式、缓冲 765×470（359,550 px）、CSS 1362×836；新增 `lightField.test.tsx` 6 项、`design-tokens.test.ts` 两项（共 23）、`e2e/light-field.spec.ts` 18 条；性能审计 3 阶段 ×3 轮 ×2.4s：rAF 中位 165.2/164.7/165.2 fps，Shader 绘制 27.5/27.5/29.1 draws·s⁻¹（≤30），长任务 0/0/0，输入阶段 3 帧 >33ms 来自测试脚本高频输入/清空触发的搜索浮层重排；Vitest 67/67、Playwright 99 条中 93 通过 / 6 跳过、Vite build 674 modules、Maven 6/6；新增 `DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`docs/evidence/task-2.5/` 光场样例板（1600×2580）与 `performance-audit.json`；不提前实现 Task 2.6 动效编排、Task 2.7–2.8 三维原型或业务功能。用户 2026-12-23 回复「继续2.6」验收通过，`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md` 已同步为已完成并注明 Task 2.6 未改光场文件。
-23. **Task 2.6 滚动、视差与动效编排（待用户验收）**：不引入 Lenis/GSAP，采用原生滚动 + 单个应用级轻量运行时；新增 `motionPolicy.ts`（`MotionMode='full'|'lite'|'reduced'`，`resolveMotionMode` 优先级 reduced-motion → `reduced`、粗指针或宽度 `<900` → `lite`、否则 `full`；常量 `MOTION_DAMPING_RATE=11`、`MOTION_MAX_FRAME_DELTA_MS=50`、`MOTION_FRAME_INTERVAL_MS=1000/60`、`MOTION_SETTLE_EPSILON=0.0008`、`MOTION_MAX_PARALLAX_NODES=12`、`MOTION_BREAKPOINT_PX=900`、`MOTION_VELOCITY_CLAMP=2`；纯函数 `normalizeScrollProgress`、`dampScroll`、`scrollVelocity`、`computeParallaxProgress`）与 `motionEngine.ts`（`mountMotionSystem`：passive `scroll`/`resize`、两个 `matchMedia` change、`MutationObserver`；不调用 `preventDefault`、不改写原生滚动位置；full 下滚动/收敛期间 rAF、60fps 节流、dt 截断 50ms、指数阻尼无过冲、收敛吸附并停 rAF，写 `<html>` 的 `--scroll-progress`/`--scroll-damped`/`--scroll-velocity` 与最多 12 个视差节点局部 `--parallax-progress`；lite 不启动 rAF/视差仅同步原始进度；reduced 不启动 rAF、无视差、揭示元素直接 visible；IO threshold 0.08、rootMargin `0px 0px -6% 0px`，visible 后 unobserve；卸载清理）；新增 `motion.css`（reveal/page-enter keyframes、`data-reveal-order="1..5"` 60ms 错峰、full 视差原语、reduced 与 `@media (prefers-reduced-motion: reduce)` 强制 animation/transition/translate none 与 reveal opacity 1；不含 `backdrop-filter`/`.glassSurface`）；新增 12 个 Token（总 Token 450，`--dur-reveal`、`--dur-page`、`--ease-reveal`、`--motion-reveal-distance`、`--motion-reveal-distance-lite`、`--motion-reveal-stagger`、`--motion-page-distance`、`--motion-parallax-far/near/art/orbit`、`--motion-progress-height`，reduced-motion 下时长退化、距离归零），运行时白名单新增 `--scroll-progress`、`--scroll-damped`、`--scroll-velocity`、`--parallax-progress`；`AppShell` 增加 `.routeView`（`key={location.pathname}`、`data-route-view`）、根节点 `data-motion-root` 与路由切换 `window.scrollTo({top:0,left:0,behavior:'instant'})`，`ContextBar` 末尾增加 `data-testid="scroll-progress"` 2px 进度条，`PageIntro`/`AtlasHomePage`/`MuseumOverviewPage`/`RoutePlaceholder` 挂 reveal 与视差标记；曾试给根变量加 `@property` 并把进度条改局部变量，性能审计发现滚动阶段 RecalcStyle 升至约 1362.96ms/404 次、Task 1472.7ms，已全部回退并在规范如实记录；最终性能审计 3 阶段 ×3 轮：idle 165.1fps / 0 长任务 / 0 掉帧、scroll 159.5fps / 0 长任务 / 0 掉帧 / RecalcStyle 392.6ms/456 次 / Layout 0、settled 165.1fps / 0 长任务；Vitest 76/76（10 文件）、Playwright 117 条中 107 通过 / 10 跳过（`--workers=4`）、Vite build 677 modules（主 CSS 69.13 kB / gzip 13.57 kB）、Maven 6/6；新增 `SCROLL_AND_MOTION_SYSTEM.md`、`docs/evidence/task-2.6/` 动效样例板（1600×2892）与 `performance-audit.json`；不提前实现 Task 2.7–2.8 或业务功能。
+23. **Task 2.6 滚动、视差与动效编排（已完成；用户 2026-12-23 回复「继续2.7」验收通过）**：不引入 Lenis/GSAP，采用原生滚动 + 单个应用级轻量运行时；新增 `motionPolicy.ts`（`MotionMode='full'|'lite'|'reduced'`，`resolveMotionMode` 优先级 reduced-motion → `reduced`、粗指针或宽度 `<900` → `lite`、否则 `full`；常量 `MOTION_DAMPING_RATE=11`、`MOTION_MAX_FRAME_DELTA_MS=50`、`MOTION_FRAME_INTERVAL_MS=1000/60`、`MOTION_SETTLE_EPSILON=0.0008`、`MOTION_MAX_PARALLAX_NODES=12`、`MOTION_BREAKPOINT_PX=900`、`MOTION_VELOCITY_CLAMP=2`；纯函数 `normalizeScrollProgress`、`dampScroll`、`scrollVelocity`、`computeParallaxProgress`）与 `motionEngine.ts`（`mountMotionSystem`：passive `scroll`/`resize`、两个 `matchMedia` change、`MutationObserver`；不调用 `preventDefault`、不改写原生滚动位置；full 下滚动/收敛期间 rAF、60fps 节流、dt 截断 50ms、指数阻尼无过冲、收敛吸附并停 rAF，写 `<html>` 的 `--scroll-progress`/`--scroll-damped`/`--scroll-velocity` 与最多 12 个视差节点局部 `--parallax-progress`；lite 不启动 rAF/视差仅同步原始进度；reduced 不启动 rAF、无视差、揭示元素直接 visible；IO threshold 0.08、rootMargin `0px 0px -6% 0px`，visible 后 unobserve；卸载清理）；新增 `motion.css`（reveal/page-enter keyframes、`data-reveal-order="1..5"` 60ms 错峰、full 视差原语、reduced 与 `@media (prefers-reduced-motion: reduce)` 强制 animation/transition/translate none 与 reveal opacity 1；不含 `backdrop-filter`/`.glassSurface`）；新增 12 个 Token（总 Token 450，`--dur-reveal`、`--dur-page`、`--ease-reveal`、`--motion-reveal-distance`、`--motion-reveal-distance-lite`、`--motion-reveal-stagger`、`--motion-page-distance`、`--motion-parallax-far/near/art/orbit`、`--motion-progress-height`，reduced-motion 下时长退化、距离归零），运行时白名单新增 `--scroll-progress`、`--scroll-damped`、`--scroll-velocity`、`--parallax-progress`；`AppShell` 增加 `.routeView`（`key={location.pathname}`、`data-route-view`）、根节点 `data-motion-root` 与路由切换 `window.scrollTo({top:0,left:0,behavior:'instant'})`，`ContextBar` 末尾增加 `data-testid="scroll-progress"` 2px 进度条，`PageIntro`/`AtlasHomePage`/`MuseumOverviewPage`/`RoutePlaceholder` 挂 reveal 与视差标记；曾试给根变量加 `@property` 并把进度条改局部变量，性能审计发现滚动阶段 RecalcStyle 升至约 1362.96ms/404 次、Task 1472.7ms，已全部回退并在规范如实记录；最终性能审计 3 阶段 ×3 轮：idle 165.1fps / 0 长任务 / 0 掉帧、scroll 159.5fps / 0 长任务 / 0 掉帧 / RecalcStyle 392.6ms/456 次 / Layout 0、settled 165.1fps / 0 长任务；Vitest 76/76（10 文件）、Playwright 117 条中 107 通过 / 10 跳过（`--workers=4`）、Vite build 677 modules（主 CSS 69.13 kB / gzip 13.57 kB）、Maven 6/6；新增 `SCROLL_AND_MOTION_SYSTEM.md`、`docs/evidence/task-2.6/` 动效样例板（1600×2892）与 `performance-audit.json`；不提前实现 Task 2.7–2.8 或业务功能。
 
 ---
 
@@ -309,16 +310,17 @@
 | R-28 | Task 2.4 玻璃性能审计仅在桌面 headless Edge（165Hz 输出、16 核）3 轮短时采样，未覆盖低端移动设备、Safari/Firefox 与高 DPI 场景 | 不能把“0 长任务、0 掉帧”外推为所有设备保证；性能不当可能出现在低端 GPU 或多层模糊滥用时 | 保持每视图 ≤2 层模糊的 E2E 门禁；Task 2.5/2.6 新增玻璃或动效必须重跑 `material.spec.ts` 与性能采样；Task 2.9 补真机/跨浏览器走查，必要时调整 `--glass-blur` 或关闭内容区玻璃 |
 | R-29 | Task 2.5 光场性能审计仅在桌面 headless Edge（165Hz、RTX 4060 Laptop、1440×900 DPR 1）采样，且没有 Safari/Firefox、集成显卡、低端手机与高 DPR 真机数据；`searchInputPulse` 阶段 3 个 >33ms 帧来自自动化高频输入/清空触发的搜索浮层重排，未在真实用户节奏下单独隔离测量 | 不能把 27.5–29.1 draws·s⁻¹、长任务 0 外推为所有设备保证；若后续放宽像素/帧率上限或叠加新循环，低端 GPU 可能掉帧；WebGL 上下文丢失目前只降级不自动重建 | 保持 `design-tokens.test.ts` 与 `light-field.spec.ts` 对帧率、像素、输出边界和降级路径的门禁；Task 2.6 不得新增玻璃层或同类高频 rAF/指针内联样式写入；Task 2.9 补真机与跨浏览器走查，必要时降低 `LIGHT_FIELD_MAX_PIXELS` / `LIGHT_FIELD_FRAME_CAP` |
 | R-30 | Task 2.6 性能审计仅在桌面 headless Edge（1440×900 DPR 1、165Hz）3 阶段 ×3 轮采样；本机默认 8 workers 全量 Playwright 两次各出现 1 个偶发超时（responsive teardown 关闭超时、tablet light-field 输入用例超时），`--workers=4` 全量 117 条稳定 107 通过 / 10 跳过；未覆盖低端移动真机、Safari/Firefox 与高刷新率之外的低帧率屏 | 不能把 0 长任务 / 0 掉帧外推为所有设备；全量 E2E 在资源紧张时可能偶发超时，误判为功能回归 | 保持 `motionSystem.test.tsx`、`motion.spec.ts` 对模式判定、阻尼收敛、视差上限、reduced-motion 与滚动不劫持的门禁；本机全量 E2E 优先 `--workers=4`，CI 仍需 Task 3.8 固化；Task 2.9 补真机与跨浏览器走查；若调整阻尼/模式/阈值须同步 `SCROLL_AND_MOTION_SYSTEM.md` 与性能审计 |
+| R-31 | Task 2.7 地球性能审计与真实截图仅在本机桌面 Edge/Chromium headless（与平板/手机视口模拟）完成；`AtlasGlobeCanvas` 懒加载块 decoded 约 1.13 MB（gzip 316.6 kB），Vite 提示 >500 kB；运行时帧预算降档在桌面 0 帧 >33ms 下未真实触发；全量 E2E 曾出现 1 次 `responsive.spec.ts` 48 路由超时、单跑与最终全量通过 | 不能把 165 fps / 0 长任务外推至低端手机、集显、Safari/Firefox；MapLibre 块继续加图层可能突破首屏/懒加载预算；真机若频繁降档可能影响观感 | 保持 `detectWebGL2Support` 预检、`AtlasGlobeCanvas` 懒加载、`scrollZoom:false`、单 WebGL 上下文与无 WebGL 2 零 MapLibre 请求门禁；新增图层/插件前重跑 `atlas-globe.spec.ts` 与性能审计；Task 2.9/9.5 补真机与跨浏览器验证；若拆分 MapLibre 包须保持显式 worker 与本地底图不回归 |
 
 ---
 
 ## 9. 下一步接手提示（给下一位 AI）
 
-1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/design/BRAND_VISUAL_DIRECTION.md`、`docs/design/MOODBOARD.md`、`docs/design/MODULE_VISUAL_BASELINE.md`、`docs/design/module-visual-baseline-index.csv`、`docs/design/DESIGN_TOKEN_SYSTEM.md`、`docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/design/LIQUID_GLASS_MATERIAL.md`、`docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`docs/design/SCROLL_AND_MOTION_SYSTEM.md`、`docs/design/INFORMATION_ARCHITECTURE.md`；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP/架构/数据来源时分别读对应基线文档与索引；Task 1.8 壳层现状见 `docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md` 与 `frontend/`；Token 实现以 `frontend/src/styles/tokens.css` 为唯一事实来源；共享组件位于 `frontend/src/shared/components/`，玻璃材质入口为 `frontend/src/styles/global.css` 与 `frontend/src/shared/hooks/useGlassSpotlight.ts`，光场入口为 `frontend/src/shared/light/` 与 `frontend/src/shared/components/LightField.tsx`，滚动/动效入口为 `frontend/src/shared/motion/` 与 `frontend/src/styles/motion.css`；
-2. **当前 Task 2.6 状态为「待用户验收」**：等待用户检查并确认；不要开始 Task 2.7，除非用户明确表示验收通过；
-3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 2.6 状态改为「已完成」，启动 Task 2.7 前先将 Task 2.7 标记为「进行中」并同步文档；
-4. 若用户要求修改 Task 2.6：仅修改 `motionPolicy.ts` / `motionEngine.ts` / `motion.css`、12 个动效 Token、路由视图/进度条/reveal/视差标记、相关测试、样例板与 `SCROLL_AND_MOTION_SYSTEM.md`，并重新运行全量前端/后端校验、真实浏览器探针、性能采样与重新汇报，不进入 Task 2.7；不得改动受保护 CSV 与影视名单；任何调整须继续保持「不劫持原生滚动、不新增依赖/玻璃层、视差 ≤12 节点、reduced-motion 完整降级」，并通过 `design-tokens.test.ts`、`motionSystem.test.tsx`、`motion.spec.ts` 与 `material.spec.ts`；
-5. Task 2.7 以 Task 2.4/2.5/2.6 为直接输入：在 `LIQUID_GLASS_MATERIAL.md`、`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`SCROLL_AND_MOTION_SYSTEM.md`、`NAVIGATION_AND_COMPONENTS.md`、`tokens.css` 与 `DESIGN_TOKEN_SYSTEM.md` 的约束下实现 ATLAS 三维地球视觉原型；不得新增 `.glassSurface` 模糊层或突破每视图 ≤2 层模糊预算，不得劫持原生滚动或引入 Lenis/GSAP 等新滚动/动画依赖；必须保留无 WebGL 等价展示、`prefers-reduced-motion` 与性能降级；不提前实现 Task 2.8 展馆原型或业务功能；
+1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/design/BRAND_VISUAL_DIRECTION.md`、`docs/design/MOODBOARD.md`、`docs/design/MODULE_VISUAL_BASELINE.md`、`docs/design/module-visual-baseline-index.csv`、`docs/design/DESIGN_TOKEN_SYSTEM.md`、`docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/design/LIQUID_GLASS_MATERIAL.md`、`docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`docs/design/SCROLL_AND_MOTION_SYSTEM.md`、`docs/design/ATLAS_GLOBE_PROTOTYPE.md`、`docs/design/INFORMATION_ARCHITECTURE.md`；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP/架构/数据来源时分别读对应基线文档与索引；Task 1.8 壳层现状见 `docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md` 与 `frontend/`；Token 实现以 `frontend/src/styles/tokens.css` 为唯一事实来源；共享组件位于 `frontend/src/shared/components/`，玻璃材质入口为 `frontend/src/styles/global.css` 与 `frontend/src/shared/hooks/useGlassSpotlight.ts`，光场入口为 `frontend/src/shared/light/` 与 `frontend/src/shared/components/LightField.tsx`，滚动/动效入口为 `frontend/src/shared/motion/` 与 `frontend/src/styles/motion.css`，三维地球入口为 `frontend/src/features/atlas/AtlasGlobe*.tsx`、`globeQuality.ts`、`globeStyle.ts` 与 `frontend/src/assets/atlas/`；
+2. **当前 Task 2.7 状态为「待用户验收」**：等待用户检查并确认；不要开始 Task 2.8，除非用户明确表示验收通过；
+3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 2.7 状态改为「已完成」，启动 Task 2.8 前先将 Task 2.8 标记为「进行中」并同步文档；
+4. 若用户要求修改 Task 2.7：仅修改 `AtlasGlobe*.tsx` / `globeQuality.ts` / `globeStyle.ts` / `atlasGlobeTypes.ts`、13 个地球 Token（总 463）、`LightField` 静态让位与首页舞台收紧、本地底图资产、相关测试、样例板与 `ATLAS_GLOBE_PROTOTYPE.md`，并重新运行全量前端/后端校验、真实浏览器探针、性能采样与重新汇报，不进入 Task 2.8；不得改动受保护 CSV、影视名单与 Task 1.8 视觉证据；任何调整须继续保持「单 WebGL 上下文、无 WebGL 2 等价 fallback 且零 MapLibre 请求、三档画质/帧预算、不劫持滚动、不自动旋转、不新增玻璃层」；
+5. Task 2.8 以 Task 2.1/2.4/2.5/2.6/2.7 为直接输入：在 `MODULE_VISUAL_BASELINE.md`、`BRAND_VISUAL_DIRECTION.md`、`DESIGN_TOKEN_SYSTEM.md`、`LIQUID_GLASS_MATERIAL.md`、`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`SCROLL_AND_MOTION_SYSTEM.md`、`ATLAS_GLOBE_PROTOTYPE.md` 与 `NAVIGATION_AND_COMPONENTS.md` 的约束下实现 MUSEUM 沉浸式展馆视觉原型；不得新增 `.glassSurface` 模糊层或突破每视图 ≤2 层模糊预算，不得劫持原生滚动或引入 Lenis/GSAP 等未确认依赖；R3F/Three 只用于非地理 MUSEUM 场景，不得与 MapLibre 同页同时持有 WebGL 上下文；必须保留无 WebGL 等价展示、`prefers-reduced-motion` 与性能降级；不提前接入真实业务数据或进入 Task 2.9；
 6. Task 3.1/3.3/3.5/3.7 的关键前置：
    - JDK 25（Temurin 25.0.5.1+2）已安装、Node 24.15.0 已验证，但 Agent 默认 PATH 可能命中 Node 22，需固化显式路径并核对版本证据（R-03/R-22）；
    - 安装/验证 Docker Desktop + WSL2 并跑通 Compose PostgreSQL 18/PostGIS + RustFS（R-21，用户已授权后续任务按需自行安装）；失败须新 ADR，不得静默改用 H2；
@@ -1408,7 +1410,7 @@
 
 ---
 
-## 22. Task 2.6 滚动、视差与动效编排（待用户验收）
+## 22. Task 2.6 滚动、视差与动效编排（已完成）
 
 ### 22.1 任务信息
 
@@ -1420,7 +1422,7 @@
 | 任务目标 | 在 Task 2.4 Liquid Glass 与 Task 2.5 光场基线之上，交付自然惯性、平滑减速与舒适阻尼的滚动编排、视差、揭示与路由进入动效，同时不劫持原生滚动、尊重键盘/触控/搜索浮层内部滚动与 `prefers-reduced-motion`，完成性能、降级与文档证据 |
 | 开始时间 | 2026-12-23（用户回复「继续2.6」，同时视为 Task 2.5 验收通过） |
 | 交付时间 | 2026-12-23 |
-| 当前状态 | **待用户验收** |
+| 当前状态 | **已完成**（用户 2026-12-23 回复「继续2.7」验收通过） |
 | 范围边界 | 仅前端滚动/视差/揭示/路由进入运行时与样式、12 个动效编排 Token、路由视图滚动复位、ContextBar 滚动进度条、页面 reveal/视差标记、性能/降级验证、样例板与规范；不引入 Lenis/GSAP 等新依赖，不新增玻璃/模糊层，不实现 Task 2.7–2.8 三维原型或任何业务功能；不改后端/API/数据库/认证，不修改受保护 CSV 与影视名单 |
 
 ### 22.2 完成内容
@@ -1484,11 +1486,104 @@
 | 视觉证据 | 已交付：`docs/evidence/task-2.6/motion-specimen-board.png`（1600×2892）与 `motion-specimen.html`，真实消费 `tokens.css` / `global.css` / `motion.css` |
 | 不提前实现 Task 2.7–2.8 或业务功能 | 已遵守：未实现三维地球/展馆原型、业务数据、认证或数据库；未改后端/API |
 | 回归与质量门禁 | 已通过：tsc/eslint 0、Vitest 76/76、Playwright 117 条（107 通过 / 10 跳过 / 0 失败）、Vite build 成功、Maven 6/6、文档终检通过 |
-| 状态文档、提交推送与交付 | 状态文档已同步，提交并推送 `origin/main`；通过 `present_files` 交付规范文档、样例板 HTML 与性能 JSON，通过 `<RichMediaCard>` 交付样例板 PNG；等待用户验收 |
+| 状态文档、提交推送与交付 | 状态文档已同步，提交并推送 `origin/main`；通过 `present_files` 交付规范文档、样例板 HTML 与性能 JSON，通过 `<RichMediaCard>` 交付样例板 PNG；用户 2026-12-23 回复「继续2.7」验收通过 |
 
 ### 22.7 收尾确认
 
-- **Task 2.6 状态**：**待用户验收**（交付时为待用户验收；AI 不自行宣布完成）；
-- **Git 同步**：Task 2.6 代码、样式、测试、规范、样例板、性能证据与治理状态文档提交并推送至 `origin/main`（提交信息：`feat(motion): complete task 2.6 scroll parallax and motion orchestration`，详细哈希见 `git log`）；
-- **验收结果**：等待用户检查并确认；用户验收通过后，才将 Task 2.6 更新为「已完成」并启动 Task 2.7；
-- **后续**：Task 2.7 ATLAS 三维地球视觉原型尚未开始，不提前实现。
+- **Task 2.6 状态**：**已完成**（交付时待用户验收；用户 2026-12-23 回复「继续2.7」验收通过，AI 未自行提前标记完成）；
+- **Git 同步**：Task 2.6 代码、样式、测试、规范、样例板、性能证据与治理状态文档提交并推送至 `origin/main`（提交 `7dff3f9`，`feat(motion): complete task 2.6 scroll parallax and motion orchestration`）；
+- **验收结果**：用户已确认通过并授权进入 Task 2.7；`SCROLL_AND_MOTION_SYSTEM.md` 与治理文档已同步为「已完成」；
+- **后续**：Task 2.7 已按用户「继续2.7」指令启动并交付，详见 §23。
+
+---
+
+## 23. Task 2.7 ATLAS 三维地球视觉原型（待用户验收）
+
+### 23.1 任务信息
+
+| 字段 | 内容 |
+| --- | --- |
+| 任务编号 | Task 2.7 |
+| 任务名称 | ATLAS 三维地球视觉原型 |
+| 阶段 | 阶段二：视觉设计系统 |
+| 任务目标 | 在已验收的光场、玻璃与动效基线之上，把 ATLAS 首页的主视觉从静态几何预览升级为可交互三维地球原型；同时解决单 WebGL 上下文冲突、WebGL 2 不可用等价降级、三档画质与帧预算降级、无障碍与性能可测，并交付规范、样例板、真实浏览器截图与性能审计 |
+| 开始时间 | 2026-12-23（用户回复「继续2.7」，同时视为 Task 2.6 验收通过） |
+| 交付时间 | 2026-12-23 |
+| 当前状态 | **待用户验收** |
+| 范围边界 | 仅 ATLAS 首页三维地球视觉与交互原型、性能降级、单上下文协调、样例板/规范与测试；不实现 Task 2.8 MUSEUM 展馆或 Task 2.9 响应式无障碍专项；不接外部瓦片/实时数据/业务 API/数据库/认证；不新增玻璃层；不改受保护 CSV、影视名单与 Task 1.8 视觉证据 |
+
+### 23.2 完成内容
+
+- **技术选型与本地底图**：新增锁定依赖 `maplibre-gl: 6.23.1`，使用 `globe` 投影；`tsconfig.json` 开启 `resolveJsonModule`；本地底图 `frontend/src/assets/atlas/natural-earth-land-110m.json` 为 Natural Earth 1:110m Land（Public Domain，138,160 bytes，127 features），登记于 `frontend/src/assets/atlas/README.md`；不请求 OpenFreeMap/OSM/字体/第三方脚本，底图仅陆地轮廓与数学经纬网，不含国界、城市、事件或实时数据。
+- **组件与样式**：新增 `atlasGlobeTypes.ts`、`globeQuality.ts`（预设、缩放、像素比、档位、帧预算、坐标格式、设备信号纯函数）、`globeStyle.ts`（Token 调色读取、19 条经纬网 GeoJSON、MapLibre v8 style）、`AtlasGlobeCanvas.tsx`（懒加载 MapLibre、显式 worker URL、相机 API、帧预算降档、可见性/IntersectionObserver 暂停、context lost 上报、清理）、`AtlasGlobe.tsx`（WebGL 2 预检、错误边界、fallback、重试、控件、状态与自定义署名）与 `AtlasGlobe.module.css`；`AtlasHomePage` 接入并维护 `globeActive`，桌面地球最大宽度收紧至 500px（模块间距 `--space-2`、首页内边距收紧、Dock 底部间距 `--space-5`），使 1440×900 下页面高度 904px、SceneDock 首屏可见；`GlobePreview` 移除重复 captionAnchor 并保留静态几何预览。
+- **Token（450→463，+13）**：`--globe-map-water #071314`、`land #2b4f49`、`land-outline rgba(227,198,156,0.42)`、`graticule rgba(241,223,194,0.16)`、`tropic rgba(227,198,156,0.28)`、`axis rgba(208,162,107,0.52)`、`sky #0b2526`、`horizon #2c5f59`、`fog #0a191a`、`rim rgba(241,223,194,0.3)`、`shadow rgba(2,10,11,0.7)`、`sheen`/`shade` 径向叠加渐变；`globeStyle.ts` 运行时读取 9 个底图色，`AtlasGlobe.module.css` 仅消费 Token。
+- **底图图层与经纬网**：MapLibre v8 style 含 6 层（`background`、`land`、`land-outline`、`graticule-grid`、`graticule-tropic`、`graticule-axis`）；经纬网 19 个 LineString features（经线 11 条 -180°..150° 每 30°、纬线 4 条 -60°..60° 每 30°、赤道与本初子午线 2 条、南北回归线 ±23.436° 虚线 2 条）；经纬网开关只切 `visibility`。
+- **镜头与交互**：4 个预设 `asia [104,24] z1.35`（默认）、`europe-africa [20,12] z1.35`、`americas [-82,8] z1.35`、`global [12,14] z0.95`；缩放 0.7–4.4、按钮步长 0.55；`easeTo` 镜头切换 680ms / 缩放 260ms（reduced-motion 下 0ms）；`scrollZoom:false`、`dragRotate:false`、`boxZoom:false`、`touchPitch:false`、`doubleClickZoom:true`、`keyboard:true`、`touchZoomRotate:true`、`renderWorldCopies:true`、`attributionControl:false`、`maplibreLogo:false`；地面只支持旋转/平移，相机读出节流 80ms；预设/缩放/拖拽/方向键与 `+`/`-` 后把视角标记为 `custom`；不自动旋转、不劫持页面滚动，滚轮照常滚动页面；`touch-action: pan-y`。
+- **单 WebGL 上下文与光场联动**：`detectWebGL2Support()` 先建临时 canvas 探测；`AtlasGlobe` 只在 `phase !== 'fallback'` 时以 `onActiveChange(true)` 占用上下文；`AtlasHomePage` 用 `webgl2Supported` 初始化 `globeActive`，`LightField` 在 `suspended` 时渲染 `StaticLightField`（不探测 WebGL、不创建 canvas）；`LightField` 重构为 `StaticLightField` / `ActiveLightField` 以避免 effect 内 setState；`suspended` 时理由按无障碍优先标记 `reduced-motion` → `reduced-transparency` → `globe-active`；`webglcontextlost` 触发统一 fallback 并卸载 MapLibre，重试重新加载；E2E 与探针确认任意时刻 canvas 数 ≤1、无 WebGL 2 零 MapLibre 请求、context lost 后光场恢复 1 个 WebGL1 canvas、重试恢复单一 MapLibre canvas。
+- **降级与错误恢复**：覆盖 `no-webgl2`、`load-error`、`init-error`、`style-error`、`context-lost`；fallback 显示静态几何预览、明确中文原因、canary「重试三维地球」按钮与 `webgl-status`；loading 阶段显示预览与「正在加载三维地球」；错误边界捕获动态块导入/渲染异常；根节点 `data-globe-state`、`data-globe-quality`、`data-globe-pixel-ratio`、`data-globe-pr-cap`、`data-globe-motion`、`data-globe-view`、`data-globe-center`、`data-globe-zoom`、`data-globe-graticule` 供可访问性与测试使用。
+- **三档画质与帧预算**：`resolveGlobeQuality`：`saveData` / `deviceMemory ≤2` / `hardwareConcurrency ≤2` / 视口 `<600` → `lite`；粗指针 / `deviceMemory ≤4` / `hardwareConcurrency ≤4` / 视口 `<1024` → `balanced`；其余 `high`；DPR 上限 2 / 1.5 / 1.25；`lite` 关闭抗锯齿、`powerPreference: 'low-power'`、`maxTileCacheSize: 4`，其余 `high-performance`、缓存 12；`render` 事件在间隔 `<240ms` 时采样，16 帧均值 `>28ms` 触发单向降档（`high→balanced→lite`）并 `map.setPixelRatio`；页面隐藏或地球离开视口（threshold 0.01）时 `map.stop()` 并写 `data-globe-paused="true"`，恢复时 `triggerRepaint()`。
+- **无障碍**：MapLibre canvas `role="region"` + 中文 `aria-label`；默认控件隐藏；自定义署名与「不含实时事件数据」说明可见；控制组/预设组带中文 `aria-label`，按钮 `aria-pressed`，触摸目标 ≥44px，`:focus-visible` 焦点环；状态行 `role="status" aria-live="polite"`；reduced-motion 下按钮过渡与相机动画全部即时；无 WebGL 2 时状态同步「WebGL 2 不可用」、控件禁用但重试可用。
+- **性能审计（`docs/evidence/task-2.7/performance-audit.json`）**：Edge 159 headless、1440×900 DPR 1、16 核 / 16 GB、生产 preview、3 阶段 ×3 轮（静止 2.4s / 镜头与缩放交互 2.4s / 回落 1.8s）：
+  - 静止 `idleBaseline`：rAF 中位 165.1 fps，P95/P99/max 6.2/6.3/6.4ms，>33ms / >50ms 帧 0/0，长任务 0，Task/Script 58.1/10.9ms，RecalcStyle/Layout 0/0，heap 15.77 MB；
+  - 镜头与缩放 `interaction`：rAF 中位 165.0 fps，P95/P99/max 6.2/6.2/6.2ms，>33ms / >50ms 帧 0/0，长任务 0，Task/Script 541.2/302.5ms，RecalcStyle 28.94ms/302 次，Layout 6.46ms/41 次，heap 16.90 MB；
+  - 回落 `settledIdle`：rAF 中位 165.3 fps，P95/P99/max 6.2/6.3/13.3ms，>33ms / >50ms 帧 0/0，长任务 0，Task/Script 44.5/8.4ms，RecalcStyle/Layout 0/0，heap 17.48 MB；
+  - 资源：首屏 16 个同源资源 668,330 B transfer / 2,329,620 B decoded，10 个脚本 637,750 B transfer / 2,170,300 B decoded；地球 3 个懒加载资源共 469,862 B transfer（`AtlasGlobeCanvas-*.js` 313,874 B / decoded 1,127,735 B；worker 145,570 B / decoded 506,836 B；CSS 10,418 B / decoded 71,203 B）；TTFB 7.6ms、DCL 60.6ms、Load 68.3ms、FCP 868ms；页面高度 904px；
+  - 无 WebGL 2：8 个脚本 178,306 B transfer / 535,729 B decoded（相比 live 节省 459,444 B JS transfer），0 MapLibre 请求，rootCanvasCount 0，光场 shader canvas 1，runtimeErrors 0；
+  - DPR 2 画质对比：`high` 像素比 2、缓冲 996×996 = 992,016 px；注入 `hardwareConcurrency=2` 的 `lite` 像素比 1.25、缓冲 623×623 = 388,129 px（为 high 的 39.1%）；CSS 舞台保持 498×498。
+- **真实浏览器截图（`docs/evidence/task-2.7/screenshots/`）**：`desktop-live.png`、`desktop-americas.png`、`desktop-fallback.png`、`desktop-globe.png`、`tablet-live.png`、`tablet-globe.png`、`mobile-live.png`、`mobile-globe.png`，拍摄时 0 console/page error；桌面 1440×900/DPR1 为 `high` 且 SceneDock 首屏可见，平板 768×1024 为 `balanced`，手机 390×844 为 `lite`；`desktop-fallback` 无重复文案，`tablet-globe` 与 `mobile-globe` 在隐藏固定移动底栏后重拍无遮挡。
+- **样例板（`docs/evidence/task-2.7/atlas-globe-specimen.html` / `.png`）**：1600px 宽、11 个章节，包含桌面 live 实景、状态条、技术选型表、单上下文治理与流程、13 个 Token 色块与 4 个预设、交互/无障碍、三档画质与帧预算、DPR2 缓冲对比、性能统计表、美洲预设与 fallback 对照、三视口裁切、范围说明与页脚；`shoot_task27_specimen.cjs` 实测 `overflow: 0`、`clipped: []`、6 张拼板图片 0 破损、0 error，导出 `atlas-globe-specimen-board.png`（1600×5291，约 2.9 MB）。
+- **文档与测试同步**：新增 `docs/design/ATLAS_GLOBE_PROTOTYPE.md`（v0.1.0，待用户验收，12 节）；`SCROLL_AND_MOTION_SYSTEM.md` 更新为「已完成」与 Task 2.7 交接；`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`DESIGN_TOKEN_SYSTEM.md`、`LIQUID_GLASS_MATERIAL.md`、`NAVIGATION_AND_COMPONENTS.md`、`VISUAL_REFERENCE_LIBRARY.md`、`REFERENCES.md`、`version-matrix.csv`、`README.md`、`PROJECT_GUIDE.md`（v0.3.7）、`AGENTS.md` 与本文件同步；新增 `atlasGlobe.test.tsx` 11 项、`e2e/atlas-globe.spec.ts` 21 条；更新 `design-tokens.test.ts`（25）、`lightField.test.tsx`（9）、`webgl.test.tsx`（5）、`shell.test.tsx`（10）、`e2e/light-field.spec.ts`（18）与 `e2e/shell.spec.ts` 文案断言。
+
+### 23.3 增改文件
+
+- **新增（代码/资产/测试）**：`frontend/src/features/atlas/atlasGlobeTypes.ts`；`frontend/src/features/atlas/globeQuality.ts`；`frontend/src/features/atlas/globeStyle.ts`；`frontend/src/features/atlas/AtlasGlobeCanvas.tsx`；`frontend/src/features/atlas/AtlasGlobe.tsx`；`frontend/src/features/atlas/AtlasGlobe.module.css`；`frontend/src/assets/atlas/natural-earth-land-110m.json`；`frontend/src/assets/atlas/README.md`；`frontend/src/tests/atlasGlobe.test.tsx`；`frontend/e2e/atlas-globe.spec.ts`；
+- **修改（代码/样式/测试）**：`frontend/package.json`；`frontend/package-lock.json`；`frontend/tsconfig.json`；`frontend/src/styles/tokens.css`；`frontend/src/shared/hooks/useWebGLSupport.ts`；`frontend/src/shared/components/LightField.tsx`；`frontend/src/features/atlas/AtlasHomePage.tsx`、`AtlasHomePage.module.css`；`frontend/src/features/atlas/GlobePreview.tsx`、`GlobePreview.module.css`；`frontend/src/tests/webgl.test.tsx`、`shell.test.tsx`、`lightField.test.tsx`、`design-tokens.test.ts`；`frontend/e2e/light-field.spec.ts`、`shell.spec.ts`；
+- **新增（规范/证据）**：`docs/design/ATLAS_GLOBE_PROTOTYPE.md`；`docs/evidence/task-2.7/atlas-globe-specimen.html`；`docs/evidence/task-2.7/atlas-globe-specimen-board.png`；`docs/evidence/task-2.7/performance-audit.json`；`docs/evidence/task-2.7/screenshots/` 8 张 PNG；
+- **修改（规范/治理文档）**：`docs/design/SCROLL_AND_MOTION_SYSTEM.md`；`docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`；`docs/design/DESIGN_TOKEN_SYSTEM.md`；`docs/design/LIQUID_GLASS_MATERIAL.md`；`docs/design/NAVIGATION_AND_COMPONENTS.md`；`docs/design/VISUAL_REFERENCE_LIBRARY.md`；`docs/research/REFERENCES.md`；`docs/architecture/version-matrix.csv`；`README.md`；`PROJECT_GUIDE.md`；`AGENTS.md`；`docs/WORKLOG.md`；
+- **未修改（受保护）**：`docs/product/mvp-acceptance-index.csv`、`docs/design/navigation-route-index.csv`、`docs/design/module-visual-baseline-index.csv`、`assets/references/visual-reference-index.csv`、`data/curation/film-tv-list.txt`、`docs/evidence/task-1.8/visual/*`；后端代码未改。
+
+### 23.4 校验结果
+
+- `tsc --noEmit`：0 error；`eslint .`：0 error；
+- Vitest：**92/92 通过**（11 文件：`api` 3、`atlasGlobe` 11、`components` 10、`design-tokens` 25、`errorBoundary` 1、`lightField` 9、`motionSystem` 8、`routeManifest` 5、`search` 5、`shell` 10、`webgl` 5）；`atlasGlobe.test.tsx` 的 7 个纯函数与 4 个组件测试全部通过；
+- Vite build：成功（入口 JS 146.55 kB / gzip 49.35 kB；`react-shell` 314.13 kB / gzip 98.78 kB；`AtlasGlobeCanvas` 1,127.73 kB / gzip 316.60 kB；懒加载 CSS 71.20 kB / gzip 10.24 kB；main CSS 69.17 kB / gzip 13.58 kB；worker 独立 chunk 506.84 kB）；仅 MapLibre 懒加载块 >500 kB 的 Vite 提示；
+- Playwright 全量：**138 条，118 通过，20 跳过，0 失败**（`PW_CHANNEL=msedge`、`--workers=4`，约 1.8 分钟）；新增 `atlas-globe.spec.ts` 21 条（11 通过 / 10 跳过，跳过项为仅桌面测试在 tablet/mobile 跳过）；`light-field.spec.ts` 18 条（16 通过 / 2 跳过）；`shell.spec.ts` 与 `material.spec.ts`、`motion.spec.ts` 回归通过；运行结束后已 `git checkout -- docs/evidence/task-1.8/visual` 恢复受保护视觉证据；
+- 真实浏览器探针：桌面 live 单 canvas、本地资源 0 外部请求、context lost 后 fallback 且重试恢复单 canvas、键盘/按钮切换 custom、滚轮不缩放只滚动页面、三视口档位 high/balanced/lite、reduced-motion 相机切换 <350ms 且单上下文、低端信号注入 lite，均 0 console/page error；
+- 性能审计：3 阶段 ×3 轮，rAF 中位 165.1 / 165.0 / 165.3 fps，>33ms 帧 0/0/0，长任务 0/0/0；DPR2 降档缓冲为 high 39.1%；无 WebGL 2 节省 459,444 B JS transfer、0 MapLibre 请求；审计在最终构建上重跑，样例板数字已同步；
+- Maven 后端回归（JDK 25，`mvn -B -ntp test`）：**6/6 通过**（后端未改动，仅回归确认）；
+- 样例板复核：1600×5291 PNG，`overflow: 0`、`clipped: []`、6 张拼板图片 0 破损、0 error；实图检查桌面/平板/手机裁切、fallback 与美洲预设对照完整；
+- 文档终检：UTF-8 无 BOM、LF、末尾换行、代码围栏成对、相对链接可解析、Markdown 无新增尾随空格（历史 README/AGENTS 硬换行除外）、`git diff --check` 通过。
+
+### 23.5 已知问题
+
+- 性能审计与真实截图仅在本机 Windows Edge 159 / Chromium headless（1440×900 DPR 1，另平板 768×1024、手机 390×844）完成，未覆盖 Safari、Firefox、真实 iOS/Android 触屏与集成显卡；单上下文、context lost、低端信号与 reduced-motion 依赖浏览器 API 模拟，真机走查留待 Task 2.9 / 9.5；
+- 底图仅包含 Public Domain Natural Earth 1:110m 陆地与数学经纬网，不含国界、地名、城市点或实时事件；这是原型真实性边界，后续接真实瓦片/数据需补署名、缓存、降级与测试；
+- `AtlasGlobeCanvas` 懒加载块 decoded 约 1.13MB / gzip 约 316.6kB，Vite 有 >500kB 提示；因只在 WebGL 2 可用时异步加载且不阻塞首屏，暂不拆包，后续新增图层/插件需重审资源预算；
+- 运行时帧预算降档在当前桌面 3 阶段 0 帧 >33ms 下未真实触发，仅由单测覆盖；真机是否频繁降档与降档后热稳定性未验证；
+- 1440×900 下首页高度 904px（首屏可见 SceneDock 与说明，仅余 4px 级滚动）；更矮桌面视口需轻微滚动查看底部说明；
+- 全量 E2E 本机曾出现 `responsive.spec.ts` 48 路由走查在 4 workers 下 1 次超时、单跑通过（与 Task 2.6 R-30 同类资源竞争）；最终全量 138 条稳定通过，CI 固化仍留待 Task 3.8；E2E 运行后仍会重写 Task 1.8 受保护视觉截图，已恢复；
+- `LightField` 在 `suspended` 与 `prefers-reduced-motion` 同时成立时优先标注 `reduced-motion`（仍静态、无 canvas），`data-light-field-reason` 语义从 `globe-active` 调整为无障碍理由优先，已同步单测与 E2E；无未决用户问题。
+
+### 23.6 验收标准对照
+
+| 验收关注点 | 状态 |
+| --- | --- |
+| 可交互三维地球与视觉品质 | 已交付：MapLibre GL JS 6.23.1 `globe` 投影、本地 Natural Earth 1:110m 陆地、19 条经纬网、9 色 Token 底图与高光/暗部叠加、圆形细框、图版标记与相机读出；真实 Edge 截图 8 张，桌面/平板/手机三视口档位生效；首屏可见 SceneDock |
+| 交互与不劫持页面滚动 | 已交付：4 镜头预设、缩放 0.7–4.4、重置、经纬网开关、拖拽/双击/键盘，`custom` 视角状态；`scrollZoom: false`，E2E 验证滚轮只滚动页面不缩放地球；不自动旋转；reduced-motion 相机时长 0 |
+| 单 WebGL 上下文 | 已交付：`detectWebGL2Support` 预检 + lazy 动态块；加载/live 光场静态让位；canvas 峰值始终 1；context lost 卸载 MapLibre 后光场恢复 1 个 WebGL1 canvas，重试恢复单一 MapLibre canvas；无 WebGL 2 零 MapLibre 请求 |
+| 无 WebGL 2 等价降级 | 已交付：静态几何预览、明确中文原因、`webgl-status`「WebGL 2 不可用」、控件禁用但重试可用；无重复文案；`desktop-fallback.png` 与 E2E 覆盖 |
+| 三档画质与帧预算降级 | 已交付：high/balanced/lite 判定、DPR 上限 2/1.5/1.25、16 帧均值 >28ms 单向降档、lite 关抗锯齿/低功耗/缓存 4、离屏与隐藏暂停；DPR2 对比缓冲为 high 39.1%；帧预算降档由单测覆盖 |
+| Token 与约束门禁 | 已通过：新增 13 个 `--globe-map-*` Token（450→463）；TSX 无硬编码颜色/内联布局值；非 tokens CSS 无原始设计值；`design-tokens.test.ts` 25 项通过；无新增玻璃层、无新增 `.glassSurface` |
+| 无障碍 | 已交付：canvas region/aria-label、按钮 `aria-pressed`、44px 目标、焦点环、`aria-live` 状态、reduced-motion 时长 0、fallback 键盘可达与重试；`lightField` 无障碍理由优先 |
+| 性能 | 已交付：3 阶段 ×3 轮 rAF 中位 165.1/165.0/165.3 fps、>33ms 帧 0/0/0、长任务 0/0/0、Layout 0/0/0，资源与降级节省、DPR2 缓冲对比均在 JSON、规范与样例板如实记录 |
+| 视觉证据与规范 | 已交付：`ATLAS_GLOBE_PROTOTYPE.md`、`atlas-globe-specimen.html`、`atlas-globe-specimen-board.png`（1600×5291）、8 张真实截图与 `performance-audit.json`；样例板 `overflow: 0`、`clipped: []`、0 破损、0 error |
+| 不提前实现 Task 2.8 或业务功能 | 已遵守：未实现 MUSEUM 展馆、实时数据、外部瓦片、业务 API、数据库、认证；后端未改 |
+| 回归与质量门禁 | 已通过：tsc/eslint 0、Vitest 92/92、Playwright 138 条（118 通过 / 20 跳过 / 0 失败）、Vite build 成功、Maven 6/6、文档终检通过 |
+| 状态文档、提交推送与交付 | 状态文档已同步，提交并推送 `origin/main`；通过 `present_files` 交付规范文档、样例板 HTML 与性能 JSON，通过 `<RichMediaCard>` 交付样例板 PNG；等待用户验收 |
+
+### 23.7 收尾确认
+
+- **Task 2.7 状态**：**待用户验收**（交付时为待用户验收；AI 不自行宣布完成）；
+- **Git 同步**：Task 2.7 代码、样式、测试、规范、样例板、性能证据与治理状态文档提交并推送至 `origin/main`（提交信息：`feat(globe): complete task 2.7 atlas globe prototype`，详细哈希见 `git log`）；
+- **验收结果**：等待用户检查并确认；用户验收通过后，才将 Task 2.7 更新为「已完成」并启动 Task 2.8；
+- **后续**：Task 2.8 MUSEUM 沉浸式展馆视觉原型尚未开始，不提前实现。

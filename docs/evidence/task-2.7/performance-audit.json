@@ -1,0 +1,835 @@
+{
+  "task": "2.7 ATLAS 3D globe visual prototype",
+  "capturedAt": "2026-12-23T06:40:05.130Z",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "hardwareConcurrency": 16,
+    "deviceMemoryGB": 16,
+    "prefersReducedMotion": false,
+    "coarsePointer": false,
+    "phase": "live",
+    "mode": "live",
+    "reason": null,
+    "quality": "high",
+    "pixelRatio": 1,
+    "prCap": 2,
+    "motion": "full",
+    "graticule": "on",
+    "view": "asia",
+    "center": "104.00,24.00",
+    "zoom": "1.35",
+    "readout": "104.00°E · 24.00°N · Z 1.35",
+    "status": "MapLibre GL 6.23 · Natural Earth 1:110m · 非实时事件数据",
+    "lightFieldMode": "static",
+    "lightFieldReason": "globe-active",
+    "lightFieldCanvasCount": 0,
+    "rootCanvasCount": 1,
+    "canvasCount": 1,
+    "canvas": {
+      "bufferWidth": 498,
+      "bufferHeight": 498,
+      "bufferPixels": 248004,
+      "cssWidth": 498,
+      "cssHeight": 498,
+      "role": "region",
+      "ariaLabel": "ATLAS 三维地球交互原型：拖动旋转地球，使用下方按钮缩放或切换镜头视角；不显示真实事件数据。"
+    },
+    "maxCanvasesDuringSession": 1,
+    "scrollHeight": 904,
+    "staticPreviewVisible": false
+  },
+  "method": {
+    "tool": "Playwright (Edge channel) + Chromium CDP Performance domain + PerformanceObserver(longtask) + requestAnimationFrame sampler + canvas-count watcher + separate DPR2/低端/无 WebGL2 上下文",
+    "page": "http://127.0.0.1:4173/ (production Vite preview build, 1440x900 DPR 1)",
+    "rounds": 3,
+    "phases": {
+      "idleBaseline": "2.4s rAF sampling at scroll top with the live MapLibre globe settled; verifies steady-state render cost without interaction.",
+      "interaction": "2.4s rAF sampling while preset/zoom buttons are clicked every 260ms, driving MapLibre easeTo camera transitions and repaints.",
+      "settledIdle": "1.8s rAF sampling after reset and 950ms settle; verifies the globe returns to on-demand idle rendering."
+    },
+    "qualityTiers": {
+      "dpr2High": "1440x900 DPR 2 with default device signals; expects high quality and pixel-ratio cap 2.",
+      "dpr2LowEnd": "1440x900 DPR 2 with navigator.hardwareConcurrency=2; expects lite quality and pixel-ratio cap 1.25.",
+      "noWebgl2": "1440x900 DPR 1 with HTMLCanvasElement.getContext(\"webgl2\") blocked; expects static DOM fallback and zero MapLibre requests."
+    },
+    "resourceBudget": "transferSize / encodedBodySize / decodedBodySize come from Resource Timing for same-origin production preview subresources; decoded bytes reflect uncompressed asset weight.",
+    "note": "Headless Edge timings show relative rendering cost on this machine only; they are not a substitute for physical integrated-GPU or low-end mobile profiling. Camera-button click cadence intentionally restarts MapLibre easeTo to stress continuous repainting."
+  },
+  "limitations": [
+    "Only Windows Edge 159 headless (Chromium) on this machine; no Safari, Firefox, physical integrated GPU or low-end phone measurements.",
+    "Automatic frame-budget degradation (16-frame average > 28ms) is covered by unit tests and code review; this machine renders fast enough that the runtime auto-degrade path is not expected to trigger.",
+    "No WebGL2 fallback compares resource weight and canvas count, not visual pixel output."
+  ],
+  "results": {
+    "pageLoad": {
+      "status": {
+        "phase": "live",
+        "mode": "live",
+        "reason": null,
+        "quality": "high",
+        "pixelRatio": 1,
+        "prCap": 2,
+        "motion": "full",
+        "graticule": "on",
+        "view": "asia",
+        "center": "104.00,24.00",
+        "zoom": "1.35",
+        "readout": "104.00°E · 24.00°N · Z 1.35",
+        "status": "MapLibre GL 6.23 · Natural Earth 1:110m · 非实时事件数据",
+        "lightFieldMode": "static",
+        "lightFieldReason": "globe-active",
+        "lightFieldCanvasCount": 0,
+        "rootCanvasCount": 1,
+        "canvasCount": 1,
+        "canvas": {
+          "bufferWidth": 498,
+          "bufferHeight": 498,
+          "bufferPixels": 248004,
+          "cssWidth": 498,
+          "cssHeight": 498,
+          "role": "region",
+          "ariaLabel": "ATLAS 三维地球交互原型：拖动旋转地球，使用下方按钮缩放或切换镜头视角；不显示真实事件数据。"
+        },
+        "maxCanvasesDuringSession": 1,
+        "scrollHeight": 904,
+        "staticPreviewVisible": false
+      },
+      "navigation": {
+        "ttfbMs": 7.6,
+        "domContentLoadedMs": 66.7,
+        "loadEventMs": 68.3
+      },
+      "firstContentfulPaintMs": 868,
+      "resources": {
+        "resourceCount": 16,
+        "totalTransferBytes": 668330,
+        "totalEncodedBytes": 663530,
+        "totalDecodedBytes": 2329620,
+        "scriptCount": 10,
+        "scriptTransferBytes": 637750,
+        "scriptEncodedBytes": 634750,
+        "scriptDecodedBytes": 2170300,
+        "styleTransferBytes": 29838,
+        "styleDecodedBytes": 158878,
+        "globeChunkCount": 3,
+        "globeChunks": [
+          {
+            "name": "AtlasGlobeCanvas-MhEpCZ4x.js",
+            "initiatorType": "script",
+            "transferSize": 313874,
+            "encodedBodySize": 313574,
+            "decodedBodySize": 1127735,
+            "durationMs": 30
+          },
+          {
+            "name": "AtlasGlobeCanvas-Bp8PX4d-.css",
+            "initiatorType": "link",
+            "transferSize": 10418,
+            "encodedBodySize": 10118,
+            "decodedBodySize": 71203,
+            "durationMs": 3.9
+          },
+          {
+            "name": "maplibre-gl-worker-CLgqgpg1.mjs",
+            "initiatorType": "other",
+            "transferSize": 145570,
+            "encodedBodySize": 145270,
+            "decodedBodySize": 506836,
+            "durationMs": -1
+          }
+        ],
+        "scripts": [
+          {
+            "name": "index-CRhkRKaI.js",
+            "initiatorType": "script",
+            "transferSize": 49334,
+            "encodedBodySize": 49034,
+            "decodedBodySize": 146558,
+            "durationMs": 14.1
+          },
+          {
+            "name": "rolldown-runtime-Dl_DZoUm.js",
+            "initiatorType": "other",
+            "transferSize": 890,
+            "encodedBodySize": 590,
+            "decodedBodySize": 590,
+            "durationMs": 11.3
+          },
+          {
+            "name": "StatusChip-C85pRqXp.js",
+            "initiatorType": "other",
+            "transferSize": 871,
+            "encodedBodySize": 571,
+            "decodedBodySize": 571,
+            "durationMs": 12.2
+          },
+          {
+            "name": "Icons-CEqqApq8.js",
+            "initiatorType": "other",
+            "transferSize": 1482,
+            "encodedBodySize": 1182,
+            "decodedBodySize": 3774,
+            "durationMs": 12.5
+          },
+          {
+            "name": "react-shell-I1Uh3T-D.js",
+            "initiatorType": "other",
+            "transferSize": 98050,
+            "encodedBodySize": 97750,
+            "decodedBodySize": 314135,
+            "durationMs": 24.2
+          },
+          {
+            "name": "editorial.module-BSen2Csf.js",
+            "initiatorType": "other",
+            "transferSize": 818,
+            "encodedBodySize": 518,
+            "decodedBodySize": 518,
+            "durationMs": 16.1
+          },
+          {
+            "name": "add-dom-event-BOumgdiG.js",
+            "initiatorType": "other",
+            "transferSize": 16076,
+            "encodedBodySize": 15776,
+            "decodedBodySize": 39833,
+            "durationMs": 17.3
+          },
+          {
+            "name": "AtlasHomePage-D36seVSK.js",
+            "initiatorType": "script",
+            "transferSize": 10785,
+            "encodedBodySize": 10485,
+            "decodedBodySize": 29750,
+            "durationMs": 4.6
+          },
+          {
+            "name": "AtlasGlobeCanvas-MhEpCZ4x.js",
+            "initiatorType": "script",
+            "transferSize": 313874,
+            "encodedBodySize": 313574,
+            "decodedBodySize": 1127735,
+            "durationMs": 30
+          },
+          {
+            "name": "maplibre-gl-worker-CLgqgpg1.mjs",
+            "initiatorType": "other",
+            "transferSize": 145570,
+            "encodedBodySize": 145270,
+            "decodedBodySize": 506836,
+            "durationMs": -1
+          }
+        ]
+      }
+    },
+    "idleBaseline": {
+      "summary": {
+        "rounds": 3,
+        "totalFrames": 1191,
+        "medianFps": 165.1,
+        "worstP95FrameMs": 6.2,
+        "worstP99FrameMs": 6.3,
+        "worstMaxFrameMs": 6.4,
+        "totalFramesOver33ms": 0,
+        "totalFramesOver50ms": 0,
+        "totalLongTasks": 0,
+        "worstLongTaskMs": 0,
+        "medianTaskDurationMs": 58.1,
+        "medianScriptDurationMs": 10.9,
+        "medianRecalcStyleDurationMs": 0,
+        "medianLayoutDurationMs": 0,
+        "medianRecalcStyleCount": 0,
+        "medianLayoutCount": 0,
+        "medianHeapUsedMBAfter": 15.77
+      },
+      "rounds": [
+        {
+          "name": "idleBaseline-round1",
+          "type": "idle",
+          "durationMs": 2400,
+          "elapsedMs": 2405,
+          "frames": {
+            "frames": 397,
+            "windowMs": 2402.1,
+            "fps": 165.3,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.3,
+            "maxFrameMs": 6.3,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 0,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 60,
+            "scriptDurationMs": 12.3,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 0,
+            "layoutCount": 0,
+            "recalcStyleCount": 0,
+            "heapUsedMBAfter": 15.77
+          }
+        },
+        {
+          "name": "idleBaseline-round2",
+          "type": "idle",
+          "durationMs": 2400,
+          "elapsedMs": 2407,
+          "frames": {
+            "frames": 397,
+            "windowMs": 2404.2,
+            "fps": 165.1,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.2,
+            "maxFrameMs": 6.4,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 0,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 58.1,
+            "scriptDurationMs": 10.4,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 0,
+            "layoutCount": 0,
+            "recalcStyleCount": 0,
+            "heapUsedMBAfter": 17.54
+          }
+        },
+        {
+          "name": "idleBaseline-round3",
+          "type": "idle",
+          "durationMs": 2400,
+          "elapsedMs": 2408,
+          "frames": {
+            "frames": 397,
+            "windowMs": 2405.7,
+            "fps": 165,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.2,
+            "maxFrameMs": 6.3,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 0,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 57.6,
+            "scriptDurationMs": 10.9,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 0,
+            "layoutCount": 0,
+            "recalcStyleCount": 0,
+            "heapUsedMBAfter": 13.43
+          }
+        }
+      ]
+    },
+    "interaction": {
+      "summary": {
+        "rounds": 3,
+        "totalFrames": 1191,
+        "medianFps": 165,
+        "worstP95FrameMs": 6.2,
+        "worstP99FrameMs": 6.2,
+        "worstMaxFrameMs": 6.2,
+        "totalFramesOver33ms": 0,
+        "totalFramesOver50ms": 0,
+        "totalLongTasks": 0,
+        "worstLongTaskMs": 0,
+        "medianTaskDurationMs": 541.2,
+        "medianScriptDurationMs": 302.5,
+        "medianRecalcStyleDurationMs": 28.94,
+        "medianLayoutDurationMs": 6.46,
+        "medianRecalcStyleCount": 302,
+        "medianLayoutCount": 41,
+        "medianHeapUsedMBAfter": 16.9
+      },
+      "rounds": [
+        {
+          "name": "interaction-round1",
+          "type": "interaction",
+          "durationMs": 2400,
+          "elapsedMs": 2616,
+          "frames": {
+            "frames": 397,
+            "windowMs": 2405.4,
+            "fps": 165,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.2,
+            "maxFrameMs": 6.2,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 9,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 564.7,
+            "scriptDurationMs": 325.8,
+            "layoutDurationMs": 6.77,
+            "recalcStyleDurationMs": 28.98,
+            "layoutCount": 41,
+            "recalcStyleCount": 302,
+            "heapUsedMBAfter": 15.12
+          }
+        },
+        {
+          "name": "interaction-round2",
+          "type": "interaction",
+          "durationMs": 2400,
+          "elapsedMs": 2580,
+          "frames": {
+            "frames": 397,
+            "windowMs": 2405.6,
+            "fps": 165,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.2,
+            "maxFrameMs": 6.2,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 9,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 541.2,
+            "scriptDurationMs": 302.5,
+            "layoutDurationMs": 6.46,
+            "recalcStyleDurationMs": 28.94,
+            "layoutCount": 41,
+            "recalcStyleCount": 301,
+            "heapUsedMBAfter": 21.86
+          }
+        },
+        {
+          "name": "interaction-round3",
+          "type": "interaction",
+          "durationMs": 2400,
+          "elapsedMs": 2614,
+          "frames": {
+            "frames": 397,
+            "windowMs": 2403.1,
+            "fps": 165.2,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.2,
+            "maxFrameMs": 6.2,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 9,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 517.4,
+            "scriptDurationMs": 282.4,
+            "layoutDurationMs": 5.99,
+            "recalcStyleDurationMs": 27.5,
+            "layoutCount": 41,
+            "recalcStyleCount": 303,
+            "heapUsedMBAfter": 16.9
+          }
+        }
+      ]
+    },
+    "settledIdle": {
+      "summary": {
+        "rounds": 3,
+        "totalFrames": 893,
+        "medianFps": 165.3,
+        "worstP95FrameMs": 6.2,
+        "worstP99FrameMs": 6.3,
+        "worstMaxFrameMs": 13.3,
+        "totalFramesOver33ms": 0,
+        "totalFramesOver50ms": 0,
+        "totalLongTasks": 0,
+        "worstLongTaskMs": 0,
+        "medianTaskDurationMs": 44.5,
+        "medianScriptDurationMs": 8.4,
+        "medianRecalcStyleDurationMs": 0,
+        "medianLayoutDurationMs": 0,
+        "medianRecalcStyleCount": 0,
+        "medianLayoutCount": 0,
+        "medianHeapUsedMBAfter": 17.48
+      },
+      "rounds": [
+        {
+          "name": "settledIdle-round1",
+          "type": "idle",
+          "durationMs": 1800,
+          "elapsedMs": 1805,
+          "frames": {
+            "frames": 298,
+            "windowMs": 1803,
+            "fps": 165.3,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.2,
+            "maxFrameMs": 6.7,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 0,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 44.2,
+            "scriptDurationMs": 7.9,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 0,
+            "layoutCount": 0,
+            "recalcStyleCount": 0,
+            "heapUsedMBAfter": 17.48
+          }
+        },
+        {
+          "name": "settledIdle-round2",
+          "type": "idle",
+          "durationMs": 1800,
+          "elapsedMs": 1802,
+          "frames": {
+            "frames": 297,
+            "windowMs": 1800.2,
+            "fps": 165,
+            "meanFrameMs": 6.08,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.2,
+            "maxFrameMs": 13.3,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 0,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 49.2,
+            "scriptDurationMs": 9,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 0,
+            "layoutCount": 0,
+            "recalcStyleCount": 0,
+            "heapUsedMBAfter": 13.37
+          }
+        },
+        {
+          "name": "settledIdle-round3",
+          "type": "idle",
+          "durationMs": 1800,
+          "elapsedMs": 1802,
+          "frames": {
+            "frames": 298,
+            "windowMs": 1800.1,
+            "fps": 165.5,
+            "meanFrameMs": 6.04,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.3,
+            "maxFrameMs": 6.7,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 0,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 44.5,
+            "scriptDurationMs": 8.4,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 0,
+            "layoutCount": 0,
+            "recalcStyleCount": 0,
+            "heapUsedMBAfter": 18.36
+          }
+        }
+      ]
+    },
+    "qualityDegradation": {
+      "dpr2High": {
+        "phase": "live",
+        "mode": "live",
+        "reason": null,
+        "quality": "high",
+        "pixelRatio": 2,
+        "prCap": 2,
+        "motion": "full",
+        "graticule": "on",
+        "view": "asia",
+        "center": "104.00,24.00",
+        "zoom": "1.35",
+        "readout": "104.00°E · 24.00°N · Z 1.35",
+        "status": "MapLibre GL 6.23 · Natural Earth 1:110m · 非实时事件数据",
+        "lightFieldMode": "static",
+        "lightFieldReason": "globe-active",
+        "lightFieldCanvasCount": 0,
+        "rootCanvasCount": 1,
+        "canvasCount": 1,
+        "canvas": {
+          "bufferWidth": 996,
+          "bufferHeight": 996,
+          "bufferPixels": 992016,
+          "cssWidth": 498,
+          "cssHeight": 498,
+          "role": "region",
+          "ariaLabel": "ATLAS 三维地球交互原型：拖动旋转地球，使用下方按钮缩放或切换镜头视角；不显示真实事件数据。"
+        },
+        "maxCanvasesDuringSession": null,
+        "scrollHeight": 904,
+        "staticPreviewVisible": false,
+        "errors": []
+      },
+      "dpr2LowEnd": {
+        "phase": "live",
+        "mode": "live",
+        "reason": null,
+        "quality": "lite",
+        "pixelRatio": 1.25,
+        "prCap": 1.25,
+        "motion": "full",
+        "graticule": "on",
+        "view": "asia",
+        "center": "104.00,24.00",
+        "zoom": "1.35",
+        "readout": "104.00°E · 24.00°N · Z 1.35",
+        "status": "MapLibre GL 6.23 · Natural Earth 1:110m · 非实时事件数据",
+        "lightFieldMode": "static",
+        "lightFieldReason": "globe-active",
+        "lightFieldCanvasCount": 0,
+        "rootCanvasCount": 1,
+        "canvasCount": 1,
+        "canvas": {
+          "bufferWidth": 623,
+          "bufferHeight": 623,
+          "bufferPixels": 388129,
+          "cssWidth": 498.4,
+          "cssHeight": 498.4,
+          "role": "region",
+          "ariaLabel": "ATLAS 三维地球交互原型：拖动旋转地球，使用下方按钮缩放或切换镜头视角；不显示真实事件数据。"
+        },
+        "maxCanvasesDuringSession": null,
+        "scrollHeight": 904,
+        "staticPreviewVisible": false,
+        "errors": []
+      },
+      "liteToHighBufferRatio": 0.391,
+      "summary": {
+        "highQuality": "high",
+        "highPixelRatio": 2,
+        "lowEndQuality": "lite",
+        "lowEndPixelRatio": 1.25,
+        "highBufferPixels": 992016,
+        "lowEndBufferPixels": 388129,
+        "lowEndUsesLite": true,
+        "errors": []
+      }
+    },
+    "noWebgl2Fallback": {
+      "status": {
+        "phase": "fallback",
+        "mode": "fallback",
+        "reason": "no-webgl2",
+        "quality": "high",
+        "pixelRatio": 1,
+        "prCap": 2,
+        "motion": "full",
+        "graticule": "on",
+        "view": "asia",
+        "center": null,
+        "zoom": null,
+        "readout": "104.00°E · 24.00°N · Z 1.35",
+        "status": "WebGL 2 不可用 · 已切换为静态几何预览",
+        "lightFieldMode": "shader",
+        "lightFieldReason": null,
+        "lightFieldCanvasCount": 1,
+        "rootCanvasCount": 0,
+        "canvasCount": 1,
+        "canvas": null,
+        "maxCanvasesDuringSession": null,
+        "scrollHeight": 904,
+        "staticPreviewVisible": true
+      },
+      "resources": {
+        "resourceCount": 13,
+        "totalTransferBytes": 198468,
+        "totalEncodedBytes": 194568,
+        "totalDecodedBytes": 623846,
+        "scriptCount": 8,
+        "scriptTransferBytes": 178306,
+        "scriptEncodedBytes": 175906,
+        "scriptDecodedBytes": 535729,
+        "styleTransferBytes": 19420,
+        "styleDecodedBytes": 87675,
+        "globeChunkCount": 0,
+        "globeChunks": [],
+        "scripts": [
+          {
+            "name": "index-CRhkRKaI.js",
+            "initiatorType": "script",
+            "transferSize": 49334,
+            "encodedBodySize": 49034,
+            "decodedBodySize": 146558,
+            "durationMs": 14.6
+          },
+          {
+            "name": "rolldown-runtime-Dl_DZoUm.js",
+            "initiatorType": "other",
+            "transferSize": 890,
+            "encodedBodySize": 590,
+            "decodedBodySize": 590,
+            "durationMs": 11.2
+          },
+          {
+            "name": "react-shell-I1Uh3T-D.js",
+            "initiatorType": "other",
+            "transferSize": 98050,
+            "encodedBodySize": 97750,
+            "decodedBodySize": 314135,
+            "durationMs": 22.8
+          },
+          {
+            "name": "StatusChip-C85pRqXp.js",
+            "initiatorType": "other",
+            "transferSize": 871,
+            "encodedBodySize": 571,
+            "decodedBodySize": 571,
+            "durationMs": 14.3
+          },
+          {
+            "name": "editorial.module-BSen2Csf.js",
+            "initiatorType": "other",
+            "transferSize": 818,
+            "encodedBodySize": 518,
+            "decodedBodySize": 518,
+            "durationMs": 15.4
+          },
+          {
+            "name": "Icons-CEqqApq8.js",
+            "initiatorType": "other",
+            "transferSize": 1482,
+            "encodedBodySize": 1182,
+            "decodedBodySize": 3774,
+            "durationMs": 14.9
+          },
+          {
+            "name": "add-dom-event-BOumgdiG.js",
+            "initiatorType": "other",
+            "transferSize": 16076,
+            "encodedBodySize": 15776,
+            "decodedBodySize": 39833,
+            "durationMs": 17.8
+          },
+          {
+            "name": "AtlasHomePage-D36seVSK.js",
+            "initiatorType": "script",
+            "transferSize": 10785,
+            "encodedBodySize": 10485,
+            "decodedBodySize": 29750,
+            "durationMs": 3.8
+          }
+        ]
+      },
+      "comparedToLive": {
+        "globeChunkRequests": 0,
+        "liveGlobeChunkRequests": 3,
+        "liveGlobeChunkTransferBytes": 469862,
+        "scriptTransferSavingsBytes": 459444,
+        "scriptDecodedSavingsBytes": 1634571,
+        "canvasCount": 1,
+        "rootCanvasCount": 0,
+        "lightFieldCanvasCount": 1
+      },
+      "errors": []
+    },
+    "runtimeErrors": [],
+    "statusAfterRounds": {
+      "phase": "live",
+      "mode": "live",
+      "reason": null,
+      "quality": "high",
+      "pixelRatio": 1,
+      "prCap": 2,
+      "motion": "full",
+      "graticule": "on",
+      "view": "asia",
+      "center": "104.00,24.00",
+      "zoom": "1.35",
+      "readout": "104.00°E · 24.00°N · Z 1.35",
+      "status": "MapLibre GL 6.23 · Natural Earth 1:110m · 非实时事件数据",
+      "lightFieldMode": "static",
+      "lightFieldReason": "globe-active",
+      "lightFieldCanvasCount": 0,
+      "rootCanvasCount": 1,
+      "canvasCount": 1,
+      "canvas": {
+        "bufferWidth": 498,
+        "bufferHeight": 498,
+        "bufferPixels": 248004,
+        "cssWidth": 498,
+        "cssHeight": 498,
+        "role": "region",
+        "ariaLabel": "ATLAS 三维地球交互原型：拖动旋转地球，使用下方按钮缩放或切换镜头视角；不显示真实事件数据。"
+      },
+      "maxCanvasesDuringSession": 1,
+      "scrollHeight": 904,
+      "staticPreviewVisible": false
+    }
+  }
+}

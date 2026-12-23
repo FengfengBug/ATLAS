@@ -232,7 +232,7 @@
 2. **时间维度要成为可见的交互控件**：NASA 的日期范围回放与 iyO 的滚动分层说明，时间/进度控制应直接驱动画面和内容，而非隐藏筛选器。
 3. **展馆的核心是「作品优先 + 空间叙事」**：Deep Beauty 的极简 UI 与展厅结构、iyO 的热点说明、Noomo 的材质个性化，可组合成 MUSEUM 的策展语言；但必须为每个 3D 场景保留可读文本与可访问导航。
 4. **WebGL 与 DOM 分工**：Battuta 与 Khaby Lame 案例都显示，将 3D 视觉层与常规 HTML/SVG 内容/交互分离，更利于响应式、可访问性与内容维护；ATLAS 不应用 WebGL 重写所有文字与表单。
-5. **性能策略应从设计阶段内置**：预烘焙镜头路径（Heidelberg CCUS）、分层细节、按需加载、视口外暂停，以及地图/展馆按需加载，都应进入 Task 2.7 / 2.8 / 9.5 的验收。
+5. **性能策略应从设计阶段内置**：预烘焙镜头路径（Heidelberg CCUS）、分层细节、按需加载、视口外暂停，以及地图/展馆按需加载，都应进入 Task 2.7 / 2.8 / 9.5 的验收；Task 2.7 已以三档画质、16 帧预算降档、离屏/隐藏暂停与无 WebGL 2 静态 fallback 落实，见 [`ATLAS_GLOBE_PROTOTYPE.md`](../design/ATLAS_GLOBE_PROTOTYPE.md)。
 6. **数据新鲜度与来源是界面的一部分**：earth.nullschool 明确列出不同数据的更新周期，NASA 强调观测日期；ATLAS 的实时/延迟/历史/Demo 标识必须成为设计系统组件，而不是页脚小字。
 
 ---
@@ -261,6 +261,18 @@
 | 博物馆开放馆藏 | <https://www.metmuseum.org/about-the-met/policies-and-documents/open-access>；<https://api.artic.edu/docs/>；<https://www.si.edu/openaccess>；<https://www.clevelandart.org/open-access>；<https://pro.europeana.eu/page/apis> | Met、AIC、Smithsonian、Cleveland、Europeana 的开放/条款入口 |
 | 影视条款 | <https://www.themoviedb.org/documentation/api/terms-of-use> | TMDB 拒绝接入依据 |
 | 历史与知识 | <https://www.wikidata.org/wiki/Wikidata:Licensing>；<https://www.mediawiki.org/wiki/API:Etiquette>；<https://www.loc.gov/legal/>；<https://whc.unesco.org/en/terms-and-conditions/> | Wikidata、MediaWiki、Library of Congress、UNESCO 参考入口 |
+
+---
+
+## 7. Task 2.7 三维地球原型新增技术参考与资产登记
+
+| 资源 | 链接 / 位置 | 许可与用途 |
+| --- | --- | --- |
+| MapLibre GL JS 6.23.1 | <https://www.npmjs.com/package/maplibre-gl/v/6.23.1>；<https://maplibre.org/maplibre-gl-js/docs/> | BSD-3-Clause；Task 2.7 ATLAS 首页 `globe` 投影、相机与图层 API，动态块懒加载并显式绑定 worker |
+| MapLibre Style Spec（v8 / globe / sky） | <https://maplibre.org/maplibre-style-spec/> | 样式、`projection: globe`、`sky` 与图层规范参考 |
+| Natural Earth 1:110m Land | <https://www.naturalearthdata.com/about/terms-of-use/>；<https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson> | Public Domain；本地保存为 `frontend/src/assets/atlas/natural-earth-land-110m.json`（138,160 B / 127 features），仅作离线陆地轮廓基线，登记见 `frontend/src/assets/atlas/README.md` |
+
+> Task 2.7 原型不请求外部瓦片、字体或第三方脚本，不把 Natural Earth 陆地轮廓解释为业务事件或实时地理数据；实际瓦片与外部数据接入仍留待 Task 3.3 / 阶段四，并须同步署名、许可与降级测试。
 
 > 注意：本文件及注册表仅作为研究记录，不代表已取得任何数据、图片或影视素材授权；所有外部接入必须在对应模块任务中重新核对官方条款并完成 `SourceRecord`/`RightsRecord`。
 

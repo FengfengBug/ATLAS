@@ -73,6 +73,16 @@ async function countActiveBlurLayers(page: Page): Promise<number> {
   });
 }
 
+async function disableWebGL2(page: Page) {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function patched(this: HTMLCanvasElement, type: unknown, ...args: unknown[]) {
+      if (typeof type === 'string' && type.toLowerCase() === 'webgl2') return null;
+      return (original as (...params: unknown[]) => RenderingContext | null).call(this, type, ...args);
+    } as typeof HTMLCanvasElement.prototype.getContext;
+  });
+}
+
 async function openHome(page: Page) {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: /读懂地球/ })).toBeVisible();
@@ -81,6 +91,7 @@ async function openHome(page: Page) {
 
 test.describe('Task 2.5 动态背景与光场交互原型', () => {
   test('WebGL 光场：单画布、30fps 上限、像素预算与玻璃层数不回归', async ({ page }) => {
+    await disableWebGL2(page);
     await openHome(page);
     const field = await readLightField(page);
     expect(field).not.toBeNull();
@@ -150,6 +161,7 @@ test.describe('Task 2.5 动态背景与光场交互原型', () => {
   });
 
   test('prefers-reduced-motion 下进入静态光场且不创建画布', async ({ page }) => {
+    await disableWebGL2(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await openHome(page);
     const field = await readLightField(page);
@@ -167,6 +179,7 @@ test.describe('Task 2.5 动态背景与光场交互原型', () => {
   });
 
   test('prefers-reduced-transparency 下进入静态光场并保留不透明遮罩', async ({ page }) => {
+    await disableWebGL2(page);
     const client = await page.context().newCDPSession(page);
     await client.send('Emulation.setEmulatedMedia', {
       features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
@@ -190,6 +203,7 @@ test.describe('Task 2.5 动态背景与光场交互原型', () => {
   test('指针移动驱动视差与速度信号，滚动驱动垂直相位并在停止后回落', async ({ page }, testInfo) => {
     test.skip(!testInfo.project.name.startsWith('desktop'), '精细指针只在桌面项目测试');
 
+    await disableWebGL2(page);
     await openHome(page);
     const initial = await readLightField(page);
     expect(initial?.mode).toBe('shader');
@@ -223,6 +237,7 @@ test.describe('Task 2.5 动态背景与光场交互原型', () => {
   });
 
   test('搜索输入触发光场脉冲并随时间衰减', async ({ page }) => {
+    await disableWebGL2(page);
     await openHome(page);
     const field = await readLightField(page);
     if (field?.mode !== 'shader') {

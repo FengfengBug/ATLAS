@@ -1,8 +1,8 @@
 # ATLAS 导航、布局与基础组件规范
 
-> 文档版本：v0.1.3（Task 2.3 交付；Task 2.4 同步材质；Task 2.5 同步 SearchOverlay 输入光场信号；Task 2.6 同步滚动进度与路由视图）\
+> 文档版本：v0.1.4（Task 2.3 交付；Task 2.4 同步材质；Task 2.5 同步 SearchOverlay 输入光场信号；Task 2.6 同步滚动进度与路由视图；Task 2.7 同步三维地球控件与 SceneDock 边界）\
 > 更新日期：2026-12-23\
-> 状态：已完成（用户 2026-12-23 验收通过；Task 2.4 材质、Task 2.5 光场与 Task 2.6 动效边界已同步）\
+> 状态：已完成（用户 2026-12-23 验收通过；Task 2.4 材质、Task 2.5 光场、Task 2.6 动效与 Task 2.7 地球边界已同步）\
 > 上游依据：[信息架构](./INFORMATION_ARCHITECTURE.md)、[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[模块视觉基准](./MODULE_VISUAL_BASELINE.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)、[Liquid Glass 材质规范](./LIQUID_GLASS_MATERIAL.md)、[滚动与动效系统规范](./SCROLL_AND_MOTION_SYSTEM.md)。\
 > 实现基线：`frontend/src/shared/components/`、`frontend/src/shared/styles/editorial.module.css`、`frontend/src/shared/motion/`、`frontend/src/styles/motion.css`、`frontend/src/features/shell/`、`frontend/src/features/museum/MuseumTabs.tsx`、`frontend/src/features/atlas/AtlasHomePage.tsx`。\
 > 视觉样例：[Task 2.3 组件样例板](../evidence/task-2.3/component-specimen.html)。
@@ -203,6 +203,13 @@ Task 2.3 统一口径：**壳层形态切换点为 900px**；内容网格在已�
 - 应用根节点标记 `data-motion-root="true"`；滚动运行时只以 passive 监听器读取原生滚动位置，输出 `--scroll-progress` / `--scroll-damped` / `--scroll-velocity` 与至多 12 个视差节点的局部 `--parallax-progress`，不调用 `preventDefault`、不改写 `scrollTop`。
 - `[data-reveal]` 与 `[data-reveal-order="1..5"]` 仅控制入场透明度/位移；reduced 模式下直接可见。三档模式（full / lite / reduced）与 900px 壳层断点对齐，详细契约见 [`SCROLL_AND_MOTION_SYSTEM.md`](./SCROLL_AND_MOTION_SYSTEM.md)。
 
+### 3.6 三维地球控件与 SceneDock（Task 2.7 同步）
+
+- **不改变导航层级**：Task 2.7 不新增路由、不修改 `WorldRail` / `ContextBar` / 移动顶栏与底栏 / `AppShell` 结构；只替换 ATLAS 首页右侧主视觉为三维地球原型并保留 `SceneDock`。
+- **地球控件**：`AtlasGlobe` 在首页舞台内提供独立控制组（`role="group"`），包含 4 个镜头预设（亚洲/欧洲与非洲/美洲/全球，`aria-pressed`）与缩放、重置、经纬网开关；按钮沿用 `Button` 文案按钮样式基线与 44px 触摸目标，不新增第五套按钮规范；回退状态保留「重试三维地球」按钮；与 `SceneDock` 的角色分工为「地球相机与图层控制 vs 场景控制壳层预览」，二者不重复。
+- **首屏高度**：桌面 `.globe` 最大宽度收紧至 500px、首页内边距与 Dock 间距收紧后，1440×900 下页面高度 904px，`SceneDock` 首屏可见，Task 2.4 的 `material.spec.ts` 指针聚光测试保持通过；≤899px 时 `.globe` 最大宽度 400px，移动底栏仍在视口底部固定显示。
+- **可访问性**：canvas 为 `role="region"` + 中文 `aria-label`；状态行 `aria-live="polite"`；reduced-motion 下相机动画时长 0；`scrollZoom: false` 与 `touch-action: pan-y` 保持页面滚动、键盘操作与移动端触控不被地球劫持。完整细节见 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md)。
+
 ## 4. 基础组件规范
 
 ### 4.1 Button / ButtonLink / ButtonAnchor
@@ -352,5 +359,5 @@ Task 2.3 统一口径：**壳层形态切换点为 900px**；内容网格在已�
 2. **移动端深层面包屑**：当前路由最大深度 2，顶栏只显示当前页 + 返回；接入城市详情/展馆作品等 ≥3 级路径时，按第 2.3 节契约扩展为后两级。
 3. **通用表单控件**：待首个真实表单任务实现，规则见第 4.7 节；当前登录/注册继续保持无输入框的诚实空态。
 4. **ReturnChip / ImmersiveExit**：契约已定义，等待真实沉浸页面接入；不提前放空组件。
-5. **Liquid Glass 与动效编排**：Task 2.4 已在结构与语义不变的前提下完成玻璃控制层材质深化，外观参数以 [`LIQUID_GLASS_MATERIAL.md`](./LIQUID_GLASS_MATERIAL.md) 与 `tokens.css` 为准；Task 2.6 已完成滚动阻尼、揭示、视差与路由进入编排并在 reduced-motion 下关闭，覆盖搜索浮层、按钮、SceneDock 的 reduced-motion 行为，指针高光保持事件驱动而非自动循环动画；Task 2.6 交付待用户验收，详见 [`SCROLL_AND_MOTION_SYSTEM.md`](./SCROLL_AND_MOTION_SYSTEM.md)。
+5. **Liquid Glass 与动效编排**：Task 2.4 已在结构与语义不变的前提下完成玻璃控制层材质深化，外观参数以 [`LIQUID_GLASS_MATERIAL.md`](./LIQUID_GLASS_MATERIAL.md) 与 `tokens.css` 为准；Task 2.6 已完成滚动阻尼、揭示、视差与路由进入编排并在 reduced-motion 下关闭（用户 2026-12-23 回复「继续2.7」验收通过），覆盖搜索浮层、按钮、SceneDock 的 reduced-motion 行为，指针高光保持事件驱动而非自动循环动画；Task 2.7 已交付三维地球控件与 SceneDock 首屏共存（待用户验收），未改变导航结构、按钮语义与焦点顺序，详见 [`SCROLL_AND_MOTION_SYSTEM.md`](./SCROLL_AND_MOTION_SYSTEM.md) 与 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md)。
 6. **视觉证据**：`docs/evidence/task-2.3/component-specimen.html` 与截图基于实际 Token 渲染，作为本任务状态的视觉对照；不替代 E2E 与单元测试。

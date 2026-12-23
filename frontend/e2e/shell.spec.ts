@@ -8,7 +8,7 @@ test.describe('ATLAS 壳层关键路径', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1, name: /读懂地球/ })).toBeVisible();
     await expect(page.getByTestId('globe-preview')).toBeVisible();
-    await expect(page.getByTestId('webgl-status')).toContainText(/WebGL (可用|不可用)/);
+    await expect(page.getByTestId('webgl-status')).toContainText(/WebGL 2 (可用|不可用)/);
     await expect(page.getByRole('group', { name: '场景控制壳层预览' })).toContainText('待接入');
 
     const overflow = await page.evaluate(() => ({

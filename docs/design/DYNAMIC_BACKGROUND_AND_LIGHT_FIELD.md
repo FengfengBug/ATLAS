@@ -1,8 +1,8 @@
 # ATLAS 动态背景与光场交互原型规范
 
-> 文档版本：v0.1.1（Task 2.5；2026-12-23 用户回复「继续2.6」验收通过）\
+> 文档版本：v0.1.2（Task 2.5；2026-12-23 用户回复「继续2.6」验收通过；Task 2.6 与 Task 2.7 边界已同步）\
 > 更新日期：2026-12-23\
-> 状态：已完成（用户 2026-12-23 回复「继续2.6」验收通过；Task 2.6 已在其边界内实施动效编排，未修改光场）\
+> 状态：已完成（用户 2026-12-23 回复「继续2.6」验收通过；Task 2.6 动效编排未修改光场；Task 2.7 新增 `suspended` 静态让位与无障碍理由优先，不创建第二套 WebGL 上下文）\
 > 上游依据：[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)、[Liquid Glass 材质与组件效果规范](./LIQUID_GLASS_MATERIAL.md)、[模块视觉基准](./MODULE_VISUAL_BASELINE.md)、[导航、布局与基础组件规范](./NAVIGATION_AND_COMPONENTS.md)。\
 > 实现基线：[`lightFieldShader.ts`](../../frontend/src/shared/light/lightFieldShader.ts)、[`lightFieldEngine.ts`](../../frontend/src/shared/light/lightFieldEngine.ts)、[`lightFieldBus.ts`](../../frontend/src/shared/light/lightFieldBus.ts)、[`LightField.tsx`](../../frontend/src/shared/components/LightField.tsx)、[`LightField.module.css`](../../frontend/src/shared/components/LightField.module.css)、[`AtlasHomePage.tsx`](../../frontend/src/features/atlas/AtlasHomePage.tsx)、[`SearchOverlay.tsx`](../../frontend/src/features/shell/SearchOverlay.tsx)、[`tokens.css`](../../frontend/src/styles/tokens.css)。\
 > 视觉样例：[Task 2.5 光场样例板](../evidence/task-2.5/light-field-specimen.html)（截图 [`light-field-specimen-board.png`](../evidence/task-2.5/light-field-specimen-board.png)，1600×2580）。\
@@ -36,7 +36,7 @@
 - **不做无节制全屏粒子或高频重渲染**：没有粒子系统，没有每帧修改 DOM 的动画；唯一高频动作是受限帧率的单次 `drawArrays`。
 - **不遮挡、不改写内容**：光场层 `aria-hidden="true"`、`pointer-events: none`、`contain: layout paint`，不进入焦点顺序，不拦截点击与文本选择。
 - **不新增玻璃/模糊层**：光场不是 `.glassSurface`，不叠加新的 `backdrop-filter`；Task 2.4 的“任意视图 ≤2 层”继续成立。
-- **不把光场当 3D 场景**：ATLAS 首页的球体仍是既有静态几何预览（`GlobePreview`），光场只做舞台氛围底；三维地球交互留待 Task 2.7。
+- **不把光场当 3D 场景**：光场只做舞台氛围底；Task 2.5 时球体为静态几何预览，三维地球交互已在 Task 2.7 以独立 MapLibre 地球实现，并通过 `LightField suspended` 静态让位保持单 WebGL 上下文。
 - **不把遥测当业务数据**：`data-light-signal` 与 `--light-*` 变量只是原型本地观测值，不写入存储、不上报、不驱动业务逻辑。
 
 ### 1.3 范围边界
@@ -282,7 +282,8 @@ $env:JAVA_HOME = 'D:\Tools\Java\jdk-25.0.5.1+2'
 5. **输入阶段性能数据含测试脚本开销**：`searchInputPulse` 的 3 个 >33ms 帧来自自动化高频输入/清空引发的搜索浮层重排，已在规范与 JSON 中标注；未在真实用户节奏下单独隔离测量。
 6. **DPR 与像素上限是结构性截断**：高 DPI 屏幕实际渲染低于物理分辨率，视觉上依靠柔和光场与遮罩掩盖；若未来要提升清晰度，应同时评估填充率与低端设备预算，不可直接取消 `LIGHT_FIELD_MAX_PIXELS` 或 DPR 上限。
 7. **后续任务约束**：Task 2.6 不新增 `.glassSurface` 或模糊层，不叠加同类高频 rAF/指针内联样式写入；任何修改 Shader 输出、`--light-field-opacity`、遮罩 alpha、帧率或像素上限的改动，必须同步更新 `design-tokens.test.ts`、`light-field.spec.ts`、本规范与 `performance-audit.json`。Task 2.6 已遵守：仅新增滚动/揭示/视差运行时，光场文件未改。
-8. **验收结果**：用户 2026-12-23 回复「继续2.6」验收通过，本规范状态更新为「已完成」；Task 2.6 交付后保持「待用户验收」，未进入 Task 2.7。
+8. **验收结果**：用户 2026-12-23 回复「继续2.6」验收通过，本规范状态更新为「已完成」；Task 2.6 交付后由用户回复「继续2.7」验收通过。
+9. **Task 2.7 单上下文联动（未改 Shader/预算）**：`LightField` 新增 `suspended` 属性并拆分为 `StaticLightField` / `ActiveLightField`；当 MapLibre 地球处于加载或 live 时 `suspended=true`，直接渲染静态光场且不探测 WebGL、不创建 canvas；地球回退后恢复能力探测与 shader 路径。`suspended` 下 `data-light-field-reason` 按 `reduced-motion` → `reduced-transparency` → `globe-active` 的优先级标注，保留 Task 2.5 无障碍语义。`LIGHT_FIELD_FRAME_CAP=30`、`LIGHT_FIELD_MAX_PIXELS=360,000`、DPR ≤1.25、`--light-field-opacity`、遮罩 alpha 与 Shader clamp 均未修改；`lightField.test.tsx` 扩至 9 项、`light-field.spec.ts` 保持 18 条（16 通过 / 2 跳过），`design-tokens.test.ts` 复算光场对比度继续通过。详见 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md)。
 
 ## 9. 交付校验摘要
 

@@ -1,11 +1,16 @@
 import { useRef, type PointerEvent } from 'react';
 import styles from './GlobePreview.module.css';
 
+interface GlobePreviewProps {
+  className?: string;
+}
+
 /**
- * ATLAS 地球的静态几何预览。
+ * ATLAS 地球的静态几何降级预览。
  * 只使用内联 SVG 经纬网与轨道线，不依赖 WebGL，也不包含任何伪造的地理数据点。
+ * Task 2.7 起作为 MapLibre 三维地球加载中/不可用时的等价 DOM 视图。
  */
-export function GlobePreview() {
+export function GlobePreview({ className }: GlobePreviewProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
@@ -31,10 +36,10 @@ export function GlobePreview() {
   return (
     <div
       ref={wrapRef}
-      className={styles.wrap}
+      className={[styles.wrap, className].filter(Boolean).join(' ')}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      data-testid="globe-preview"
+      data-testid="globe-static-preview"
     >
       <div className={styles.glow} aria-hidden="true" />
 
@@ -43,7 +48,7 @@ export function GlobePreview() {
           className={styles.svg}
           viewBox="0 0 600 600"
           role="img"
-          aria-label="ATLAS 静态几何球体预览：经纬网与轨道线，仅作壳层视觉示意，不代表实时地图或真实数据分布"
+          aria-label="ATLAS 静态几何球体预览：经纬网与轨道线，仅作三维地球不可用时的降级示意，不代表实时地图或真实数据分布"
         >
           <defs>
             <radialGradient id="atlas-sphere" cx="36%" cy="30%" r="78%">
@@ -125,12 +130,6 @@ export function GlobePreview() {
             <path d="M 536 300 h 16 M 544 292 v 16" />
           </g>
         </svg>
-      </div>
-
-      <div className={styles.captionAnchor} aria-hidden="true">
-        <strong>FIG. 01</strong>
-        <span>Geometry study</span>
-        <span>Non-geographic</span>
       </div>
 
       <svg className={styles.cross} viewBox="0 0 18 18" aria-hidden="true">

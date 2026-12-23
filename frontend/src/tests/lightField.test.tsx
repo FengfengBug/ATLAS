@@ -53,6 +53,37 @@ describe('Task 2.5 动态背景与光场原型', () => {
     expect(screen.getByText('Shader 光场原型 · 可静态降级')).toBeInTheDocument();
   });
 
+  it('三维地球占用 WebGL 时（suspended）静态让位并标注 globe-active', () => {
+    getContextMock.mockReturnValue({});
+    render(<LightField suspended />);
+    const field = screen.getByTestId('light-field');
+    expect(field).toHaveAttribute('data-light-field-mode', 'static');
+    expect(field).toHaveAttribute('data-light-field-reason', 'globe-active');
+    expect(field.querySelector('canvas')).toBeNull();
+    expect(field.querySelector('[data-light-static="globe-active"]')).not.toBeNull();
+    expect(getContextMock).not.toHaveBeenCalled();
+  });
+
+  it('suspended 与 reduced-motion 同时成立时保留无障碍降级原因且不探测 WebGL', () => {
+    mockMatchMedia((query) => query.includes('prefers-reduced-motion'));
+    render(<LightField suspended />);
+    const field = screen.getByTestId('light-field');
+    expect(field).toHaveAttribute('data-light-field-mode', 'static');
+    expect(field).toHaveAttribute('data-light-field-reason', 'reduced-motion');
+    expect(field.querySelector('[data-light-static="reduced-motion"]')).not.toBeNull();
+    expect(getContextMock).not.toHaveBeenCalled();
+  });
+
+  it('suspended 解除后重新探测光场能力并可恢复渲染路径', async () => {
+    getContextMock.mockReturnValue({});
+    const { rerender } = render(<LightField suspended />);
+    expect(getContextMock).not.toHaveBeenCalled();
+    rerender(<LightField suspended={false} />);
+    const field = screen.getByTestId('light-field');
+    await waitFor(() => expect(field).toHaveAttribute('data-light-field-reason', 'shader-error'));
+    expect(getContextMock).toHaveBeenCalled();
+  });
+
   it('prefers-reduced-motion 下直接静态降级且不请求 WebGL', () => {
     getContextMock.mockReturnValue({});
     mockMatchMedia((query) => query.includes('prefers-reduced-motion'));

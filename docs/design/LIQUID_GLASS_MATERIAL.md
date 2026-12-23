@@ -1,6 +1,6 @@
 # ATLAS Liquid Glass 材质与组件效果规范
 
-> 文档版本：v0.1.2（Task 2.4；2026-12-23 用户验收通过，Task 2.5 光场与 Task 2.6 动效边界已同步）\
+> 文档版本：v0.1.3（Task 2.4；2026-12-23 用户验收通过，Task 2.5 光场、Task 2.6 动效与 Task 2.7 地球边界已同步）\
 > 更新日期：2026-12-23\
 > 状态：已完成（用户 2026-12-23 回复「确认验收，继续2.5」验收通过）\
 > 上游依据：[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)、[模块视觉基准](./MODULE_VISUAL_BASELINE.md)、[导航、布局与基础组件规范](./NAVIGATION_AND_COMPONENTS.md)、[参考案例：材质与交互](./reference-cases/material-and-interaction.md)。\
@@ -209,7 +209,11 @@
 
 ## 6.3 Task 2.6 动效编排边界核对
 
-Task 2.6 已交付滚动阻尼、揭示、视差与路由进入编排（待用户验收），未触碰 Liquid Glass 材质基线：`motion.css` 不含 `backdrop-filter` 与 `.glassSurface`，滚动运行时只写 CSS 变量（`--scroll-progress` / `--scroll-damped` / `--scroll-velocity` / `--parallax-progress`）和 `data-scroll-state`，ContextBar 滚动进度条是 2px 赭石细线而非玻璃层。玻璃预算仍为「首页静止 2 层 / 搜索浮层 1 层 / 移动端 2 层」，既有 `material.spec.ts` 15 条与全量 E2E 117 条回归通过。详见 [`SCROLL_AND_MOTION_SYSTEM.md`](./SCROLL_AND_MOTION_SYSTEM.md)。
+Task 2.6 已交付滚动阻尼、揭示、视差与路由进入编排（用户 2026-12-23 回复「继续2.7」验收通过），未触碰 Liquid Glass 材质基线：`motion.css` 不含 `backdrop-filter` 与 `.glassSurface`，滚动运行时只写 CSS 变量（`--scroll-progress` / `--scroll-damped` / `--scroll-velocity` / `--parallax-progress`）和 `data-scroll-state`，ContextBar 滚动进度条是 2px 赭石细线而非玻璃层。玻璃预算仍为「首页静止 2 层 / 搜索浮层 1 层 / 移动端 2 层」，既有 `material.spec.ts` 15 条与 Task 2.7 后的全量 E2E 138 条（118 通过 / 20 跳过）回归通过。详见 [`SCROLL_AND_MOTION_SYSTEM.md`](./SCROLL_AND_MOTION_SYSTEM.md)。
+
+## 6.4 Task 2.7 三维地球边界核对
+
+Task 2.7 已交付 ATLAS 首页 MapLibre GL JS `globe` 三维地球原型（待用户验收），未新增或修改 Liquid Glass 材质基线：`AtlasGlobe.module.css` 不含 `backdrop-filter` 与 `.glassSurface`，底图是单个不透明 WebGL canvas + `pointer-events: none` 的径向高光/暗部叠加层（`--globe-map-sheen` / `--globe-map-shade`），不引入新的可见模糊层；`SceneDock` 继续使用 Task 2.4 的 `tone="dark"` 深色玻璃与 `useGlassSpotlight`；`material.spec.ts` 的指针聚光在桌面地球舞台收紧后继续通过（Dock 保持 1440×900 首屏可见），玻璃预算仍为「首页静止 2 层 / 搜索浮层 1 层 / 移动端 2 层」。详见 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md)。
 
 ## 7. 性能审计
 

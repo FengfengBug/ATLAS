@@ -1,4 +1,5 @@
-import { useWebGLSupport } from '../../shared/hooks/useWebGLSupport';
+import { useState } from 'react';
+import { useWebGL2Support } from '../../shared/hooks/useWebGLSupport';
 import { LightField } from '../../shared/components/LightField';
 import { SceneDock, SceneDockDivider, SceneDockItem, SceneDockLink } from '../../shared/components/SceneDock';
 import { StatusChip } from '../../shared/components/StatusChip';
@@ -9,20 +10,22 @@ import {
   LayersIcon,
   SourceIcon,
 } from '../../shared/components/Icons';
-import { GlobePreview } from './GlobePreview';
+import { AtlasGlobe } from './AtlasGlobe';
 import styles from './AtlasHomePage.module.css';
 import { ButtonLink } from '../../shared/components/Button';
 
 export function AtlasHomePage() {
-  const webglSupported = useWebGLSupport();
+  const webgl2Supported = useWebGL2Support();
+  // 首帧即让光场让位：WebGL 2 可用时三维地球会立刻进入加载并占用唯一 WebGL 上下文。
+  const [globeActive, setGlobeActive] = useState(webgl2Supported);
 
-  const renderingStatus = webglSupported
-    ? 'WebGL 可用 · 当前仍为静态几何预览'
-    : 'WebGL 不可用 · 已按静态降级路径呈现';
+  const renderingStatus = webgl2Supported
+    ? 'WebGL 2 可用 · MapLibre 三维地球原型'
+    : 'WebGL 2 不可用 · 已按静态降级路径呈现';
 
   return (
     <div className={styles.stage} data-parallax-scene="orbit">
-      <LightField />
+      <LightField suspended={globeActive} />
       <span className={styles.cornerMark} aria-hidden="true">
         N 00°00′ / E 00°00′ · SHELL 0.1
       </span>
@@ -66,18 +69,20 @@ export function AtlasHomePage() {
             </div>
             <div>
               <dt>Light field / 光场</dt>
-              <dd>Shader 光场原型 · 可静态降级</dd>
+              <dd>
+                {webgl2Supported
+                  ? globeActive
+                    ? '光场原型 · 三维地球活动时静态让位'
+                    : '光场原型 · 已在地球降级后恢复'
+                  : 'Shader 光场原型 · 可静态降级'}
+              </dd>
             </div>
           </dl>
         </section>
 
         <div className={styles.globeColumn} data-reveal data-reveal-order="2">
           <div className={styles.globeParallax} data-parallax="near">
-            <GlobePreview />
-          </div>
-          <div className={styles.globeCaption}>
-            <span>FIG. 01 / Geometry Study</span>
-            <span>非实时地图 · 仅静态球体几何预览</span>
+            <AtlasGlobe onActiveChange={setGlobeActive} />
           </div>
         </div>
       </div>

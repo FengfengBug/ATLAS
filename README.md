@@ -4,7 +4,7 @@
 > 一个以三维地球为入口，融合全球自然现象探索、城市探索、实体与虚拟艺术博物馆、影视文化展览以及历史文明叙事的交互式数字世界。
 
 [![阶段](https://img.shields.io/badge/阶段-2%20视觉设计系统-6b7f6b)](#开发阶段)
-[![状态](https://img.shields.io/badge/Task%202.6-%E5%BE%85%E7%94%A8%E6%88%B7%E9%AA%8C%E6%94%B6-b08a5e)](#当前项目状态)
+[![状态](https://img.shields.io/badge/Task%202.7-%E5%BE%85%E7%94%A8%E6%88%B7%E9%AA%8C%E6%94%B6-b08a5e)](#当前项目状态)
 [![License](https://img.shields.io/badge/许可-待确定-8a8f98)](#版权与数据说明)
 
 ---
@@ -27,15 +27,17 @@
 - **Task 2.3 导航、布局和基础交互组件设计** 已通过用户验收，状态为 **已完成**；
 - **Task 2.4 Liquid Glass 材质和组件效果实现** 已通过用户验收，状态为 **已完成**；
 - **Task 2.5 动态背景和光场交互原型** 已通过用户验收，状态为 **已完成**（用户 2026-12-23 回复「继续2.6」验收通过）；
-- **Task 2.6 滚动、视差与动效编排** 已交付，状态为 **待用户验收**；
+- **Task 2.6 滚动、视差与动效编排** 已通过用户验收，状态为 **已完成**（用户 2026-12-23 回复「继续2.7」验收通过）；
+- **Task 2.7 ATLAS 三维地球视觉原型** 已交付，状态为 **待用户验收**；
 - 已建立项目目录、治理文档、影视名单模板、16 个设计案例研究、可检索视觉参考索引、原创研究归纳图、产品信息架构与 61 条导航路由索引、领域模型/模块边界文档与索引、24 个外部数据来源的合规研究与注册表，MVP 范围与 68 条验收标准（64 条 P0 + 4 条 P1），系统总体架构方案、32 项技术栈版本矩阵与 12 篇架构决策记录（ADR）；
 - Task 1.8 已交付可运行的 React 19 + Vite 8 Web 应用壳层（48 条 P0 路由壳、桌面/平板/移动端导航、全局搜索浮层、独立管理后台壳层、错误边界、诚实空态与 WebGL 降级）与 Spring Boot 4.2.1 + Spring Modulith 2.2.0 后端骨架（仅 `/actuator/health`），并完成前端单元测试、后端测试、三视口 Playwright 端到端测试与视觉走查截图；
 - Task 2.1 已确定「活态矿物图集（The Living Mineral Atlas）」品牌视觉方向与「经纬 × 地层 × 纸页」核心公式，交付品牌视觉方向主文档、情绪板专册、模块视觉基准文档与 14 行结构化索引、8 张原创情绪图及资产说明；
-- Task 2.2 已建立 Design Token 系统并交付 `docs/design/DESIGN_TOKEN_SYSTEM.md` 规范与 Token 样例板（Task 2.6 后共 **450 个唯一 Token**）；修复 `--text-muted`（`#5f6a64`，4.99:1）与赭石小字（`--ochre-700 #855b2c`，5.28:1）对比度问题，补齐状态语义、数据可视化、深/浅色舞台、玻璃降级与排版/间距/圆角/阴影/动效 Token；全部现有 CSS/TSX 硬编码颜色、字号、间距、圆角、时长已迁移清零并新增 Design Token 自动化测试；
+- Task 2.2 已建立 Design Token 系统并交付 `docs/design/DESIGN_TOKEN_SYSTEM.md` 规范与 Token 样例板（Task 2.7 后共 **463 个唯一 Token**）；修复 `--text-muted`（`#5f6a64`，4.99:1）与赭石小字（`--ochre-700 #855b2c`，5.28:1）对比度问题，补齐状态语义、数据可视化、深/浅色舞台、玻璃降级与排版/间距/圆角/阴影/动效 Token；全部现有 CSS/TSX 硬编码颜色、字号、间距、圆角、时长已迁移清零并新增 Design Token 自动化测试；
 - Task 2.3 已交付 `docs/design/NAVIGATION_AND_COMPONENTS.md` 规范与组件样例板；落地可复用 `Button` / `ButtonLink` / `ButtonAnchor`、`IconButton`、`Kbd`、`ContextBreadcrumb`（>4 级折叠）、`ModuleTabs`（最多 5 项）、`SceneDock`、`PageFrame` 组件，旧 `.btn` 全局类清零；统一桌面/移动双层导航与移动返回入口；
 - Task 2.4 已交付 `docs/design/LIQUID_GLASS_MATERIAL.md` 规范、材质样例板与性能审计 JSON；以 CSS `backdrop-filter` + 四层光学结构实现控制层玻璃材质，`--glass` 校准为 `0.82`，首页 `SceneDock` 切深色玻璃并使用指针高光 Hook `useGlassSpotlight`；任意视图可见模糊层 ≤2（搜索打开时仅 1 层、移动内容区不模糊）；浅/深玻璃可读性达到 WCAG 2.2 AA 并由单测复算，支持 `prefers-reduced-transparency`、`prefers-reduced-motion` 与不支持 `backdrop-filter` 三层降级；新增 `material.spec.ts` 15 条三视口 E2E 与 3 轮性能采样（0 长任务、0 掉帧）；
 - Task 2.5 已交付 `docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md` 规范、光场样例板与性能审计 JSON；以 WebGL1 单全屏 quad 片元 Shader 实现 ATLAS 首页沉浸舞台的柔和矿物光场，支持指针视差 / flare、滚动纵向相位与搜索输入脉冲；帧率封顶 30fps、后备缓冲 ≤360,000 像素、DPR ≤1.25，遥测仅写入白名单本地 CSS 变量；输出 clamp 到最坏 RGB 边界，遮罩下深色舞台全部文字仍达 WCAG 2.2 AA；支持 `no-webgl`、`prefers-reduced-motion`、`prefers-reduced-transparency`、`shader-error` 与 `context-lost` 五类静态降级，不新增玻璃层；新增 `light-field.spec.ts` 18 条三视口 E2E（6 条 ×3 项目）与 3 阶段 ×3 轮性能采样（Shader 实际绘制 27.5 / 27.5 / 29.1 draws·s⁻¹，长任务 0）；
-- Task 2.6 已交付 `docs/design/SCROLL_AND_MOTION_SYSTEM.md` 规范、动效样例板与性能审计 JSON；采用原生滚动 + 单个应用级轻量运行时（不引入 Lenis/GSAP），`full`/`lite`/`reduced` 三档模式按 reduced-motion、粗指针与 900px 断点自动切换；滚动采用指数阻尼平滑减速、60fps 节流、无过冲并在收敛后停止 rAF，最多 12 个视差节点，不调用 `preventDefault`、不劫持搜索浮层/键盘/触控滚动；新增 12 个动效编排 Token（总数 450）、`[data-reveal]` 揭示与路由进入动画、ContextBar 底部滚动进度条及完整 reduced-motion 降级；新增 `motionSystem.test.tsx` 8 项单测与 `motion.spec.ts` 18 条三视口 E2E，性能审计 3 阶段 ×3 轮全程 0 掉帧、0 长任务，不新增玻璃层；
+- Task 2.6 已交付 `docs/design/SCROLL_AND_MOTION_SYSTEM.md` 规范、动效样例板与性能审计 JSON；采用原生滚动 + 单个应用级轻量运行时（不引入 Lenis/GSAP），`full`/`lite`/`reduced` 三档模式按 reduced-motion、粗指针与 900px 断点自动切换；滚动采用指数阻尼平滑减速、60fps 节流、无过冲并在收敛后停止 rAF，最多 12 个视差节点，不调用 `preventDefault`、不劫持搜索浮层/键盘/触控滚动；新增 12 个动效编排 Token（Task 2.6 时总数 450）、`[data-reveal]` 揭示与路由进入动画、ContextBar 底部滚动进度条及完整 reduced-motion 降级；新增 `motionSystem.test.tsx` 8 项单测与 `motion.spec.ts` 18 条三视口 E2E，性能审计 3 阶段 ×3 轮全程 0 掉帧、0 长任务，不新增玻璃层；
+- Task 2.7 已交付 `docs/design/ATLAS_GLOBE_PROTOTYPE.md` 规范、地球样例板与性能审计 JSON；基于 MapLibre GL JS 6.23.1 的 `globe` 投影实现 ATLAS 首页可交互三维地球，离线消费本地 Natural Earth 1:110m 陆地（138,160 B / 127 features / Public Domain）与 19 条经纬网，不请求外部瓦片；新增 `AtlasGlobe` / `AtlasGlobeCanvas` / 档位与底图样式模块、13 个 `--globe-map-*` Token（总数 463）；支持 4 个镜头预设、缩放/重置/经纬网/拖拽/键盘、`high`/`balanced`/`lite` 三档画质（DPR 上限 2 / 1.5 / 1.25）、16 帧均值 >28ms 单向降档、离屏/隐藏暂停与无 WebGL 2 等价静态 fallback（零 MapLibre 请求）；单 WebGL 上下文与光场静态让位联动，context lost 可重试；新增 `atlasGlobe.test.tsx` 11 项与 `atlas-globe.spec.ts` 21 条三视口 E2E，性能审计 3 阶段 ×3 轮 0 帧 >33ms / 0 长任务，无 WebGL 2 节省 459,444 B JS transfer；不新增玻璃层；
 - **仍不包含**数据库、认证/权限、对象存储、外部数据接入、业务 API、真实内容数据或 Docker/Compose 环境；所有内容页保持诚实空态，不渲染虚构数据；
 - 后续任务将在用户逐项验收后按顺序推进。
 
@@ -106,8 +108,8 @@ npm run dev
 
 - 浏览器访问 <http://127.0.0.1:5173/>：根路径即 ATLAS 地球画布壳层；
 - 访问 <http://127.0.0.1:5173/about>：查看前端通过代理探测后端骨架的在线/离线状态；
-- 前端校验：`npm run typecheck`、`npm run lint`、`npm run test`（Vitest，76 项，含 24 项 Design Token、6 项光场测试、10 项导航/组件测试、8 项动效系统测试）、`npm run build`；
-- 端到端与三视口视觉走查：`npm run test:e2e`（Playwright，3 视口共 117 条：含 `material.spec.ts` 15 条、`light-field.spec.ts` 18 条与 `motion.spec.ts` 18 条；10 条仅桌面精细指针/非移动测试在平板/移动跳过；默认使用 Chromium，可先执行 `npx playwright install chromium`；本机已验证可用 `PW_CHANNEL=msedge` 复用已安装 Edge；建议本机使用 `--workers=4` 避免高并发 teardown 偶发超时）；
+- 前端校验：`npm run typecheck`、`npm run lint`、`npm run test`（Vitest，92 项，含 25 项 Design Token、9 项光场测试、11 项三维地球测试、10 项导航/组件测试、8 项动效系统测试）、`npm run build`；
+- 端到端与三视口视觉走查：`npm run test:e2e`（Playwright，3 视口共 138 条：含 `material.spec.ts` 15 条、`light-field.spec.ts` 18 条、`motion.spec.ts` 18 条与 `atlas-globe.spec.ts` 21 条；20 条仅桌面精细指针/非移动测试在平板/移动跳过；默认使用 Chromium，可先执行 `npx playwright install chromium`；本机已验证可用 `PW_CHANNEL=msedge` 复用已安装 Edge；建议本机使用 `--workers=4` 避免高并发 teardown 偶发超时）；
 - 视觉走查截图与记录：`docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md`。
 
 > 当前壳层没有业务数据、认证、数据库或外部数据接入；`/me`、`/studio`、`/admin` 只展示权限边界与空态，音乐展馆保持 Coming Soon，所有页面均不伪造内容或数据。
@@ -145,8 +147,8 @@ ATLAS/
 │
 └── docs/
     ├── WORKLOG.md               # 开发日志、环境记录与跨 AI 交接信息
-    ├── evidence/                # 任务证据（Task 1.8 三视口视觉走查截图、拼图与 live 联通截图；Task 2.2 Token 样例板；Task 2.3 组件样例板；Task 2.4 材质样例板与性能审计；Task 2.5 光场样例板与性能审计；Task 2.6 动效样例板与性能审计）
-    ├── design/                  # 设计文档：Task 1.2 参考库、Task 1.3 信息架构、Task 2.1 品牌视觉方向/情绪板/模块视觉基准、Task 2.2 Design Token 系统、Task 2.3 导航/布局/基础组件规范、Task 2.4 Liquid Glass 材质规范、Task 2.5 动态背景与光场规范、Task 2.6 滚动与动效系统规范
+    ├── evidence/                # 任务证据（Task 1.8 三视口视觉走查截图、拼图与 live 联通截图；Task 2.2 Token 样例板；Task 2.3 组件样例板；Task 2.4 材质样例板与性能审计；Task 2.5 光场样例板与性能审计；Task 2.6 动效样例板与性能审计；Task 2.7 地球样例板、实拍截图与性能审计）
+    ├── design/                  # 设计文档：Task 1.2 参考库、Task 1.3 信息架构、Task 2.1 品牌视觉方向/情绪板/模块视觉基准、Task 2.2 Design Token 系统、Task 2.3 导航/布局/基础组件规范、Task 2.4 Liquid Glass 材质规范、Task 2.5 动态背景与光场规范、Task 2.6 滚动与动效系统规范、Task 2.7 三维地球视觉与交互原型规范
     ├── architecture/            # 领域模型、模块边界、系统总体架构、版本矩阵（Task 1.4 / 1.7）
     │   ├── SYSTEM_ARCHITECTURE.md  # Task 1.7 系统总体架构方案
     │   ├── VERSION_MATRIX.md       # Task 1.7 技术栈版本矩阵
@@ -168,7 +170,7 @@ ATLAS/
 项目按以下十个阶段推进，每个阶段拆分为独立子任务，逐项执行并由用户验收：
 
 1. **阶段一：产品定义与项目治理**（已完成，Task 1.1–1.8）
-2. **阶段二：视觉设计系统**（当前阶段，Task 2.6 待用户验收）
+2. **阶段二：视觉设计系统**（当前阶段，Task 2.7 待用户验收）
 3. **阶段三：工程基础设施**
 4. **阶段四：ATLAS 全球探索核心模块**
 5. **阶段五：ROAM 城市探索模块**
@@ -206,6 +208,9 @@ ATLAS/
 - [`docs/design/SCROLL_AND_MOTION_SYSTEM.md`](docs/design/SCROLL_AND_MOTION_SYSTEM.md)：Task 2.6 滚动、视差与动效编排规范（技术选型、12 个动效 Token、三档模式、阻尼公式、Reveal/Route/Parallax 契约、无障碍、性能与实测）；
 - [`docs/evidence/task-2.6/motion-specimen-board.png`](docs/evidence/task-2.6/motion-specimen-board.png)：Task 2.6 滚轮与动效样例板预览图（由 `motion-specimen.html` 消费真实 `tokens.css` / `global.css` / `motion.css` 生成，1600×2892）；
 - [`docs/evidence/task-2.6/performance-audit.json`](docs/evidence/task-2.6/performance-audit.json)：Task 2.6 性能审计原始数据（3 阶段 ×3 轮：静止 / 滚动交互 / 收敛后静止）；
+- [`docs/design/ATLAS_GLOBE_PROTOTYPE.md`](docs/design/ATLAS_GLOBE_PROTOTYPE.md)：Task 2.7 三维地球视觉与交互原型规范（MapLibre 6.23.1 路线、13 个地球 Token、单 WebGL 上下文、镜头与交互、三档画质与帧预算、降级、无障碍、性能与实现清单）；
+- [`docs/evidence/task-2.7/atlas-globe-specimen-board.png`](docs/evidence/task-2.7/atlas-globe-specimen-board.png)：Task 2.7 地球样例板预览图（由 `atlas-globe-specimen.html` 引用真实预览截图与 Token 生成，1600×5291）；
+- [`docs/evidence/task-2.7/performance-audit.json`](docs/evidence/task-2.7/performance-audit.json)：Task 2.7 性能审计原始数据（3 阶段 ×3 轮：静止 / 镜头与缩放交互 / 收敛后静止，含 DPR 2 与无 WebGL 2 降级对比）；
 - [`assets/brand/README.md`](assets/brand/README.md)：Task 2.1 原创品牌情绪图资产登记与使用边界；
 - [`docs/design/VISUAL_REFERENCE_LIBRARY.md`](docs/design/VISUAL_REFERENCE_LIBRARY.md)：Task 1.2 视觉参考库总纲、16 案例矩阵、跨案例设计模式与模块启发；
 - [`docs/design/reference-cases/`](docs/design/reference-cases/)：按主题分类的 16 个详细案例卡片；
@@ -231,7 +236,7 @@ ATLAS/
 
 ## 版权与数据说明
 
-- 本项目目前尚未接入任何外部数据、影视元数据或图片资源；
+- 本项目目前尚未接入任何外部业务数据、实时事件、影视元数据或未授权图片资源；Task 2.7 原型仅随包使用 Public Domain 的 Natural Earth 1:110m 陆地轮廓作离线视觉基线（见 `frontend/src/assets/atlas/README.md`）；
 - 未来接入的所有数据与媒体资源必须记录来源、作者/版权方、许可或服务条款及署名信息；
 - 所有 API 密钥与敏感配置只通过环境变量或安全配置提供，不提交到仓库；
 - 项目代码许可协议尚未确定，将在后续治理任务中明确。
@@ -242,4 +247,4 @@ ATLAS/
 
 GitHub：<https://github.com/FengfengBug/ATLAS>
 
-> 当前仓库包含 Task 1.1 项目治理基线、Task 1.2 设计研究基线、Task 1.3 信息架构基线、Task 1.4 领域模型/模块边界基线、Task 1.5 外部数据来源与版权合规研究基线、Task 1.6 MVP 范围与验收标准、Task 1.7 系统架构方案/版本矩阵/12 篇 ADR、Task 1.8 Web 应用壳层与前后端初始工程骨架（已通过验收），以及 Task 2.1 品牌视觉方向、情绪板与模块视觉基准（已完成）、Task 2.2 Design Token 系统与 CSS Token 迁移（已完成）、Task 2.3 导航/布局/基础交互组件规范与共享组件实现（已完成）、Task 2.4 Liquid Glass 材质与组件效果（已完成）、Task 2.5 动态背景与光场交互原型（已完成）、Task 2.6 滚动、视差与动效编排（待用户验收）。项目正在按任务清单逐步构建，所有未完成模块均未对外宣称可用。
+> 当前仓库包含 Task 1.1 项目治理基线、Task 1.2 设计研究基线、Task 1.3 信息架构基线、Task 1.4 领域模型/模块边界基线、Task 1.5 外部数据来源与版权合规研究基线、Task 1.6 MVP 范围与验收标准、Task 1.7 系统架构方案/版本矩阵/12 篇 ADR、Task 1.8 Web 应用壳层与前后端初始工程骨架（已通过验收），以及 Task 2.1 品牌视觉方向、情绪板与模块视觉基准（已完成）、Task 2.2 Design Token 系统与 CSS Token 迁移（已完成）、Task 2.3 导航/布局/基础交互组件规范与共享组件实现（已完成）、Task 2.4 Liquid Glass 材质与组件效果（已完成）、Task 2.5 动态背景与光场交互原型（已完成）、Task 2.6 滚动、视差与动效编排（已完成）、Task 2.7 ATLAS 三维地球视觉原型（待用户验收）。项目正在按任务清单逐步构建，所有未完成模块均未对外宣称可用。

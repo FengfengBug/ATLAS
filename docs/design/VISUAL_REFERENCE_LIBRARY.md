@@ -23,7 +23,7 @@
 5. **真实性与来源透明本身就是设计语言。** UNESCO 虚拟博物馆并排展示原始照片与重建模型、承认碎片化；NASA/earth.nullschool 明示观测日期和数据更新周期。ATLAS 应把「实时 / 延迟 / 历史 / Demo」做成一眼可识别、可追溯的界面组件。
 6. **Liquid Glass 只用于导航层与悬浮控件，不用于正文和所有卡片。** Apple 官方说明强调玻璃材质应帮助建立层级、保持可读性，并让内容透过控件呈现；ATLAS 应限制玻璃层数，提供降低透明度与减少动态效果的降级方案。
 7. **滚动驱动叙事必须有边界。** Monet 100 将滚动映射为镜头路径、提供 `Escape` 返回与 6px 拖拽/点击阈值；ATLAS 应保留原生滚动、键盘操作、锚点定位与 `prefers-reduced-motion` 替代方案。
-8. **性能降级从设计阶段开始。** UNESCO 的 LOD 与流式加载、Persepolis 的实例化/视锥裁剪、Monet 100 的移动端去 AO/景深/泛光，都是应写入 Task 2.7 / 2.8 / 9.5 验收清单的模式。
+8. **性能降级从设计阶段开始。** UNESCO 的 LOD 与流式加载、Persepolis 的实例化/视锥裁剪、Monet 100 的移动端去 AO/景深/泛光，都是应写入 Task 2.7 / 2.8 / 9.5 验收清单的模式；**Task 2.7 已按此落地**：三档画质（`high`/`balanced`/`lite`）、16 帧均值 >28ms 单向降档、离屏/隐藏暂停、无 WebGL 2 等价静态 fallback 与懒加载 MapLibre 动态块，详见 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md)。
 9. **避免无边界无限滚动与过暗页面。** 16 个案例中仅有少数适合全屏沉浸式暗场；ATLAS 的普通内容页必须保持明度与阅读舒适度。MUSEUM 可采用环境场景，但必须提供可搜索、可返回、可定位的导航结构。
 10. **Task 1.2 的推荐核心参考（P0）**：NASA Eyes on the Earth、earth.nullschool.net、Google Earth Timelapse、The Museum of the World、Persepolis Reimagined、UNESCO Virtual Museum of Stolen Cultural Objects、Apple Liquid Glass / HIG。其余 9 个案例作为模块与技法专项参考。
 
@@ -341,6 +341,12 @@ Task 2.1「品牌视觉方向与设计基准确定」开始前，应优先回看
 3. 不得把「视觉参考」写成「素材授权」；不得提交未核验许可的图片、截图、模型或字体文件。
 4. 若案例链接失效，保留记录并标注「链接失效/归档位置」，不得编造替代内容。
 5. 每季度或进入下一阶段前复核一次链接、奖项信息与版权状态。
+
+---
+
+## 9. 后续任务落地记录
+
+- **Task 2.7 ATLAS 三维地球视觉原型（已交付，待用户验收）**：将本库关于「地球是导航界面而非背景」「3D 与 DOM/SVG 分工」「性能降级从设计阶段开始」「HUD 沿边缘、不遮挡主体」的模式落到 MapLibre GL JS `globe` 原型：圆形容器 + 简洁周边控件、单一 WebGL 上下文、三档画质与近零交互延迟、完整静态 fallback；详见 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md)。Task 2.8 MUSEUM 展馆仍保持未开始。
 
 ---
 
