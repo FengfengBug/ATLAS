@@ -23,6 +23,7 @@ export function ContextBar() {
       {...spotlightProps}
       className={`${styles.bar} glassSurface`}
       data-glass-tone="light"
+      data-shell-region="context"
     >
       <div className={styles.left}>
         <span className={styles.worldMark} aria-hidden="true" />

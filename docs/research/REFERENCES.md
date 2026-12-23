@@ -232,7 +232,7 @@
 2. **时间维度要成为可见的交互控件**：NASA 的日期范围回放与 iyO 的滚动分层说明，时间/进度控制应直接驱动画面和内容，而非隐藏筛选器。
 3. **展馆的核心是「作品优先 + 空间叙事」**：Deep Beauty 的极简 UI 与展厅结构、iyO 的热点说明、Noomo 的材质个性化，可组合成 MUSEUM 的策展语言；但必须为每个 3D 场景保留可读文本与可访问导航。
 4. **WebGL 与 DOM 分工**：Battuta 与 Khaby Lame 案例都显示，将 3D 视觉层与常规 HTML/SVG 内容/交互分离，更利于响应式、可访问性与内容维护；ATLAS 不应用 WebGL 重写所有文字与表单。
-5. **性能策略应从设计阶段内置**：预烘焙镜头路径（Heidelberg CCUS）、分层细节、按需加载、视口外暂停，以及地图/展馆按需加载，都应进入 Task 2.7 / 2.8 / 9.5 的验收；Task 2.7 已以三档画质、16 帧预算降档、离屏/隐藏暂停与无 WebGL 2 静态 fallback 落实，见 [`ATLAS_GLOBE_PROTOTYPE.md`](../design/ATLAS_GLOBE_PROTOTYPE.md)。
+5. **性能策略应从设计阶段内置**：预烘焙镜头路径（Heidelberg CCUS）、分层细节、按需加载、视口外暂停，以及地图/展馆按需加载，都应进入 Task 2.7 / 2.8 / 9.5 的验收；Task 2.7 已以三档画质、16 帧预算降档、离屏/隐藏暂停与无 WebGL 2 静态 fallback 落实，见 [`ATLAS_GLOBE_PROTOTYPE.md`](../design/ATLAS_GLOBE_PROTOTYPE.md)；Task 2.8 以空间入口懒加载、四类能力阻断零 3D chunk、三档画质与 context lost 降级落实，见 [`MUSEUM_IMMERSIVE_PROTOTYPE.md`](../design/MUSEUM_IMMERSIVE_PROTOTYPE.md)。
 6. **数据新鲜度与来源是界面的一部分**：earth.nullschool 明确列出不同数据的更新周期，NASA 强调观测日期；ATLAS 的实时/延迟/历史/Demo 标识必须成为设计系统组件，而不是页脚小字。
 
 ---
@@ -274,8 +274,21 @@
 
 > Task 2.7 原型不请求外部瓦片、字体或第三方脚本，不把 Natural Earth 陆地轮廓解释为业务事件或实时地理数据；实际瓦片与外部数据接入仍留待 Task 3.3 / 阶段四，并须同步署名、许可与降级测试。
 
+---
+
+## 8. Task 2.8 MUSEUM 沉浸式展馆原型新增技术参考与资产登记
+
+| 资源 | 链接 / 位置 | 许可与用途 |
+| --- | --- | --- |
+| Three.js 0.188.0 | <https://www.npmjs.com/package/three/v/0.188.0>；<https://threejs.org/docs/> | MIT；Task 2.8 仅用于 M07 按需空间展厅的场景、相机、灯光与 CanvasTexture，由 `VirtualHall3D` 动态导入 |
+| React Three Fiber 9.8.2 | <https://www.npmjs.com/package/@react-three/fiber/v/9.8.2>；<https://r3f.docs.pmnd.rs/getting-started/introduction> | MIT；React 19 对应的 R3F 9 渲染桥，仅用于 `VirtualHall3D`；`@types/three` 0.188.0 为开发期类型 |
+| MDN WebGL / Page Visibility / CanvasTexture 参考 | <https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API>；<https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API>；<https://threejs.org/docs/#api/en/textures/CanvasTexture> | WebGL2 能力检测、`webglcontextlost`、页面隐藏暂停与 2D Canvas 生成展品纹理的实现依据；不引入外部图片 |
+| 原创结构样张图版 | `frontend/src/features/museum/prototype/MuseumArtPlate.tsx`、`museumPrototypeData.ts`、`museumArtTexture.ts` | 本仓库原创 SVG / CanvasTexture 结构样张（M04 R-01…R-06 与 M07 潮线/盐霜/沉积页/回声井/退潮之后），不代表真实馆藏、场馆、创作者或用户上传；不随任务引入第三方图片或字体 |
+
+> Task 2.8 原型不请求任何外部图片、字体、模型或网络资源；空间展厅的墙面、画框与灯光色运行时读取 `tokens.css`（`--museum-stage-*`），作品纹理由 2D Canvas 在本地生成。真实场馆/馆藏/用户上传与权利记录仍留待 Task 6.1 及后续模块任务，接入时必须保留结构样张披露、空态与来源/许可字段。
+
 > 注意：本文件及注册表仅作为研究记录，不代表已取得任何数据、图片或影视素材授权；所有外部接入必须在对应模块任务中重新核对官方条款并完成 `SourceRecord`/`RightsRecord`。
 
 ---
 
-*本文档随研究进展持续更新；所有链接访问与信息核对日期：2026-12-22。*
+*本文档随研究进展持续更新；所有链接访问与信息核对日期：2026-12-23。*

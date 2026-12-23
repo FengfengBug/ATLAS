@@ -3,7 +3,7 @@
 > 本文件适用于所有接手 ATLAS 项目的 AI 编程助手、Agent 与自动化协作工具。  
 > 项目根目录：`D:\Project\Java\ATLAS`  
 > GitHub 仓库：<https://github.com/FengfengBug/ATLAS>  
-> 最后更新：2026-12-23（Task 2.7 待用户验收）
+> 最后更新：2026-12-23（Task 2.8 待用户验收）
 
 ---
 
@@ -79,14 +79,15 @@
 - Task 1.7：`已完成`（用户回复「继续1.8」视为验收通过；12 篇 ADR 已更新为「已接受」；交付 `docs/architecture/SYSTEM_ARCHITECTURE.md`、`VERSION_MATRIX.md`、`version-matrix.csv`、`docs/decisions/README.md` 与 ADR-0001–ADR-0012）；
 - Task 1.8：`已完成`（用户回复「继续执行2.1」视为验收通过；Web 应用壳层与初始工程脚手架；阶段一衔接任务，纳入后任务清单共 80 项，原 1.1–9.10 编号与顺序不变）；
 - Task 2.1：`已完成`（用户回复「继续2.2」视为验收通过；交付 `docs/design/BRAND_VISUAL_DIRECTION.md`、`MOODBOARD.md`、`MODULE_VISUAL_BASELINE.md`、`module-visual-baseline-index.csv`、`assets/brand/` 8 张原创情绪图与说明）；
-- Task 2.2：`已完成`（用户 2026-12-23 回复「继续2.3」视为验收通过；交付重写后的 `frontend/src/styles/tokens.css`（Task 2.2 为 413 个唯一 Token / 8 层，Task 2.4 校准后为 428 个，Task 2.5 校准后为 438 个，Task 2.6 后为 450 个，Task 2.7 后为 463 个）、Token 化的 `global.css`/全部 CSS Modules/TSX、`frontend/src/tests/design-tokens.test.ts`、`docs/design/DESIGN_TOKEN_SYSTEM.md` 与 `docs/evidence/task-2.2/` Token 样例板）；
+- Task 2.2：`已完成`（用户 2026-12-23 回复「继续2.3」视为验收通过；交付重写后的 `frontend/src/styles/tokens.css`（Task 2.2 为 413 个唯一 Token / 8 层，Task 2.4 校准后为 428 个，Task 2.5 校准后为 438 个，Task 2.6 后为 450 个，Task 2.7 后为 463 个，Task 2.8 后为 493 个）、Token 化的 `global.css`/全部 CSS Modules/TSX、`frontend/src/tests/design-tokens.test.ts`（Task 2.8 后 28 项）、`docs/design/DESIGN_TOKEN_SYSTEM.md` 与 `docs/evidence/task-2.2/` Token 样例板）；
 - Task 2.3：`已完成`（用户 2026-12-23 回复「通过，继续2.4」验收通过；交付 `docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/evidence/task-2.3/` 组件样例板、共享组件 `Button` / `ButtonLink` / `ButtonAnchor` / `IconButton` / `Kbd` / `ContextBreadcrumb` / `ModuleTabs` / `SceneDock` / `PageFrame`、`frontend/src/tests/components.test.tsx` 及现有页面/壳层迁移；组件测试在 Task 2.4 扩充至 10 项）；
 - Task 2.4：`已完成`（用户 2026-12-23 回复「确认验收，继续2.5」验收通过；交付 `docs/design/LIQUID_GLASS_MATERIAL.md`、`docs/evidence/task-2.4/` 材质样例板与性能审计 JSON、`frontend/src/shared/hooks/useGlassSpotlight.ts`、`tokens.css`/`global.css` 玻璃光学材质、壳层与组件落地、`frontend/e2e/material.spec.ts` 15 条三视口测试）；
 - Task 2.5：`已完成`（用户 2026-12-23 回复「继续2.6」视为验收通过；动态背景和光场交互原型；已交付 `docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`docs/evidence/task-2.5/` 光场样例板（1600×2580）与性能审计 JSON、`frontend/src/shared/light/`（Shader / 引擎 / 输入总线）、`frontend/src/shared/components/LightField.tsx` / `.module.css`、`tokens.css` 10 个光场 Token（428→438）、`AtlasHomePage` 分层集成、`SearchOverlay` 输入脉冲、`lightField.test.tsx` 6 项、`design-tokens.test.ts` 两项与 `e2e/light-field.spec.ts` 18 条三视口测试）；
 - Task 2.6：`已完成`（用户 2026-12-23 回复「继续2.7」验收通过；滚动、视差与动效编排；已交付 `docs/design/SCROLL_AND_MOTION_SYSTEM.md`、`docs/evidence/task-2.6/` 动效样例板（1600×2892）与性能审计 JSON、`frontend/src/shared/motion/`（`motionPolicy.ts` / `motionEngine.ts`）、`frontend/src/styles/motion.css`、`tokens.css` 12 个动效编排 Token（438→450）与 reduced-motion 归零、`AppShell` 路由视图与滚动复位、`ContextBar` 滚动进度条、`AtlasHomePage`/`MuseumOverviewPage`/`PageIntro`/`RoutePlaceholder` 的 reveal 与视差标记、`motionSystem.test.tsx` 8 项、`e2e/motion.spec.ts` 18 条三视口测试）；
-- Task 2.7：`待用户验收`（ATLAS 三维地球视觉原型；已交付 `docs/design/ATLAS_GLOBE_PROTOTYPE.md`、`docs/evidence/task-2.7/` 地球样例板（1600×5291）、8 张真实浏览器截图与性能审计 JSON、`maplibre-gl: 6.23.1`、本地 Public Domain Natural Earth 1:110m 陆地（138,160 B / 127 features）、`AtlasGlobe` / `AtlasGlobeCanvas` / `globeQuality.ts` / `globeStyle.ts` / `atlasGlobeTypes.ts`、`tokens.css` 13 个地球 Token（450→463）、无 WebGL 2 等价 fallback 与单 WebGL 上下文联动、三档画质与帧预算降级、`atlasGlobe.test.tsx` 11 项、`design-tokens.test.ts` 25 项、`lightField.test.tsx` 9 项、`e2e/atlas-globe.spec.ts` 21 条三视口测试；Vitest 92/92、Playwright 138 条中 118 通过 / 20 跳过 / 0 失败、Maven 6/6；不新增玻璃层，不实现 Task 2.8 展馆或业务功能）；
-- Task 2.8–9.10：`未开始`；
-- 下一步：等待用户验收 Task 2.7；验收通过前不得开始 Task 2.8，也不得把 Task 2.7 自行标为「已完成」。
+- Task 2.7：`已完成`（用户 2026-12-23 回复「继续2.8，加油」验收通过；ATLAS 三维地球视觉原型；`docs/design/ATLAS_GLOBE_PROTOTYPE.md`、`docs/evidence/task-2.7/` 地球样例板（1600×5291）、8 张真实浏览器截图与性能审计 JSON、`maplibre-gl: 6.23.1`、本地 Public Domain Natural Earth 1:110m 陆地、`AtlasGlobe` 系列组件、13 个地球 Token（450→463）、无 WebGL 2 等价 fallback 与单 WebGL 上下文联动、`atlasGlobe.test.tsx`、`e2e/atlas-globe.spec.ts`；Vitest 92/92、Playwright 118 通过 / 20 跳过 / 0 失败、Maven 6/6）；
+- Task 2.8：`待用户验收`（MUSEUM 沉浸式展馆视觉原型；已交付 `docs/design/MUSEUM_IMMERSIVE_PROTOTYPE.md`、`docs/evidence/task-2.8/` 沉浸展馆样例板（1600×6397）、20 张真实浏览器截图与性能审计 JSON、M04 `MuseumRealGuidePage`（3 章 × 2 原创 SVG 图版、画廊/文字等价视图、沉浸层焦点与退出契约）、M07 `VirtualPavilionPage`（馆名“潮线之间”、5 件原创作品、7:5 主样张、作品详情、文字视图、四主题）、按需 Three 0.188.0 + R3F 9.8.2 空间展厅（12×11.6×4.4 m 静态展陈室、6 相机停靠点、拖拽/方向键/D-pad/热点/默认关闭自动巡游、三档画质、能力判定与降级重试）、`three`/`@react-three/fiber`/`@types/three` 依赖、30 个 MUSEUM Token（463→493）、`museumPrototype.test.tsx`、`design-tokens.test.ts`（28 项）、`e2e/museum-immersive.spec.ts`；Vitest 107/107、Playwright 136 通过 / 35 跳过 / 0 失败、性能审计 17/17 checks、Maven 6/6）；
+- Task 2.9–9.10：`未开始`；
+- 下一步：等待用户验收 Task 2.8；在用户明确同意进入 Task 2.9 前，不得将 Task 2.8 标为「已完成」，不得开始 Task 2.9。
 
 ---
 
@@ -121,24 +122,25 @@
 
 ---
 
-## 7. 当前阶段特别约束（Task 2.7 待验收）
+## 7. 当前阶段特别约束（Task 2.8 待验收）
 
-Task 2.7 已交付 ATLAS 首页三维地球原型（MapLibre GL JS 6.23.1 `globe` 投影 + 本地 Public Domain Natural Earth 1:110m 陆地 + 19 条经纬网；4 个镜头预设、缩放/重置/经纬网/拖拽/键盘/双击，不自动旋转、不劫持页面滚动；`high`/`balanced`/`lite` 三档画质与 16 帧均值 >28ms 单向降档；无 WebGL 2 等价静态 fallback 且零 MapLibre 请求；`onActiveChange` 协调光场静态让位，context lost 卸载后重试，单 WebGL 上下文；reduced-motion 相机时长 0；不新增玻璃层）；在用户验收并明确进入 Task 2.8 前，不得：
+Task 2.8 已交付 MUSEUM 沉浸展馆视觉原型：M04 真实展览导览（3 章 × 2 原创 SVG 图版、画廊/文字等价视图、URL 状态、全屏沉浸层焦点陷阱 / Esc / 滚动锁定 / 焦点归还）、M07 用户策展虚拟展馆（馆名“潮线之间”、5 件原创作品、7:5 主样张、详情与权利声明、文字视图、四主题）与按需 Three/R3F 空间展厅（12×11.6×4.4 m 静态展陈室、5 件 CanvasTexture 作品、6 相机停靠点、拖拽/方向键/D-pad/热点/默认关闭自动巡游、三档画质、context lost 与 chunk 失败降级重试、能力判定顺序 `mobile ≤899px → reduced-motion → saveData → WebGL2` 与阻断路径零 3D 请求）；30 个 MUSEUM Token 与四主题 ≥4.5:1 对比度；不新增玻璃层，不接入业务数据。在用户验收并明确进入 Task 2.9 前，不得：
 
-- 提前实现 MUSEUM 沉浸式展馆（Task 2.8）或其他后续任务；
-- 把初始壳层扩展为业务实现、数据库、认证权限、对象存储或外部数据接入，或把地球原型接入实时/外部瓦片、事件、城市与气象数据；
+- 提前实现 Task 2.9 响应式与无障碍专项或其他后续任务；
+- 把初始壳层扩展为业务实现、数据库、认证权限、对象存储或外部数据接入，或把真实场馆 / 上传 / 用户账户接入 MUSEUM 原型；
 - 提前实现音乐展馆播放/音乐库/音乐管理或 NEXUS 数字孪生；
 - 下载影视图片或编造影视名单；
 - 修改 `tokens.css` Token 值或新增硬编码颜色/字号/间距/圆角/动效而不重新运行 `frontend/src/tests/design-tokens.test.ts` 与全量测试；
-- 新增第 3 层可见玻璃模糊、把玻璃铺进内容卡片/列表/表格/GeoJSON 图层，或把 `--glass-dark` 叠到浅色纸面/赭石背景（详见 `docs/design/LIQUID_GLASS_MATERIAL.md`）；Task 2.7 未新增玻璃层，玻璃预算继续按「静止 2 / 搜索 1 / 移动 2」守卫；
+- 新增第 3 层可见玻璃模糊、把玻璃铺进内容卡片/列表/表格/GeoJSON 图层，或把 `--glass-dark` 叠到浅色纸面/赭石背景（详见 `docs/design/LIQUID_GLASS_MATERIAL.md`）；Task 2.8 未新增玻璃层，玻璃预算继续按「静止 2 / 搜索 1 / 移动 2」守卫；
 - 提高 `--light-field-opacity`（>0.85）、Shader 输出 clamp、降低遮罩 alpha、放宽 `LIGHT_FIELD_FRAME_CAP`（>30）或 `LIGHT_FIELD_MAX_PIXELS`（>360,000），或在 `LightField suspended` 时探测 WebGL/创建 canvas；
-- 让 MapLibre 与光场同时持有 WebGL 上下文；禁止在 `detectWebGL2Support()` 预检前静态导入 `maplibre-gl`/`AtlasGlobeCanvas`，禁止在无 WebGL 2 时发起 MapLibre 请求，禁止覆盖 `scrollZoom: false` 劫持页面滚动或恢复自动旋转；
-- 修改画质阈值、DPR 上限、帧预算降档或底图 Token 而不更新 `docs/design/ATLAS_GLOBE_PROTOTYPE.md`、`design-tokens.test.ts`、`atlasGlobe.test.tsx`、`atlas-globe.spec.ts` 与性能审计；
-- 直接把其他来源的 GeoJSON/瓦片/字体加入包内而不登记许可、署名为 Public Domain/开放许可并说明不伪装实时数据；
-- 把尚未实现的功能写成「已完成」、真实地图/实时数据或对外宣称已上线；
-- 自行把 Task 2.7 标为「已完成」或开始 Task 2.8。
+- 让 MapLibre 与 Three/R3F 在同一页面同时持有 WebGL 上下文；禁止静态导入 `VirtualHall3D` 或 `three` / `@react-three/fiber` 进入首屏 / 画廊主包，禁止在能力判定未通过时发起 3D chunk 请求或创建 canvas；
+- 调整能力判定顺序、放宽阻断条件、移除 `?view=space` 清理、绕过 `resolveMuseumSpaceQuality` 或 DPR 上限，或删除 `webglcontextlost` / 错误边界降级而不更新规范、单测、E2E 与性能审计；
+- 删除或弱化 M04 / M07 的结构样张披露、来源待 Task 6.1 字段、等价文字视图、作品上传者 / 权利声明、四主题对比度校验或「用户策展 · 虚拟展馆」身份标识；
+- 破坏沉浸层焦点陷阱、Esc / 退出按钮同动作、body 滚动锁定、焦点归还触发按钮 / 作品卡片，或让自动巡游默认开启、不因手动交互暂停；
+- 把尚未实现的功能写成「已完成」、真实馆藏或对外宣称已上线；
+- 自行把 Task 2.8 标为「已完成」或开始 Task 2.9。
 
-Task 2.7 的产出是规范（`docs/design/ATLAS_GLOBE_PROTOTYPE.md`）、地球样例板与性能审计（`docs/evidence/task-2.7/`）、`frontend/src/features/atlas/` 地球组件与样式模块、`frontend/src/assets/atlas/` 本地底图与许可说明、`tokens.css` 13 个地球 Token（450→463）、`LightField` 静态让位与无障碍理由优先、`AtlasHomePage` 首屏舞台收紧、`frontend/src/tests/atlasGlobe.test.tsx` 等测试与 `frontend/e2e/atlas-globe.spec.ts` 21 条；不改变后端、API、数据库、路由结构、搜索语义与业务边界，也不修改 `docs/product/mvp-acceptance-index.csv`、`docs/design/navigation-route-index.csv`、`docs/design/module-visual-baseline-index.csv`、`assets/references/visual-reference-index.csv`、`data/curation/film-tv-list.txt`（保持为空）与 `docs/evidence/task-1.8/visual/*`。后续任务须继续消费 Token、保持玻璃/光场预算与单上下文契约并通过测试门禁。
+Task 2.8 的产出是规范（`docs/design/MUSEUM_IMMERSIVE_PROTOTYPE.md`）、样例板 / 20 张真实浏览器截图 / 性能审计（`docs/evidence/task-2.8/`）、`frontend/src/features/museum/prototype/` 全部原型模块与样式、`routes.tsx` 的 M04/M07 懒加载注册、MUSEUM 概览 / 分区入口链接与空态 CTA、`AppShell` / `ShellProvider` / `WorldRail` / `ContextBar` / `MobileBars` 的 focus mode 支持、`tokens.css` 30 个 MUSEUM Token（463→493）与四主题、`museumPrototype.test.tsx`、`design-tokens.test.ts`（28 项）与 `e2e/museum-immersive.spec.ts` 11 个测试 × 3 项目；不改变后端、API、数据库、路由清单、搜索语义与业务边界，也不修改 `docs/product/mvp-acceptance-index.csv`、`docs/design/navigation-route-index.csv`、`docs/design/module-visual-baseline-index.csv`、`assets/references/visual-reference-index.csv`、`data/curation/film-tv-list.txt`（保持为空）与 `docs/evidence/task-1.8/visual/*`。后续任务须继续消费 Token、保持玻璃/光场/单上下文预算、2D 等价视图与无障碍契约并通过测试门禁。
 
 ---
 

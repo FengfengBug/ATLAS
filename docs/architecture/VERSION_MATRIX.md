@@ -25,7 +25,7 @@
 | 媒体校验 | **TwelveMonkeys ImageIO 3.15.3**（JPEG/PNG/WebP 读取） | WebP 只读；解码后生成 PNG/JPEG 展示图与缩略图，原图私有保存 |
 | 前端运行时/UI | **Node.js 24 LTS**、**React 19.3.0**、**TypeScript 6.0.x** | Node 22.23.2 满足 Vite 最低要求但低于 24 LTS 基线；TS 7.1 仍是 RC，不采用 |
 | 前端构建/路由/状态 | **Vite 8.4.0**、**React Router 8.5.5**、**TanStack Query 5.108.9** | 纯 SPA，不引入 Next.js / Redux |
-| 地图与 3D | **MapLibre GL JS 6.23.1**；**@react-three/fiber 9.8.2** + 匹配 Three.js | MapLibre 负责 ATLAS 地球与 ROAM 地图；R3F 仅用于 MUSEUM 沉浸场景，且不同页同时运行 |
+| 地图与 3D | **MapLibre GL JS 6.23.1**；**three 0.188.0 + @react-three/fiber 9.8.2**（+ `@types/three` 0.188.0） | MapLibre 负责 ATLAS 地球与 ROAM 地图；R3F 仅用于 MUSEUM 沉浸场景，且不同页同时运行；Task 2.7 已安装 MapLibre 6.23.1，Task 2.8 已安装 Three/R3F 并按需懒加载 |
 | UI 动效 | **Motion for React 15.0.3** | 默认动效方案；GSAP/ScrollTrigger、Lenis 仅在原型有明确需求时引入 |
 | 本地基础设施 | **Docker Engine 24+ / Compose v2**、PostgreSQL 18 + PostGIS 3.7、RustFS 1.x | 当前开发机未安装 Docker；Task 3.5 / 3.7 必须解决，否则需新 ADR 记录原生降级方案 |
 | 明确不引入（MVP） | **Redis、消息队列、Elasticsearch、MinIO OSS、TMDB、Nominatim 公共实例、OSRM Demo** | 会话→JDBC、缓存→Caffeine + PG 快照、搜索→pg_trgm、对象存储→RustFS |
@@ -98,7 +98,7 @@
 
 - **默认只引入 Motion for React**：承担页面切换、悬停、布局与拖拽反馈；
 - **GSAP + ScrollTrigger / Lenis 不纳入默认依赖**：只在 Task 2.x 原型证明确有复杂滚动叙事场景并经用户确认后引入；避免与 Motion 重复及滚动劫持无障碍问题；
-- **MapLibre 与 R3F 分工**：MapLibre 承担所有地理地图/地球，Three.js/R3F 只承担非地理的 MUSEUM 沉浸 3D 场景，且两套 WebGL 不在同一页面同时初始化；GSAP/Lenis 不用于绕过此规则。Task 2.7 已在 ATLAS 首页按需引入 `maplibre-gl@6.23.1`（`globe` 投影、显式 worker、无 WebGL 2 等价 fallback），并与光场通过 `suspended` 静态让位保持单 WebGL 上下文；Task 3.3 复核锁定与构建配置。
+- **MapLibre 与 R3F 分工**：MapLibre 承担所有地理地图/地球，Three.js/R3F 只承担非地理的 MUSEUM 沉浸 3D 场景，且两套 WebGL 不在同一页面同时初始化；GSAP/Lenis 不用于绕过此规则。Task 2.7 已在 ATLAS 首页按需引入 `maplibre-gl@6.23.1`（`globe` 投影、显式 worker、无 WebGL 2 等价 fallback），并与光场通过 `suspended` 静态让位保持单 WebGL 上下文；Task 2.8 已引入 `three@0.188.0`、`@react-three/fiber@9.8.2` 与 `@types/three@0.188.0`，仅由 M07 空间入口动态导入 `VirtualHall3D`（`frameloop` 隐藏停帧、`dpr` 画质上限、三档纹理尺寸、context lost 降级），能力阻断路径零 3D chunk，不与 MapLibre 同页运行；Task 3.3 复核锁定与构建配置。
 
 ---
 
@@ -147,4 +147,4 @@
 
 ---
 
-*本文档为 Task 1.7 交付稿，已于 2026-12-22 通过用户验收；Task 1.8 已预锁定脚手架依赖版本，正式环境验证与补丁回填在 Task 3.1/3.3/3.5/3.7 执行。*
+*本文档为 Task 1.7 交付稿，已于 2026-12-22 通过用户验收；Task 1.8 已预锁定脚手架依赖版本，Task 2.7 已锁定安装 MapLibre GL JS 6.23.1，Task 2.8 已锁定安装 three 0.188.0 / @react-three/fiber 9.8.2 / @types/three 0.188.0；正式环境验证与补丁回填在 Task 3.1/3.3/3.5/3.7 执行。*

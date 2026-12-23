@@ -10,6 +10,10 @@ import {
   MusicIcon,
 } from '../../shared/components/Icons';
 import styles from './MuseumOverviewPage.module.css';
+import {
+  REAL_GUIDE_PROTOTYPE_PATH,
+  VIRTUAL_PROTOTYPE_PATH,
+} from './prototype/museumPrototypeData';
 
 function BuildingArt() {
   return (
@@ -225,6 +229,21 @@ export function MuseumOverviewPage() {
             <strong>当前为 MUSEUM 壳层预览：</strong>四类展馆均无业务数据，空态与徽标规则已经生效。
           </p>
           <Link to="/sources">查看真实 / 虚拟 / Demo 的区分规则 →</Link>
+        </div>
+
+        <div
+          className={styles.footnote}
+          data-testid="museum-prototype-links"
+          data-reveal
+          data-reveal-order="6"
+        >
+          <p>
+            <strong>Task 2.8 结构原型：</strong>
+            <Link to={REAL_GUIDE_PROTOTYPE_PATH}>真实展览导览（结构样张）</Link>
+            {' · '}
+            <Link to={VIRTUAL_PROTOTYPE_PATH}>虚拟展馆公开体验（结构样张）</Link>
+            。两者均不指向真实场馆、真实用户或真实馆藏。
+          </p>
         </div>
 
         <PageFooter />

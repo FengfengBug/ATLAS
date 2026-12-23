@@ -26,6 +26,16 @@ const MuseumFilmPage = lazy(() =>
 const MusicComingSoonPage = lazy(() =>
   import('../features/museum/MusicComingSoonPage').then((m) => ({ default: m.MusicComingSoonPage })),
 );
+const MuseumRealGuidePage = lazy(() =>
+  import('../features/museum/prototype/MuseumRealGuidePage').then((m) => ({
+    default: m.MuseumRealGuidePage,
+  })),
+);
+const MuseumVirtualPavilionPage = lazy(() =>
+  import('../features/museum/prototype/VirtualPavilionPage').then((m) => ({
+    default: m.MuseumVirtualPavilionPage,
+  })),
+);
 const ChroniclePage = lazy(() =>
   import('../features/chronicle/ChroniclePage').then((m) => ({ default: m.ChroniclePage })),
 );
@@ -49,7 +59,9 @@ const CUSTOM_ELEMENTS: Record<string, ReactElement> = {
   R01: <RoamPage />,
   M01: <MuseumOverviewPage />,
   M02: <MuseumRealPage />,
+  M04: <MuseumRealGuidePage />,
   M06: <MuseumVirtualPage />,
+  M07: <MuseumVirtualPavilionPage />,
   M09: <MuseumFilmPage />,
   M11: <MusicComingSoonPage />,
   C01: <ChroniclePage />,

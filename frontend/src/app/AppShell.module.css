@@ -25,6 +25,24 @@
   min-height: 100%;
 }
 
+/* Immersive museum prototype: collapse the public shell without removing it from the route tree */
+.shell[data-focus-mode="true"] {
+  background: var(--museum-stage-bg);
+}
+
+.shell[data-focus-mode="true"] [data-shell-region="rail"],
+.shell[data-focus-mode="true"] [data-shell-region="context"],
+.shell[data-focus-mode="true"] [data-shell-region="mobile-top"],
+.shell[data-focus-mode="true"] [data-shell-region="mobile-bar"] {
+  display: none;
+}
+
+.shell[data-focus-mode="true"] .frame {
+  margin-left: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
 @media (max-width: 899px) {
   .frame {
     margin-left: 0;

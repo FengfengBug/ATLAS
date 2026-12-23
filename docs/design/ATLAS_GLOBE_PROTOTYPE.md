@@ -1,8 +1,8 @@
 # ATLAS 三维地球视觉与交互原型规范
 
-> 文档版本：v0.1.0（Task 2.7）\
+> 文档版本：v0.1.1（Task 2.7 交付稿；验收后补充 Task 2.8 交接状态）\
 > 更新日期：2026-12-23\
-> 状态：待用户验收\
+> 状态：已完成（用户 2026-12-23 回复「继续2.8，加油」验收通过）\
 > 上游依据：[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[模块视觉基准](./MODULE_VISUAL_BASELINE.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)、[Liquid Glass 材质与组件效果规范](./LIQUID_GLASS_MATERIAL.md)、[动态背景与光场交互原型规范](./DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md)、[滚动、视差与动效编排规范](./SCROLL_AND_MOTION_SYSTEM.md)、[ADR-0011 前端渲染与 WebGL 降级](../decisions/ADR-0011-frontend-rendering-and-webgl-fallback.md)。\
 > 实现基线：[`AtlasGlobe.tsx`](../../frontend/src/features/atlas/AtlasGlobe.tsx)、[`AtlasGlobeCanvas.tsx`](../../frontend/src/features/atlas/AtlasGlobeCanvas.tsx)、[`AtlasGlobe.module.css`](../../frontend/src/features/atlas/AtlasGlobe.module.css)、[`globeQuality.ts`](../../frontend/src/features/atlas/globeQuality.ts)、[`globeStyle.ts`](../../frontend/src/features/atlas/globeStyle.ts)、[`atlasGlobeTypes.ts`](../../frontend/src/features/atlas/atlasGlobeTypes.ts)、[`AtlasHomePage.tsx`](../../frontend/src/features/atlas/AtlasHomePage.tsx)、[`LightField.tsx`](../../frontend/src/shared/components/LightField.tsx)、[`tokens.css`](../../frontend/src/styles/tokens.css)。\
 > 底图资产：[`natural-earth-land-110m.json`](../../frontend/src/assets/atlas/natural-earth-land-110m.json)（138,160 bytes，127 个 features，Public Domain），登记说明见 [`assets/atlas/README.md`](../../frontend/src/assets/atlas/README.md)。\
@@ -21,7 +21,7 @@
 7. **视觉**：深墨矿绿水面、矿绿陆地、赭石色赤道/本初子午线与南北回归线、米白经纬网；9 色底图叠加上下两层径向渐变（高光/暗部）、圆形细框、`FIG. 01` 图版标记与底部胶囊相机读数。桌面 1440×900 下舞台仍保持首屏可见 SceneDock，地球浏览器舞台为 498×498。
 8. **性能实测**：生产预览、Edge 159 headless、1440×900 DPR 1、3 阶段 ×3 轮：静止 165.1 fps、镜头/缩放交互 165.0 fps、操作后回落 165.3 fps；三阶段 0 帧 >33ms、0 长任务、0 Layout；首屏 16 个资源共 668,330 B transfer / 2,329,620 B decoded；无 WebGL 2 时只加载 8 个脚本（178,306 B transfer / 535,729 B decoded），节省 459,444 B JS transfer 且零 MapLibre 请求。DPR 2 下 `high` 缓冲 996×996（992,016 px），低端注入下 `lite` 缓冲 623×623（388,129 px，为 `high` 的 39.1%）。
 9. **验证结果**：`tsc --noEmit` 0 error、`eslint .` 0 error；Vitest **92/92**（11 文件，`atlasGlobe` 11、`lightField` 9、`design-tokens` 25）；Playwright 全量 **138 条：118 通过 / 20 跳过 / 0 失败**（新增 `atlas-globe.spec.ts` 21 条中 11 通过 / 10 跳过）；Vite build 成功；Maven 后端回归 6/6。样例板 1600×5291，`overflow: 0`、`clipped: []`、图片 0 破损、0 console/page error。
-10. **范围边界**：本任务不实现 Task 2.8 MUSEUM 展馆原型、Task 2.9 响应式与无障碍专项，不接入实时事件、城市点、气象/地震数据或任何业务 API/数据库/认证；交付时保持「待用户验收」，不自行宣布完成。
+10. **范围边界**：本任务不实现 Task 2.8 MUSEUM 展馆原型、Task 2.9 响应式与无障碍专项，不接入实时事件、城市点、气象/地震数据或任何业务 API/数据库/认证；交付时曾保持「待用户验收」，用户 2026-12-23 回复「继续2.8，加油」后验收通过，Task 2.8 已另行交付（见 [`MUSEUM_IMMERSIVE_PROTOTYPE.md`](./MUSEUM_IMMERSIVE_PROTOTYPE.md)）。
 
 ## 1. 技术选型与边界
 
@@ -298,11 +298,11 @@ fallback ◀──────────────────────�
 5. **相机边界**：仅支持球面 `globe` 投影与恒定 pitch/bearing；不支持 3D 地形、倾斜视角、离线瓦片源或自定义标注聚合，这些属于后续数据与地图任务。
 6. **外部请求**：原型不请求任何外部资源；若后续接入真实瓦片/字体/图例，必须新增来源、许可、署名、网络失败降级与离线测试。
 7. **首屏高度**：1440×900 下页面高度 904px，首屏可见 SceneDock 与说明，仅余 4px 级滚动；更矮桌面视口需滚动查看底部说明，这是可接受的响应式行为。
-8. **Task 2.8 未开始**：MUSEUM 沉浸式展馆原型不在本任务范围；本规范的地球组件与单上下文协调器可被后续任务复用，但不得破坏既有 fallback、Token 与无障碍契约。
+8. **Task 2.8 已交接（不改变本规范契约）**：MUSEUM 沉浸式展馆原型已交付（待用户验收），其 3D 空间展厅使用 Three/R3F 且仅由 M07 按需入口动态导入，不与本规范的 MapLibre 地球同页同时持有 WebGL 上下文；本规范的地球组件、单上下文协调器、fallback、Token 与无障碍契约保持不变。Task 2.8 不修改 Token 总数 493 的既有地球 Token，详见 [`MUSEUM_IMMERSIVE_PROTOTYPE.md`](./MUSEUM_IMMERSIVE_PROTOTYPE.md)。
 
 ## 12. 交付校验摘要
 
 - 需求：ATLAS 首页可交互三维地球、镜头预设/缩放/重置/经纬网/拖拽/键盘、三档画质与帧预算降级、无 WebGL 2 等价降级与 context lost 重试、单 WebGL 上下文、真实浏览器与性能证据、规范与样例板。
 - 证据：`docs/design/ATLAS_GLOBE_PROTOTYPE.md`（本文件）、`docs/evidence/task-2.7/atlas-globe-specimen.html`、`atlas-globe-specimen-board.png`（1600×5291）、`screenshots/` 8 张、`performance-audit.json`。
 - 测试：Vitest 92/92、Playwright 138 条（118 通过 / 20 跳过 / 0 失败）、Vite build 成功、Maven 6/6、tsc/eslint 0 error。
-- 当前状态：**待用户验收**；下一项任务为 **Task 2.8 MUSEUM 沉浸式展馆视觉原型**，仅在用户验收并明确同意后开始。
+- 当前状态：**已完成**（用户 2026-12-23 回复「继续2.8，加油」验收通过）；下一项任务为 **Task 2.9 响应式设计和无障碍交互检查**，仅在 Task 2.8 验收通过并明确同意后开始。

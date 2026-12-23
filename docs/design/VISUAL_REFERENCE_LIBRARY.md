@@ -310,7 +310,7 @@ assets/references/
 ### 7.1 本任务未完成、不应越界的事项
 
 - 未定稿品牌视觉方向、Logo、字体授权与 Design Token（Task 2.1 / 2.2）；
-- 未实现 Liquid Glass 组件、动态背景、滚动系统或 3D 场景原型（Task 2.4–2.8）；
+- 未实现 Liquid Glass 组件、动态背景、滚动系统或 3D 场景原型（Task 2.4–2.8；Task 1.2 交付时边界，后续落地见第 9 节）；
 - 未验证具体前端依赖版本与性能（Task 1.7 / 3.1 / 3.3 / 9.5）；
 - 未接入任何外部数据或影视元数据（Task 1.5 / 4.x / 6.x）；
 - 未下载或打包任何第三方网站截图、视频、模型、图片素材。
@@ -346,8 +346,9 @@ Task 2.1「品牌视觉方向与设计基准确定」开始前，应优先回看
 
 ## 9. 后续任务落地记录
 
-- **Task 2.7 ATLAS 三维地球视觉原型（已交付，待用户验收）**：将本库关于「地球是导航界面而非背景」「3D 与 DOM/SVG 分工」「性能降级从设计阶段开始」「HUD 沿边缘、不遮挡主体」的模式落到 MapLibre GL JS `globe` 原型：圆形容器 + 简洁周边控件、单一 WebGL 上下文、三档画质与近零交互延迟、完整静态 fallback；详见 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md)。Task 2.8 MUSEUM 展馆仍保持未开始。
+- **Task 2.7 ATLAS 三维地球视觉原型（已完成）**：将本库关于「地球是导航界面而非背景」「3D 与 DOM/SVG 分工」「性能降级从设计阶段开始」「HUD 沿边缘、不遮挡主体」的模式落到 MapLibre GL JS `globe` 原型：圆形容器 + 简洁周边控件、单一 WebGL 上下文、三档画质与近零交互延迟、完整静态 fallback；详见 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md)。
+- **Task 2.8 MUSEUM 沉浸式展馆视觉原型（已交付，待用户验收）**：将本库关于「阅读纸面与沉浸舞台分离」「结构样张必须显式标识、不冒充馆藏」「3D 只做按需渐进增强且保留等价文字/画廊视图」「自动巡游默认关闭且可随时打断」的模式落到 M04 真实导览与 M07 用户策展虚拟展馆：3 章 × 2 原创抽象 SVG、5 件原创图版与 7:5 主样张、四主题、按需 Three/R3F 空间展厅与四类能力阻断零 3D chunk；详见 [`MUSEUM_IMMERSIVE_PROTOTYPE.md`](./MUSEUM_IMMERSIVE_PROTOTYPE.md)。
 
 ---
 
-*文档结束。最后核对日期：2026-12-22。*
+*文档结束。最后核对日期：2026-12-23。*

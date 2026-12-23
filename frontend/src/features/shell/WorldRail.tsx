@@ -9,7 +9,7 @@ export function WorldRail() {
   const { openSearch } = useShell();
 
   return (
-    <aside className={styles.rail} aria-label="ATLAS 世界导航">
+    <aside className={styles.rail} aria-label="ATLAS 世界导航" data-shell-region="rail">
       <Link to="/" className={styles.brand} aria-label="ATLAS 地球画布首页">
         <BrandMark size={34} tone="light" />
         <span className={styles.brandWord} aria-hidden="true">

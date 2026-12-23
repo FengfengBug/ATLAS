@@ -1,8 +1,8 @@
 # ATLAS 滚动、视差与动效编排规范
 
-> 文档版本：v0.1.1（Task 2.6；2026-12-23 用户回复「继续2.7」验收通过，Task 2.7 边界已同步）\
+> 文档版本：v0.1.2（Task 2.6；2026-12-23 用户回复「继续2.7」验收通过，Task 2.7 边界已同步；Task 2.8 展馆沉浸边界与 `--dur-medium` 复用已同步）\
 > 更新日期：2026-12-23\
-> 状态：已完成（用户 2026-12-23 回复「继续2.7」验收通过；Task 2.7 地球原型未破坏滚动/视差/降级契约）\
+> 状态：已完成（用户 2026-12-23 回复「继续2.7」验收通过；Task 2.7 地球原型与 Task 2.8 展馆原型均未破坏滚动/视差/降级契约）\
 > 上游依据：[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)、[导航、布局与基础组件规范](./NAVIGATION_AND_COMPONENTS.md)、[Liquid Glass 材质与组件效果规范](./LIQUID_GLASS_MATERIAL.md)、[动态背景与光场交互原型规范](./DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md)。\
 > 实现基线：[`motionPolicy.ts`](../../frontend/src/shared/motion/motionPolicy.ts)、[`motionEngine.ts`](../../frontend/src/shared/motion/motionEngine.ts)、[`motion.css`](../../frontend/src/styles/motion.css)、[`AppShell.tsx`](../../frontend/src/app/AppShell.tsx)、[`ContextBar.tsx`](../../frontend/src/features/shell/ContextBar.tsx)、[`AtlasHomePage.tsx`](../../frontend/src/features/atlas/AtlasHomePage.tsx)、[`MuseumOverviewPage.tsx`](../../frontend/src/features/museum/MuseumOverviewPage.tsx)、[`PageIntro.tsx`](../../frontend/src/shared/components/PageIntro.tsx)、[`RoutePlaceholder.tsx`](../../frontend/src/features/system/RoutePlaceholder.tsx)、[`tokens.css`](../../frontend/src/styles/tokens.css)。\
 > 视觉样例：[Task 2.6 动效样例板](../evidence/task-2.6/motion-specimen.html)（截图 [`motion-specimen-board.png`](../evidence/task-2.6/motion-specimen-board.png)，1600×2892）。\
@@ -229,6 +229,7 @@ idle ──(scroll, lite/reduced)──▶ idle（直接 target = damped）
 5. **不提供用户手动动效强度面板**：当前只遵循系统媒体查询，不新增设置入口或持久化偏好。
 6. **视差节点上限**：固定 12 个；后续任务若需要更多视差装饰，必须先更新 `motionPolicy.ts`、`motion.spec.ts` 与性能审计，不可静默超限。
 7. **Task 2.7 已交接（未破坏契约）**：三维地球视觉与交互原型已交付并保持 `data-parallax` / `data-reveal` / `data-route-view` 不变；Task 2.7 的 `AtlasGlobe` 使用 `scrollZoom: false` 不劫持滚轮，新增 13 个地球 Token 后总数 463，`motion.spec.ts` 18 条与 `motionSystem.test.tsx` 8 项继续通过；详见 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md)。
+8. **Task 2.8 已交接（未破坏契约）**：MUSEUM 走读与沉浸层不新增滚动劫持；M04 舞台过渡仅复用既有 `--dur-medium`（300ms，reduced-motion 下退化为 `--dur-instant` 0），M07 空间展厅的自动巡游默认关闭、用户操作即暂停且 reduced-motion 直接阻断 3D；`tokens.css` 新增 30 个 MUSEUM Token 后总数 493，`motion.spec.ts` 18 条与 `motionSystem.test.tsx` 8 项继续通过；详见 [`MUSEUM_IMMERSIVE_PROTOTYPE.md`](./MUSEUM_IMMERSIVE_PROTOTYPE.md)。
 
 ## 11. Task 2.7 交接核对
 
@@ -236,3 +237,10 @@ idle ──(scroll, lite/reduced)──▶ idle（直接 target = damped）
 - **动效与 reduced-motion**：MapLibre 相机 `easeTo` 在地球组件内部独立处理，`prefers-reduced-motion: reduce` 下时长 0；Task 2.6 的 `reduced` 模式（route animation none、6/6 reveal visible、无视差）不变，Task 2.7 E2E 断言 reduced 下切换镜头 <350ms。
 - **玻璃与 Token**：Task 2.7 未新增 `.glassSurface` 或 `backdrop-filter`，玻璃预算「静止 2 / 搜索 1 / 移动 2」继续由 `material.spec.ts` 15 条守卫；`tokens.css` 新增 13 个 `--globe-map-*` Token（总 463），`design-tokens.test.ts` 扩至 25 项通过。
 - **回归状态**：Task 2.7 交付后 Vitest 92/92、Playwright 全量 138 条（118 通过 / 20 跳过 / 0 失败）、Vite build 成功、Maven 6/6；`motion.spec.ts` 18 条与 `motionSystem.test.tsx` 8 项继续通过。用户 2026-12-23 回复「继续2.7」验收通过 Task 2.6；本规范保持「已完成」。
+
+## 12. Task 2.8 交接核对
+
+- **滚动与视差**：MUSEUM 真实导览与虚拟展馆保持原生文档滚动；M04 沉浸层 / M07 空间 overlay 打开时仅通过 `useImmersiveDialog` 锁定 body 滚动，关闭后恢复；不新增视差节点、不改写 `scrollTop`、不调用 `preventDefault` 拦截滚轮。
+- **动效与 reduced-motion**：M04 舞台淡入复用 `--dur-medium`（300ms），reduced-motion 下归零；M07 空间自动巡游默认关且约 4.8s 步进可被拖拽/方向键/热点/手动切件打断；reduced-motion 直接阻断 3D 并保留画廊/文字视图。未新增 Lenis/GSAP。
+- **玻璃与 Token**：Task 2.8 未新增 `.glassSurface` 或 `backdrop-filter`，玻璃预算「静止 2 / 搜索 1 / 移动 2」继续由 `material.spec.ts` 15 条守卫；`tokens.css` 新增 30 个 `--museum-*` Token（总 493），`design-tokens.test.ts` 扩至 28 项通过。
+- **回归状态**：Task 2.8 交付后 Vitest 107/107、Playwright 全量 171 条（136 通过 / 35 跳过 / 0 失败）、Vite build 成功、Maven 6/6；`motion.spec.ts` 18 条与 `motionSystem.test.tsx` 8 项继续通过。本规范保持「已完成」；Task 2.8 状态为「待用户验收」。

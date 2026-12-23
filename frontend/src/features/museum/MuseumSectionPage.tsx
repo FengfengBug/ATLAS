@@ -22,6 +22,7 @@ interface MuseumSectionPageProps {
   emptyNote: string;
   principles: Array<{ index: string; title: string; body: string }>;
   principlesLabel: string;
+  prototypeLink?: { to: string; label: string };
 }
 
 export function MuseumSectionPage({
@@ -39,6 +40,7 @@ export function MuseumSectionPage({
   emptyNote,
   principles,
   principlesLabel,
+  prototypeLink,
 }: MuseumSectionPageProps) {
   return (
     <div className={styles.page}>
@@ -75,6 +77,11 @@ export function MuseumSectionPage({
             title={emptyTitle}
             actions={
               <>
+                {prototypeLink ? (
+                  <ButtonLink to={prototypeLink.to} variant="accent" data-testid="museum-prototype-cta">
+                    {prototypeLink.label}
+                  </ButtonLink>
+                ) : null}
                 <ButtonLink to="/museum" variant="primary">
                   回到展馆总览
                 </ButtonLink>

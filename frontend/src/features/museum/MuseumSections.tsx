@@ -1,4 +1,8 @@
 import { MuseumSectionPage } from './MuseumSectionPage';
+import {
+  REAL_GUIDE_PROTOTYPE_PATH,
+  VIRTUAL_PROTOTYPE_PATH,
+} from './prototype/museumPrototypeData';
 
 export function MuseumRealPage() {
   return (
@@ -13,7 +17,11 @@ export function MuseumRealPage() {
       statusLabel="目录与来源待接入"
       emptyIndex="R1"
       emptyTitle="真实场馆目录尚未接入"
-      emptyNote="Task 6.1–6.4 接入可核验来源前，不生成示例场馆、示例展览或示例作品。"
+      emptyNote="Task 6.1–6.4 接入可核验来源前，不生成示例场馆、示例展览或示例作品；可先查看不指向真实机构的结构原型。"
+      prototypeLink={{
+        to: REAL_GUIDE_PROTOTYPE_PATH,
+        label: '查看真实导览结构原型',
+      }}
       emptyBody={
         <>
           <p>
@@ -57,7 +65,11 @@ export function MuseumVirtualPage() {
       statusLabel="公开策展内容待接入"
       emptyIndex="V1"
       emptyTitle="暂无公开虚拟展馆"
-      emptyNote="虚拟展馆的创建、编辑与公开访问将随 Task 6.8–6.9 与身份系统一起接入。"
+      emptyNote="虚拟展馆的创建、编辑与公开访问将随 Task 6.8–6.9 与身份系统一起接入；当前可先查看不指向真实用户的结构样张。"
+      prototypeLink={{
+        to: VIRTUAL_PROTOTYPE_PATH,
+        label: '查看虚拟展馆结构原型',
+      }}
       emptyBody={
         <>
           <p>

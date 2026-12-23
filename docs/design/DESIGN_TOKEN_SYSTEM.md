@@ -1,6 +1,6 @@
 # ATLAS Design Token System — 活态矿物图集
 
-> 版本：v0.1.4（Task 2.2 交付；Task 2.4 材质校准；Task 2.5 光场 Token；Task 2.6 动效编排 Token；Task 2.7 地球底图与叠加 Token）\
+> 版本：v0.1.5（Task 2.2 交付；Task 2.4 材质校准；Task 2.5 光场 Token；Task 2.6 动效编排 Token；Task 2.7 地球底图与叠加 Token；Task 2.8 MUSEUM 展馆舞台/图版/导览 Token）\
 > 更新日期：2026-12-23\
 > 所属任务：Task 2.2 色彩、字体、间距和材质设计 Token 建立\
 > 上游依据：[`BRAND_VISUAL_DIRECTION.md`](BRAND_VISUAL_DIRECTION.md)、[`MODULE_VISUAL_BASELINE.md`](MODULE_VISUAL_BASELINE.md)、[`MOODBOARD.md`](MOODBOARD.md)\
@@ -11,7 +11,7 @@
 
 ## 0. 一页结论
 
-1. **唯一入口**：全部 Design Token 集中在 `frontend/src/styles/tokens.css`，共 **463 个唯一 CSS 自定义属性**（Task 2.4 新增 15 个玻璃光学/阴影 Token；Task 2.5 新增 10 个光场调色/遮罩/降级 Token；Task 2.6 新增 12 个动效编排 Token；Task 2.7 新增 13 个地球底图与叠加 Token），按 8 层组织：原始色阶 → 语义色 → 材质/场景 → 排版 → 间距/布局 → 形状 → 阴影 → 动效。
+1. **唯一入口**：全部 Design Token 集中在 `frontend/src/styles/tokens.css`，共 **493 个唯一 CSS 自定义属性**（Task 2.4 新增 15 个玻璃光学/阴影 Token；Task 2.5 新增 10 个光场调色/遮罩/降级 Token；Task 2.6 新增 12 个动效编排 Token；Task 2.7 新增 13 个地球底图与叠加 Token；Task 2.8 新增 30 个 MUSEUM 展馆舞台/图版/导览 Token），按 8 层组织：原始色阶 → 语义色 → 材质/场景 → 排版 → 间距/布局 → 形状 → 阴影 → 动效。
 2. **视觉公式落地**：沿用 Task 2.1「**经纬 × 地层 × 纸页**」与「**空间是舞台，纸张是阅览室，玻璃是控制层**」。暖纸与深墨承担 60% 主表面，矿物绿/赭石/陶土/石板蓝承担世界强调与语义，玻璃仅限控制层。
 3. **修复两处遗留对比度问题**：
    - `--text-muted`：`#6b756f`（4.23:1）→ **`#5f6a64`**（在 `paper-50` 上 **4.99:1**）；
@@ -21,7 +21,7 @@
 5. **硬编码清零**：`tokens.css` 之外的 27 个 CSS 文件中，**原始颜色、原始字号/字重/行高/字距、原始 margin/padding/gap、原始圆角、原始阴影颜色、原始模糊与动效时长字面量全部清零**（圆角允许 `0`、`inherit` 与 `var(--radius-*)`）；TSX 文件无 `#hex`/`rgba()` 原始色，内联布局样式已抽为 CSS Module 类或 Token 变量。
 6. **字体策略**：系统字体优先 + OFL 1.1 开源回退（Noto Serif SC / Source Han Serif SC / Cascadia Code / JetBrains Mono），**不请求任何第三方 CDN、不打包未授权字体**；未来若自托管子集，必须保留 OFL 许可与来源记录。
 7. **降级策略**：`prefers-reduced-transparency: reduce` 将玻璃降级为不透明纸/墨并令 `--glass-blur: 0px`、`--glass-saturate: 100%`；`prefers-reduced-motion: reduce` 使用 `--dur-instant` 关闭动画与过渡，并把 Task 2.6 的 `--motion-reveal-distance*`、`--motion-page-distance`、`--motion-parallax-*` 全部归零。
-8. **范围边界**：本任务（Task 2.2）只交付 Token 规范与现有壳层的 Token 化，不提前实现组件库、Liquid Glass 组件（Task 2.4）、动态背景（Task 2.5）、滚动阻尼/动画系统（Task 2.6）、三维地球/展馆原型（Task 2.7/2.8）或业务功能；Task 2.4、2.5、2.6、2.7 已依次在该 Token 基线上交付，详见对应规范；Task 2.8 尚未开始。
+8. **范围边界**：本任务（Task 2.2）只交付 Token 规范与现有壳层的 Token 化，不提前实现组件库、Liquid Glass 组件（Task 2.4）、动态背景（Task 2.5）、滚动阻尼/动画系统（Task 2.6）、三维地球/展馆原型（Task 2.7/2.8）或业务功能；Task 2.4、2.5、2.6、2.7、2.8 已依次在该 Token 基线上交付，详见对应规范；Task 2.8 已交付、待用户验收。
 
 ---
 
@@ -41,12 +41,12 @@
 | --- | --- | --- |
 | 1. Primitives | 原始色阶、透明度梯度、数据可视化色板 | `--ink-*`、`--paper-*`、`--mineral-*`、`--ochre-*`、`--clay-*`、`--slate-*`、`--ink-a*`、`--paper-a*`、`--white-a*`、`--viz-*` |
 | 2. Semantic | 表面、文字、线、动作、状态、焦点、世界主题 | `--surface-*`、`--text-*`、`--line-*`、`--action-*`、`--status-*`、`--focus*`、`--world-*` |
-| 3. Material | 玻璃、纸感高光、舞台渐变、展馆门区、轨道壳、插画渐变 | `--glass*`、`--atlas-*`、`--globe-*`、`--music-*`、`--gate-*`、`--rail-*`、`--admin-*` |
+| 3. Material | 玻璃、纸感高光、舞台渐变、展馆门区、轨道壳、插画渐变、展馆舞台 | `--glass*`、`--atlas-*`、`--globe-*`、`--museum-stage-*`、`--museum-art-*`、`--museum-guide-*`、`--music-*`、`--gate-*`、`--rail-*`、`--admin-*` |
 | 4. Typography | 字体栈、字重、静态字号、流式字号、行高、字距、行宽 | `--font-*`、`--weight-*`、`--type-*`、`--leading-*`、`--tracking-*`、`--measure-*` |
 | 5. Spacing | 4px 网格 + 2px 半步阶梯、壳层与内容几何 | `--space-*`、`--rail-width`、`--topbar-height`、`--content-*`、`--page-gutter`、`--section-gap-*` |
 | 6. Shape | 圆角与控件几何 | `--radius-*`、`--border-hairline`、`--control-height-*`、`--touch-target` |
 | 7. Elevation | 阴影与焦点环 | `--shadow-soft`、`--shadow-panel`、`--shadow-dock`、`--shadow-card*`、`--shadow-rail-active`、`--shadow-field-focus`、`--shadow-focus-ring` |
-| 8. Motion | 动效基础时长与缓动 + Task 2.6 滚动/揭示/视差编排 Token + Task 2.7 地球场景 Token | `--dur-*`、`--ease-*`、`--motion-*`、`--globe-map-*` |
+| 8. Motion | 动效基础时长与缓动 + Task 2.6 滚动/揭示/视差编排 Token + Task 2.7 地球场景 Token + Task 2.8 展馆舞台/图版/导览 Token | `--dur-*`、`--ease-*`、`--motion-*`、`--globe-map-*`、`--museum-*` |
 
 ---
 
@@ -255,7 +255,7 @@
 
 ### 5.5 光场动态背景（Task 2.5，仅 ATLAS 首页舞台底层）
 
-> Task 2.5 新增 10 个 `--light-field-*` Token（Task 2.5 完成时总 Token 438；Task 2.6 后为 450；Task 2.7 后为 463）；完整 Shader、交互、可读性与降级规范见 [`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`](./DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md)。光场不是 `.glassSurface`，不新增 `backdrop-filter` 模糊层。
+> Task 2.5 新增 10 个 `--light-field-*` Token（Task 2.5 完成时总 Token 438；Task 2.6 后为 450；Task 2.7 后为 463；Task 2.8 后为 493）；完整 Shader、交互、可读性与降级规范见 [`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`](./DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md)。光场不是 `.glassSurface`，不新增 `backdrop-filter` 模糊层。
 
 | Token | 值 | 用途 |
 | --- | --- | --- |
@@ -328,6 +328,52 @@
 
 > Token 总数由 Task 2.6 的 450 个增至 **463 个**（+13）。`globeStyle.ts` 在运行时通过 `getComputedStyle(document.documentElement)` 读取 9 个底图色，不在 TSX/TS 硬编码颜色；`AtlasGlobe.module.css` 只消费 Token；完整约束见 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md)。
 
+### 6.3 MUSEUM 展馆舞台、图版与导览 Token（Task 2.8，+30）
+
+| 分组 | Token | 默认（`ink-mineral`）值 | 说明 |
+| --- | --- | --- | --- |
+| 舞台（18） | `--museum-stage-bg` | `var(--ink-950)` → `#081112` | 展馆舞台底 |
+| 舞台 | `--museum-stage-surface` | `var(--ink-900)` → `#0c1718` | 面板/卡片底 |
+| 舞台 | `--museum-stage-surface-raised` | `var(--ink-800)` → `#132324` | 浮起表面 |
+| 舞台 | `--museum-stage-wall` | `var(--mineral-800)` → `#163b37` | 展厅主墙面（同步给 3D 材质） |
+| 舞台 | `--museum-stage-wall-alt` | `var(--mineral-700)` → `#1f4945` | 侧墙/次级墙面 |
+| 舞台 | `--museum-stage-floor` | `#0a1c1d` | 展厅地面 |
+| 舞台 | `--museum-stage-ceiling` | `var(--ink-800)` → `#132324` | 天花与顶部结构 |
+| 舞台 | `--museum-stage-accent` | `var(--ochre-300)` → `#e3c69c` | 展馆强调/选中 |
+| 舞台 | `--museum-stage-accent-soft` | `rgba(227, 198, 156, 0.14)` | 强调柔光底 |
+| 舞台 | `--museum-stage-text` | `var(--paper-75)` → `#f1ecdf` | 舞台主文字 |
+| 舞台 | `--museum-stage-text-secondary` | `var(--paper-a76)` | 舞台次级文字 |
+| 舞台 | `--museum-stage-text-muted` | `var(--paper-a68)` | 舞台弱化文字 |
+| 舞台 | `--museum-stage-border` | `var(--paper-a16)` | 分隔/描边 |
+| 舞台 | `--museum-stage-border-strong` | `var(--paper-a34)` | 强描边 |
+| 舞台 | `--museum-stage-frame` | `var(--ochre-500)` → `#bb8649` | 画框金棕 |
+| 舞台 | `--museum-stage-focus` | `var(--ochre-300)` → `#e3c69c` | 舞台焦点环 |
+| 舞台 | `--museum-stage-glow` | `rgba(208, 162, 107, 0.18)` | 顶灯暖光 |
+| 舞台 | `--museum-stage-shadow` | `rgba(2, 10, 11, 0.55)` | 舞台阴影 |
+| 图版（7） | `--museum-art-bg` | `var(--ink-900)` → `#0c1718` | 原创图版底色 |
+| 图版 | `--museum-art-bg-alt` | `var(--ink-800)` → `#132324` | 图版次层底 |
+| 图版 | `--museum-art-grid` | `var(--paper-a12)` | 图版经纬/网格线 |
+| 图版 | `--museum-art-ink` | `var(--paper-200)` → `#e2d9c7` | 图版主墨线 |
+| 图版 | `--museum-art-line` | `var(--paper-a34)` | 图版结构线 |
+| 图版 | `--museum-art-accent` | `var(--ochre-300)` → `#e3c69c` | 图版主强调 |
+| 图版 | `--museum-art-accent-2` | `var(--mineral-300)` → `#8db2aa` | 图版次强调 |
+| 导览（5） | `--museum-guide-overlay-bg` | 暖纸径向 + 线性渐变（`#f7f3ea → #ede6d8`） | M04 沉浸层纸面底 |
+| 导览 | `--museum-guide-panel-bg` | `rgba(245, 241, 232, 0.94)` | 导览信息面板 |
+| 导览 | `--museum-guide-ink` | `var(--ink-800)` → `#132324` | 导览主文字 |
+| 导览 | `--museum-guide-muted` | `var(--ink-300)` → `#5f6a64` | 导览弱化文字 |
+| 导览 | `--museum-guide-rule` | `var(--ink-a14)` | 导览分隔线 |
+
+**四主题覆盖（`data-museum-theme` 白名单，仅覆盖 30 个 Token 的默认值，不新增 Token）**：
+
+| 主题 | bg / surface / raised | accent / text | 最低对比度 |
+| --- | --- | --- | --- |
+| `ink-mineral`（默认） | `#081112` / `#0c1718` / `#132324` | `#e3c69c` / `#f1ecdf` | 7.05:1（muted on raised） |
+| `plaster` | `#eee8db` / `#f5f1e8` / `#fbf9f4` | `#855b2c` / `#132324` | 4.61:1（muted on bg） |
+| `clay` | `#4f2a21` / `#5c3328` / `#6b3c2f` | `#e3c69c` / `#f5f1e8` | 4.70:1（muted on raised） |
+| `night` | `#04090a` / `#081213` / `#0d1b1c` | `#e3c69c` / `#f5f1e8` | 7.75:1（muted on raised） |
+
+> Token 总数由 Task 2.7 的 463 个增至 **493 个**（+30：舞台 18、图版 7、导览 5）。MUSEUM 原型不新增玻璃/模糊 Token；3D 场景墙面、地面、画框与光照色通过 `museumStagePalette.ts` 运行时读取上述 Token，不在 three 场景代码中硬编码颜色；完整约束见 [`MUSEUM_IMMERSIVE_PROTOTYPE.md`](./MUSEUM_IMMERSIVE_PROTOTYPE.md)。
+
 ---
 
 ## 7. 无障碍对比度审计（WCAG 2.2 AA）
@@ -373,14 +419,27 @@
 
 最坏 Shader 输出 RGB（`0.627 / 0.587 / 0.467`）以 `--light-field-opacity: 0.82` 叠 `ink-950`，再叠 90° 遮罩；最弱 `--light-field-veil-soft: 0.72` 区域下：`--text-on-dark` **7.19:1**、`--text-on-dark-strong` 8.93:1、`--text-on-dark-secondary` 7.34:1、`--text-on-dark-soft` 6.21:1、`--text-on-dark-muted` 6.76:1、`--text-on-dark-quiet` 5.44:1、`--text-on-dark-faint` **4.73:1**、`--text-on-dark-ghost` **3.34:1**；其余区域（mid 0.78 / strong 0.88 / mobile 0.80）更高。正文全部 ≥4.5:1、ghost ≥3:1，由 `design-tokens.test.ts` 自动断言。
 
+### 7.4 MUSEUM 四主题（Task 2.8）
+
+四主题的 5 个前景色（`--museum-stage-accent`、`--museum-stage-text`、`--museum-stage-text-secondary`、`--museum-stage-text-muted`、`--museum-guide-muted`）分别在 3 个表面（`--museum-stage-bg`、`--museum-stage-surface`、`--museum-stage-surface-raised`）上做 alpha 合成后复算，全部 ≥4.5:1：
+
+| 主题 | 最低组合 | 最低值 | 正文 / bg |
+| --- | --- | --- | --- |
+| `ink-mineral` | muted / raised | 7.05:1 | 16.20:1 |
+| `plaster` | muted / bg | **4.61:1** | 13.30:1 |
+| `clay` | muted / raised | 4.70:1 | 11.05:1 |
+| `night` | muted / raised | 7.75:1 | 17.77:1 |
+
+> 由 `design-tokens.test.ts` 对 4 主题 × 5 前景 × 3 表面逐项断言；`tokens.css` 的 theme 块只允许 `data-museum-theme` 的 4 个白名单值。
+
 ---
 
 ## 8. 迁移与实现记录
 
 ### 8.1 统计
 
-- CSS 文件共 **30 个**（1 个 `tokens.css` + 29 个页面/模块/全局/动效样式，包括 Task 2.5 `LightField.module.css` 与 Task 2.6 `motion.css`）；TSX 文件 52 个（含测试）。
-- `tokens.css` 当前共 **463 个唯一 Token 声明**（`--space-*` 42 个、`--type-*` 25 个、`--status-*` 27 个、`--viz-*` 30 个、`--globe-map-*` 13 个；Task 2.4 新增/校准玻璃光学与阴影 Token 15 个；Task 2.5 新增光场 Token 10 个；Task 2.6 新增动效编排 Token 12 个；Task 2.7 新增地球底图与叠加 Token 13 个）。
+- CSS 文件共 **34 个**（1 个 `tokens.css` + 33 个页面/模块/全局/动效样式，包括 Task 2.5 `LightField.module.css`、Task 2.6 `motion.css` 与 Task 2.8 MUSEUM 原型样式）；TSX/TS 源文件（不含测试）72 个。
+- `tokens.css` 当前共 **493 个唯一 Token 声明**（`--space-*` 42 个、`--type-*` 25 个、`--status-*` 27 个、`--viz-*` 30 个、`--globe-map-*` 13 个、`--museum-*` 30 个；Task 2.4 新增/校准玻璃光学与阴影 Token 15 个；Task 2.5 新增光场 Token 10 个；Task 2.6 新增动效编排 Token 12 个；Task 2.7 新增地球底图与叠加 Token 13 个；Task 2.8 新增 MUSEUM 舞台/图版/导览 Token 30 个）。
 - 迁移前非 token CSS 有 **99 个唯一原始颜色值 / 126 次出现**；迁移后全部为 **0**。
 - TSX 原始颜色全部清零（`GlobePreview`、`MusicComingSoonPage`、`MuseumOverviewPage`、`RoamPage`、`BrandMark`）；`BrandMark` 抽出 `BrandMark.module.css`；`AdminPages`、`Chronicle`、`Roam`、`MuseumOverview`、`MuseumSectionPage`、`MePage`、`RoutePlaceholder`、`SearchPage` 内联间距/字号/宽度改为 CSS Module 类或 Token；`SearchPage` 仅保留使用 Token 的 `style={{ color: 'var(--text)' }}`。
 
@@ -394,6 +453,7 @@
 | `frontend/src/styles/tokens.css`、`frontend/src/shared/light/**`、`frontend/src/shared/components/LightField.{tsx,module.css}`（Task 2.5） | 新增 `--light-field-*` 10 个光场 Token（调色、canvas opacity、90° 遮罩三档/移动端、静态降级背景）；`LightField` 仅作 ATLAS 首页舞台底层，不新增 `.glassSurface`/模糊层；完整说明见 [`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`](./DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md) |
 | `frontend/src/styles/tokens.css`、`frontend/src/styles/motion.css`、`frontend/src/shared/motion/**`、`AppShell` / `ContextBar` / `AtlasHomePage` / `MuseumOverviewPage` / `PageIntro` / `RoutePlaceholder`（Task 2.6） | 新增 12 个动效编排 Token（Task 2.6 时总数 450）与 reduced-motion 归零；`motion.css` 提供 reveal / route / parallax / reduced 原语；运行时白名单新增 `--scroll-progress`、`--scroll-damped`、`--scroll-velocity`、`--parallax-progress`；不新增颜色/玻璃/模糊；完整说明见 [`SCROLL_AND_MOTION_SYSTEM.md`](./SCROLL_AND_MOTION_SYSTEM.md) |
 | `tokens.css`、`AtlasGlobe.module.css`、`globeStyle.ts`、`AtlasHomePage.module.css`（Task 2.7） | 新增 13 个 `--globe-map-*` 地球底图与叠加 Token（总数 463）；`globeStyle.ts` 运行时读取 9 个底图色，`AtlasGlobe.module.css` 仅消费 Token；不新增玻璃/模糊 Token；完整说明见 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md) |
+| `tokens.css`、`frontend/src/features/museum/prototype/**`、`MuseumOverviewPage.*`、`MuseumSectionPage.*`、`AppShell.*`、`WorldRail.*`、`ContextBar.*`、`MobileBars.*`（Task 2.8） | 新增 30 个 `--museum-stage-*` / `--museum-art-*` / `--museum-guide-*` Token（总数 493）与 `[data-museum-theme]` 四主题（`ink-mineral` / `plaster` / `clay` / `night`）；`museumStagePalette.ts` 运行时读取 Token 供 Three 场景着色，`tokens.css` 之外 CSS 与 TSX 零原始颜色；不新增玻璃/模糊 Token；完整说明见 [`MUSEUM_IMMERSIVE_PROTOTYPE.md`](./MUSEUM_IMMERSIVE_PROTOTYPE.md) |
 | `frontend/src/shared/components/StatusChip.module.css` | 全部状态 Chip 改为 `--status-*` 语义 Token；修复小字对比度 |
 | `frontend/src/shared/styles/editorial.module.css` | 页面/卡片/图版 Token 化；新增 `.sectionBlock`、`.plainCard h3` 统一间距 |
 | `frontend/src/features/{atlas,museum,shell,admin,system,roam,chronicle}/**/*.module.css` | 场景渐变、边框、阴影、圆角、动效、排版、间距全部 Token 化；各页面原始颜色清零 |
@@ -416,6 +476,7 @@
 7. **Task 2.5 新增**：`--light-field-*` 10 个 Token 完整存在；最坏 Shader RGB × opacity 0.82 × 遮罩 soft/mid/strong/mobile 下全部深色文字 ≥4.5:1、`--text-on-dark-ghost` ≥3:1；光场不引入新的原始颜色或模糊字面量。
 8. **Task 2.6 新增**：12 个动效编排 Token 完整存在；`motion.css` 包含 full/lite reveal 隐藏、`atlas-reveal` 揭示、`atlas-page-enter` 路由进入、`--motion-parallax-orbit` 视差与 reduced-motion `translate: none !important` 契约；`tokens.css` 的 reduced-motion 媒体查询把动效距离 Token 归零；全量 Vitest 24 项 Design Token 测试通过；
 9. **Task 2.7 新增**：13 个 `--globe-map-*` Token 完整存在，底图 9 色对比度与 `AtlasGlobe.module.css` 叠加层约束通过，`maplibre-gl` 仅由 `AtlasGlobeCanvas` 懒加载且显式绑定 worker；`design-tokens.test.ts` 扩至 25 项并全部通过。
+10. **Task 2.8 新增**：30 个 `--museum-*` Token 完整存在；四主题 `data-museum-theme` 白名单内覆盖值存在，4 主题 × 5 前景 × 3 表面全部 ≥4.5:1；`VirtualPavilionPage` 懒加载、不直引 `three`/空间块通过 portal 挂载，`VirtualHall3D` 使用 `frameloop` 隐藏停帧与 `webglcontextlost` 监听；`design-tokens.test.ts` 扩至 28 项并全部通过（`MuseumPrototype` 另 12 项）。
 
 ---
 
@@ -423,9 +484,9 @@
 
 - **字体二进制未自托管**：当前依赖系统字体 + OFL 回退声明，Windows 开发机展示为系统宋体/微软雅黑/Cascadia/Consolas 等；未下载或打包字体文件，因此不涉及新增许可文件，但跨平台视觉会有差异。后续若需统一，按 3.1 的 OFL 自托管策略实施并登记许可。
 - **无像素级视觉回归**：本任务通过三视口 Playwright 视觉截图、布局无横向溢出断言与人工视觉走查验证，不引入 screenshot diff 基线；Task 2.9 再做专项响应式与无障碍扫描。
-- **Token 不能代替组件规范**：Task 2.3 负责导航/布局/基础交互组件；Task 2.4 负责 Liquid Glass 组件效果与性能；Task 2.5 负责动态背景与光场交互原型（已完成，用户 2026-12-23 回复「继续2.6」验收通过）；Task 2.6 负责滚动与完整动效编排（已完成，用户 2026-12-23 回复「继续2.7」验收通过）；Task 2.7 负责三维地球原型（已交付，待用户验收）；本任务只冻结基础 Token。
+- **Token 不能代替组件规范**：Task 2.3 负责导航/布局/基础交互组件；Task 2.4 负责 Liquid Glass 组件效果与性能（已完成）；Task 2.5 负责动态背景与光场交互原型（已完成，用户 2026-12-23 回复「继续2.6」验收通过）；Task 2.6 负责滚动与完整动效编排（已完成，用户 2026-12-23 回复「继续2.7」验收通过）；Task 2.7 负责三维地球原型（已完成，用户 2026-12-23 回复「继续2.8，加油」验收通过）；Task 2.8 负责 MUSEUM 沉浸式展馆原型（已交付，待用户验收）；本任务只冻结基础 Token。
 - **局部运行时变量**：`GlobePreview` 的 `--tilt-x` / `--tilt-y` 是鼠标倾斜响应的运行时自定义属性，不是设计 Token，测试已白名单；Task 2.5 的 `--light-pointer-x/y/speed`、`--light-scroll`、`--light-input` 与 Task 2.6 的 `--scroll-progress`、`--scroll-damped`、`--scroll-velocity`、`--parallax-progress` 同属运行时视觉/遥测变量，测试已白名单。
-- **Token 规模**：`tokens.css` 当前 463 个唯一 Token（Task 2.7 后主 CSS gzip 约 13.58 kB）；后续若增加主题需继续复用原语并运行测试门禁。
+- **Token 规模**：`tokens.css` 当前 493 个唯一 Token（Task 2.8 新增 30 个 MUSEUM Token；主 CSS 74.02 kB / gzip 14.35 kB）；后续若增加主题需继续复用原语并运行测试门禁；MUSEUM 四主题只通过 `[data-museum-theme]` 覆盖既有 30 个 Token，不得在组件 CSS 中另写主题色。
 
 ---
 
@@ -435,11 +496,11 @@
 | --- | --- |
 | TypeScript 类型检查 `tsc --noEmit` | 通过（0 error） |
 | ESLint `eslint .` | 通过（0 error） |
-| Vitest | **92 / 92 通过**（11 个测试文件；`design-tokens.test.ts` 25 项，含 Task 2.4 4 项玻璃可读性/降级断言、Task 2.5 2 项光场 Token/最坏可读性断言、Task 2.6 动效编排 Token/原语/reduced 契约断言与 Task 2.7 地球 13 Token/对比/懒加载/worker 契约断言） |
-| Playwright E2E（Edge，三视口） | **138 条：118 通过，20 跳过**（`--workers=4`；跳过项为 tablet/mobile 上仅桌面精细指针执行的测试；含 `material.spec.ts` 15 条、`light-field.spec.ts` 18 条、`motion.spec.ts` 18 条与 Task 2.7 `atlas-globe.spec.ts` 21 条） |
-| Vite production build | 成功（677 modules，主 CSS 69.13 kB / gzip 13.57 kB） |
+| Vitest | **107 / 107 通过**（12 个测试文件；`design-tokens.test.ts` 28 项，含 Task 2.4 4 项玻璃可读性/降级断言、Task 2.5 2 项光场 Token/最坏可读性断言、Task 2.6 动效编排 Token/原语/reduced 契约断言、Task 2.7 地球 13 Token/对比/懒加载/worker 契约断言与 Task 2.8 MUSEUM 30 Token/四主题对比/懒加载/portal/frameloop/contextlost 契约断言；`museumPrototype.test.tsx` 12 项） |
+| Playwright E2E（Edge，三视口） | **171 条：136 通过，35 跳过**（`--workers=4`；跳过项为 tablet/mobile 上仅桌面精细指针/非移动/WebGL 能力测试；含 `material.spec.ts` 15 条、`light-field.spec.ts` 18 条、`motion.spec.ts` 18 条、Task 2.7 `atlas-globe.spec.ts` 21 条与 Task 2.8 `museum-immersive.spec.ts` 33 条） |
+| Vite production build | 成功（711 modules；主 CSS 74.02 kB / gzip 14.35 kB；`VirtualHall3D-*.js` 948.45 kB / gzip 250.51 kB 按需加载；`AtlasGlobeCanvas-*.js` 1,127.73 kB / gzip 316.60 kB） |
 | 后端 Maven 测试 | 6 / 6 通过（后端未改动，仅回归确认） |
-| 硬编码清零 | `tokens.css` 之外 29 个 CSS 零原始颜色/字号/间距/圆角/阴影颜色/模糊/时长字面量（圆角允许 `inherit`），新增 `motion.css` 同样通过门禁；TSX 零原始颜色；保护 CSV/名单未改动 |
+| 硬编码清零 | `tokens.css` 之外 33 个 CSS 零原始颜色/字号/间距/圆角/阴影颜色/模糊/时长字面量（圆角允许 `inherit`），含 `motion.css` 与 Task 2.8 MUSEUM 原型 CSS 同样通过门禁；TSX 零原始颜色；保护 CSV/名单未改动 |
 
 ---
 
@@ -451,7 +512,8 @@
 - [`LIQUID_GLASS_MATERIAL.md`](LIQUID_GLASS_MATERIAL.md)：Task 2.4 Liquid Glass 材质、可读性、层级预算与性能证据（已完成）
 - [`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`](DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md)：Task 2.5 动态背景与光场 Shader、交互、可读性、降级与性能证据（已完成）
 - [`SCROLL_AND_MOTION_SYSTEM.md`](SCROLL_AND_MOTION_SYSTEM.md)：Task 2.6 滚动阻尼、视差、揭示、路由进入与 reduced-motion 降级规范（已完成）
-- [`ATLAS_GLOBE_PROTOTYPE.md`](ATLAS_GLOBE_PROTOTYPE.md)：Task 2.7 三维地球视觉与交互原型规范、13 个地球 Token、单上下文与性能降级（待用户验收）
+- [`ATLAS_GLOBE_PROTOTYPE.md`](ATLAS_GLOBE_PROTOTYPE.md)：Task 2.7 三维地球视觉与交互原型规范、13 个地球 Token、单上下文与性能降级（已完成）
+- [`MUSEUM_IMMERSIVE_PROTOTYPE.md`](MUSEUM_IMMERSIVE_PROTOTYPE.md)：Task 2.8 MUSEUM 沉浸式展馆视觉原型规范、30 个展馆 Token 与四主题、M04/M07、按需 Three/R3F 空间展厅与降级（待用户验收）
 - [`NAVIGATION_AND_COMPONENTS.md`](NAVIGATION_AND_COMPONENTS.md)：Task 2.3 导航、布局与基础组件规范
 - [`frontend/src/styles/tokens.css`](../../frontend/src/styles/tokens.css)：Token 实现
 - [`frontend/src/tests/design-tokens.test.ts`](../../frontend/src/tests/design-tokens.test.ts)：设计系统自动门禁

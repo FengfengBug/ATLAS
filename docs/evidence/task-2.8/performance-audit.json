@@ -1,0 +1,492 @@
+{
+  "task": "2.8 MUSEUM immersive exhibition prototype (M04 real guide + M07 virtual pavilion with on-demand Three/R3F space)",
+  "capturedAt": "2026-12-23T08:35:24.187Z",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "hardwareConcurrency": 16,
+    "deviceMemoryGB": 16
+  },
+  "method": {
+    "tool": "Playwright (Edge channel) + Chromium CDP Performance domain + PerformanceObserver(longtask) + requestAnimationFrame sampler + canvas-count watcher + separate DPR2/低端/降级上下文",
+    "page": "production Vite preview build at http://127.0.0.1:4173, 1440x900 DPR 1 for main profile",
+    "phases": {
+      "realGuideIdle": "1.8s rAF sampling on the static M04 real exhibition guide at scroll top.",
+      "immersiveEntry": "In-page MutationObserver timing from clicking 进入沉浸导览 until [data-testid=real-immersive] exists; plate switch measured from clicking R-02 thumb until caption renders R-02.",
+      "virtualInlineIdle": "1.8s rAF sampling on M07 gallery view before any space interaction; verifies no VirtualHall3D chunk in Resource Timing.",
+      "spaceEntry": "In-page MutationObserver timing from clicking 空间展厅 until the R3F canvas has role=img (onCreated listener attached).",
+      "spaceEntranceIdle": "2.0s rAF sampling after 0.9s entrance settle; measures the 3D room steady-state render cost.",
+      "spaceDragAndKeyboard": "2.2s rAF sampling while pointer drags orbit the canvas and ArrowLeft/ArrowRight translate the camera every ~100ms.",
+      "spaceSettledIdle": "1.6s rAF sampling after interaction and 0.5s settle; verifies camera returns to idle."
+    },
+    "qualityTiers": {
+      "dpr2High": "1440x900 DPR 2 with default device signals; expects high quality with pixel-ratio cap 2 (buffer/css = 2).",
+      "dpr2LowEnd": "1440x900 DPR 2 with hardwareConcurrency=2 and deviceMemory=2; expects lite quality with pixel-ratio cap 1 (buffer/css = 1)."
+    },
+    "fallbacks": [
+      "noWebgl2: HTMLCanvasElement.getContext(\"webgl2\") blocked; expects no VirtualHall3D request and no canvas.",
+      "reducedMotionDirectUrl: prefers-reduced-motion reduce with ?view=space; expects automatic URL cleanup and no 3D chunk.",
+      "saveData: navigator.connection.saveData=true; expects capability block and no 3D chunk.",
+      "mobile390: 390x844 touch context; expects mobile-gallery block, no 3D chunk and no horizontal overflow."
+    ],
+    "resourceBudget": "transferSize / encodedBodySize / decodedBodySize come from Resource Timing for same-origin production preview subresources.",
+    "note": "Headless Edge timings are relative measurements on this development PC only; not a substitute for physical integrated-GPU or low-end mobile profiling."
+  },
+  "limitations": [
+    "Only Windows Edge headless (Chromium 159) on this machine; no Safari, Firefox, physical GPU throttling, or real phone profiling.",
+    "3D scene is a static exhibition room with camera/raycast-free projection; frame timing mostly reflects Five CanvasTexture quads, room meshes, two lights and one spot/point light, not a general WebGL benchmark.",
+    "Reduced-motion, saveData, mobile and no-WebGL2 fallbacks verify capability gating and resource omission, not visual pixel parity (gallery and text views are the equivalent paths)."
+  ],
+  "checks": {
+    "realImmersiveEntry": true,
+    "realPlateSwitchUnder300ms": true,
+    "realFocusAndScrollRestored": true,
+    "virtualInlineShipsNo3d": true,
+    "virtualInlineThemeSwitch": true,
+    "spaceLoadsSingleChunkOnDemand": true,
+    "spaceCanvasFitsStage": true,
+    "spaceHotspotsAndChrome": true,
+    "spaceExitRestoresPage": true,
+    "dpr2HighCapsAt2": true,
+    "dpr2LowEndCapsAt1": true,
+    "fallbackNo3d_noWebgl2": true,
+    "fallbackNo3d_reducedMotionDirectUrl": true,
+    "fallbackNo3d_saveData": true,
+    "fallbackNo3d_mobile390": true,
+    "fallbackReducedMotionUrlCleaned": true,
+    "fallbackMobileNoOverflow": true
+  },
+  "results": {
+    "realGuide": {
+      "pageLoad": {
+        "navigation": {
+          "ttfbMs": 12.3,
+          "domContentLoadedMs": 100.2,
+          "loadEventMs": 101.7
+        },
+        "firstContentfulPaintMs": 944
+      },
+      "resources": {
+        "resourceCount": 15,
+        "totalTransferBytes": 201737,
+        "totalEncodedBytes": 197237,
+        "totalDecodedBytes": 641447,
+        "scriptCount": 10,
+        "scriptTransferBytes": 180545,
+        "scriptEncodedBytes": 177545,
+        "scriptDecodedBytes": 542106,
+        "styleTransferBytes": 20450,
+        "styleDecodedBytes": 98899,
+        "hallChunkCount": 0,
+        "hallChunks": []
+      },
+      "idle": {
+        "name": "realGuideIdle",
+        "type": "idle",
+        "durationMs": 1800,
+        "elapsedMs": 1808,
+        "frames": {
+          "frames": 279,
+          "windowMs": 1803.4,
+          "fps": 154.7,
+          "meanFrameMs": 6.46,
+          "p50FrameMs": 6.1,
+          "p95FrameMs": 6.2,
+          "p99FrameMs": 6.42,
+          "maxFrameMs": 88.2,
+          "framesOver33ms": 2,
+          "framesOver50ms": 1
+        },
+        "interactions": 0,
+        "longTasks": {
+          "supported": true,
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "cdp": {
+          "taskDurationMs": 56.2,
+          "scriptDurationMs": 12,
+          "layoutDurationMs": 0,
+          "recalcStyleDurationMs": 0.16,
+          "layoutCount": 0,
+          "recalcStyleCount": 2,
+          "heapUsedMBAfter": 4.69
+        }
+      },
+      "horizontalOverflow": 0,
+      "immersiveEntryMs": 3.4,
+      "immersiveState": {
+        "dialogFocused": true,
+        "bodyOverflow": "hidden",
+        "focusMode": true,
+        "inlineInert": true,
+        "railHidden": true
+      },
+      "plateSwitchMs": 5.7,
+      "exitState": {
+        "dialogCount": 0,
+        "focusReturned": true,
+        "bodyOverflow": "",
+        "focusMode": false
+      }
+    },
+    "virtualInline": {
+      "pageLoad": {
+        "navigation": {
+          "ttfbMs": 4.4,
+          "domContentLoadedMs": 31.4,
+          "loadEventMs": 31.5
+        },
+        "firstContentfulPaintMs": 144
+      },
+      "resourcesBeforeSpace": {
+        "resourceCount": 16,
+        "totalTransferBytes": 18233,
+        "totalEncodedBytes": 13875,
+        "totalDecodedBytes": 58811,
+        "scriptCount": 11,
+        "scriptTransferBytes": 12228,
+        "scriptEncodedBytes": 8928,
+        "scriptDecodedBytes": 27263,
+        "styleTransferBytes": 5705,
+        "styleDecodedBytes": 31106,
+        "hallChunkCount": 0,
+        "hallChunks": []
+      },
+      "idle": {
+        "name": "virtualInlineIdle",
+        "type": "idle",
+        "durationMs": 1800,
+        "elapsedMs": 1806,
+        "frames": {
+          "frames": 298,
+          "windowMs": 1803.2,
+          "fps": 165.3,
+          "meanFrameMs": 6.06,
+          "p50FrameMs": 6.1,
+          "p95FrameMs": 6.3,
+          "p99FrameMs": 6.3,
+          "maxFrameMs": 8,
+          "framesOver33ms": 0,
+          "framesOver50ms": 0
+        },
+        "interactions": 0,
+        "longTasks": {
+          "supported": true,
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "cdp": {
+          "taskDurationMs": 58.1,
+          "scriptDurationMs": 12.1,
+          "layoutDurationMs": 0,
+          "recalcStyleDurationMs": 0,
+          "layoutCount": 0,
+          "recalcStyleCount": 0,
+          "heapUsedMBAfter": 7.9
+        }
+      },
+      "horizontalOverflow": 0,
+      "themeSwitchMs": 7.5,
+      "canvasCountBeforeSpace": 0
+    },
+    "space": {
+      "entryMs": 451.5,
+      "entryBudgetMs": 5000,
+      "resourcesAfterEntry": {
+        "resourceCount": 20,
+        "totalTransferBytes": 268429,
+        "totalEncodedBytes": 263755,
+        "totalDecodedBytes": 1009639,
+        "scriptCount": 12,
+        "scriptTransferBytes": 260891,
+        "scriptEncodedBytes": 257291,
+        "scriptDecodedBytes": 975717,
+        "styleTransferBytes": 6638,
+        "styleDecodedBytes": 32596,
+        "hallChunkCount": 1,
+        "hallChunks": [
+          {
+            "name": "VirtualHall3D-zXx7feuY.js",
+            "initiatorType": "script",
+            "transferSize": 248663,
+            "encodedBodySize": 248363,
+            "decodedBodySize": 948454,
+            "durationMs": 22.3
+          }
+        ]
+      },
+      "hallChunkSize": "248363 B encoded / 948454 B decoded",
+      "stateBeforeIdle": {
+        "overlayVisible": true,
+        "canvasCount": 1,
+        "canvas": {
+          "bufferWidth": 1038,
+          "bufferHeight": 789,
+          "bufferPixels": 818982,
+          "cssWidth": 1038,
+          "cssHeight": 789,
+          "role": "img",
+          "ariaLabel": "潮线之间虚拟展馆空间原型：可拖拽环视、使用方向键移动",
+          "ratioToOverlayHeight": 0.877
+        },
+        "hotspotCount": 5,
+        "theme": "plaster",
+        "bodyOverflow": "hidden",
+        "focusMode": true,
+        "railHidden": true,
+        "workPanelText": "ENTRANCE · 入口从入口进入展厅点击画面中的编号热点、侧栏“下一件”，或直接使用方向键在展厅中移动。靠近任意作品后，这里会显示题注、上传者与权利声明。从第一件开始",
+        "maxCanvasesDuringSession": 1
+      },
+      "phases": [
+        {
+          "name": "spaceEntranceIdle",
+          "type": "idle",
+          "durationMs": 2000,
+          "elapsedMs": 2007,
+          "frames": {
+            "frames": 331,
+            "windowMs": 2002.8,
+            "fps": 165.3,
+            "meanFrameMs": 6.05,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.2,
+            "maxFrameMs": 6.2,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 0,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 330.1,
+            "scriptDurationMs": 208.5,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 4.63,
+            "layoutCount": 0,
+            "recalcStyleCount": 51,
+            "heapUsedMBAfter": 14.65
+          }
+        },
+        {
+          "name": "spaceDragAndKeyboard",
+          "type": "interaction",
+          "durationMs": 2200,
+          "elapsedMs": 2347,
+          "frames": {
+            "frames": 364,
+            "windowMs": 2202.6,
+            "fps": 165.3,
+            "meanFrameMs": 6.05,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.1,
+            "p99FrameMs": 6.2,
+            "maxFrameMs": 6.2,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 14,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 561.8,
+            "scriptDurationMs": 230.5,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 38.23,
+            "layoutCount": 0,
+            "recalcStyleCount": 414,
+            "heapUsedMBAfter": 13.59
+          }
+        },
+        {
+          "name": "spaceSettledIdle",
+          "type": "idle",
+          "durationMs": 1600,
+          "elapsedMs": 1609,
+          "frames": {
+            "frames": 265,
+            "windowMs": 1604.7,
+            "fps": 165.1,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.3,
+            "p99FrameMs": 6.3,
+            "maxFrameMs": 6.4,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 0,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 235,
+            "scriptDurationMs": 139.1,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 3.08,
+            "layoutCount": 0,
+            "recalcStyleCount": 39,
+            "heapUsedMBAfter": 9.82
+          }
+        }
+      ],
+      "stateAfterInteraction": {
+        "overlayVisible": true,
+        "canvasCount": 1,
+        "canvas": {
+          "bufferWidth": 1038,
+          "bufferHeight": 789,
+          "bufferPixels": 818982,
+          "cssWidth": 1038,
+          "cssHeight": 789,
+          "role": "img",
+          "ariaLabel": "潮线之间虚拟展馆空间原型：可拖拽环视、使用方向键移动",
+          "ratioToOverlayHeight": 0.877
+        },
+        "hotspotCount": 5,
+        "theme": "plaster",
+        "bodyOverflow": "hidden",
+        "focusMode": true,
+        "railHidden": true,
+        "workPanelText": "ENTRANCE · 入口从入口进入展厅点击画面中的编号热点、侧栏“下一件”，或直接使用方向键在展厅中移动。靠近任意作品后，这里会显示题注、上传者与权利声明。从第一件开始",
+        "maxCanvasesDuringSession": 1
+      },
+      "exitState": {
+        "overlayCount": 0,
+        "canvasCount": 0,
+        "focusReturned": true,
+        "bodyOverflow": "",
+        "focusMode": false
+      }
+    },
+    "qualityTiers": [
+      {
+        "name": "dpr2High",
+        "deviceScaleFactor": 2,
+        "deviceSignals": {
+          "hardwareConcurrency": 16,
+          "deviceMemory": 16
+        },
+        "canvas": {
+          "bufferWidth": 2076,
+          "bufferHeight": 1578,
+          "bufferPixels": 3275928,
+          "cssWidth": 1038,
+          "cssHeight": 789,
+          "role": "img",
+          "ariaLabel": "潮线之间虚拟展馆空间原型：可拖拽环视、使用方向键移动",
+          "ratioToOverlayHeight": 0.877
+        },
+        "bufferToCssRatio": 2,
+        "hallChunkCount": 1,
+        "hallChunks": [
+          {
+            "name": "VirtualHall3D-zXx7feuY.js",
+            "initiatorType": "script",
+            "transferSize": 248663,
+            "encodedBodySize": 248363,
+            "decodedBodySize": 948454,
+            "durationMs": 22.4
+          }
+        ],
+        "errors": []
+      },
+      {
+        "name": "dpr2LowEnd",
+        "deviceScaleFactor": 2,
+        "deviceSignals": {
+          "hardwareConcurrency": 2,
+          "deviceMemory": 2
+        },
+        "canvas": {
+          "bufferWidth": 1038,
+          "bufferHeight": 789,
+          "bufferPixels": 818982,
+          "cssWidth": 1038,
+          "cssHeight": 789,
+          "role": "img",
+          "ariaLabel": "潮线之间虚拟展馆空间原型：可拖拽环视、使用方向键移动",
+          "ratioToOverlayHeight": 0.877
+        },
+        "bufferToCssRatio": 1,
+        "hallChunkCount": 1,
+        "hallChunks": [
+          {
+            "name": "VirtualHall3D-zXx7feuY.js",
+            "initiatorType": "script",
+            "transferSize": 248663,
+            "encodedBodySize": 248363,
+            "decodedBodySize": 948454,
+            "durationMs": 24
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "fallbacks": [
+      {
+        "name": "noWebgl2",
+        "url": "/museum/virtual/prototype-pavilion",
+        "capabilityNote": "空间展厅当前不可用：当前浏览器未检测到 WebGL 2，展馆保持画廊与文字等价视图，不加载 3D 资源。",
+        "blockedReason": "当前浏览器未检测到 WebGL 2，展馆保持画廊与文字等价视图，不加载 3D 资源。",
+        "overlayCount": 0,
+        "canvasCount": 0,
+        "horizontalOverflow": 0,
+        "hallChunkCount": 0,
+        "errors": []
+      },
+      {
+        "name": "reducedMotionDirectUrl",
+        "url": "/museum/virtual/prototype-pavilion",
+        "capabilityNote": "空间展厅当前不可用：检测到系统开启「减少动态效果」，展馆保持静态画廊视图。",
+        "blockedReason": null,
+        "overlayCount": 0,
+        "canvasCount": 0,
+        "horizontalOverflow": 0,
+        "hallChunkCount": 0,
+        "errors": []
+      },
+      {
+        "name": "saveData",
+        "url": "/museum/virtual/prototype-pavilion",
+        "capabilityNote": "空间展厅当前不可用：检测到省流量模式，跳过 3D 空间资源，保留画廊与文字等价视图。",
+        "blockedReason": "检测到省流量模式，跳过 3D 空间资源，保留画廊与文字等价视图。",
+        "overlayCount": 0,
+        "canvasCount": 0,
+        "horizontalOverflow": 0,
+        "hallChunkCount": 0,
+        "errors": []
+      },
+      {
+        "name": "mobile390",
+        "url": "/museum/virtual/prototype-pavilion",
+        "capabilityNote": "空间展厅当前不可用：移动端默认保持画廊视图；空间展厅仅在 900px 以上桌面视口开放。",
+        "blockedReason": "移动端默认保持画廊视图；空间展厅仅在 900px 以上桌面视口开放。",
+        "overlayCount": 0,
+        "canvasCount": 0,
+        "horizontalOverflow": 0,
+        "hallChunkCount": 0,
+        "errors": []
+      }
+    ]
+  },
+  "errors": []
+}

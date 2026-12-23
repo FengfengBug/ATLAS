@@ -4,6 +4,8 @@ export interface ShellContextValue {
   isSearchOpen: boolean;
   openSearch: () => void;
   closeSearch: () => void;
+  isFocusMode: boolean;
+  setFocusMode: (active: boolean) => void;
 }
 
 export const ShellContext = createContext<ShellContextValue | undefined>(undefined);

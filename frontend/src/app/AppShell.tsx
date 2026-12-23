@@ -12,7 +12,7 @@ import styles from './AppShell.module.css';
 
 export function AppShell() {
   const location = useLocation();
-  const { openSearch, isSearchOpen } = useShell();
+  const { openSearch, isSearchOpen, isFocusMode } = useShell();
   const routeContext = resolveRouteContext(location.pathname);
   const pageName = routeContext.route?.pageName ?? '未找到页面';
   const shellRef = useRef<HTMLDivElement>(null);
@@ -62,6 +62,7 @@ export function AppShell() {
       data-world={routeContext.world}
       data-motion-root="true"
       data-search-open={isSearchOpen ? 'true' : undefined}
+      data-focus-mode={isFocusMode ? 'true' : undefined}
     >
       <a
         className="skipLink"

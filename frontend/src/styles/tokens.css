@@ -364,6 +364,40 @@
     linear-gradient(145deg, #ead9cb, #d7b5a0 78%, #cda18b);
   --gate-music-border: rgba(138, 78, 60, 0.22);
 
+  /* Task 2.8 MUSEUM immersive prototype — controlled stage themes (default: ink-mineral) */
+  --museum-stage-bg: var(--ink-950);
+  --museum-stage-surface: var(--ink-900);
+  --museum-stage-surface-raised: var(--ink-800);
+  --museum-stage-wall: var(--mineral-800);
+  --museum-stage-wall-alt: var(--mineral-700);
+  --museum-stage-floor: #0a1c1d;
+  --museum-stage-ceiling: var(--ink-800);
+  --museum-stage-accent: var(--ochre-300);
+  --museum-stage-accent-soft: rgba(227, 198, 156, 0.14);
+  --museum-stage-text: var(--paper-75);
+  --museum-stage-text-secondary: var(--paper-a76);
+  --museum-stage-text-muted: var(--paper-a68);
+  --museum-stage-border: var(--paper-a16);
+  --museum-stage-border-strong: var(--paper-a34);
+  --museum-stage-frame: var(--ochre-500);
+  --museum-stage-focus: var(--ochre-300);
+  --museum-stage-glow: rgba(208, 162, 107, 0.18);
+  --museum-stage-shadow: rgba(2, 10, 11, 0.55);
+  --museum-art-bg: var(--ink-900);
+  --museum-art-bg-alt: var(--ink-800);
+  --museum-art-grid: var(--paper-a12);
+  --museum-art-ink: var(--paper-200);
+  --museum-art-line: var(--paper-a34);
+  --museum-art-accent: var(--ochre-300);
+  --museum-art-accent-2: var(--mineral-300);
+  --museum-guide-overlay-bg:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.52), transparent 44%),
+    linear-gradient(160deg, #f7f3ea 0%, #ede6d8 100%);
+  --museum-guide-panel-bg: rgba(245, 241, 232, 0.94);
+  --museum-guide-ink: var(--ink-800);
+  --museum-guide-muted: var(--ink-300);
+  --museum-guide-rule: var(--ink-a14);
+
   /* Shell chrome */
   --rail-bg:
     radial-gradient(circle at 50% 0%, rgba(208, 162, 107, 0.14), transparent 38%),
@@ -677,6 +711,94 @@
   --world-accent: var(--mineral-300);
   --world-soft: rgba(141, 178, 170, 0.12);
   --world-deep: var(--ink-800);
+}
+
+/* Task 2.8 MUSEUM controlled curatorial themes — no arbitrary user colors */
+[data-museum-theme="plaster"] {
+  color-scheme: light;
+  --museum-stage-bg: var(--paper-100);
+  --museum-stage-surface: var(--paper-50);
+  --museum-stage-surface-raised: var(--paper-25);
+  --museum-stage-wall: var(--paper-200);
+  --museum-stage-wall-alt: var(--paper-300);
+  --museum-stage-floor: #c4b7a0;
+  --museum-stage-ceiling: var(--paper-75);
+  --museum-stage-accent: var(--ochre-700);
+  --museum-stage-accent-soft: rgba(133, 91, 44, 0.12);
+  --museum-stage-text: var(--ink-800);
+  --museum-stage-text-secondary: var(--ink-400);
+  --museum-stage-text-muted: var(--ink-300);
+  --museum-stage-border: var(--ink-a14);
+  --museum-stage-border-strong: var(--ink-a28);
+  --museum-stage-frame: var(--ochre-700);
+  --museum-stage-focus: var(--ochre-700);
+  --museum-stage-glow: rgba(255, 255, 255, 0.55);
+  --museum-stage-shadow: rgba(8, 17, 18, 0.18);
+  --museum-art-bg: var(--paper-75);
+  --museum-art-bg-alt: var(--paper-200);
+  --museum-art-grid: var(--ink-a08);
+  --museum-art-ink: var(--ink-700);
+  --museum-art-line: var(--ink-a28);
+  --museum-art-accent: var(--ochre-700);
+  --museum-art-accent-2: var(--mineral-600);
+}
+
+[data-museum-theme="clay"] {
+  color-scheme: dark;
+  --museum-stage-bg: #4f2a21;
+  --museum-stage-surface: #5c3328;
+  --museum-stage-surface-raised: #6b3c2f;
+  --museum-stage-wall: #7a4435;
+  --museum-stage-wall-alt: var(--clay-600);
+  --museum-stage-floor: #43231c;
+  --museum-stage-ceiling: #5a3025;
+  --museum-stage-accent: var(--ochre-300);
+  --museum-stage-accent-soft: rgba(227, 198, 156, 0.16);
+  --museum-stage-text: var(--paper-50);
+  --museum-stage-text-secondary: var(--paper-a76);
+  --museum-stage-text-muted: var(--paper-a68);
+  --museum-stage-border: var(--paper-a16);
+  --museum-stage-border-strong: var(--paper-a34);
+  --museum-stage-frame: var(--ochre-400);
+  --museum-stage-focus: var(--ochre-300);
+  --museum-stage-glow: rgba(208, 162, 107, 0.22);
+  --museum-stage-shadow: rgba(25, 10, 7, 0.55);
+  --museum-art-bg: var(--clay-700);
+  --museum-art-bg-alt: var(--clay-600);
+  --museum-art-grid: var(--paper-a12);
+  --museum-art-ink: var(--paper-100);
+  --museum-art-line: var(--paper-a34);
+  --museum-art-accent: var(--ochre-300);
+  --museum-art-accent-2: var(--mineral-200);
+}
+
+[data-museum-theme="night"] {
+  color-scheme: dark;
+  --museum-stage-bg: #04090a;
+  --museum-stage-surface: #081213;
+  --museum-stage-surface-raised: #0d1b1c;
+  --museum-stage-wall: #102425;
+  --museum-stage-wall-alt: #173234;
+  --museum-stage-floor: #061011;
+  --museum-stage-ceiling: #091516;
+  --museum-stage-accent: var(--ochre-300);
+  --museum-stage-accent-soft: rgba(227, 198, 156, 0.12);
+  --museum-stage-text: var(--paper-50);
+  --museum-stage-text-secondary: var(--paper-a76);
+  --museum-stage-text-muted: var(--paper-a68);
+  --museum-stage-border: var(--paper-a16);
+  --museum-stage-border-strong: var(--paper-a34);
+  --museum-stage-frame: var(--ochre-500);
+  --museum-stage-focus: var(--ochre-300);
+  --museum-stage-glow: rgba(47, 107, 100, 0.22);
+  --museum-stage-shadow: rgba(0, 0, 0, 0.65);
+  --museum-art-bg: #081213;
+  --museum-art-bg-alt: #0d1b1c;
+  --museum-art-grid: var(--paper-a12);
+  --museum-art-ink: var(--paper-200);
+  --museum-art-line: var(--paper-a34);
+  --museum-art-accent: var(--ochre-300);
+  --museum-art-accent-2: var(--mineral-300);
 }
 
 /* Reduced transparency: degrade glass to opaque paper/ink with zero blur */

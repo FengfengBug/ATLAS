@@ -14,12 +14,12 @@
 | 英文副标题 | A Living Atlas of Earth, Places & Culture. |
 | 项目绝对路径 | `D:\Project\Java\ATLAS` |
 | GitHub 仓库 | <https://github.com/FengfengBug/ATLAS>（public，Task 1.1 按用户补充指令创建） |
-| 项目版本阶段 | 阶段二：视觉设计系统（项目治理基线 v0.3.7，Task 2.7 待用户验收） |
-| 当前任务编号 | **Task 2.7 ATLAS 三维地球视觉原型** |
+| 项目版本阶段 | 阶段二：视觉设计系统（Task 2.8 待用户验收） |
+| 当前任务编号 | **Task 2.8 MUSEUM 沉浸式展馆视觉原型** |
 | 当前任务状态 | **待用户验收** |
-| 已完成任务 | Task 1.1–1.8 已完成；Task 2.1 品牌视觉方向与设计基准；Task 2.2 Design Token 系统；Task 2.3 导航、布局和基础交互组件；Task 2.4 Liquid Glass 材质和组件效果（用户 2026-12-23 回复「确认验收，继续2.5」验收通过）；Task 2.5 动态背景与光场交互原型（用户 2026-12-23 回复「继续2.6」验收通过）；Task 2.6 滚动、视差与动效编排（用户 2026-12-23 回复「继续2.7」验收通过） |
-| 下一项任务 | Task 2.8 MUSEUM 沉浸式展馆视觉原型（**未开始**；仅在 Task 2.7 经用户验收并同意后开始） |
-| 当前可运行产品 | Task 1.8 已通过用户验收：前端 Web 应用壳层（React 19 + Vite 8，48 条 P0 路由壳、搜索浮层、三视口响应式壳层、独立管理后台壳层）与后端 Spring Boot 4.2.1 + Modulith 2.2.0 最小健康检查骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向文档与原创情绪图；Task 2.2 已将现有壳层样式迁移为 Design Token（Task 2.7 后共 463 个唯一 Token）；Task 2.3 已交付导航/布局/基础组件规范与共享组件（已完成）；Task 2.4 已交付 Liquid Glass 材质规范、材质样例板、性能审计、`useGlassSpotlight` 与壳层/组件玻璃落地（已完成）；Task 2.5 已交付动态背景与光场规范、样例板、性能审计与 WebGL1 光场（已完成）；Task 2.6 已交付滚动/视差/动效规范、样例板、性能审计、`motionPolicy.ts`/`motionEngine.ts`、`motion.css`、12 个动效 Token、路由视图/滚动进度条与 reveal/视差标记（已完成）；Task 2.7 已交付 MapLibre GL JS 6.23.1 `globe` 三维地球原型、本地 Public Domain Natural Earth 1:110m 陆地底图、13 个地球 Token、三档画质与性能降级、无 WebGL 2 等价 fallback、单 WebGL 上下文与光场静态让位联动、规范/样例板/截图/审计（Vitest 92/92，Playwright 138 条中 118 通过 / 20 跳过；待用户验收），未改后端与业务；仍无数据库、无业务数据、无认证、无外部数据接入 |
+| 已完成任务 | Task 1.1–1.8 已完成；Task 2.1–2.7 已完成（Task 2.7 于 2026-12-23 由用户回复「继续2.8，加油」验收通过） |
+| 下一项任务 | Task 2.9 响应式设计和无障碍交互检查（**未开始**；仅在 Task 2.8 经用户验收并同意后开始） |
+| 当前可运行产品 | Task 1.8 已通过用户验收：前端 Web 应用壳层（React 19 + Vite 8，48 条 P0 路由壳、搜索浮层、三视口响应式壳层、独立管理后台壳层）与后端 Spring Boot 4.2.1 + Modulith 2.2.0 最小健康检查骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向文档与原创情绪图；Task 2.2 已将现有壳层样式迁移为 Design Token（Task 2.8 后共 493 个唯一 Token）；Task 2.3 已交付导航/布局/基础组件规范与共享组件（已完成）；Task 2.4 已交付 Liquid Glass 材质规范、材质样例板、性能审计、`useGlassSpotlight` 与壳层/组件玻璃落地（已完成）；Task 2.5 已交付动态背景与光场规范、样例板、性能审计与 WebGL1 光场（已完成）；Task 2.6 已交付滚动/视差/动效规范、样例板、性能审计、`motionPolicy.ts`/`motionEngine.ts`、`motion.css`、12 个动效 Token、路由视图/滚动进度条与 reveal/视差标记（已完成）；Task 2.7 已交付 MapLibre GL JS 6.23.1 `globe` 三维地球原型、本地 Public Domain Natural Earth 1:110m 陆地底图、13 个地球 Token、三档画质与性能降级、无 WebGL 2 等价 fallback、单 WebGL 上下文与光场静态让位联动、规范/样例板/截图/审计（Vitest 92/92，Playwright 138 条中 118 通过 / 20 跳过；已完成）；Task 2.8 已交付 MUSEUM 沉浸展馆视觉原型（M04 真实导览 3 章 × 2 原创 SVG 图版、M07 虚拟展馆“潮线之间” 5 件作品与四主题、按需 Three/R3F 空间展厅、30 个 MUSEUM Token、规范/样例板/20 张截图/性能审计；Vitest 107/107，Playwright 171 用例中 136 通过 / 35 跳过，Maven 6/6；待用户验收），未改后端与业务；仍无数据库、无业务数据、无认证、无外部数据接入 |
 
 ---
 
@@ -41,8 +41,9 @@
 | 2.4 | Liquid Glass 材质和组件效果实现 | 已完成 |
 | 2.5 | 动态背景和光场交互原型 | 已完成 |
 | 2.6 | 滚动阻尼、视差与动画系统 | 已完成 |
-| 2.7 | ATLAS 三维地球视觉原型 | **待用户验收** |
-| 2.8–9.10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
+| 2.7 | ATLAS 三维地球视觉原型 | 已完成 |
+| 2.8 | MUSEUM 沉浸式展馆视觉原型 | **待用户验收** |
+| 2.9–9.10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
 
 > 状态规则：开始前改「进行中」；完成后改「待用户验收」；只有用户明确接受上一任务后，才改为「已完成」并进入下一任务。AI 不得自行宣布任务已完成。
 
@@ -52,7 +53,7 @@
 
 | 领域 | 当前基线 | 状态 |
 | --- | --- | --- |
-| 前端 | Node 24 LTS；React 19.3；TypeScript 6.0.x；Vite 8.4；React Router 8.5；TanStack Query 5.108；MapLibre GL JS 6.23（ATLAS 地球 globe / ROAM 地图 mercator）；@react-three/fiber 9.8 + 匹配 Three.js（仅 MUSEUM 非地理沉浸）；Motion for React 15；CSS Variables / CSS Modules；GSAP/Lenis 仅条件引入 | ADR-0001/ADR-0011 已接受；Task 1.8 预锁定骨架版本，Task 3.3 复核 |
+| 前端 | Node 24 LTS；React 19.3；TypeScript 6.0.x；Vite 8.4；React Router 8.5；TanStack Query 5.108；MapLibre GL JS 6.23（ATLAS 地球 globe / ROAM 地图 mercator）；three 0.188.0 + @react-three/fiber 9.8.2（Task 2.8 锁定，仅 MUSEUM 非地理沉浸场景、按需懒加载）；Motion for React 15；CSS Variables / CSS Modules；GSAP/Lenis 仅条件引入 | ADR-0001/ADR-0011 已接受；Task 1.8 预锁定骨架版本，Task 2.7 / 2.8 已安装并验证地图与 3D 依赖，Task 3.3 复核 |
 | 后端 | JDK 25 LTS；Spring Boot 4.2.1；Spring Modulith 2.2.0；Spring Security 7 / Session JDBC；JPA + Hibernate Spatial 7 + JdbcClient；Spring MVC；Maven 3.9.9 Wrapper；springdoc-openapi 3.3.0（OpenAPI 3.1 / RFC 9457）；Flyway；Caffeine；TwelveMonkeys 3.15.3；AWS SDK v2 S3 2.58.x | ADR-0001/0003/0004/0005 已接受；Task 1.8 预锁定骨架版本，Task 3.1 复核；回退组合 4.1.4 + Modulith 2.1.3 |
 | 数据库与对象存储 | PostgreSQL 18.7 + PostGIS 3.7.0 + pg_trgm（每模块独立 schema + `platform`，无跨模块 FK/JOIN）；RustFS 1.x 私有桶（替代 MinIO OSS）；Caffeine 仅短缓存 + PostgreSQL 持久快照 | 尚未安装或初始化；Task 3.5/3.7 处理；当前机器无 Docker（R-21，用户已授权后续任务按需自行安装） |
 | 消息与异步 | MVP 不引入 Redis/MQ；搜索投影使用事务内同步应用事件；外部数据由模块内定时/导入任务写持久快照；P2 通知再评估 Spring Modulith 持久化事件/轮询 | ADR-0006/0007 已接受 |
@@ -311,16 +312,17 @@
 | R-29 | Task 2.5 光场性能审计仅在桌面 headless Edge（165Hz、RTX 4060 Laptop、1440×900 DPR 1）采样，且没有 Safari/Firefox、集成显卡、低端手机与高 DPR 真机数据；`searchInputPulse` 阶段 3 个 >33ms 帧来自自动化高频输入/清空触发的搜索浮层重排，未在真实用户节奏下单独隔离测量 | 不能把 27.5–29.1 draws·s⁻¹、长任务 0 外推为所有设备保证；若后续放宽像素/帧率上限或叠加新循环，低端 GPU 可能掉帧；WebGL 上下文丢失目前只降级不自动重建 | 保持 `design-tokens.test.ts` 与 `light-field.spec.ts` 对帧率、像素、输出边界和降级路径的门禁；Task 2.6 不得新增玻璃层或同类高频 rAF/指针内联样式写入；Task 2.9 补真机与跨浏览器走查，必要时降低 `LIGHT_FIELD_MAX_PIXELS` / `LIGHT_FIELD_FRAME_CAP` |
 | R-30 | Task 2.6 性能审计仅在桌面 headless Edge（1440×900 DPR 1、165Hz）3 阶段 ×3 轮采样；本机默认 8 workers 全量 Playwright 两次各出现 1 个偶发超时（responsive teardown 关闭超时、tablet light-field 输入用例超时），`--workers=4` 全量 117 条稳定 107 通过 / 10 跳过；未覆盖低端移动真机、Safari/Firefox 与高刷新率之外的低帧率屏 | 不能把 0 长任务 / 0 掉帧外推为所有设备；全量 E2E 在资源紧张时可能偶发超时，误判为功能回归 | 保持 `motionSystem.test.tsx`、`motion.spec.ts` 对模式判定、阻尼收敛、视差上限、reduced-motion 与滚动不劫持的门禁；本机全量 E2E 优先 `--workers=4`，CI 仍需 Task 3.8 固化；Task 2.9 补真机与跨浏览器走查；若调整阻尼/模式/阈值须同步 `SCROLL_AND_MOTION_SYSTEM.md` 与性能审计 |
 | R-31 | Task 2.7 地球性能审计与真实截图仅在本机桌面 Edge/Chromium headless（与平板/手机视口模拟）完成；`AtlasGlobeCanvas` 懒加载块 decoded 约 1.13 MB（gzip 316.6 kB），Vite 提示 >500 kB；运行时帧预算降档在桌面 0 帧 >33ms 下未真实触发；全量 E2E 曾出现 1 次 `responsive.spec.ts` 48 路由超时、单跑与最终全量通过 | 不能把 165 fps / 0 长任务外推至低端手机、集显、Safari/Firefox；MapLibre 块继续加图层可能突破首屏/懒加载预算；真机若频繁降档可能影响观感 | 保持 `detectWebGL2Support` 预检、`AtlasGlobeCanvas` 懒加载、`scrollZoom:false`、单 WebGL 上下文与无 WebGL 2 零 MapLibre 请求门禁；新增图层/插件前重跑 `atlas-globe.spec.ts` 与性能审计；Task 2.9/9.5 补真机与跨浏览器验证；若拆分 MapLibre 包须保持显式 worker 与本地底图不回归 |
+| R-32 | Task 2.8 空间展厅性能与 3D 降级证据仅在本机桌面 Edge/Chromium headless（165Hz 级、1440×900、平板/手机视口模拟）完成；`VirtualHall3D-*.js` decoded 948.45 kB（gzip 250.51 kB），Vite 仍提示 >500 kB；M04 静止阶段 1.8s 内有 2 帧短暂 >33ms（页面稳定期，无 long task）；3D 场景为静态展陈室 + 相机移动，不含碰撞物理、raycast 热点、音频/视频/全景；真实场馆与用户上传未接入 | 不能把 165 fps、451.5ms 入口耗时与 0 长任务外推为低端手机/集显/Safari/Firefox 保证；后续增加作品或写实纹理可能放大 chunk、纹理内存与首帧开销；当前结构样张文案与图版不可作为真实馆藏或作者信息引用 | 保持能力判定顺序 `mobile ≤899px → reduced-motion → saveData → WebGL2`、阻断路径零 3D chunk、`VirtualHall3D` 懒加载、画质档 DPR 上限 2/1.5/1、`frameloop` 隐藏停帧、context lost / chunk 失败降级与焦点归还门禁；新增作品或上传业务前重跑性能审计、`museum-immersive.spec.ts` 与全量 E2E；真机与跨浏览器验证留 Task 2.9 / 9.5；Task 6.1 接入真实数据时保留结构样张 / 空态与来源许可字段 |
 
 ---
 
 ## 9. 下一步接手提示（给下一位 AI）
 
-1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/design/BRAND_VISUAL_DIRECTION.md`、`docs/design/MOODBOARD.md`、`docs/design/MODULE_VISUAL_BASELINE.md`、`docs/design/module-visual-baseline-index.csv`、`docs/design/DESIGN_TOKEN_SYSTEM.md`、`docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/design/LIQUID_GLASS_MATERIAL.md`、`docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`docs/design/SCROLL_AND_MOTION_SYSTEM.md`、`docs/design/ATLAS_GLOBE_PROTOTYPE.md`、`docs/design/INFORMATION_ARCHITECTURE.md`；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP/架构/数据来源时分别读对应基线文档与索引；Task 1.8 壳层现状见 `docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md` 与 `frontend/`；Token 实现以 `frontend/src/styles/tokens.css` 为唯一事实来源；共享组件位于 `frontend/src/shared/components/`，玻璃材质入口为 `frontend/src/styles/global.css` 与 `frontend/src/shared/hooks/useGlassSpotlight.ts`，光场入口为 `frontend/src/shared/light/` 与 `frontend/src/shared/components/LightField.tsx`，滚动/动效入口为 `frontend/src/shared/motion/` 与 `frontend/src/styles/motion.css`，三维地球入口为 `frontend/src/features/atlas/AtlasGlobe*.tsx`、`globeQuality.ts`、`globeStyle.ts` 与 `frontend/src/assets/atlas/`；
-2. **当前 Task 2.7 状态为「待用户验收」**：等待用户检查并确认；不要开始 Task 2.8，除非用户明确表示验收通过；
-3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 2.7 状态改为「已完成」，启动 Task 2.8 前先将 Task 2.8 标记为「进行中」并同步文档；
-4. 若用户要求修改 Task 2.7：仅修改 `AtlasGlobe*.tsx` / `globeQuality.ts` / `globeStyle.ts` / `atlasGlobeTypes.ts`、13 个地球 Token（总 463）、`LightField` 静态让位与首页舞台收紧、本地底图资产、相关测试、样例板与 `ATLAS_GLOBE_PROTOTYPE.md`，并重新运行全量前端/后端校验、真实浏览器探针、性能采样与重新汇报，不进入 Task 2.8；不得改动受保护 CSV、影视名单与 Task 1.8 视觉证据；任何调整须继续保持「单 WebGL 上下文、无 WebGL 2 等价 fallback 且零 MapLibre 请求、三档画质/帧预算、不劫持滚动、不自动旋转、不新增玻璃层」；
-5. Task 2.8 以 Task 2.1/2.4/2.5/2.6/2.7 为直接输入：在 `MODULE_VISUAL_BASELINE.md`、`BRAND_VISUAL_DIRECTION.md`、`DESIGN_TOKEN_SYSTEM.md`、`LIQUID_GLASS_MATERIAL.md`、`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`SCROLL_AND_MOTION_SYSTEM.md`、`ATLAS_GLOBE_PROTOTYPE.md` 与 `NAVIGATION_AND_COMPONENTS.md` 的约束下实现 MUSEUM 沉浸式展馆视觉原型；不得新增 `.glassSurface` 模糊层或突破每视图 ≤2 层模糊预算，不得劫持原生滚动或引入 Lenis/GSAP 等未确认依赖；R3F/Three 只用于非地理 MUSEUM 场景，不得与 MapLibre 同页同时持有 WebGL 上下文；必须保留无 WebGL 等价展示、`prefers-reduced-motion` 与性能降级；不提前接入真实业务数据或进入 Task 2.9；
+1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/design/BRAND_VISUAL_DIRECTION.md`、`docs/design/MOODBOARD.md`、`docs/design/MODULE_VISUAL_BASELINE.md`、`docs/design/module-visual-baseline-index.csv`、`docs/design/DESIGN_TOKEN_SYSTEM.md`、`docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/design/LIQUID_GLASS_MATERIAL.md`、`docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`docs/design/SCROLL_AND_MOTION_SYSTEM.md`、`docs/design/ATLAS_GLOBE_PROTOTYPE.md`、`docs/design/MUSEUM_IMMERSIVE_PROTOTYPE.md`、`docs/design/INFORMATION_ARCHITECTURE.md`；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP/架构/数据来源时分别读对应基线文档与索引；Task 1.8 壳层现状见 `docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md` 与 `frontend/`；Token 实现以 `frontend/src/styles/tokens.css` 为唯一事实来源；共享组件位于 `frontend/src/shared/components/`，玻璃材质入口为 `frontend/src/styles/global.css` 与 `frontend/src/shared/hooks/useGlassSpotlight.ts`，光场入口为 `frontend/src/shared/light/` 与 `frontend/src/shared/components/LightField.tsx`，滚动/动效入口为 `frontend/src/shared/motion/` 与 `frontend/src/styles/motion.css`，三维地球入口为 `frontend/src/features/atlas/AtlasGlobe*.tsx`、`globeQuality.ts`、`globeStyle.ts` 与 `frontend/src/assets/atlas/`，MUSEUM 沉浸原型入口为 `frontend/src/features/museum/prototype/` 与 `docs/evidence/task-2.8/`；
+2. **当前 Task 2.8 状态为「待用户验收」**：等待用户检查并确认；不要开始 Task 2.9，除非用户明确表示验收通过；
+3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、`docs/design/MUSEUM_IMMERSIVE_PROTOTYPE.md` 与本文件中 Task 2.8 状态改为「已完成」，并在启动 Task 2.9 前将 Task 2.9 标记为「进行中」且同步文档；
+4. 若用户要求修改 Task 2.8：仅修改 `frontend/src/features/museum/prototype/`、`MuseumOverviewPage.tsx` / `MuseumSectionPage.tsx` / `MuseumSections.tsx` 的原型入口、`routes.tsx` 的 M04/M07 注册、`AppShell` / `ShellProvider` / `shellContext.ts` / `WorldRail` / `ContextBar` / `MobileBars` 的 focus mode 支持、30 个 MUSEUM Token 与四主题（总 493）、`museumPrototype.test.tsx` / `design-tokens.test.ts` / `e2e/museum-immersive.spec.ts`、样例板 / 20 张截图 / 性能审计与 `MUSEUM_IMMERSIVE_PROTOTYPE.md`，并重新运行全量前端/后端校验、真实浏览器截图、性能采样与重新汇报；不得进入 Task 2.9；不得改动受保护 CSV、影视名单与 Task 1.8 视觉证据；任何调整须继续保持「能力判定顺序与阻断路径零 3D chunk、`VirtualHall3D` 懒加载、四主题 ≥4.5:1、等价文字/画廊视图、焦点归还与降级重试、不新增玻璃层、单 WebGL 上下文」；
+5. Task 2.8 以 Task 2.1–2.7 为直接输入并已交付验收包：MUSEUM 原型为结构样张，不指向真实场馆、用户或馆藏，来源字段保留「待 Task 6.1 接入真实数据」；3D 只用于非地理 MUSEUM 场景且不得与 MapLibre 同页同时持有 WebGL 上下文；后续 Task 6.1 接入真实数据、上传与账户时，不得删除结构样张披露、空态、来源/许可字段、等价文字视图与无障碍/降级契约；Task 2.9 做响应式与无障碍专项时不得打破能力判定顺序、阻断零 3D chunk、焦点归还与四主题对比度门禁；
 6. Task 3.1/3.3/3.5/3.7 的关键前置：
    - JDK 25（Temurin 25.0.5.1+2）已安装、Node 24.15.0 已验证，但 Agent 默认 PATH 可能命中 Node 22，需固化显式路径并核对版本证据（R-03/R-22）；
    - 安装/验证 Docker Desktop + WSL2 并跑通 Compose PostgreSQL 18/PostGIS + RustFS（R-21，用户已授权后续任务按需自行安装）；失败须新 ADR，不得静默改用 H2；
@@ -1583,7 +1585,85 @@
 
 ### 23.7 收尾确认
 
-- **Task 2.7 状态**：**待用户验收**（交付时为待用户验收；AI 不自行宣布完成）；
+- **Task 2.7 状态**：**已完成**（交付时为待用户验收；用户 2026-12-23 回复「继续2.8，加油」验收通过）；
 - **Git 同步**：Task 2.7 代码、样式、测试、规范、样例板、性能证据与治理状态文档提交并推送至 `origin/main`（提交信息：`feat(globe): complete task 2.7 atlas globe prototype`，详细哈希见 `git log`）；
-- **验收结果**：等待用户检查并确认；用户验收通过后，才将 Task 2.7 更新为「已完成」并启动 Task 2.8；
-- **后续**：Task 2.8 MUSEUM 沉浸式展馆视觉原型尚未开始，不提前实现。
+- **验收结果**：用户 2026-12-23 回复「继续2.8，加油」验收通过；Task 2.8 已按该指令启动并交付，详见 §24；
+- **后续**：Task 2.9 未开始，等待 Task 2.8 验收通过后再启动。
+
+---
+
+## 24. Task 2.8 MUSEUM 沉浸式展馆视觉原型（待用户验收）
+
+### 24.1 任务概览
+
+| 字段 | 内容 |
+| --- | --- |
+| 任务编号 | Task 2.8 |
+| 任务名称 | MUSEUM 沉浸式展馆视觉原型 |
+| 开始时间 | 2026-12-23（用户回复「继续2.8，加油」，同时视为 Task 2.7 验收通过） |
+| 完成时间 | 2026-12-23 |
+| 交付时状态 | **待用户验收**（AI 不自行标为已完成） |
+| 建议提交信息 | `feat(museum): complete task 2.8 museum immersive prototype` |
+| 范围边界 | 仅 MUSEUM 沉浸展馆视觉原型（M04 真实展览导览、M07 用户策展虚拟展馆与按需 Three/R3F 空间展厅）、30 个 MUSEUM Token 与四主题、样例板/规范/测试/性能证据与治理同步；不实现 Task 2.9 专项、不接入真实场馆/用户/上传或业务 API/数据库/认证；不改后端、路由清单与受保护索引；不新增玻璃层；不改 Task 1.8 受保护视觉证据 |
+
+### 24.2 核心实现
+
+- **M04 真实展览导览（`MuseumRealGuidePage`）**：3 章（入口 / 展厅 / 离场）× 2 张原创抽象 SVG 图版（R-01…R-06，7 种变体由 `MuseumArtPlate` 绘制，SVG 渐变 `useId` 隔离）；画廊 / 文字等价视图由 `?view=` 与 `?chapter=` 驱动并可刷新还原；每张图版含“结构样张 / 非真实馆藏”题注，详情字段保留作者与年代、材质与机构、来源与许可并显示「待 Task 6.1 接入真实数据」；全屏沉浸层（`real-immersive`）通过 `useImmersiveDialog` 实现焦点陷阱、Esc / 退出按钮同动作、锁定 body 滚动、退出后焦点归还「进入沉浸导览」；dialog 根节点聚焦时 ←/→ 切章，上下章按钮首尾禁用；舞台淡入 `--dur-medium`（300ms）。
+- **M07 用户策展虚拟展馆 2D（`VirtualPavilionPage`）**：馆名「潮线之间」，声明 61 字符（≤65ch），常驻「用户策展 · 虚拟展馆」徽标与结构样张披露；五件原创作品（潮线 / 盐霜 / 沉积页 / 回声井 / 退潮之后）；作品 01 为 7:5 横向主样张（CSS grid `0.62fr / 1fr`），作品 02–05 四列并列；点击卡片打开 `virtual-work-detail`（说明、上传者、完整权利声明、上一件/下一件、空间入口），关闭后焦点归还 `[data-work-open="<id>"]`；文字视图为 `ol` 列表、不渲染图版、不依赖 WebGL/自动播放；`?work=` / `?theme=` / `?view=` 可分享；四主题 `ink-mineral`（默认）/ `plaster` / `clay` / `night` 白名单切换。
+- **M07 按需 Three/R3F 空间展厅（`VirtualHall3D` + portal overlay）**：能力判定顺序 `(max-width: 899px)` → `prefers-reduced-motion` → `connection.saveData` → `detectWebGL2Support()`，任一阻断保持画廊、点击入口只显示原因、直链 `?view=space` 自动清理且 0 个 3D chunk；能力通过后点击「空间展厅」才动态导入 `VirtualHall3D`（Vite 产物 `VirtualHall3D-zXx7feuY.js`，decoded 948,454 B / gzip 约 250.51 kB）。空间通过 `createPortal` 挂到 `body`（`role="dialog"`、`aria-modal`、`data-testid="virtual-space-overlay"`），复用 `useImmersiveDialog`。静态展陈室 12 × 11.6 × 4.4 m：地板、四面墙、天花、踢脚线、顶灯长条、竖光条、中央长凳、入口引导线；五件 CanvasTexture + 画框 + 标签作品挂后墙左/中/右与左右侧墙；灯光为 ambient + hemisphere + 两 directional + spotLight + 选中 pointLight，颜色来自 `museumStagePalette` 读取的舞台 Token。相机 fov 55、固定眼高 1.65m，入口与五件作品共 6 个停靠点；位置 / 方向以 `1 - exp(-4.8 * dt)` 平滑；支持拖拽 yaw/pitch、方向键与 D-pad 水平移动 0.72m（边界 x ±4.8、z −2.6…5.7）、重置、编号热点（DOM 按钮由 `camera.project` 每帧投影，`aria-pressed`，44px）、自动巡游（默认关，约 4.8s 下一件，任一拖拽/方向键/D-pad/热点/手动下一件立即暂停）。`Canvas` 使用 `frameloop={documentHidden ? 'never' : 'always'}`、`dpr={[1, dprCap]}`、`alpha:false`，high / balanced / lite 画质档像素比上限 2 / 1.5 / 1、纹理 720×900 / 512×640 / 360×450；`onCreated` 挂 `webglcontextlost` 监听。
+- **降级与恢复**：3D 懒加载 / 渲染异常由页面内 `MuseumSpaceBoundary` 捕获显示 `space-error-fallback`（重试 `boundaryKey++` / 返回画廊）；`webglcontextlost` 经 `preventDefault` 后卸载 3D、禁用自动巡游 / D-pad / 重置并显示 `space-context-lost-fallback`；Suspense 加载态为 `space-loading`；四条阻断路径均验证 0 canvas、0 3D chunk、0 水平溢出。
+- **Token 与主题**：`tokens.css` 新增 30 个 MUSEUM Token（`--museum-stage-*` 18、`--museum-art-*` 7、`--museum-guide-*` 5），Token 总数 463 → **493**；四主题块覆盖默认值，4 主题 × 5 前景 × 3 表面逐项断言 ≥4.5:1（最低 4.61:1 石膏 muted on bg，陶土 4.70:1，墨绿 7.05:1，夜间 7.75:1）；主题只允许 `data-museum-theme` 白名单。
+- **壳层与入口**：`routes.tsx` 懒加载注册 M04 / M07（不改 `ROUTE_MANIFEST` 48 条 P0 与 P2 404）；`MuseumOverviewPage` 第二行 footnote 添加两个结构样张链接（`museum-prototype-links`）；`MuseumSectionPage` 增加可选 `prototypeLink` 空态 CTA（`museum-prototype-cta`）；`ShellProvider` / `AppShell` / `WorldRail` / `ContextBar` / `MobileBars` 支持 focus mode，进入沉浸层隐藏 rail / context / mobile bars 并锁定壳层。
+- **一处文案纠正**：`museumPrototypeData.ts` 中作品 02 详细说明改为「后墙中央」，作品 03 详细说明改为「后墙右侧」，与 `WORK_PLACEMENTS` 空间位置和作品 01 为画廊主样张的实现一致（不影响测试与截图）。
+
+### 24.3 证据、性能与文档
+
+- **专项规范**：`docs/design/MUSEUM_IMMERSIVE_PROTOTYPE.md`（v0.1.0，待用户验收，12 节）：范围、Token/四主题对比度、M04 章节与沉浸层、M07 2D 与作品、3D 空间/相机/热点/自动巡游、能力判定与降级、无障碍、性能审计、集成文件、20 张截图、自动化验证、已知限制。
+- **样例板**：`docs/evidence/task-2.8/museum-immersive-specimen.html` 与 `museum-immersive-specimen-board.png`（1600×6397）；9 个章节：策略与流程、M04 实景、M07 2D、M07 3D、能力与降级矩阵、响应式、四主题色板与对比度、性能审计、测试与收口；引用 20 张正式截图且无重复；脚本 `shoot_task28_specimen.cjs` 实测 `overflow: 0`、`clipped: []`、图片 0 破损、0 console/page error，20 张图片自然尺寸加载。
+- **正式截图（`docs/evidence/task-2.8/screenshots/`，20 张，Edge headless 生产 preview，0 error）**：`desktop-real-guide.png`、`desktop-real-immersive.png`、`desktop-real-immersive-text.png`；`desktop-virtual-gallery.png`、`desktop-virtual-gallery-full.png`（1440×2336）、`desktop-virtual-detail.png`、`desktop-virtual-text-plaster.png`、`desktop-virtual-space-entrance.png`、`desktop-virtual-space-work02.png`、`desktop-virtual-space-drag.png`、`desktop-virtual-space-plaster.png`；`desktop-virtual-blocked-webgl2.png`、`desktop-space-context-lost.png`、`desktop-space-chunk-error.png`；`tablet-real-guide.png`、`tablet-real-immersive.png`、`tablet-virtual-gallery.png`；`mobile-real-guide.png`、`mobile-real-immersive.png`、`mobile-virtual-gallery.png`。
+- **性能审计（`docs/evidence/task-2.8/performance-audit.json`）**：Edge 159 headless、1440×900 DPR 1、16 核 / 16 GB、生产 preview、`17/17 checks = true`、`errors: []`：
+  - M04 导览静止 1.8s：154.7 fps，mean 6.46ms / p95 6.2ms / max 88.2ms（页面稳定期 2 帧 >33ms、0 long task）；进入沉浸层 3.4ms（DOM 出现）；图版切换 5.7ms（DOM 提交，视觉过渡 CSS ≤300ms）；退出后焦点与滚动恢复；
+  - M07 画廊静止 1.8s：165.3 fps，mean 6.06ms / p95 6.3ms；0 3D chunk、0 canvas；主题切换 7.5ms；
+  - 进入空间展厅 451.5ms（含 chunk 下载与首帧，预算 5000ms）；空间入口 165.3 fps（p95 6.2ms）；拖拽+方向键 2.2s / 14 次交互 165.3 fps（p95 6.1ms、max 6.2ms）；操作后静止 165.1 fps（p95 6.3ms）；三阶段 0 >33ms、0 long task；
+  - 3D chunk `VirtualHall3D-zXx7feuY.js`（审计构建；作品 02/03 文案修订后重建为 `VirtualHall3D-CivS4eMO.js`，体积不变）：transfer 248,663 B / encoded 248,363 B / decoded 948,454 B / Resource Timing 22.3ms；进入空间前资源 16 个 / transfer 18,233 B，进入后 20 个 / transfer 268,429 B；
+  - DPR 2 高配 `high` 像素比 2（buffer 2076×1578 / 3,275,928 px），低端注入 `lite` 像素比 1（buffer 1038×789 / 818,982 px）；四类阻断 noWebGL2 / reducedMotionDirectUrl / saveData / mobile390 均 0 3D chunk、0 canvas、0 水平溢出、0 error；会话最大 canvas 数 1。
+- **文档同步**：新增 `docs/design/MUSEUM_IMMERSIVE_PROTOTYPE.md`；更新 `PROJECT_GUIDE.md`（v0.3.8，Token 493、第 8.8 / 15 / 16 节）、`AGENTS.md`（Task 2.8 待验收与特别约束）、`docs/WORKLOG.md`（本文件 §1 / §2 / §3 / §9 / R-32 / §24）、`docs/design/DESIGN_TOKEN_SYSTEM.md`、`docs/architecture/VERSION_MATRIX.md` 与 `docs/architecture/version-matrix.csv`、`docs/design/VISUAL_REFERENCE_LIBRARY.md`、`docs/research/REFERENCES.md`、`README.md`；`ATLAS_GLOBE_PROTOTYPE.md` 保持 Task 2.7 边界并交接 Task 2.8 规范。
+
+### 24.4 测试与验证
+
+- **`tsc --noEmit`**：0 error；**`eslint .`**：0 error。
+- **Vitest**：**12 文件 107/107 通过**。新增 `museumPrototype.test.tsx` 12 项（数据完整性、能力判定顺序短路与画质分档、M04 章节/图版/文字视图/沉浸层焦点/方向键/Esc/退出/URL 还原、M07 画廊/主题/详情/焦点归还/文字视图、能力阻断与 `?view=space` 清理、mock `VirtualHall3D` 的空间 overlay 控制/自动巡游/暂停/主题/上下文丢失禁用与重试）；`design-tokens.test.ts` 追加 3 项至 28 项（30 个 MUSEUM Token、四主题对比度、VirtualPavilionPage 懒加载/portal/不直引 three、VirtualHall3D frameloop 与 contextlost 监听）。
+- **Playwright 全量**：**171 用例：136 通过 / 35 跳过 / 0 失败**（`PW_CHANNEL=msedge`、`--workers=4`，约 2.4 分钟）。新增 `museum-immersive.spec.ts` 11 项 × 3 项目：桌面 `10 passed / 1 skipped`，平板 + 手机 `8 passed / 14 skipped`；覆盖入口链接、M04 内联与沉浸层、M07 画廊/主题/详情/文字、按需 3D、拖拽/键盘/自动巡游/暂停、上下文丢失与 chunk 失败降级重试、移动端/减少动态/saveData/无 WebGL2 零 chunk。运行后已 `git checkout -- docs/evidence/task-1.8/visual` 恢复受保护截图。
+- **Vite build**：成功；`VirtualHall3D-*.js` 948.45 kB（gzip 250.51 kB）与既有 `AtlasGlobeCanvas-*.js` 1,127.73 kB（gzip 316.60 kB）提示 >500 kB，均按需懒加载；首屏与画廊不加载。
+- **Maven 后端回归**：JDK 25，`mvn -B -ntp test` **6/6 通过**；后端未改。
+- **样例板校验**：1600×6397 PNG，`overflow: 0`、`clipped: []`、`brokenImages: 0`、`errors: []`、20 张图片且无重复。
+- **约束门禁**：`design-tokens.test.ts` 全部通过（非 `tokens.css` 文件无原始颜色/间距/字号/圆角/时长/缓动与 TSX 内联布局值、所有 `var(--...)` 有定义）；Markdown UTF-8 无 BOM、LF、末尾换行、围栏成对与相对链接终检通过；受保护 CSV、影视名单与 Task 1.8 视觉证据未改。
+
+### 24.5 文件清单
+
+- **新增（代码）**：`frontend/src/features/museum/prototype/museumPrototypeData.ts`、`MuseumArtPlate.tsx`、`usePavilionSpace.ts`、`museumStagePalette.ts`、`useImmersiveDialog.ts`、`MuseumRealGuidePage.tsx` / `.module.css`、`VirtualPavilionPage.tsx` / `.module.css`、`VirtualHall3D.tsx` / `.module.css`、`museumArtTexture.ts`；`frontend/src/tests/museumPrototype.test.tsx`；`frontend/e2e/museum-immersive.spec.ts`。
+- **新增（规范/证据）**：`docs/design/MUSEUM_IMMERSIVE_PROTOTYPE.md`；`docs/evidence/task-2.8/museum-immersive-specimen.html`；`docs/evidence/task-2.8/museum-immersive-specimen-board.png`；`docs/evidence/task-2.8/performance-audit.json`；`docs/evidence/task-2.8/screenshots/` 20 张 PNG。
+- **修改（代码/依赖）**：`frontend/package.json`、`frontend/package-lock.json`（three 0.188.0 / @react-three/fiber 9.8.2 / @types/three 0.188.0）；`frontend/src/styles/tokens.css`（30 Token、四主题）；`frontend/src/app/routes.tsx`；`frontend/src/features/museum/MuseumOverviewPage.tsx`、`MuseumSectionPage.tsx`、`MuseumSections.tsx`；`frontend/src/app/{shellContext.ts,ShellProvider.tsx,AppShell.tsx,AppShell.module.css}` 与 `frontend/src/features/shell/{WorldRail.tsx,ContextBar.tsx,MobileBars.tsx}`；`frontend/src/tests/design-tokens.test.ts`。
+- **修改（文档）**：`PROJECT_GUIDE.md`、`AGENTS.md`、`docs/WORKLOG.md`、`docs/design/DESIGN_TOKEN_SYSTEM.md`、`docs/architecture/VERSION_MATRIX.md`、`docs/architecture/version-matrix.csv`、`docs/design/VISUAL_REFERENCE_LIBRARY.md`、`docs/research/REFERENCES.md`、`README.md`、`docs/design/ATLAS_GLOBE_PROTOTYPE.md`（交接边界）、`docs/design/LIQUID_GLASS_MATERIAL.md`、`docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`docs/design/SCROLL_AND_MOTION_SYSTEM.md`、`docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/design/MODULE_VISUAL_BASELINE.md` 按需补充 Task 2.8 交接。
+- **明确未改**：`backend/`；`docs/product/mvp-acceptance-index.csv`、`docs/design/navigation-route-index.csv`、`docs/design/module-visual-baseline-index.csv`、`assets/references/visual-reference-index.csv`、`data/curation/film-tv-list.txt`、`docs/evidence/task-1.8/visual/*`。
+
+### 24.6 约束核对
+
+| 约束 | 结果 |
+| --- | --- |
+| 不提前实现 Task 2.9 或业务功能 | 已遵守：未实现 Task 2.9 专项、真实场馆/用户/上传、业务 API/数据库/认证；后端未改 |
+| 不新增玻璃层 | 已遵守：未新增 `.glassSurface` 或 `backdrop-filter`；沉浸层使用舞台 Token 与纸面/深墨底 |
+| 单 WebGL 上下文 | 已遵守：M04/M07 画廊不创建 WebGL；M07 空间同一时刻 1 个 R3F canvas，退出 / context lost 后卸载为 0；ATLAS 地球与 MUSEUM 不同页同时持有上下文 |
+| 阻断路径零 3D 请求 | 已遵守：移动端 / reduced-motion / saveData / 无 WebGL2 四条路径 0 个 `VirtualHall3D` 请求、0 canvas，保留画廊/文字等价视图 |
+| 来源、权利与结构样张诚实 | 已遵守：所有页面/图版/作品标注结构样张，不指向真实馆藏；M04 字段待 Task 6.1 接入；M07 上传者与权利声明完整可见 |
+| 无障碍与焦点契约 | 已遵守：焦点陷阱、Esc / 退出同动作、body 滚动锁定、关闭焦点归还、←/→ 章节切换、canvas `role="img"` + aria-label、44px 目标、reduced-motion 禁用动画与 3D |
+| 受保护文件 | 未修改受保护 CSV、影视名单与 Task 1.8 视觉证据；E2E 后已恢复 `docs/evidence/task-1.8/visual` |
+| 回归与质量门禁 | 已通过：tsc / eslint 0、Vitest 107/107、Playwright 136 通过 / 35 跳过 / 0 失败、Vite build 成功、Maven 6/6、样例板 0 error、性能 17/17 checks |
+| 状态文档、提交推送与交付 | 状态文档已同步；提交并推送 `origin/main`；通过 `present_files` 交付规范、样例板 HTML、性能 JSON，通过 `<RichMediaCard>` 交付样例板 PNG；等待用户验收 |
+
+### 24.7 收尾确认
+
+- **Task 2.8 状态**：**待用户验收**（交付时为待用户验收；AI 不自行宣布完成）；
+- **Git 同步**：Task 2.8 代码、样式、测试、规范、样例板、20 张截图、性能证据与治理状态文档提交并推送至 `origin/main`（提交信息：`feat(museum): complete task 2.8 museum immersive prototype`，详细哈希见 `git log`）；
+- **验收结果**：等待用户检查并确认；用户验收通过后，才将 Task 2.8 更新为「已完成」并启动 Task 2.9；
+- **后续**：Task 2.9 响应式与无障碍专项尚未开始，不提前实现。

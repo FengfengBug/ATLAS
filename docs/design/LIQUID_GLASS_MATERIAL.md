@@ -1,6 +1,6 @@
 # ATLAS Liquid Glass 材质与组件效果规范
 
-> 文档版本：v0.1.3（Task 2.4；2026-12-23 用户验收通过，Task 2.5 光场、Task 2.6 动效与 Task 2.7 地球边界已同步）\
+> 文档版本：v0.1.4（Task 2.4；2026-12-23 用户验收通过，Task 2.5 光场、Task 2.6 动效、Task 2.7 地球与 Task 2.8 展馆边界已同步）\
 > 更新日期：2026-12-23\
 > 状态：已完成（用户 2026-12-23 回复「确认验收，继续2.5」验收通过）\
 > 上游依据：[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)、[模块视觉基准](./MODULE_VISUAL_BASELINE.md)、[导航、布局与基础组件规范](./NAVIGATION_AND_COMPONENTS.md)、[参考案例：材质与交互](./reference-cases/material-and-interaction.md)。\
@@ -213,7 +213,11 @@ Task 2.6 已交付滚动阻尼、揭示、视差与路由进入编排（用户 2
 
 ## 6.4 Task 2.7 三维地球边界核对
 
-Task 2.7 已交付 ATLAS 首页 MapLibre GL JS `globe` 三维地球原型（待用户验收），未新增或修改 Liquid Glass 材质基线：`AtlasGlobe.module.css` 不含 `backdrop-filter` 与 `.glassSurface`，底图是单个不透明 WebGL canvas + `pointer-events: none` 的径向高光/暗部叠加层（`--globe-map-sheen` / `--globe-map-shade`），不引入新的可见模糊层；`SceneDock` 继续使用 Task 2.4 的 `tone="dark"` 深色玻璃与 `useGlassSpotlight`；`material.spec.ts` 的指针聚光在桌面地球舞台收紧后继续通过（Dock 保持 1440×900 首屏可见），玻璃预算仍为「首页静止 2 层 / 搜索浮层 1 层 / 移动端 2 层」。详见 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md)。
+Task 2.7 已交付 ATLAS 首页 MapLibre GL JS `globe` 三维地球原型（已完成，用户 2026-12-23 回复「继续2.8，加油」验收通过），未新增或修改 Liquid Glass 材质基线：`AtlasGlobe.module.css` 不含 `backdrop-filter` 与 `.glassSurface`，底图是单个不透明 WebGL canvas + `pointer-events: none` 的径向高光/暗部叠加层（`--globe-map-sheen` / `--globe-map-shade`），不引入新的可见模糊层；`SceneDock` 继续使用 Task 2.4 的 `tone="dark"` 深色玻璃与 `useGlassSpotlight`；`material.spec.ts` 的指针聚光在桌面地球舞台收紧后继续通过（Dock 保持 1440×900 首屏可见），玻璃预算仍为「首页静止 2 层 / 搜索浮层 1 层 / 移动端 2 层」。详见 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md)。
+
+## 6.5 Task 2.8 MUSEUM 展馆边界核对
+
+Task 2.8 已交付 MUSEUM 沉浸式展馆视觉原型（待用户验收），未新增或修改 Liquid Glass 材质基线：`MuseumRealGuidePage.module.css`、`VirtualPavilionPage.module.css`、`VirtualHall3D.module.css` 均不含 `backdrop-filter` 与 `.glassSurface`；M04 沉浸层使用 `--museum-guide-*` 暖纸不透明面板，M07 画廊与 3D 空间仅使用 `--museum-stage-*` 深色舞台与 3D 墙面/地面材质，玻璃预算仍为「首页静止 2 层 / 搜索浮层 1 层 / 移动端 2 层」；`material.spec.ts` 15 条与 Task 2.8 全量 E2E 171 条（136 通过 / 35 跳过 / 0 失败）回归通过。详见 [`MUSEUM_IMMERSIVE_PROTOTYPE.md`](./MUSEUM_IMMERSIVE_PROTOTYPE.md)。
 
 ## 7. 性能审计
 

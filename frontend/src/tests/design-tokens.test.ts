@@ -670,3 +670,90 @@ describe('Design Tokens — 降级策略与硬编码清零', () => {
     expect(globeCanvas).toContain("webglcontextlost");
   });
 });
+
+describe('Task 2.8 MUSEUM 沉浸展馆主题 Token', () => {
+  const themeIds = ['ink-mineral', 'plaster', 'clay', 'night'] as const;
+  const themeOverrides = new Map<string, Map<string, string>>();
+  for (const theme of ['plaster', 'clay', 'night']) {
+    const block = tokensCss.match(
+      new RegExp(`\\[data-museum-theme="${theme}"\\]\\s*\\{([\\s\\S]*?)\\n\\}`),
+    );
+    const map = new Map<string, string>();
+    for (const match of (block?.[1] ?? '').matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)) {
+      map.set(match[1], match[2].trim());
+    }
+    themeOverrides.set(theme, map);
+  }
+
+  function resolveThemeToken(theme: string, name: string, depth = 0): string {
+    const value = themeOverrides.get(theme)?.get(name) ?? declarations.get(name);
+    if (!value) throw new Error(`Token not found for ${theme}: ${name}`);
+    if (depth > 12) throw new Error(`Token chain too deep: ${name}`);
+    const alias = value.match(/^var\((--[a-z0-9-]+)\)$/);
+    return alias ? resolveThemeToken(theme, alias[1], depth + 1) : value;
+  }
+
+  function themeColor(theme: string, name: string): RGBA {
+    return parseColor(resolveThemeToken(theme, name));
+  }
+
+  it('30 个 MUSEUM Token 与四套受控主题均已定义', () => {
+    const stageTokens = [...allDefinedTokens].filter((token) => token.startsWith('--museum-stage-'));
+    const artTokens = [...allDefinedTokens].filter((token) => token.startsWith('--museum-art-'));
+    const guideTokens = [...allDefinedTokens].filter((token) => token.startsWith('--museum-guide-'));
+    expect(stageTokens).toHaveLength(18);
+    expect(artTokens).toHaveLength(7);
+    expect(guideTokens).toHaveLength(5);
+    for (const theme of ['plaster', 'clay', 'night']) {
+      expect(tokensCss).toContain(`[data-museum-theme="${theme}"]`);
+      expect(themeOverrides.get(theme)?.get('--museum-stage-bg')).toBeTruthy();
+      expect(themeOverrides.get(theme)?.get('--museum-stage-text')).toBeTruthy();
+      expect(themeOverrides.get(theme)?.get('--museum-art-accent')).toBeTruthy();
+    }
+    expect(resolveToken('--museum-stage-bg')).toBe('#081112');
+  });
+
+  it('四套主题的正文、次级、弱化、强调与焦点色在舞台各表面达到 WCAG AA', () => {
+    const surfaces = ['--museum-stage-bg', '--museum-stage-surface', '--museum-stage-surface-raised'];
+    const foregrounds = [
+      '--museum-stage-text',
+      '--museum-stage-text-secondary',
+      '--museum-stage-text-muted',
+      '--museum-stage-accent',
+      '--museum-stage-focus',
+    ];
+    for (const theme of themeIds) {
+      for (const surfaceToken of surfaces) {
+        let surface = themeColor(theme, surfaceToken);
+        if (surface[3] < 1) surface = composite(surface, themeColor(theme, '--museum-stage-bg'));
+        for (const foregroundToken of foregrounds) {
+          const foreground = themeColor(theme, foregroundToken);
+          const resolvedForeground = foreground[3] < 1 ? composite(foreground, surface) : foreground;
+          expect(
+            contrast(resolvedForeground, surface),
+            `${theme} ${foregroundToken} on ${surfaceToken}`,
+          ).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    }
+  });
+
+  it('虚拟展馆按需懒加载 Three 空间展厅并保留能力判定与上下文丢失降级', () => {
+    const pavilion = readFileSync(
+      path.join(srcRoot, 'features', 'museum', 'prototype', 'VirtualPavilionPage.tsx'),
+      'utf8',
+    );
+    const hall = readFileSync(
+      path.join(srcRoot, 'features', 'museum', 'prototype', 'VirtualHall3D.tsx'),
+      'utf8',
+    );
+    expect(pavilion).toContain("lazy(() =>\n  import('./VirtualHall3D')");
+    expect(pavilion).toContain('usePavilionSpaceCapability');
+    expect(pavilion).toContain('createPortal');
+    expect(pavilion).not.toContain('@react-three/fiber');
+    expect(pavilion).not.toContain('from \'three\'');
+    expect(hall).toContain("frameloop={documentHidden ? 'never' : 'always'}");
+    expect(hall).toContain("'webglcontextlost'");
+    expect(hall).toContain('resolveMuseumSpaceQuality');
+  });
+});

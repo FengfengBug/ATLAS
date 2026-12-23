@@ -1,8 +1,8 @@
 # ATLAS 导航、布局与基础组件规范
 
-> 文档版本：v0.1.4（Task 2.3 交付；Task 2.4 同步材质；Task 2.5 同步 SearchOverlay 输入光场信号；Task 2.6 同步滚动进度与路由视图；Task 2.7 同步三维地球控件与 SceneDock 边界）\
+> 文档版本：v0.1.5（Task 2.3 交付；Task 2.4 同步材质；Task 2.5 同步 SearchOverlay 输入光场信号；Task 2.6 同步滚动进度与路由视图；Task 2.7 同步三维地球控件与 SceneDock 边界；Task 2.8 同步 MUSEUM 沉浸层 focus mode 与焦点契约）\
 > 更新日期：2026-12-23\
-> 状态：已完成（用户 2026-12-23 验收通过；Task 2.4 材质、Task 2.5 光场、Task 2.6 动效与 Task 2.7 地球边界已同步）\
+> 状态：已完成（用户 2026-12-23 验收通过；Task 2.4 材质、Task 2.5 光场、Task 2.6 动效、Task 2.7 地球与 Task 2.8 展馆沉浸边界已同步）\
 > 上游依据：[信息架构](./INFORMATION_ARCHITECTURE.md)、[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[模块视觉基准](./MODULE_VISUAL_BASELINE.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)、[Liquid Glass 材质规范](./LIQUID_GLASS_MATERIAL.md)、[滚动与动效系统规范](./SCROLL_AND_MOTION_SYSTEM.md)。\
 > 实现基线：`frontend/src/shared/components/`、`frontend/src/shared/styles/editorial.module.css`、`frontend/src/shared/motion/`、`frontend/src/styles/motion.css`、`frontend/src/features/shell/`、`frontend/src/features/museum/MuseumTabs.tsx`、`frontend/src/features/atlas/AtlasHomePage.tsx`。\
 > 视觉样例：[Task 2.3 组件样例板](../evidence/task-2.3/component-specimen.html)。
@@ -210,6 +210,14 @@ Task 2.3 统一口径：**壳层形态切换点为 900px**；内容网格在已�
 - **首屏高度**：桌面 `.globe` 最大宽度收紧至 500px、首页内边距与 Dock 间距收紧后，1440×900 下页面高度 904px，`SceneDock` 首屏可见，Task 2.4 的 `material.spec.ts` 指针聚光测试保持通过；≤899px 时 `.globe` 最大宽度 400px，移动底栏仍在视口底部固定显示。
 - **可访问性**：canvas 为 `role="region"` + 中文 `aria-label`；状态行 `aria-live="polite"`；reduced-motion 下相机动画时长 0；`scrollZoom: false` 与 `touch-action: pan-y` 保持页面滚动、键盘操作与移动端触控不被地球劫持。完整细节见 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md)。
 
+### 3.7 MUSEUM 沉浸层与 focus mode（Task 2.8 同步）
+
+- **路由与导航层级**：`routes.tsx` 懒加载注册 M04 `/museum/real/venues/:venueId/exhibitions/:exhibitionId` 与 M07 `/museum/virtual/:pavilionSlug`；不新增或修改受保护路由索引中的 48 条 P0 / P2 边界，MUSEUM 概览与真实馆分区页仅增加结构样张链接/空态 CTA（`museum-prototype-links` / `museum-prototype-cta`），不改变主导航五层结构。
+- **Focus mode**：`ShellProvider` / `shellContext.ts` 暴露 focus mode 状态；进入 M04 沉浸层或 M07 空间 overlay 时，`AppShell` 为壳层加 `data-focus-mode`，隐藏 `WorldRail` / `ContextBar` / `MobileBars` 并锁定页面滚动；退出后恢复并归还焦点。
+- **Overlay 契约**：M04 沉浸层（`real-immersive`）与 M07 空间展厅（`virtual-space-overlay`）均通过 `createPortal` 挂到 `body`，`role="dialog"` + `aria-modal="true"` + 中文 `aria-label`；复用 `useImmersiveDialog` 实现 Tab 焦点陷阱、Esc 与关闭/退出按钮同动作、body 滚动锁定、关闭后焦点归还触发按钮（M04 为「进入沉浸导览」，M07 为 `[data-work-open]` 或空间入口）。M04 在 dialog 根节点聚焦时 ←/→ 切换章节；M07 仅在 `spaceActive` 且非输入框/无修饰键时响应方向键移动相机。
+- **3D 热点**：空间展厅热点为 `camera.project` 每帧投影的 DOM 按钮（44px、`aria-pressed`），不是纯 canvas 点击区域；侧栏自动巡游默认关，D-pad / 重置 / 作品面板与热点同级可聚焦；context lost 时自动巡游 / D-pad / 重置按钮 `disabled`。
+- **边界约束**：不新增玻璃/模糊层，不使用焦点陷阱之外的自定义导航；M04 退出按钮与 M07 overlay 关闭保持 44px 目标与 `:focus-visible` 焦点环；reduced-motion 下 M04 舞台过渡为 0、M07 阻断 3D 并保留文字/画廊等价视图。完整细节见 [`MUSEUM_IMMERSIVE_PROTOTYPE.md`](./MUSEUM_IMMERSIVE_PROTOTYPE.md)。
+
 ## 4. 基础组件规范
 
 ### 4.1 Button / ButtonLink / ButtonAnchor
@@ -358,6 +366,6 @@ Task 2.3 统一口径：**壳层形态切换点为 900px**；内容网格在已�
 1. **桌面轨折叠**：当前以 900px 壳层切换替代手动折叠；后续材质/动效深化不得新增覆盖内容的悬浮折叠按钮，除非同步更新本规范与无障碍验收。
 2. **移动端深层面包屑**：当前路由最大深度 2，顶栏只显示当前页 + 返回；接入城市详情/展馆作品等 ≥3 级路径时，按第 2.3 节契约扩展为后两级。
 3. **通用表单控件**：待首个真实表单任务实现，规则见第 4.7 节；当前登录/注册继续保持无输入框的诚实空态。
-4. **ReturnChip / ImmersiveExit**：契约已定义，等待真实沉浸页面接入；不提前放空组件。
-5. **Liquid Glass 与动效编排**：Task 2.4 已在结构与语义不变的前提下完成玻璃控制层材质深化，外观参数以 [`LIQUID_GLASS_MATERIAL.md`](./LIQUID_GLASS_MATERIAL.md) 与 `tokens.css` 为准；Task 2.6 已完成滚动阻尼、揭示、视差与路由进入编排并在 reduced-motion 下关闭（用户 2026-12-23 回复「继续2.7」验收通过），覆盖搜索浮层、按钮、SceneDock 的 reduced-motion 行为，指针高光保持事件驱动而非自动循环动画；Task 2.7 已交付三维地球控件与 SceneDock 首屏共存（待用户验收），未改变导航结构、按钮语义与焦点顺序，详见 [`SCROLL_AND_MOTION_SYSTEM.md`](./SCROLL_AND_MOTION_SYSTEM.md) 与 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md)。
+4. **ReturnChip / ImmersiveExit**：契约已定义；Task 2.8 已由 M04 `real-immersive` 与 M07 `virtual-space-overlay` 按焦点陷阱 / Esc·退出同动作 / 滚动锁定 / 焦点归还契约接入，仍不新增常驻空组件。
+5. **Liquid Glass 与动效编排**：Task 2.4 已在结构与语义不变的前提下完成玻璃控制层材质深化，外观参数以 [`LIQUID_GLASS_MATERIAL.md`](./LIQUID_GLASS_MATERIAL.md) 与 `tokens.css` 为准；Task 2.6 已完成滚动阻尼、揭示、视差与路由进入编排并在 reduced-motion 下关闭（用户 2026-12-23 回复「继续2.7」验收通过），覆盖搜索浮层、按钮、SceneDock 的 reduced-motion 行为，指针高光保持事件驱动而非自动循环动画；Task 2.7 三维地球控件与 SceneDock 首屏共存已验收（已完成）；Task 2.8 已交付 MUSEUM 沉浸层 focus mode 与 3D 热点，未改变导航结构、按钮语义与焦点顺序，详见 [`SCROLL_AND_MOTION_SYSTEM.md`](./SCROLL_AND_MOTION_SYSTEM.md)、[`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md) 与 [`MUSEUM_IMMERSIVE_PROTOTYPE.md`](./MUSEUM_IMMERSIVE_PROTOTYPE.md)。
 6. **视觉证据**：`docs/evidence/task-2.3/component-specimen.html` 与截图基于实际 Token 渲染，作为本任务状态的视觉对照；不替代 E2E 与单元测试。

@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ATLAS · Task 2.8 MUSEUM 沉浸展馆视觉原型样例板</title>
+    <link rel="stylesheet" href="../../../frontend/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../../frontend/src/styles/global.css" />
+    <style>
+      .board,
+      .board * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--ink-950);
+      }
+
+      body {
+        font-family: var(--font-sans);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .board {
+        width: 1600px;
+        padding: 34px 46px 26px;
+        background:
+          radial-gradient(circle at 94% 0%, rgba(47, 107, 100, 0.11), transparent 28%),
+          radial-gradient(circle at 2% 36%, rgba(187, 134, 73, 0.08), transparent 24%),
+          var(--paper-50);
+      }
+
+      .topline {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 36px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line-strong);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-2xs);
+        font-weight: var(--weight-semibold);
+        letter-spacing: var(--tracking-widest);
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 22px;
+        height: 1px;
+        background: var(--mineral-600);
+      }
+
+      h1 {
+        margin: 8px 0 0;
+        font-family: var(--font-serif);
+        font-size: 38px;
+        font-weight: var(--weight-semibold);
+        line-height: 1.1;
+        letter-spacing: var(--tracking-display);
+      }
+
+      .subtitle {
+        max-width: 920px;
+        margin: 9px 0 0;
+        color: var(--text-secondary);
+        font-size: var(--type-body);
+        line-height: 1.6;
+      }
+
+      .top-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 7px;
+        max-width: 520px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 27px;
+        padding: 0 11px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-pill);
+        background: var(--paper-25);
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .tag strong {
+        color: var(--text);
+      }
+
+      .kpiRow {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .kpi {
+        padding: 13px 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-25);
+      }
+
+      .kpi b {
+        display: block;
+        color: var(--mineral-800);
+        font-family: var(--font-serif);
+        font-size: 25px;
+        font-weight: var(--weight-semibold);
+        line-height: 1.05;
+        letter-spacing: var(--tracking-tight);
+      }
+
+      .kpi strong {
+        display: block;
+        margin-top: 6px;
+        font-size: var(--type-xs);
+        font-weight: var(--weight-semibold);
+      }
+
+      .kpi span {
+        display: block;
+        margin-top: 3px;
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.45;
+      }
+
+      .section {
+        margin-top: 24px;
+      }
+
+      .sectionHead {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 11px;
+      }
+
+      .sectionHead h2 {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 21px;
+        font-weight: var(--weight-semibold);
+        letter-spacing: var(--tracking-tight);
+      }
+
+      .sectionHead span {
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-align: right;
+        text-transform: uppercase;
+      }
+
+      .strategyGrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .card {
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--paper-25);
+      }
+
+      .cardKicker {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        font-weight: var(--weight-semibold);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .card h3 {
+        margin: 0 0 10px;
+        font-family: var(--font-serif);
+        font-size: 18px;
+        font-weight: var(--weight-semibold);
+        letter-spacing: var(--tracking-tight);
+      }
+
+      .card ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .card li {
+        position: relative;
+        padding-left: 13px;
+        color: var(--text-secondary);
+        font-size: var(--type-xs);
+        line-height: 1.62;
+      }
+
+      .card li + li {
+        margin-top: 6px;
+      }
+
+      .card li::before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: 0;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--ochre-600);
+      }
+
+      .card li strong {
+        color: var(--text);
+        font-weight: var(--weight-semibold);
+      }
+
+      code {
+        font-family: var(--font-mono);
+        font-size: 0.94em;
+      }
+
+      .codeInline {
+        padding: 1px 5px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-2xs);
+        background: var(--paper-50);
+        color: var(--mineral-800);
+        white-space: nowrap;
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr;
+        align-items: stretch;
+        margin-top: 12px;
+      }
+
+      .flowNode {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-50);
+      }
+
+      .flowNode code {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+      }
+
+      .flowNode strong {
+        display: block;
+        font-size: var(--type-xs);
+      }
+
+      .flowNode span {
+        display: block;
+        margin-top: 2px;
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.45;
+      }
+
+      .flowArrow {
+        display: grid;
+        place-items: center;
+        color: var(--ochre-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-sm);
+      }
+
+      .shotGrid {
+        display: grid;
+        gap: 14px;
+      }
+
+      .shotGrid.cols3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .shotGrid.cols2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .shot {
+        overflow: hidden;
+        border: 1px solid rgba(10, 25, 26, 0.22);
+        border-radius: var(--radius-xl);
+        background: var(--paper-25);
+        box-shadow: var(--shadow-card);
+      }
+
+      .shotBar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        border-bottom: 1px solid rgba(241, 223, 194, 0.14);
+        background: var(--ink-950);
+        color: var(--text-on-dark-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .shotBar strong {
+        color: var(--ochre-300);
+        font-weight: var(--weight-semibold);
+        white-space: nowrap;
+      }
+
+      .shotBar span {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: var(--ink-950);
+      }
+
+      .shotCap {
+        margin: 0;
+        padding: 10px 14px 12px;
+        border-top: 1px solid var(--line);
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.55;
+      }
+
+      .shotCap strong {
+        color: var(--text);
+        font-weight: var(--weight-semibold);
+      }
+
+      .m07Grid {
+        display: grid;
+        grid-template-columns: 0.42fr 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .m07Side {
+        display: grid;
+        gap: 12px;
+      }
+
+      .twoShots {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .contractStrip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+      }
+
+      .contractItem {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-50);
+      }
+
+      .contractItem code {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+      }
+
+      .contractItem span {
+        display: block;
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.45;
+      }
+
+      .tableWrap {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-25);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--type-xs);
+        line-height: 1.5;
+      }
+
+      th {
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line-strong);
+        background: var(--paper-100);
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        font-weight: var(--weight-semibold);
+        letter-spacing: var(--tracking-label);
+        text-align: left;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        color: var(--text-secondary);
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      td strong {
+        color: var(--text);
+        font-weight: var(--weight-semibold);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 20px;
+        padding: 0 7px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-pill);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+        white-space: nowrap;
+      }
+
+      .pill.good {
+        border-color: rgba(31, 73, 69, 0.24);
+        background: rgba(31, 73, 69, 0.09);
+        color: var(--mineral-800);
+      }
+
+      .pill.warn {
+        border-color: rgba(133, 91, 44, 0.26);
+        background: rgba(208, 162, 107, 0.15);
+        color: var(--ochre-800);
+      }
+
+      .pill.stop {
+        border-color: rgba(111, 63, 49, 0.22);
+        background: rgba(111, 63, 49, 0.09);
+        color: var(--clay-700);
+      }
+
+      .stateSection {
+        display: grid;
+        gap: 12px;
+      }
+
+      .responsiveGrid {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .thumbs3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .groupLabel {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 0 0 8px;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .groupLabel strong {
+        color: var(--mineral-700);
+        font-weight: var(--weight-semibold);
+      }
+
+      .themeGrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+
+      .themeCard {
+        padding: 11px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--paper-25);
+      }
+
+      .themeCard.ink {
+        --sw-bg: #081112;
+        --sw-surface: #0c1718;
+        --sw-raised: #132324;
+        --sw-accent: #e3c69c;
+        --sw-text: #f1ecdf;
+        --sw-preview-bg: #081112;
+        --sw-preview-ink: #f1ecdf;
+        --sw-preview-accent: #e3c69c;
+        --sw-preview-border: rgba(241, 236, 223, 0.16);
+        --sw-badge-bg: rgba(241, 236, 223, 0.09);
+      }
+
+      .themeCard.plaster {
+        --sw-bg: #eee8db;
+        --sw-surface: #f5f1e8;
+        --sw-raised: #fbf9f4;
+        --sw-accent: #855b2c;
+        --sw-text: #132324;
+        --sw-preview-bg: #eee8db;
+        --sw-preview-ink: #132324;
+        --sw-preview-accent: #855b2c;
+        --sw-preview-border: rgba(19, 35, 36, 0.22);
+        --sw-badge-bg: rgba(19, 35, 36, 0.06);
+      }
+
+      .themeCard.clay {
+        --sw-bg: #4f2a21;
+        --sw-surface: #5c3328;
+        --sw-raised: #6b3c2f;
+        --sw-accent: #e3c69c;
+        --sw-text: #f5f1e8;
+        --sw-preview-bg: #4f2a21;
+        --sw-preview-ink: #f5f1e8;
+        --sw-preview-accent: #e3c69c;
+        --sw-preview-border: rgba(245, 241, 232, 0.18);
+        --sw-badge-bg: rgba(245, 241, 232, 0.1);
+      }
+
+      .themeCard.night {
+        --sw-bg: #04090a;
+        --sw-surface: #081213;
+        --sw-raised: #0d1b1c;
+        --sw-accent: #e3c69c;
+        --sw-text: #f5f1e8;
+        --sw-preview-bg: #04090a;
+        --sw-preview-ink: #f5f1e8;
+        --sw-preview-accent: #e3c69c;
+        --sw-preview-border: rgba(245, 241, 232, 0.16);
+        --sw-badge-bg: rgba(245, 241, 232, 0.08);
+      }
+
+      .themePreview {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 86px;
+        padding: 11px 12px;
+        border: 1px solid var(--sw-preview-border);
+        border-radius: var(--radius-md);
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.07), transparent 55%),
+          var(--sw-preview-bg);
+        color: var(--sw-preview-ink);
+      }
+
+      .themePreviewTop {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .themeBadge {
+        display: inline-flex;
+        align-items: center;
+        min-height: 20px;
+        padding: 0 7px;
+        border: 1px solid var(--sw-preview-border);
+        border-radius: var(--radius-pill);
+        background: var(--sw-badge-bg);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .themeIndex {
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+        opacity: 0.78;
+      }
+
+      .themePreview h3 {
+        margin: 10px 0 0;
+        font-family: var(--font-serif);
+        font-size: 22px;
+        font-weight: var(--weight-semibold);
+        line-height: 1.05;
+        letter-spacing: var(--tracking-tight);
+      }
+
+      .themePreview p {
+        margin: 4px 0 0;
+        font-size: var(--type-2xs);
+        line-height: 1.45;
+        opacity: 0.86;
+      }
+
+      .themeNote {
+        margin: 9px 2px 8px;
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.5;
+      }
+
+      .chipList {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px;
+      }
+
+      .chipItem {
+        min-width: 0;
+      }
+
+      .chip {
+        display: block;
+        height: 28px;
+        border: 1px solid rgba(10, 25, 26, 0.16);
+        border-radius: var(--radius-2xs);
+      }
+
+      .chip.bg {
+        background: var(--sw-bg);
+      }
+
+      .chip.surface {
+        background: var(--sw-surface);
+      }
+
+      .chip.raised {
+        background: var(--sw-raised);
+      }
+
+      .chip.accent {
+        background: var(--sw-accent);
+      }
+
+      .chip.text {
+        background: var(--sw-text);
+      }
+
+      .chipItem small {
+        display: block;
+        margin-top: 4px;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        line-height: 1.2;
+      }
+
+      .chipItem code {
+        display: block;
+        overflow: hidden;
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: 8.5px;
+        line-height: 1.3;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .themeContrast {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 9px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+
+      .themeContrast span {
+        display: inline-flex;
+        align-items: center;
+        min-height: 19px;
+        padding: 0 6px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-pill);
+        background: var(--paper-50);
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        white-space: nowrap;
+      }
+
+      .themeContrast span.ok {
+        border-color: rgba(31, 73, 69, 0.24);
+        background: rgba(31, 73, 69, 0.09);
+        color: var(--mineral-800);
+      }
+
+      .aaNote {
+        margin: 11px 2px 0;
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.55;
+      }
+
+      .perfLayout {
+        display: grid;
+        grid-template-columns: 1.46fr 0.54fr;
+        gap: 12px;
+        align-items: stretch;
+      }
+
+      .metricGrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 9px;
+      }
+
+      .metric {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 12px 13px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-50);
+      }
+
+      .metric b {
+        display: block;
+        color: var(--mineral-800);
+        font-family: var(--font-serif);
+        font-size: 23px;
+        font-weight: var(--weight-semibold);
+        line-height: 1.05;
+        letter-spacing: var(--tracking-tight);
+        white-space: nowrap;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 5px;
+        font-size: var(--type-2xs);
+        font-weight: var(--weight-semibold);
+      }
+
+      .metric span {
+        display: block;
+        margin-top: 3px;
+        color: var(--text-secondary);
+        font-size: var(--type-4xs);
+        line-height: 1.45;
+      }
+
+      .auditPanel {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 15px 16px;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-lg);
+        background:
+          radial-gradient(circle at 100% 0%, rgba(47, 107, 100, 0.15), transparent 42%),
+          var(--paper-25);
+      }
+
+      .auditPanel h3 {
+        margin: 0 0 4px;
+        font-family: var(--font-serif);
+        font-size: 17px;
+        font-weight: var(--weight-semibold);
+      }
+
+      .auditPanel > span {
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .auditList {
+        display: grid;
+        gap: 6px;
+        margin: 12px 0;
+      }
+
+      .auditRow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 6px 8px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: var(--paper-50);
+        font-size: var(--type-2xs);
+      }
+
+      .auditRow span {
+        color: var(--text-secondary);
+      }
+
+      .auditRow strong {
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: var(--type-2xs);
+        white-space: nowrap;
+      }
+
+      .auditFoot {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.5;
+      }
+
+      .perfNote {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+        margin-top: 10px;
+      }
+
+      .perfNoteItem {
+        padding: 9px 11px;
+        border: 1px dashed var(--line-strong);
+        border-radius: var(--radius-md);
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.5;
+      }
+
+      .perfNoteItem strong {
+        color: var(--text);
+        font-weight: var(--weight-semibold);
+      }
+
+      .testGrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .testCard {
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--paper-25);
+      }
+
+      .testCard .big {
+        display: block;
+        color: var(--mineral-800);
+        font-family: var(--font-serif);
+        font-size: 26px;
+        font-weight: var(--weight-semibold);
+        line-height: 1.05;
+      }
+
+      .testCard h3 {
+        margin: 6px 0 8px;
+        font-family: var(--font-serif);
+        font-size: 17px;
+        font-weight: var(--weight-semibold);
+      }
+
+      .testCard p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.58;
+      }
+
+      .testCard p + p {
+        margin-top: 6px;
+      }
+
+      .testCard strong {
+        color: var(--text);
+        font-weight: var(--weight-semibold);
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 22px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line-strong);
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+        line-height: 1.5;
+        text-transform: uppercase;
+      }
+
+      .footer strong {
+        color: var(--text-secondary);
+        font-weight: var(--weight-semibold);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="board">
+      <header class="topline">
+        <div>
+          <p class="eyebrow">ATLAS / MUSEUM / TASK 2.8 EVIDENCE</p>
+          <h1>MUSEUM 沉浸展馆视觉原型</h1>
+          <p class="subtitle">
+            M04 真实展览导览 × M07 用户策展虚拟展馆（含按需 Three/R3F 空间展厅）。全部内容为结构样张，不指向真实场馆、用户或馆藏；来源字段显式标记“待 Task 6.1 接入真实数据”。
+          </p>
+        </div>
+        <div class="top-meta">
+          <span class="tag"><strong>M04</strong> 真实导览</span>
+          <span class="tag"><strong>M07</strong> 虚拟展馆</span>
+          <span class="tag"><strong>4</strong> 主题 · 30 舞台 Token</span>
+          <span class="tag"><strong>3D</strong> 按需加载</span>
+          <span class="tag"><strong>20</strong> 张正式截图</span>
+          <span class="tag"><strong>2026-12-23</strong></span>
+        </div>
+      </header>
+
+      <section class="kpiRow" aria-label="关键数字">
+        <div class="kpi">
+          <b>3 × 2</b>
+          <strong>真实导览图版</strong>
+          <span>3 章 × 2 张原创 SVG，R-01…R-06</span>
+        </div>
+        <div class="kpi">
+          <b>5 件</b>
+          <strong>虚拟展馆作品</strong>
+          <span>潮线 / 盐霜 / 沉积页 / 回声井 / 退潮之后</span>
+        </div>
+        <div class="kpi">
+          <b>4 套</b>
+          <strong>受控展陈主题</strong>
+          <span>墨绿 · 石膏 · 陶土 · 夜间，全文字 ≥ 4.5:1</span>
+        </div>
+        <div class="kpi">
+          <b>30 个</b>
+          <strong>MUSEUM 专用 Token</strong>
+          <span>舞台 18 · 图版 7 · 导览 5，共 493 唯一 Token</span>
+        </div>
+        <div class="kpi">
+          <b>1 个</b>
+          <strong>3D 懒加载 chunk</strong>
+          <span>点击“空间展厅”后才请求 · 948,454 B decoded</span>
+        </div>
+        <div class="kpi">
+          <b>17 / 17</b>
+          <strong>性能审计检查</strong>
+          <span>真实浏览器运行，0 console / page error</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>01 · 设计策略与结构</h2>
+          <span>Real guide · User-curated pavilion · On-demand space</span>
+        </div>
+        <div class="strategyGrid">
+          <article class="card">
+            <span class="cardKicker">M04 / REAL EXHIBITION GUIDE</span>
+            <h3>先看见来源，再进入沉浸。</h3>
+            <ul>
+              <li><strong>3 章 × 2 图版：</strong>入口 / 展厅 / 离场，六张原创 SVG 抽象图版；全页披露“结构样张、不指向真实场馆或馆藏”。</li>
+              <li><strong>画廊 / 文字等价视图：</strong><span class="codeInline">?chapter=</span> 与 <span class="codeInline">?view=</span> 可刷新还原；章节前后切换与图版切换保持同一顺序和题注。</li>
+              <li><strong>沉浸层契约：</strong>portal 挂载、焦点陷阱、Esc 与退出按钮同动作、锁定 body 滚动；关闭后焦点回到“进入沉浸导览”。</li>
+              <li><strong>克制的运动：</strong>图版 CSS 过渡 ≤ 300ms，无自动轮播、无持续背景运动、无电影化调色。</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="cardKicker">M07 / VIRTUAL PAVILION</span>
+            <h3>把“用户策展”放在最前面。</h3>
+            <ul>
+              <li><strong>馆名“潮线之间”：</strong>策展声明 61 字符（≤ 65ch），常驻“用户策展 · 虚拟展馆”徽标与结构样张披露。</li>
+              <li><strong>五件原创作品：</strong>作品 01 为 7:5 横向主样张（CSS grid 0.62fr / 1fr），作品 02–05 四列并列；题注含排序、上传者与权利声明摘要。</li>
+              <li><strong>详情面板：</strong>点击作品展开说明、上传者、完整权利声明、上一件/下一件与“在空间展厅查看”；关闭后焦点归还对应卡片。</li>
+              <li><strong>文字视图：</strong>有序列表呈现全部五件作品，不依赖 WebGL、自动播放或大图；信息与画廊视图等价。</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="cardKicker">M07 / THREE + R3F SPACE</span>
+            <h3>按需进入，随时诚实降级。</h3>
+            <ul>
+              <li><strong>独立懒加载 chunk：</strong>Three 0.188 / R3F 9.8；仅在点击“空间展厅”且能力判定通过后 import，首屏与画廊零 3D 代码。</li>
+              <li><strong>静态展陈室：</strong>12 × 11.6 × 4.4 m 房间，五件作品挂后墙与左右侧墙；CanvasTexture 原创图版 + 画框 + 标签牌，入口与作品均有相机停靠点。</li>
+              <li><strong>五种操控：</strong>拖拽环视、方向键平移、侧栏 D-pad、编号热点、自动巡游（默认关，拖拽 / 方向键 / 热点 / D-pad 立即暂停）。</li>
+              <li><strong>降级与无障碍：</strong>移动端 · 减少动态 · 省流量 · 无 WebGL2 不请求 3D；上下文丢失与 chunk 失败都有面板与“重试 / 返回画廊”。</li>
+            </ul>
+          </article>
+        </div>
+        <div class="flow" aria-label="浏览主流程">
+          <div class="flowNode">
+            <code>ENTRY</code>
+            <strong>MUSEUM 总览与分区</strong>
+            <span>M04 / M07 可由 URL 或空态 CTA 进入结构样张</span>
+          </div>
+          <div class="flowArrow">→</div>
+          <div class="flowNode">
+            <code>2D ACCESS</code>
+            <strong>画廊 / 文字等价视图</strong>
+            <span>非桌面与降级路径始终保有完整内容</span>
+          </div>
+          <div class="flowArrow">→</div>
+          <div class="flowNode">
+            <code>OPT-IN</code>
+            <strong>能力判定后进入 3D</strong>
+            <span>桌面 ≥900px + WebGL2 + 非省流量 + 非减少动态</span>
+          </div>
+          <div class="flowArrow">→</div>
+          <div class="flowNode">
+            <code>EXIT</code>
+            <strong>退场并归还控制权</strong>
+            <span>Esc / 按钮关闭，恢复滚动、焦点与页面上下文</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>02 · M04 真实展览导览实景</h2>
+          <span>Desktop 1440 × 900 · Inline guide + immersive layer</span>
+        </div>
+        <div class="shotGrid cols3">
+          <figure class="shot">
+            <div class="shotBar"><strong>M04 · 内联导览</strong><span>1440 × 900</span></div>
+            <img src="screenshots/desktop-real-guide.png" alt="M04 真实导览内联页面：标题、章节进度、原创图版与披露卡" />
+            <figcaption class="shotCap"><strong>内联导览：</strong>大号衬线标题、三章进度、R 图版、图版题注与常驻结构样张披露卡。</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shotBar"><strong>M04 · 沉浸导览画廊</strong><span>1440 × 900</span></div>
+            <img src="screenshots/desktop-real-immersive.png" alt="M04 真实导览沉浸层画廊视图：全屏层、退出按钮、章节切换与图版" />
+            <figcaption class="shotCap"><strong>沉浸导览 · 画廊视图：</strong>全屏 portal 层、常驻退出入口与视图切换，R-01 大图版与题注。</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shotBar"><strong>M04 · 沉浸导览文字</strong><span>1440 × 900</span></div>
+            <img src="screenshots/desktop-real-immersive-text.png" alt="M04 真实导览沉浸层文字视图：正文、图版说明与来源字段" />
+            <figcaption class="shotCap"><strong>沉浸导览 · 文字视图：</strong>移除大幅图版，保留同一顺序、正文与来源字段，可连续阅读。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>03 · M07 虚拟展馆 · 画廊、详情与等价视图</h2>
+          <span>Desktop 1440 × 900 / full page 1440 × 2336 · Original abstract plates</span>
+        </div>
+        <div class="m07Grid">
+          <figure class="shot">
+            <div class="shotBar"><strong>M07 · 全页长图</strong><span>1440 × 2336</span></div>
+            <img src="screenshots/desktop-virtual-gallery-full.png" alt="M07 虚拟展馆潮线之间画廊全页长图：策展声明、五件作品与页脚" />
+            <figcaption class="shotCap"><strong>画廊全页：</strong>从“用户策展 · 虚拟展馆”抬头、策展声明到五件作品与页脚披露的完整阅读节奏。</figcaption>
+          </figure>
+          <div class="m07Side">
+            <figure class="shot">
+              <div class="shotBar"><strong>M07 · 画廊首屏</strong><span>1440 × 900</span></div>
+              <img src="screenshots/desktop-virtual-gallery.png" alt="M07 虚拟展馆首屏：默认墨绿主题、主样张作品 01 与四列次样张" />
+              <figcaption class="shotCap"><strong>默认墨绿主题：</strong>作品 01“潮线”为 7:5 横向主样张，作品 02–05 四列并列；题注包含排序、上传者与权利声明摘要。</figcaption>
+            </figure>
+            <div class="twoShots">
+              <figure class="shot">
+                <div class="shotBar"><strong>M07 · 作品详情</strong><span>1440 × 900</span></div>
+                <img src="screenshots/desktop-virtual-detail.png" alt="M07 作品 02 盐霜详情面板：作品说明、上传者、完整权利声明与上一件下一件" />
+                <figcaption class="shotCap"><strong>作品 02“盐霜”详情：</strong>说明、上传者、完整权利声明、上一件/下一件与空间入口。</figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="shotBar"><strong>M07 · 文字视图 · 石膏</strong><span>1440 × 900</span></div>
+                <img src="screenshots/desktop-virtual-text-plaster.png" alt="M07 虚拟展馆文字视图与石膏主题：有序列表、策展声明与来源信息" />
+                <figcaption class="shotCap"><strong>文字视图 + 石膏主题：</strong>有序列表呈现五件作品，浅色纸面下保持同等来源与权利信息。</figcaption>
+              </figure>
+            </div>
+            <div class="contractStrip">
+              <div class="contractItem">
+                <code>LAYOUT</code>
+                <span>0.62fr / 1fr 网格：主样张 7:5，四件次样张单行排列，移动端回落单列。</span>
+              </div>
+              <div class="contractItem">
+                <code>FOCUS</code>
+                <span>详情打开后焦点进入面板，关闭后精确回到 <code>data-work-open</code> 卡片。</span>
+              </div>
+              <div class="contractItem">
+                <code>NO-WEBGL</code>
+                <span>文字视图不加载图版大图、不依赖 WebGL/自动播放，是并列的等价阅读路径。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>04 · M07 空间展厅 · 按需 Three/R3F</h2>
+          <span>Desktop 1440 × 900 · Single lazy chunk · 5 hotspots · 4 themes</span>
+        </div>
+        <div class="shotGrid cols2">
+          <figure class="shot">
+            <div class="shotBar"><strong>SPACE · 入口视图</strong><span>1440 × 900</span></div>
+            <img src="screenshots/desktop-virtual-space-entrance.png" alt="M07 虚拟空间展厅入口：静态展陈室、顶灯长条、长凳、入口引导线与五件作品" />
+            <figcaption class="shotCap"><strong>空间入口：</strong>固定眼高 1.65m 的展陈室；顶灯长条、竖光条、踢脚线、中央长凳、入口引导线与五件带框作品。</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shotBar"><strong>SPACE · 选中作品 02</strong><span>1440 × 900</span></div>
+            <img src="screenshots/desktop-virtual-space-work02.png" alt="M07 空间展厅选中作品 02 盐霜：相机停靠、作品高亮与侧栏题注" />
+            <figcaption class="shotCap"><strong>选中作品 02“盐霜”：</strong>相机平滑停靠，作品旁 pointLight 高亮；侧栏同步当前作品、上传者与权利声明。</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shotBar"><strong>SPACE · 拖拽环视</strong><span>1440 × 900</span></div>
+            <img src="screenshots/desktop-virtual-space-drag.png" alt="M07 空间展厅拖拽环视：偏航俯仰偏移，侧墙作品 04 与后墙作品 01 进入视野" />
+            <figcaption class="shotCap"><strong>拖拽环视：</strong>指针拖拽更新 yaw / pitch 偏移并冻结停靠动画；热点通过 camera.project 每帧投影到 DOM 按钮。</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shotBar"><strong>SPACE · 石膏主题</strong><span>1440 × 900</span></div>
+            <img src="screenshots/desktop-virtual-space-plaster.png" alt="M07 空间展厅石膏主题：墙色、地板、画框、灯光与界面舞台 Token 同步切换" />
+            <figcaption class="shotCap"><strong>石膏主题：</strong>同一展厅即时切换墙色、地板、画框、灯光与界面舞台 Token；四主题共享同一几何与作品数据。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>05 · 能力判定与降级矩阵</h2>
+          <span>Capability order · Zero 3D request on every blocked path · Honest recovery</span>
+        </div>
+        <div class="stateSection">
+          <div class="shotGrid cols3">
+            <figure class="shot">
+              <div class="shotBar"><strong>无 WebGL2 · 说明</strong><span>1440 × 900</span></div>
+              <img src="screenshots/desktop-virtual-blocked-webgl2.png" alt="M07 无 WebGL2 场景：空间展厅入口被阻断并显示原因，保持画廊视图" />
+              <figcaption class="shotCap"><strong>无 WebGL 2：</strong>点击“空间展厅”只显示阻断理由，不触发 3D 动态导入，保留画廊与文字视图。</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shotBar"><strong>上下文丢失 · 降级</strong><span>1440 × 900</span></div>
+              <img src="screenshots/desktop-space-context-lost.png" alt="M07 空间展厅 WebGL 上下文丢失降级面板：卸载 canvas，提供重试与返回画廊" />
+              <figcaption class="shotCap"><strong>WebGL 上下文丢失：</strong>preventDefault 后卸载 3D canvas，控制按钮禁用，提供“重试 / 返回画廊”。</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shotBar"><strong>Chunk 失败 · 边界</strong><span>1440 × 900</span></div>
+              <img src="screenshots/desktop-space-chunk-error.png" alt="M07 空间展厅 3D chunk 加载失败错误边界面板：提供重试与返回画廊" />
+              <figcaption class="shotCap"><strong>3D chunk 加载失败：</strong>页面内错误边界捕获异常并呈现降级面板，可重试或返回画廊，不留下空白画布。</figcaption>
+            </figure>
+          </div>
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>条件 / 触发</th>
+                  <th>判定顺序与行为</th>
+                  <th>3D 请求</th>
+                  <th>结果视图</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>桌面 ≥ 900px · WebGL2 可用</strong></td>
+                  <td>mobile → reduced-motion → saveData → WebGL2 全部通过后，点击“空间展厅”才 import 3D chunk</td>
+                  <td><span class="pill good">1 chunk · 按需</span></td>
+                  <td>空间 overlay（1 canvas · 5 热点 · 4 主题）</td>
+                </tr>
+                <tr>
+                  <td><strong>视口 ≤ 899px</strong></td>
+                  <td>第一判定：移动端默认保持画廊；点击空间入口仅展示说明，直链 <code>?view=space</code> 会被清理</td>
+                  <td><span class="pill stop">0 chunk</span></td>
+                  <td>画廊 / 文字</td>
+                </tr>
+                <tr>
+                  <td><strong>prefers-reduced-motion: reduce</strong></td>
+                  <td>第二判定：跳过空间展厅与动态导入；直链 <code>?view=space</code> 自动移除，保持静态画廊</td>
+                  <td><span class="pill stop">0 chunk</span></td>
+                  <td>画廊 / 文字</td>
+                </tr>
+                <tr>
+                  <td><strong>navigator.connection.saveData</strong></td>
+                  <td>第三判定：省流量模式跳过 3D 资源，保留画廊与文字等价视图</td>
+                  <td><span class="pill stop">0 chunk</span></td>
+                  <td>画廊 / 文字</td>
+                </tr>
+                <tr>
+                  <td><strong>无 WebGL 2</strong></td>
+                  <td>第四判定：只显示原因说明，不创建 canvas、不导入 Three/R3F</td>
+                  <td><span class="pill stop">0 chunk</span></td>
+                  <td>画廊 / 文字</td>
+                </tr>
+                <tr>
+                  <td><strong>WebGL 上下文丢失</strong></td>
+                  <td>监听 <code>webglcontextlost</code> → preventDefault → 卸载 canvas；相机控制禁用，面板可重试或返回画廊</td>
+                  <td><span class="pill warn">已加载，不再扩建</span></td>
+                  <td>降级面板 → 重试 / 画廊</td>
+                </tr>
+                <tr>
+                  <td><strong>3D chunk 加载或渲染异常</strong></td>
+                  <td>错误边界捕获 → 显示降级面板；“重试”递增 boundaryKey 重挂载，“返回画廊”清除空间视图</td>
+                  <td><span class="pill warn">失败已兜底</span></td>
+                  <td>降级面板 → 重试 / 画廊</td>
+                </tr>
+                <tr>
+                  <td><strong>画质分档</strong></td>
+                  <td><code>resolveMuseumSpaceQuality</code>：省流量/内存≤2GB/核心≤2 → lite；粗指针/内存≤4GB/核心≤4 → balanced；其余 high</td>
+                  <td><span class="pill good">DPR cap 2 / 1.5 / 1</span></td>
+                  <td>高 720×900 · 中 512×640 · 轻 360×450 纹理</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>06 · 响应式与沉浸层证据</h2>
+          <span>Tablet 768 × 1024 · Mobile 390 × 844 · No horizontal overflow</span>
+        </div>
+        <div class="responsiveGrid">
+          <div>
+            <p class="groupLabel"><strong>平板 · 768 × 1024</strong><span>M04 / M07</span></p>
+            <div class="thumbs3">
+              <figure class="shot">
+                <div class="shotBar"><strong>真实导览</strong><span>768 × 1024</span></div>
+                <img src="screenshots/tablet-real-guide.png" alt="平板 768×1024 M04 真实导览内联页面" />
+                <figcaption class="shotCap">M04 内联导览：单列排版与章节进度。</figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="shotBar"><strong>真实沉浸层</strong><span>768 × 1024</span></div>
+                <img src="screenshots/tablet-real-immersive.png" alt="平板 768×1024 M04 真实沉浸导览层" />
+                <figcaption class="shotCap">M04 沉浸层：无横向裁切，退出与视图切换可用。</figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="shotBar"><strong>虚拟画廊</strong><span>768 × 1024</span></div>
+                <img src="screenshots/tablet-virtual-gallery.png" alt="平板 768×1024 M07 虚拟展馆画廊与空间能力说明" />
+                <figcaption class="shotCap">M07 画廊：作品单列重排，空间入口说明原因。</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div>
+            <p class="groupLabel"><strong>手机 · 390 × 844</strong><span>No Space · Gallery equivalent</span></p>
+            <div class="thumbs3">
+              <figure class="shot">
+                <div class="shotBar"><strong>真实导览</strong><span>390 × 844</span></div>
+                <img src="screenshots/mobile-real-guide.png" alt="手机 390×844 M04 真实导览内联页面" />
+                <figcaption class="shotCap">M04 内联导览：单列图版与题注。</figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="shotBar"><strong>真实沉浸层</strong><span>390 × 844</span></div>
+                <img src="screenshots/mobile-real-immersive.png" alt="手机 390×844 M04 真实沉浸导览层" />
+                <figcaption class="shotCap">M04 沉浸层：退出常驻，内容不裁切。</figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="shotBar"><strong>虚拟画廊</strong><span>390 × 844</span></div>
+                <img src="screenshots/mobile-virtual-gallery.png" alt="手机 390×844 M07 虚拟展馆画廊：作品单列、能力说明与不加载 3D" />
+                <figcaption class="shotCap">M07 画廊：布局单列，空间展厅不加载 3D。</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>07 · 四套受控展陈主题与对比度</h2>
+          <span>30 MUSEUM tokens · Controlled curatorial themes · WCAG AA</span>
+        </div>
+        <div class="themeGrid">
+          <article class="themeCard ink">
+            <div class="themePreview">
+              <div class="themePreviewTop">
+                <span class="themeBadge">ink-mineral</span>
+                <span class="themeIndex">01 / DEFAULT</span>
+              </div>
+              <div>
+                <h3>墨绿</h3>
+                <p>默认主题 · 深墨矿绿与赭石暖光</p>
+              </div>
+            </div>
+            <p class="themeNote">M04 沉浸层与 M07 默认主题；深色展厅以暖赭强调当前图版与焦点。</p>
+            <div class="chipList">
+              <div class="chipItem"><i class="chip bg"></i><small>bg</small><code>#081112</code></div>
+              <div class="chipItem"><i class="chip surface"></i><small>surf</small><code>#0c1718</code></div>
+              <div class="chipItem"><i class="chip raised"></i><small>raised</small><code>#132324</code></div>
+              <div class="chipItem"><i class="chip accent"></i><small>accent</small><code>#e3c69c</code></div>
+              <div class="chipItem"><i class="chip text"></i><small>text</small><code>#f1ecdf</code></div>
+            </div>
+            <div class="themeContrast">
+              <span class="ok">最低 7.05:1</span>
+              <span>正文 / bg 16.20:1</span>
+            </div>
+          </article>
+          <article class="themeCard plaster">
+            <div class="themePreview">
+              <div class="themePreviewTop">
+                <span class="themeBadge">plaster</span>
+                <span class="themeIndex">02 / LIGHT</span>
+              </div>
+              <div>
+                <h3>石膏</h3>
+                <p>暖石膏纸面与陶土刻线，白昼阅读更安静</p>
+              </div>
+            </div>
+            <p class="themeNote">唯一浅色主题；模拟自然侧光下的石膏展墙，适合长文与白昼阅读。</p>
+            <div class="chipList">
+              <div class="chipItem"><i class="chip bg"></i><small>bg</small><code>#eee8db</code></div>
+              <div class="chipItem"><i class="chip surface"></i><small>surf</small><code>#f5f1e8</code></div>
+              <div class="chipItem"><i class="chip raised"></i><small>raised</small><code>#fbf9f4</code></div>
+              <div class="chipItem"><i class="chip accent"></i><small>accent</small><code>#855b2c</code></div>
+              <div class="chipItem"><i class="chip text"></i><small>text</small><code>#132324</code></div>
+            </div>
+            <div class="themeContrast">
+              <span class="ok">最低 4.61:1</span>
+              <span>正文 / bg 13.30:1</span>
+            </div>
+          </article>
+          <article class="themeCard clay">
+            <div class="themePreview">
+              <div class="themePreviewTop">
+                <span class="themeBadge">clay</span>
+                <span class="themeIndex">03 / WARM</span>
+              </div>
+              <div>
+                <h3>陶土</h3>
+                <p>低饱和陶土棕与暖金，温度更近</p>
+              </div>
+            </div>
+            <p class="themeNote">赤陶展墙与低饱和棕面，适合更亲近的展陈气氛但仍保持克制。</p>
+            <div class="chipList">
+              <div class="chipItem"><i class="chip bg"></i><small>bg</small><code>#4f2a21</code></div>
+              <div class="chipItem"><i class="chip surface"></i><small>surf</small><code>#5c3328</code></div>
+              <div class="chipItem"><i class="chip raised"></i><small>raised</small><code>#6b3c2f</code></div>
+              <div class="chipItem"><i class="chip accent"></i><small>accent</small><code>#e3c69c</code></div>
+              <div class="chipItem"><i class="chip text"></i><small>text</small><code>#f5f1e8</code></div>
+            </div>
+            <div class="themeContrast">
+              <span class="ok">最低 4.70:1</span>
+              <span>正文 / bg 11.05:1</span>
+            </div>
+          </article>
+          <article class="themeCard night">
+            <div class="themePreview">
+              <div class="themePreviewTop">
+                <span class="themeBadge">night</span>
+                <span class="themeIndex">04 / FOCUS</span>
+              </div>
+              <div>
+                <h3>夜间</h3>
+                <p>近黑深墨与冷矿绿微光，克制聚焦</p>
+              </div>
+            </div>
+            <p class="themeNote">最低亮度舞台，减少夜间眩光；文字与强调色仍保持高对比。</p>
+            <div class="chipList">
+              <div class="chipItem"><i class="chip bg"></i><small>bg</small><code>#04090a</code></div>
+              <div class="chipItem"><i class="chip surface"></i><small>surf</small><code>#081213</code></div>
+              <div class="chipItem"><i class="chip raised"></i><small>raised</small><code>#0d1b1c</code></div>
+              <div class="chipItem"><i class="chip accent"></i><small>accent</small><code>#e3c69c</code></div>
+              <div class="chipItem"><i class="chip text"></i><small>text</small><code>#f5f1e8</code></div>
+            </div>
+            <div class="themeContrast">
+              <span class="ok">最低 7.75:1</span>
+              <span>正文 / bg 17.77:1</span>
+            </div>
+          </article>
+        </div>
+        <p class="aaNote">
+          对比度校验覆盖 4 套主题 × 5 个舞台前景 Token（<code>text</code>、<code>text-secondary</code>、<code>text-muted</code>、<code>accent</code>、<code>focus</code>）× 3 个舞台表面（<code>bg</code>、<code>surface</code>、<code>surface-raised</code>），全部满足 WCAG AA ≥ 4.5:1（<code>design-tokens.test.ts</code> 逐项断言）。主题只能由 <code>data-museum-theme</code> 白名单切换，不接受任意用户颜色；3D 场景直接读取同一批舞台 Token，保证 2D 画廊、文字、沉浸层与空间展厅一致。
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>08 · 性能审计 · 真实浏览器结果</h2>
+          <span>Windows Edge Headless 159 · 1440 × 900 DPR 1 · Production preview</span>
+        </div>
+        <div class="perfLayout">
+          <div class="metricGrid">
+            <div class="metric">
+              <b>154.7 fps</b>
+              <strong>M04 导览静止</strong>
+              <span>1.8s rAF 采样 · mean 6.46ms · 0 long task</span>
+            </div>
+            <div class="metric">
+              <b>3.4 ms</b>
+              <strong>进入沉浸导览</strong>
+              <span>点击到 <code>real-immersive</code> 挂载 · DOM 提交</span>
+            </div>
+            <div class="metric">
+              <b>5.7 ms</b>
+              <strong>图版切换</strong>
+              <span>R-01 → R-02 DOM 提交；视觉过渡 CSS ≤ 300ms</span>
+            </div>
+            <div class="metric">
+              <b>165.3 fps</b>
+              <strong>M07 画廊静止</strong>
+              <span>0 3D chunk · 0 canvas · max frame 8ms</span>
+            </div>
+            <div class="metric">
+              <b>451.5 ms</b>
+              <strong>进入空间展厅</strong>
+              <span>含 chunk 下载与首帧就绪 · 预算 5000ms</span>
+            </div>
+            <div class="metric">
+              <b>165.3 fps</b>
+              <strong>空间入口 / 拖拽</strong>
+              <span>p95 6.2 / 6.1ms · 0 frame &gt; 33ms · 0 long task</span>
+            </div>
+            <div class="metric">
+              <b>165.1 fps</b>
+              <strong>交互后静止</strong>
+              <span>p95 6.3ms · 相机回到静止停靠状态</span>
+            </div>
+            <div class="metric">
+              <b>248,363 B</b>
+              <strong>3D chunk encoded</strong>
+              <span>decoded 948,454 B · transfer 248,663 B · 22.3ms</span>
+            </div>
+          </div>
+          <aside class="auditPanel">
+            <div>
+              <h3>17 / 17 checks 通过</h3>
+              <span>performance-audit.json · errors []</span>
+              <div class="auditList">
+                <div class="auditRow"><span>真实沉浸入口 / 切换 / 焦点恢复</span><strong>3 / 3</strong></div>
+                <div class="auditRow"><span>画廊无 3D · 单 chunk 按需加载</span><strong>2 / 2</strong></div>
+                <div class="auditRow"><span>Canvas 适配 · 热点与界面</span><strong>2 / 2</strong></div>
+                <div class="auditRow"><span>DPR2 高配 cap 2 · 低端 cap 1</span><strong>2 / 2</strong></div>
+                <div class="auditRow"><span>四类阻断路径 0 chunk</span><strong>5 / 5</strong></div>
+                <div class="auditRow"><span>上下文 / chunk 降级与重试</span><strong>E2E 覆盖</strong></div>
+                <div class="auditRow"><span>session 内最大 canvas 数</span><strong>1</strong></div>
+                <div class="auditRow"><span>控制台 / 页面错误</span><strong>0</strong></div>
+              </div>
+            </div>
+            <p class="auditFoot">完整原始记录、逐阶段 rAF 帧分布、CDP 指标与降级检查见同目录 <code>performance-audit.json</code>。</p>
+          </aside>
+        </div>
+        <div class="perfNote">
+          <p class="perfNoteItem"><strong>审计口径：</strong>沉浸入口与图版切换以 MutationObserver 测 DOM 提交；图版视觉过渡由 CSS Token 限制在 ≤ 300ms。3D 入口时间包含 chunk 下载与初始化，不含用户网络波动。</p>
+          <p class="perfNoteItem"><strong>画质档：</strong>DPR 2 高配信号下 buffer/css = 2；低端信号（2 核 / 2GB）降到 lite 并 cap = 1；纹理按 high / balanced / lite 使用 720×900 / 512×640 / 360×450。</p>
+          <p class="perfNoteItem"><strong>测量边界：</strong>仅本机 Windows Edge Headless 165Hz 级环境相对测量，不代表实体集显或真机手机帧率；3D 为静态展陈室 + 相机移动，不是通用 WebGL 基准。</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>09 · 测试与工程收口</h2>
+          <span>Vitest · Playwright · Maven · TypeScript · ESLint · Vite build</span>
+        </div>
+        <div class="testGrid">
+          <article class="testCard">
+            <span class="big">107 / 107</span>
+            <h3>单元与 Token 规则</h3>
+            <p><strong>Vitest 12 文件 107 用例全过：</strong>新增 <code>museumPrototype.test.tsx</code> 12 项，覆盖数据完整性、能力判定顺序、画质分档、M04 章节/沉浸层焦点与方向键、M07 画廊/详情/文字、3D 空间控制与上下文丢失禁用。</p>
+            <p><code>design-tokens.test.ts</code> 追加 3 项 Task 2.8 断言（30 个 MUSEUM Token、四主题 WCAG AA、3D 懒加载与 context lost 监听）；<code>tsc --noEmit</code> 与 <code>eslint .</code> 全绿。</p>
+          </article>
+          <article class="testCard">
+            <span class="big">136 / 0</span>
+            <h3>全量 E2E 与专项矩阵</h3>
+            <p><strong>Playwright 全量：</strong>171 用例中 136 通过 / 35 跳过 / 0 失败。新增 <code>museum-immersive.spec.ts</code> 11 项 × 三项目：桌面 10 通过 / 1 跳过，平板 + 手机 8 通过 / 14 跳过。</p>
+            <p>覆盖入口链接、M04 内联与沉浸层、M07 画廊/详情/文字、按需 3D、拖拽/键盘/自动巡游与暂停、上下文丢失与 chunk 失败、移动端/减少动态/saveData/无 WebGL2 零 chunk。</p>
+          </article>
+          <article class="testCard">
+            <span class="big">6 / 6</span>
+            <h3>后端、构建与治理同步</h3>
+            <p><strong>Maven 6/6 通过；Vite build 成功：</strong><code>VirtualHall3D-*.js</code> 948.45 kB（gzip 250.51 kB）与旧 <code>AtlasGlobeCanvas-*.js</code> 1,127.73 kB 仍有大 chunk 警告，但已隔离为按需加载。</p>
+            <p>新增专项规范 <code>docs/design/MUSEUM_IMMERSIVE_PROTOTYPE.md</code>；同步 Token 计数 493、治理任务表与版本矩阵；受保护 CSV 与 Task 1.8 视觉基线未修改。</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span><strong>ATLAS · Task 2.8 · MUSEUM 沉浸展馆视觉原型</strong> · 结构样张，非真实馆藏</span>
+        <span>M04 / M07 · 20 screenshots · performance-audit.json · 2026-12-23</span>
+      </footer>
+    </main>
+  </body>
+</html>

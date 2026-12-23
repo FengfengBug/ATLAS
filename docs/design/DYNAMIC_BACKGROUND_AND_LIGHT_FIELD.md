@@ -1,6 +1,6 @@
 # ATLAS 动态背景与光场交互原型规范
 
-> 文档版本：v0.1.2（Task 2.5；2026-12-23 用户回复「继续2.6」验收通过；Task 2.6 与 Task 2.7 边界已同步）\
+> 文档版本：v0.1.3（Task 2.5；2026-12-23 用户回复「继续2.6」验收通过；Task 2.6、Task 2.7 与 Task 2.8 边界已同步）\
 > 更新日期：2026-12-23\
 > 状态：已完成（用户 2026-12-23 回复「继续2.6」验收通过；Task 2.6 动效编排未修改光场；Task 2.7 新增 `suspended` 静态让位与无障碍理由优先，不创建第二套 WebGL 上下文）\
 > 上游依据：[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)、[Liquid Glass 材质与组件效果规范](./LIQUID_GLASS_MATERIAL.md)、[模块视觉基准](./MODULE_VISUAL_BASELINE.md)、[导航、布局与基础组件规范](./NAVIGATION_AND_COMPONENTS.md)。\
@@ -284,6 +284,7 @@ $env:JAVA_HOME = 'D:\Tools\Java\jdk-25.0.5.1+2'
 7. **后续任务约束**：Task 2.6 不新增 `.glassSurface` 或模糊层，不叠加同类高频 rAF/指针内联样式写入；任何修改 Shader 输出、`--light-field-opacity`、遮罩 alpha、帧率或像素上限的改动，必须同步更新 `design-tokens.test.ts`、`light-field.spec.ts`、本规范与 `performance-audit.json`。Task 2.6 已遵守：仅新增滚动/揭示/视差运行时，光场文件未改。
 8. **验收结果**：用户 2026-12-23 回复「继续2.6」验收通过，本规范状态更新为「已完成」；Task 2.6 交付后由用户回复「继续2.7」验收通过。
 9. **Task 2.7 单上下文联动（未改 Shader/预算）**：`LightField` 新增 `suspended` 属性并拆分为 `StaticLightField` / `ActiveLightField`；当 MapLibre 地球处于加载或 live 时 `suspended=true`，直接渲染静态光场且不探测 WebGL、不创建 canvas；地球回退后恢复能力探测与 shader 路径。`suspended` 下 `data-light-field-reason` 按 `reduced-motion` → `reduced-transparency` → `globe-active` 的优先级标注，保留 Task 2.5 无障碍语义。`LIGHT_FIELD_FRAME_CAP=30`、`LIGHT_FIELD_MAX_PIXELS=360,000`、DPR ≤1.25、`--light-field-opacity`、遮罩 alpha 与 Shader clamp 均未修改；`lightField.test.tsx` 扩至 9 项、`light-field.spec.ts` 保持 18 条（16 通过 / 2 跳过），`design-tokens.test.ts` 复算光场对比度继续通过。详见 [`ATLAS_GLOBE_PROTOTYPE.md`](./ATLAS_GLOBE_PROTOTYPE.md)。
+10. **Task 2.8 展馆边界（未改光场）**：MUSEUM 真实导览与虚拟展馆不挂载 `LightField`、不修改光场 Shader/帧率/像素预算；M07 空间展厅在自己的路由与 portal 内按需创建唯一 R3F canvas，与 ATLAS 首页不同页，未触发 `suspended` 契约变更；`light-field.spec.ts` 18 条与 `lightField.test.tsx` 9 项在 Task 2.8 全量回归中继续通过。详见 [`MUSEUM_IMMERSIVE_PROTOTYPE.md`](./MUSEUM_IMMERSIVE_PROTOTYPE.md)。
 
 ## 9. 交付校验摘要
 
