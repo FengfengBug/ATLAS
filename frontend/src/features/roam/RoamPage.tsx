@@ -1,8 +1,8 @@
-import { Link } from 'react-router';
 import { EmptyStatePanel } from '../../shared/components/EmptyStatePanel';
 import { PageFooter } from '../../shared/components/PageFooter';
 import { StatusChip } from '../../shared/components/StatusChip';
 import styles from '../../shared/styles/editorial.module.css';
+import { ButtonLink } from '../../shared/components/Button';
 
 function CityGridStudy() {
   return (
@@ -100,12 +100,12 @@ export function RoamPage() {
               ROAM 会把城市拆成可核验的地点、可绘制的路线与可公开的笔记。当前只建立入口壳层：没有城市数据时，这里明确保持空态，而不是先画一座虚构的城市。
             </p>
             <div className={styles.heroActions}>
-              <Link to="/" className="btn btn--ghost">
+              <ButtonLink to="/" variant="ghost">
                 回到地球画布
-              </Link>
-              <Link to="/sources" className="btn btn--ghost">
+              </ButtonLink>
+              <ButtonLink to="/sources" variant="ghost">
                 查看数据与来源
-              </Link>
+              </ButtonLink>
             </div>
           </div>
 
@@ -156,12 +156,12 @@ export function RoamPage() {
             title="尚无城市数据，因此这里没有可浏览的城市"
             actions={
               <>
-                <Link to="/" className="btn btn--primary">
+                <ButtonLink to="/" variant="primary">
                   回到地球画布
-                </Link>
-                <Link to="/about" className="btn btn--ghost">
+                </ButtonLink>
+                <ButtonLink to="/about" variant="ghost">
                   了解当前壳层
-                </Link>
+                </ButtonLink>
               </>
             }
             note="空态是刻意保留的：Task 5.1–5.4 接入真实来源前，不渲染虚构城市、地点或路线。"

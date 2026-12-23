@@ -1,11 +1,11 @@
-import { Link } from 'react-router';
 import { EmptyStatePanel } from '../../shared/components/EmptyStatePanel';
 import { PageFooter } from '../../shared/components/PageFooter';
 import { PageIntro } from '../../shared/components/PageIntro';
 import { StatusChip } from '../../shared/components/StatusChip';
 import { LockIcon } from '../../shared/components/Icons';
-import editorial from '../../shared/styles/editorial.module.css';
 import styles from './SystemPages.module.css';
+import { ButtonLink } from '../../shared/components/Button';
+import { PageFrame } from '../../shared/components/PageFrame';
 
 const FUTURE_SECTIONS = [
   { label: '收藏集', path: 'G10 · /me/collections', status: '待登录' },
@@ -16,8 +16,7 @@ const FUTURE_SECTIONS = [
 
 export function MePage() {
   return (
-    <div className={editorial.page}>
-      <div className={editorial.container}>
+    <PageFrame>
         <PageIntro
           eyebrow="ATLAS · G09 / PERSONAL ATLAS"
           title="我的图集"
@@ -39,12 +38,12 @@ export function MePage() {
             title="登录后，才能把走过的世界收进自己的图集"
             actions={
               <>
-                <Link to="/login?returnTo=%2Fme" className="btn btn--primary">
+                <ButtonLink to="/login?returnTo=%2Fme" variant="primary">
                   前往登录入口
-                </Link>
-                <Link to="/" className="btn btn--ghost">
+                </ButtonLink>
+                <ButtonLink to="/" variant="ghost">
                   回到地球画布
-                </Link>
+                </ButtonLink>
               </>
             }
             note="当前不会伪造登录态、个人资料或收藏列表；未登录访问受保护内容时，应被引导至登录而不是展示占位假数据。"
@@ -79,7 +78,6 @@ export function MePage() {
         </div>
 
         <PageFooter />
-      </div>
-    </div>
+      </PageFrame>
   );
 }

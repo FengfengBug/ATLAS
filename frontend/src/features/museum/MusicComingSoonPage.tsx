@@ -1,9 +1,10 @@
-import { Link } from 'react-router';
 import { PageFooter } from '../../shared/components/PageFooter';
 import { StatusChip } from '../../shared/components/StatusChip';
 import { MuseumTabs } from './MuseumTabs';
 import editorial from '../../shared/styles/editorial.module.css';
 import styles from './MusicComingSoonPage.module.css';
+import { ButtonLink } from '../../shared/components/Button';
+import { PageFrame } from '../../shared/components/PageFrame';
 
 function SoundStudy() {
   return (
@@ -51,8 +52,7 @@ function SoundStudy() {
 
 export function MusicComingSoonPage() {
   return (
-    <div className={editorial.page}>
-      <div className={editorial.container}>
+    <PageFrame>
         <MuseumTabs />
 
         <section className={styles.stage} data-testid="music-coming-soon" aria-labelledby="page-title">
@@ -78,12 +78,12 @@ export function MusicComingSoonPage() {
             </p>
 
             <div className={styles.actions}>
-              <Link to="/museum" className="btn btn--accent">
+              <ButtonLink to="/museum" variant="accent">
                 回到展馆总览
-              </Link>
-              <Link to="/sources" className="btn btn--ghostDark">
+              </ButtonLink>
+              <ButtonLink to="/sources" variant="ghostDark">
                 查看数据与来源
-              </Link>
+              </ButtonLink>
             </div>
           </div>
 
@@ -138,7 +138,6 @@ export function MusicComingSoonPage() {
         </section>
 
         <PageFooter />
-      </div>
-    </div>
+      </PageFrame>
   );
 }

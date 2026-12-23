@@ -153,79 +153,6 @@ svg {
   text-transform: uppercase;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: var(--touch-target);
-  padding: 0 var(--space-5-5);
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  font-size: var(--type-body-sm);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-none);
-  letter-spacing: var(--tracking-ui);
-  white-space: nowrap;
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-}
-
-.btn:active {
-  transform: translateY(0);
-}
-
-.btn--primary {
-  background: var(--action-primary-bg);
-  color: var(--action-primary-fg);
-  border-color: var(--action-primary-border);
-}
-
-.btn--primary:hover {
-  background: var(--action-primary-hover-bg);
-  border-color: var(--action-primary-hover-border);
-}
-
-.btn--accent {
-  background: var(--action-accent-bg);
-  color: var(--action-accent-fg);
-  border-color: var(--action-accent-border);
-}
-
-.btn--accent:hover {
-  background: var(--action-accent-hover-bg);
-  border-color: var(--action-accent-hover-border);
-}
-
-.btn--ghost {
-  background: transparent;
-  color: var(--action-ghost-fg);
-  border-color: var(--action-ghost-border);
-}
-
-.btn--ghost:hover {
-  border-color: var(--text);
-  background: var(--action-ghost-hover-bg);
-}
-
-.btn--ghostDark {
-  background: var(--action-on-dark-bg);
-  color: var(--action-on-dark-fg);
-  border-color: var(--action-on-dark-border);
-}
-
-.btn--ghostDark:hover {
-  background: var(--action-on-dark-hover-bg);
-  border-color: var(--action-on-dark-hover-border);
-}
-
 @supports (backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px)) {
   .glassSurface {
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
@@ -245,10 +172,6 @@ svg {
     animation-iteration-count: 1 !important;
     transition-duration: var(--dur-instant) !important;
     scroll-behavior: auto !important;
-  }
-
-  .btn:hover {
-    transform: none;
   }
 }
 

@@ -1,8 +1,10 @@
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import { PageFooter } from '../../shared/components/PageFooter';
 import { StatusChip } from '../../shared/components/StatusChip';
 import editorial from '../../shared/styles/editorial.module.css';
 import styles from './SystemPages.module.css';
+import { ButtonLink } from '../../shared/components/Button';
+import { PageFrame } from '../../shared/components/PageFrame';
 
 interface AuthPageProps {
   mode: 'login' | 'register';
@@ -20,8 +22,7 @@ export function AuthPage({ mode }: AuthPageProps) {
   const isLogin = mode === 'login';
 
   return (
-    <div className={editorial.page}>
-      <div className={editorial.container}>
+    <PageFrame>
         <div className={styles.authGrid}>
           <div>
             <p className="eyebrow">{isLogin ? 'ATLAS · G05 / IDENTITY' : 'ATLAS · G06 / IDENTITY'}</p>
@@ -34,12 +35,12 @@ export function AuthPage({ mode }: AuthPageProps) {
                 : '注册会用于保存你的收藏、路线、笔记与虚拟展馆。在真实注册流程接入前，这里不会用一组看似可用的输入框制造已经能够开户的错觉。'}
             </p>
             <div className={editorial.heroActions}>
-              <Link to="/" className="btn btn--ghost">
+              <ButtonLink to="/" variant="ghost">
                 先以访客身份浏览
-              </Link>
-              <Link to={isLogin ? '/register' : '/login'} className="btn btn--ghost">
+              </ButtonLink>
+              <ButtonLink to={isLogin ? '/register' : '/login'} variant="ghost">
                 {isLogin ? '查看注册入口' : '查看登录入口'}
-              </Link>
+              </ButtonLink>
             </div>
           </div>
 
@@ -57,12 +58,12 @@ export function AuthPage({ mode }: AuthPageProps) {
             </div>
 
             <div className={styles.authAsideActions}>
-              <Link to="/" className="btn btn--primary">
+              <ButtonLink to="/" variant="primary">
                 回到地球画布
-              </Link>
-              <Link to="/about" className="btn btn--ghost">
+              </ButtonLink>
+              <ButtonLink to="/about" variant="ghost">
                 了解当前壳层
-              </Link>
+              </ButtonLink>
             </div>
 
             <p className={styles.authNote}>
@@ -72,8 +73,7 @@ export function AuthPage({ mode }: AuthPageProps) {
         </div>
 
         <PageFooter />
-      </div>
-    </div>
+      </PageFrame>
   );
 }
 

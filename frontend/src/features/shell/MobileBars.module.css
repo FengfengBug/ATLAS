@@ -6,8 +6,8 @@
   z-index: 35;
   height: var(--mobile-top-height);
   display: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-2-5);
   padding: 0 var(--space-3) 0 var(--space-3-5);
   background: var(--glass);
@@ -17,9 +17,34 @@
 .topBrand {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   gap: var(--space-2);
-  min-height: 44px;
+  min-height: var(--touch-target);
   color: var(--text);
+}
+
+.topBack {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  width: var(--control-height-md);
+  height: var(--control-height-md);
+  margin-left: calc(var(--space-2) * -1);
+  border-radius: var(--radius-round);
+  color: var(--text-secondary);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.topBack:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.topAction {
+  justify-self: end;
 }
 
 .topWord {
@@ -31,7 +56,8 @@
 
 .topPage {
   min-width: 0;
-  flex: 1;
+  max-width: 100%;
+  justify-self: center;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -39,20 +65,6 @@
   color: var(--text-secondary);
   font-size: var(--type-sm);
   font-weight: var(--weight-semibold);
-}
-
-.topSearch {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-round);
-  color: var(--text-secondary);
-}
-
-.topSearch:active {
-  background: var(--surface-active);
 }
 
 .bottomNav {

@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import styles from './ErrorPages.module.css';
+import { Button, ButtonAnchor } from '../shared/components/Button';
 
 interface AppErrorBoundaryProps {
   children: ReactNode;
@@ -34,12 +35,12 @@ export class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorB
             <h1>页面暂时无法显示。</h1>
             <p>应用壳层捕获到未预期的渲染问题，没有展示堆栈或内部细节。请重新加载页面或回到首页。</p>
             <div className={styles.standaloneActions}>
-              <button type="button" className="btn btn--primary" onClick={() => window.location.reload()}>
+              <Button type="button" onClick={() => window.location.reload()} variant="primary">
                 重新加载页面
-              </button>
-              <a className="btn btn--ghost" href="/">
+              </Button>
+              <ButtonAnchor href="/" variant="ghost">
                 回到首页
-              </a>
+              </ButtonAnchor>
             </div>
           </div>
         </div>

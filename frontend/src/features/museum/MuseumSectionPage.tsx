@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router';
 import { EmptyStatePanel } from '../../shared/components/EmptyStatePanel';
 import { PageFooter } from '../../shared/components/PageFooter';
 import { StatusChip, type StatusTone } from '../../shared/components/StatusChip';
 import { MuseumPlate } from './MuseumPlate';
 import { MuseumTabs } from './MuseumTabs';
 import styles from '../../shared/styles/editorial.module.css';
+import { ButtonLink } from '../../shared/components/Button';
 
 interface MuseumSectionPageProps {
   eyebrow: string;
@@ -75,12 +75,12 @@ export function MuseumSectionPage({
             title={emptyTitle}
             actions={
               <>
-                <Link to="/museum" className="btn btn--primary">
+                <ButtonLink to="/museum" variant="primary">
                   回到展馆总览
-                </Link>
-                <Link to="/sources" className="btn btn--ghost">
+                </ButtonLink>
+                <ButtonLink to="/sources" variant="ghost">
                   查看数据与来源
-                </Link>
+                </ButtonLink>
               </>
             }
             note={emptyNote}

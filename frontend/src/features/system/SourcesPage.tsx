@@ -1,10 +1,11 @@
-import { Link } from 'react-router';
 import { EmptyStatePanel } from '../../shared/components/EmptyStatePanel';
 import { PageFooter } from '../../shared/components/PageFooter';
 import { PageIntro } from '../../shared/components/PageIntro';
 import { StatusChip, type StatusTone } from '../../shared/components/StatusChip';
 import editorial from '../../shared/styles/editorial.module.css';
 import styles from './SystemPages.module.css';
+import { ButtonLink } from '../../shared/components/Button';
+import { PageFrame } from '../../shared/components/PageFrame';
 
 interface DataState {
   tone: Extract<StatusTone, 'live' | 'delayed' | 'historical' | 'demo'>;
@@ -52,8 +53,7 @@ const DATA_STATES: DataState[] = [
 
 export function SourcesPage() {
   return (
-    <div className={editorial.page}>
-      <div className={editorial.container}>
+    <PageFrame>
         <PageIntro
           eyebrow="ATLAS · G03 / SOURCES & TRUST"
           title={
@@ -143,12 +143,12 @@ export function SourcesPage() {
             title="尚无公开来源条目"
             actions={
               <>
-                <Link to="/about" className="btn btn--primary">
+                <ButtonLink to="/about" variant="primary">
                   查看当前壳层说明
-                </Link>
-                <Link to="/" className="btn btn--ghost">
+                </ButtonLink>
+                <ButtonLink to="/" variant="ghost">
                   回到地球画布
-                </Link>
+                </ButtonLink>
               </>
             }
             note="Task 3.x 数据与治理任务接入后，这里将列出 SourceRecord、RightsRecord 与最近验证时间；当前不伪造任何来源。"
@@ -160,7 +160,6 @@ export function SourcesPage() {
         </section>
 
         <PageFooter />
-      </div>
-    </div>
+      </PageFrame>
   );
 }

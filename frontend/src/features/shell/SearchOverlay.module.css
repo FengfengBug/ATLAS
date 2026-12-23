@@ -65,23 +65,6 @@
   box-shadow: var(--shadow-field-focus);
 }
 
-.closeButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-round);
-  color: var(--text-secondary);
-  background: var(--surface-field-subtle);
-}
-
-.closeButton:hover {
-  background: var(--surface-field-hover);
-  color: var(--text);
-}
-
 .resultsHead {
   display: flex;
   align-items: center;
@@ -197,18 +180,6 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-}
-
-.footerKeys kbd {
-  display: inline-flex;
-  align-items: center;
-  min-height: 20px;
-  padding: 0 var(--space-1-5);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-2xs);
-  background: var(--surface-search-hover);
-  color: var(--text-secondary);
-  font-family: inherit;
 }
 
 @media (max-width: 599px) {

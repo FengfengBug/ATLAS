@@ -1,6 +1,8 @@
 import { Link, NavLink, useLocation } from 'react-router';
 import { useShell, getSearchShortcutLabel } from '../../app/shellContext';
 import { getWorldHome, resolveRouteContext } from '../../app/shellNav';
+import { ContextBreadcrumb } from '../../shared/components/ContextBreadcrumb';
+import { Kbd } from '../../shared/components/Kbd';
 import { SearchIcon } from '../../shared/components/Icons';
 import { StatusChip } from '../../shared/components/StatusChip';
 import styles from './ContextBar.module.css';
@@ -17,15 +19,12 @@ export function ContextBar() {
     <header className={`${styles.bar} glassSurface`}>
       <div className={styles.left}>
         <span className={styles.worldMark} aria-hidden="true" />
-        <nav className={styles.crumbs} aria-label="面包屑">
-          <Link to={worldHome}>{worldName}</Link>
-          <span className={styles.separator} aria-hidden="true">
-            /
-          </span>
-          <span className={styles.current} aria-current="page">
-            {pageName}
-          </span>
-        </nav>
+        <ContextBreadcrumb
+          items={[
+            { label: worldName, to: worldHome },
+            { label: pageName },
+          ]}
+        />
       </div>
 
       <div className={styles.right}>
@@ -40,7 +39,9 @@ export function ContextBar() {
         >
           <SearchIcon size={16} />
           <span>搜索</span>
-          <kbd>{shortcut}</kbd>
+          <Kbd size="sm" className={styles.shortcut}>
+            {shortcut}
+          </Kbd>
         </button>
         <NavLink
           to="/sources"

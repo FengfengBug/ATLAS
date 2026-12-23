@@ -1,4 +1,3 @@
-import { Link } from 'react-router';
 import { PageFooter } from '../../shared/components/PageFooter';
 import { StatusChip } from '../../shared/components/StatusChip';
 import { CheckIcon, LockIcon, SearchIcon } from '../../shared/components/Icons';
@@ -13,6 +12,8 @@ import {
 import { useShell } from '../../app/shellContext';
 import editorial from '../../shared/styles/editorial.module.css';
 import styles from './SystemPages.module.css';
+import { Button, ButtonLink } from '../../shared/components/Button';
+import { PageFrame } from '../../shared/components/PageFrame';
 
 const ACCESS_LABELS: Record<string, string> = {
   public: '公开访问',
@@ -38,8 +39,7 @@ export function RoutePlaceholder({ route }: { route: AtlasRoute }) {
   const isProtected = route.access !== 'public' && route.access !== 'guest';
 
   return (
-    <div className={editorial.page}>
-      <div className={editorial.container}>
+    <PageFrame>
         <header className={styles.placeholderHeader}>
           <p className="eyebrow">
             {getWorldShortName(route.world)} · {route.routeId} / {subpath.en}
@@ -86,13 +86,13 @@ export function RoutePlaceholder({ route }: { route: AtlasRoute }) {
             ) : null}
 
             <div className={styles.placeholderActions}>
-              <Link to={homePath} className="btn btn--primary">
+              <ButtonLink to={homePath} variant="primary">
                 {homeLabel}
-              </Link>
-              <button type="button" className="btn btn--ghost" onClick={openSearch}>
+              </ButtonLink>
+              <Button type="button" onClick={openSearch} variant="ghost">
                 <SearchIcon size={16} />
                 打开壳层搜索
-              </button>
+              </Button>
             </div>
           </section>
 
@@ -135,7 +135,6 @@ export function RoutePlaceholder({ route }: { route: AtlasRoute }) {
         </div>
 
         <PageFooter />
-      </div>
-    </div>
+      </PageFrame>
   );
 }

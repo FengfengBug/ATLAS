@@ -1,0 +1,38 @@
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--control-height-md);
+  height: var(--control-height-md);
+  border-radius: var(--radius-round);
+  color: var(--text-secondary);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.iconButton:hover {
+  color: var(--text);
+}
+
+.iconButton:active {
+  background: var(--surface-active);
+}
+
+.plain:hover {
+  background: var(--surface-hover);
+}
+
+.soft {
+  background: var(--surface-field-subtle);
+}
+
+.soft:hover {
+  background: var(--surface-field-hover);
+}
+
+.sm {
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+}

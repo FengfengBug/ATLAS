@@ -1,8 +1,8 @@
-import { Link } from 'react-router';
 import { EmptyStatePanel } from '../../shared/components/EmptyStatePanel';
 import { PageFooter } from '../../shared/components/PageFooter';
 import { StatusChip } from '../../shared/components/StatusChip';
 import styles from '../../shared/styles/editorial.module.css';
+import { ButtonLink } from '../../shared/components/Button';
 
 function TemporalStudy() {
   return (
@@ -88,12 +88,12 @@ export function ChroniclePage() {
               CHRONICLE 将用可核验的来源串联时期、文明、事件与人物，并保留它们的出处与关联。当前只建立路由与编辑式壳层：没有历史内容数据时，不编造年代、人物或故事。
             </p>
             <div className={styles.heroActions}>
-              <Link to="/" className="btn btn--ghost">
+              <ButtonLink to="/" variant="ghost">
                 回到地球画布
-              </Link>
-              <Link to="/sources" className="btn btn--ghost">
+              </ButtonLink>
+              <ButtonLink to="/sources" variant="ghost">
                 查看数据与来源
-              </Link>
+              </ButtonLink>
             </div>
           </div>
 
@@ -144,12 +144,12 @@ export function ChroniclePage() {
             title="尚无编年内容，时间线暂时保持留白"
             actions={
               <>
-                <Link to="/" className="btn btn--primary">
+                <ButtonLink to="/" variant="primary">
                   回到地球画布
-                </Link>
-                <Link to="/about" className="btn btn--ghost">
+                </ButtonLink>
+                <ButtonLink to="/about" variant="ghost">
                   了解当前壳层
-                </Link>
+                </ButtonLink>
               </>
             }
             note="历史内容将在 Task 7.1–7.6 基于可核验来源导入，当前不展示虚构条目。"

@@ -4,6 +4,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useShell } from '../../app/shellContext';
 import { filterShellIndex } from '../../app/shellNav';
 import { CloseIcon, SearchIcon } from '../../shared/components/Icons';
+import { IconButton } from '../../shared/components/IconButton';
+import { Kbd } from '../../shared/components/Kbd';
 import styles from './SearchOverlay.module.css';
 
 export function SearchOverlay() {
@@ -144,9 +146,9 @@ export function SearchOverlay() {
                 autoComplete="off"
                 aria-controls="shell-search-results"
               />
-              <button type="button" className={styles.closeButton} onClick={closeSearch} aria-label="关闭搜索">
+              <IconButton label="关闭搜索" variant="soft" onClick={closeSearch}>
                 <CloseIcon size={18} />
-              </button>
+              </IconButton>
             </form>
 
             <div className={styles.resultsHead}>
@@ -181,13 +183,13 @@ export function SearchOverlay() {
             <div className={styles.footer}>
               <span className={styles.footerKeys}>
                 <span>
-                  <kbd>Esc</kbd> 关闭
+                  <Kbd size="sm">Esc</Kbd> 关闭
                 </span>
                 <span>
-                  <kbd>Enter</kbd> 打开搜索页
+                  <Kbd size="sm">Enter</Kbd> 打开搜索页
                 </span>
                 <span>
-                  <kbd>Tab</kbd> 在浮层内移动
+                  <Kbd size="sm">Tab</Kbd> 在浮层内移动
                 </span>
               </span>
               <span>当前只索引壳层导航，内容搜索尚未接入</span>

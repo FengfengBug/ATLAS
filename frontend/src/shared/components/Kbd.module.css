@@ -1,0 +1,23 @@
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-6);
+  padding: 0 var(--space-2);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--radius-2xs);
+  background: var(--paper-25);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--type-2xs);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-none);
+  white-space: nowrap;
+}
+
+.sm {
+  min-height: var(--space-5);
+  padding: 0 var(--space-1-5);
+  font-size: var(--type-3xs);
+  letter-spacing: var(--tracking-ui);
+}

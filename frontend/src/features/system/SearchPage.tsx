@@ -7,6 +7,8 @@ import { SearchIcon } from '../../shared/components/Icons';
 import { filterShellIndex, SHELL_INDEX } from '../../app/shellNav';
 import editorial from '../../shared/styles/editorial.module.css';
 import styles from './SystemPages.module.css';
+import { Button, ButtonLink } from '../../shared/components/Button';
+import { PageFrame } from '../../shared/components/PageFrame';
 
 const QUICK_SUGGESTIONS = ['城市', '展馆', '来源', '地球', '编年'];
 
@@ -27,8 +29,7 @@ export function SearchPage() {
   };
 
   return (
-    <div className={editorial.page}>
-      <div className={editorial.container}>
+    <PageFrame>
         <PageIntro
           eyebrow="ATLAS · G02 / SEARCH"
           title={
@@ -61,9 +62,9 @@ export function SearchPage() {
               autoComplete="off"
             />
           </label>
-          <button type="submit" className="btn btn--primary">
+          <Button type="submit" variant="primary">
             搜索壳层
-          </button>
+          </Button>
         </form>
 
         {query ? (
@@ -85,12 +86,12 @@ export function SearchPage() {
                 title={`「${query}」尚未进入内容索引`}
                 actions={
                   <>
-                    <Link to="/" className="btn btn--primary">
+                    <ButtonLink to="/" variant="primary">
                       回到地球画布
-                    </Link>
-                    <Link to="/about" className="btn btn--ghost">
+                    </ButtonLink>
+                    <ButtonLink to="/about" variant="ghost">
                       了解当前壳层
-                    </Link>
+                    </ButtonLink>
                   </>
                 }
                 note="查询词已写入 URL 参数 q，刷新或分享链接后仍会保留；当前不会请求不存在的内容搜索接口。"
@@ -158,7 +159,6 @@ export function SearchPage() {
         )}
 
         <PageFooter />
-      </div>
-    </div>
+      </PageFrame>
   );
 }

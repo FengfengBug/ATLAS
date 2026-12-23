@@ -9,6 +9,7 @@ import {
   SourceIcon,
 } from '../../shared/components/Icons';
 import styles from './AdminPages.module.css';
+import { ButtonLink } from '../../shared/components/Button';
 
 export function AdminHomePage() {
   return (
@@ -31,9 +32,9 @@ export function AdminHomePage() {
         statusLabel="权限系统待接入"
         title="后台入口已就绪，但还没有可验证的管理员会话"
         actions={
-          <Link to="/" className="btn btn--ghost">
+          <ButtonLink to="/" variant="ghost">
             返回公众站
-          </Link>
+          </ButtonLink>
         }
       >
         <p>
@@ -103,12 +104,12 @@ export function AdminModerationPage() {
         title="审核队列尚未接入"
         actions={
           <>
-            <Link to="/admin" className="btn btn--primary">
+            <ButtonLink to="/admin" variant="primary">
               返回后台概览
-            </Link>
-            <Link to="/sources" className="btn btn--ghost">
+            </ButtonLink>
+            <ButtonLink to="/sources" variant="ghost">
               查看来源说明
-            </Link>
+            </ButtonLink>
           </>
         }
       >
@@ -142,12 +143,12 @@ export function AdminAuditPage() {
         title="日志查询尚未接入"
         actions={
           <>
-            <Link to="/admin" className="btn btn--primary">
+            <ButtonLink to="/admin" variant="primary">
               返回后台概览
-            </Link>
-            <Link to="/admin/moderation" className="btn btn--ghost">
+            </ButtonLink>
+            <ButtonLink to="/admin/moderation" variant="ghost">
               查看内容审核壳层
-            </Link>
+            </ButtonLink>
           </>
         }
       >

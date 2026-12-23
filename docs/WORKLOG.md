@@ -1,7 +1,7 @@
 # ATLAS 开发日志与跨 AI 交接（WORKLOG）
 
-> 最后更新：2026-12-22  
-> 维护规则：每个任务开始、结束、阻塞、验收或架构变化后必须同步更新本文件；下一个接手的 AI 必须首先阅读本文件确认状态。  
+> 最后更新：2026-12-23
+> 维护规则：每个任务开始、结束、阻塞、验收或架构变化后必须同步更新本文件；下一个接手的 AI 必须首先阅读本文件确认状态。
 > 长期规则见 [`../PROJECT_GUIDE.md`](../PROJECT_GUIDE.md) 与 [`../AGENTS.md`](../AGENTS.md)。
 
 ---
@@ -14,12 +14,12 @@
 | 英文副标题 | A Living Atlas of Earth, Places & Culture. |
 | 项目绝对路径 | `D:\Project\Java\ATLAS` |
 | GitHub 仓库 | <https://github.com/FengfengBug/ATLAS>（public，Task 1.1 按用户补充指令创建） |
-| 项目版本阶段 | 阶段二：视觉设计系统（项目治理基线 v0.3.1，Task 2.2 待用户验收） |
-| 当前任务编号 | **Task 2.2 色彩、字体、间距和材质设计 Token 建立** |
+| 项目版本阶段 | 阶段二：视觉设计系统（项目治理基线 v0.3.3，Task 2.3 待用户验收） |
+| 当前任务编号 | **Task 2.3 导航、布局和基础交互组件设计** |
 | 当前任务状态 | **待用户验收** |
-| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定；Task 1.5 外部数据来源、API 和版权合规研究；Task 1.6 MVP 范围与各模块验收标准确定；Task 1.7 关键技术架构方案与 ADR 文档制定（12 篇 ADR 已接受）；Task 1.8 Web 应用壳层与初始工程脚手架（用户 2026-12-22 回复「继续执行2.1」视为验收通过）；Task 2.1 品牌视觉方向与设计基准确定（用户 2026-12-22 回复「继续2.2」视为验收通过） |
-| 下一项任务 | Task 2.3 导航、布局和基础交互组件设计（**未开始**；仅在 Task 2.2 经用户验收并同意后开始） |
-| 当前可运行产品 | Task 1.8 已通过用户验收：前端 Web 应用壳层（React 19 + Vite 8，48 条 P0 路由壳、搜索浮层、三视口响应式壳层、独立管理后台壳层）与后端 Spring Boot 4.2.1 + Modulith 2.2.0 最小健康检查骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向文档与原创情绪图；Task 2.2 已将现有壳层样式迁移为 413 个 Design Token 并新增 17 项测试，未改后端与业务；仍无数据库、无业务数据、无认证、无外部数据接入 |
+| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定；Task 1.5 外部数据来源、API 和版权合规研究；Task 1.6 MVP 范围与各模块验收标准确定；Task 1.7 关键技术架构方案与 ADR 文档制定（12 篇 ADR 已接受）；Task 1.8 Web 应用壳层与初始工程脚手架（用户 2026-12-22 回复「继续执行2.1」视为验收通过）；Task 2.1 品牌视觉方向与设计基准确定（用户 2026-12-22 回复「继续2.2」视为验收通过）；Task 2.2 色彩、字体、间距和材质设计 Token 建立（用户 2026-12-23 回复「继续2.3」视为验收通过） |
+| 下一项任务 | Task 2.4 Liquid Glass 材质和组件效果实现（**未开始**；仅在 Task 2.3 经用户验收并同意后开始） |
+| 当前可运行产品 | Task 1.8 已通过用户验收：前端 Web 应用壳层（React 19 + Vite 8，48 条 P0 路由壳、搜索浮层、三视口响应式壳层、独立管理后台壳层）与后端 Spring Boot 4.2.1 + Modulith 2.2.0 最小健康检查骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向文档与原创情绪图；Task 2.2 已将现有壳层样式迁移为 413 个 Design Token 并新增 17 项测试；Task 2.3 已交付导航/布局/基础组件规范、共享组件与 8 项组件测试，未改后端与业务；仍无数据库、无业务数据、无认证、无外部数据接入 |
 
 ---
 
@@ -36,8 +36,9 @@
 | 1.7 | 关键技术架构方案与 ADR 文档制定 | 已完成 |
 | 1.8 | Web 应用壳层与初始工程脚手架（阶段一衔接任务，纳入后总任务 80 项） | 已完成 |
 | 2.1 | 品牌视觉方向与设计基准确定 | 已完成 |
-| 2.2 | 色彩、字体、间距和材质设计 Token 建立 | **待用户验收** |
-| 2.3–9.10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
+| 2.2 | 色彩、字体、间距和材质设计 Token 建立 | 已完成 |
+| 2.3 | 导航、布局和基础交互组件设计 | **待用户验收** |
+| 2.4–9.10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
 
 > 状态规则：开始前改「进行中」；完成后改「待用户验收」；只有用户明确接受上一任务后，才改为「已完成」并进入下一任务。AI 不得自行宣布任务已完成。
 
@@ -76,7 +77,8 @@
 16. **Task 1.7 架构方案与 ADR 基线（已通过用户验收）**：采用模块化单体 + 外层 `app` 组合根、11 模块独立 PostgreSQL schema（无跨模块 FK/JOIN）、JDK 25 LTS + Spring Boot 4.2.1 + Spring Modulith 2.2.0、Spring Session JDBC + Cookie 会话（无 JWT/Redis）、RustFS 1.x 私有桶（替代 MinIO OSS）、PostgreSQL `pg_trgm` 同步事务搜索投影、外部数据持久快照+Caffeine+按源降级、MapLibre 与 R3F 不同页分工+无 WebGL 等价 DOM 视图、本地 Compose + Testcontainers/Playwright 测试门禁；12 篇 ADR（ADR-0001–ADR-0012）记录全部决策，39 条模块依赖边不变；两项跨模块事务白名单（首次建馆授予 CREATOR、管理员治理+审计）。
 17. **Task 1.8 Web 应用壳层与初始工程脚手架（已通过用户验收）**：前端落地 React 19.3.1 / TypeScript 6.0.3 / Vite 8.4.5 / React Router 8.5.5 / TanStack Query 5.108.9 / Motion 15.0.3，采用暖纸编辑式页面 + ATLAS 深色球体几何舞台 + 克制液态玻璃（仅 ContextBar、搜索浮层、场景 Dock），实现 48 条 P0 路由壳（P1 AD03 与 12 条 P2 不暴露）、桌面 WorldRail / ContextBar 与移动端顶栏/底栏、搜索浮层（Ctrl/⌘+K、Esc 焦点还原）、独立管理后台壳层、错误边界与 403/404/500、无 WebGL 静态降级、诚实空态；后端落地单 Maven 模块 Spring Boot 4.2.1 + Spring Modulith 2.2.0 + JDK 25 骨架，含 `app` 开放模块、`shared` 共享模块与 11 个模块 `api`/`internal` 包骨架，仅暴露 `/actuator/health`，不接数据库/认证/业务 API；JDK 25（Temurin 25.0.5.1+2）已安装，Node 24.15.0 可显式调用；Task 1.8 写入 `PROJECT_GUIDE.md` 后任务总数为 80 项；用户 2026-12-22 回复「继续执行2.1」视为验收通过。
 18. **Task 2.1 品牌视觉方向与设计基准（已完成）**：选定「活态矿物图集（The Living Mineral Atlas）」为最终方向，核心视觉公式为「经纬 × 地层 × 纸页」；对比 A 活态矿物图集（28/30，选定）/ B 沙漠田野手记（22/30，辅语言）/ C 空灵潮汐仪器（20/30，辅语言）；输出 `BRAND_VISUAL_DIRECTION.md`、`MOODBOARD.md`、`MODULE_VISUAL_BASELINE.md`、14 行 `module-visual-baseline-index.csv`、8 张原创情绪图与资产说明；沿用 Task 1.8 暖纸编辑/矿绿深墨舞台/克制玻璃，并发现登记 Task 2.2 必须修正的对比度问题（`--text-muted` 在 `paper-50` 上 4.23:1、`--ochre-600` 4.15:1）；Task 2.1 不改前端/后端代码与 Design Token；用户 2026-12-22 回复「继续2.2」视为验收通过。
-19. **Task 2.2 Design Token 系统（待用户验收）**：`frontend/src/styles/tokens.css` 重写为 8 层 413 个唯一 Token（Primitives / Semantic / Material / Typography / Spacing / Shape / Elevation / Motion），单一事实来源；延续暖纸 + 深墨舞台 + 矿绿/赭石/陶土/石板蓝世界强调，玻璃仅控制层（blur 18px、saturate 138%，`prefers-reduced-transparency` 降级为不透明纸/墨）；`--text-muted` 改为 `#5f6a64`（paper-50 4.99:1）、赭石语义文字/状态改为 `--ochre-700 #855b2c`（5.28:1）、`--focus` 用 `--ochre-600 #9a6a34`（非文字 4.15:1）、深底焦点 `--ochre-300`（11.67:1）；7 类状态 Chip 合成背景 4.81–7.96:1、深底文字 0.56 以上 ≥4.83:1；新增 `--viz-light/dark-1..8` 分类色板（浅底 ≥4.15、深底 ≥7.79）与连续/发散色阶；字体采用系统栈 + OFL 1.1 开源回退，不加载第三方 CDN/二进制；全部 22 个非 token CSS 与 41 个 TSX 原始颜色/字号/间距/圆角/阴影/模糊/动效字面量清零；新增 17 项 `design-tokens.test.ts` 门禁、`DESIGN_TOKEN_SYSTEM.md` 与 Token 样例板；不实现 Task 2.3+ 组件/原型/业务。
+19. **Task 2.2 Design Token 系统（已完成）**：`frontend/src/styles/tokens.css` 重写为 8 层 413 个唯一 Token（Primitives / Semantic / Material / Typography / Spacing / Shape / Elevation / Motion），单一事实来源；延续暖纸 + 深墨舞台 + 矿绿/赭石/陶土/石板蓝世界强调，玻璃仅控制层（blur 18px、saturate 138%，`prefers-reduced-transparency` 降级为不透明纸/墨）；`--text-muted` 改为 `#5f6a64`（paper-50 4.99:1）、赭石语义文字/状态改为 `--ochre-700 #855b2c`（5.28:1）、`--focus` 用 `--ochre-600 #9a6a34`（非文字 4.15:1）、深底焦点 `--ochre-300`（11.67:1）；7 类状态 Chip 合成背景 4.81–7.96:1、深底文字 0.56 以上 ≥4.83:1；新增 `--viz-light/dark-1..8` 分类色板（浅底 ≥4.15、深底 ≥7.79）与连续/发散色阶；字体采用系统栈 + OFL 1.1 开源回退，不加载第三方 CDN/二进制；全部 22 个非 token CSS 与 41 个 TSX 原始颜色/字号/间距/圆角/阴影/模糊/动效字面量清零；新增 17 项 `design-tokens.test.ts` 门禁、`DESIGN_TOKEN_SYSTEM.md` 与 Token 样例板；不实现 Task 2.3+ 组件/原型/业务；用户 2026-12-23 回复「继续2.3」视为验收通过。
+20. **Task 2.3 导航、布局与基础组件（待用户验收）**：壳层切换点定为 `900px`（<900px 使用移动顶栏/底栏，≥900px 使用 WorldRail + ContextBar）；WorldRail 保持手动折叠不做、创建入口不加、激活项三重视觉编码（文字/矿绿标记/背景 + `aria-current`）；ContextBar 使用 `ContextBreadcrumb`（≤4 级全显、>4 级首级 + `…` 展开 + 末两级）；移动顶栏在非世界首页显示「返回{世界名}首页」，底栏保留 5 项；基础组件统一为 `Button` / `ButtonLink` / `ButtonAnchor`（primary/accent/ghost/ghostDark、md 44px / sm 36px）、`IconButton`（必填 `label`）、`Kbd`、`ModuleTabs`（最多 5 项，MuseumTabs 改薄封装）、`SceneDock`、`PageFrame`；旧 `.btn` 全局类清零并全页面迁移；新增 `docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/evidence/task-2.3/` 样例板与 8 项 `components.test.tsx`；不改后端、路由结构与业务边界。
 
 ---
 
@@ -297,17 +299,17 @@
 | R-24 | RustFS 1.x 较新，S3 兼容细节、容器镜像稳定性与测试工具支持需实测 | 可能阻塞 Task 3.7 上传与媒体代理链路 | `ObjectStoragePort` 隔离；Task 3.7 固定 tag/digest 并验证 Put/Get/Delete/Head/List/path-style；失败时新 ADR 评估替代 |
 | R-25 | 本机 Playwright Chromium 浏览器二进制下载较慢，Task 1.8 使用系统已安装 Microsoft Edge（`PW_CHANNEL=msedge`）完成端到端与截图验证 | 若新环境未安装 Playwright 浏览器且未设置 `PW_CHANNEL=msedge`，`npm run test:e2e` 会提示缺少浏览器 | 已在 `playwright.config.ts` 支持 `PW_CHANNEL` 覆盖；CI 或新机器先运行 `npx playwright install chromium`；Task 3.8 固化 CI |
 | R-26 | Task 2.2 字体采用系统栈 + OFL 1.1 回退声明，未自托管/打包字体二进制，也未加载第三方 CDN | 不同操作系统/设备可能出现宋体、无衬线、等宽字形与度量差异；若后续自行引入字体文件，可能涉及许可登记或性能问题 | 当前不随仓库分发字体；后续任务如需自托管，优先选择 Noto Serif SC / JetBrains Mono 的 OFL 1.1 woff2 子集并登记许可、来源与 `font-display: swap`；跨平台一致性列入 Task 2.3/2.9 检查 |
-| R-27 | Task 2.2 的 `--text-muted`（`#5f6a64`）与 `--ochre-700`（`#855b2c`）在 `paper-200` 上对比度为 4.01/4.24，未达小号正文 AA 4.5:1 | 若把弱化文字或赭石小字放在 `paper-200`/`ochre-200` 等较深纸面，仍会不达标 | 已在 `DESIGN_TOKEN_SYSTEM.md` 明确使用边界；较深纸面改用 `--text` / `--text-secondary`，Task 2.3 组件与 Task 2.9 无障碍检查继续复测 |
+| R-27 | Task 2.2 的 `--text-muted`（`#5f6a64`）与 `--ochre-700`（`#855b2c`）在 `paper-200` 上对比度为 4.01/4.24，未达小号正文 AA 4.5:1 | 若把弱化文字或赭石小字放在 `paper-200`/`ochre-200` 等较深纸面，仍会不达标 | 已在 `DESIGN_TOKEN_SYSTEM.md` 明确使用边界；较深纸面改用 `--text` / `--text-secondary`，Task 2.3 组件继续按白名单/深底 Token 使用，Task 2.9 无障碍检查继续复测 |
 
 ---
 
 ## 9. 下一步接手提示（给下一位 AI）
 
-1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/design/BRAND_VISUAL_DIRECTION.md`、`docs/design/MOODBOARD.md`、`docs/design/MODULE_VISUAL_BASELINE.md`、`docs/design/module-visual-baseline-index.csv`、`docs/design/DESIGN_TOKEN_SYSTEM.md`、`docs/design/INFORMATION_ARCHITECTURE.md`；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP/架构/数据来源时分别读对应基线文档与索引；Task 1.8 壳层现状见 `docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md` 与 `frontend/`；Token 实现以 `frontend/src/styles/tokens.css` 为唯一事实来源；
-2. **当前 Task 2.2 状态为「待用户验收」**：等待用户检查并确认；不要开始 Task 2.3，除非用户明确表示验收通过；
-3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 2.2 状态改为「已完成」，启动 Task 2.3 前先将 Task 2.3 标记为「进行中」并同步文档；
-4. 若用户要求修改 Task 2.2：仅修改 Token、现有样式迁移、`design-tokens.test.ts`、设计规范与样例板并重新运行全量前端/后端校验与重新汇报，不进入 Task 2.3；不得改动受保护 CSV 与影视名单；若新增/调整 Token 导致对比度、既有壳层或测试变化，需同步更新规范文档与证据；
-5. Task 2.3 以 Task 2.2 为直接输入：从 `tokens.css` 与 `DESIGN_TOKEN_SYSTEM.md` 消费语义/排版/间距/形状/阴影/动效 Token，建立导航、布局和基础交互组件规范与实现；不得绕过 Token 写硬编码颜色/字号/间距/圆角/时长；玻璃仍限控制层，不提前实现 Task 2.4 Liquid Glass 组件效果、Task 2.5 动态背景、Task 2.6 动画编排或 Task 2.7/2.8 三维原型；
+1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/design/BRAND_VISUAL_DIRECTION.md`、`docs/design/MOODBOARD.md`、`docs/design/MODULE_VISUAL_BASELINE.md`、`docs/design/module-visual-baseline-index.csv`、`docs/design/DESIGN_TOKEN_SYSTEM.md`、`docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/design/INFORMATION_ARCHITECTURE.md`；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP/架构/数据来源时分别读对应基线文档与索引；Task 1.8 壳层现状见 `docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md` 与 `frontend/`；Token 实现以 `frontend/src/styles/tokens.css` 为唯一事实来源；共享组件位于 `frontend/src/shared/components/`；
+2. **当前 Task 2.3 状态为「待用户验收」**：等待用户检查并确认；不要开始 Task 2.4，除非用户明确表示验收通过；
+3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 2.3 状态改为「已完成」，启动 Task 2.4 前先将 Task 2.4 标记为「进行中」并同步文档；
+4. 若用户要求修改 Task 2.3：仅修改导航/布局/基础组件、相关样式/测试、`NAVIGATION_AND_COMPONENTS.md` 与样例板并重新运行全量前端/后端校验与重新汇报，不进入 Task 2.4；不得改动受保护 CSV 与影视名单；任何新增/调整样式须继续消费 Token 并通过 `design-tokens.test.ts` 与 `components.test.tsx`；
+5. Task 2.4 以 Task 2.3 为直接输入：在 `NAVIGATION_AND_COMPONENTS.md`、`tokens.css` 与 `DESIGN_TOKEN_SYSTEM.md` 的约束下实现 Liquid Glass 材质与组件效果，保持玻璃限控制层、文本可读性与 `prefers-reduced-transparency`/`prefers-reduced-motion` 降级；不提前实现 Task 2.5 动态背景、Task 2.6 动画编排、Task 2.7/2.8 三维原型或业务功能；
 6. Task 3.1/3.3/3.5/3.7 的关键前置：
    - JDK 25（Temurin 25.0.5.1+2）已安装、Node 24.15.0 已验证，但 Agent 默认 PATH 可能命中 Node 22，需固化显式路径并核对版本证据（R-03/R-22）；
    - 安装/验证 Docker Desktop + WSL2 并跑通 Compose PostgreSQL 18/PostGIS + RustFS（R-21，用户已授权后续任务按需自行安装）；失败须新 ADR，不得静默改用 H2；
@@ -1004,7 +1006,7 @@
 
 ---
 
-## 18. Task 2.2 色彩、字体、间距和材质设计 Token 建立（待用户验收）
+## 18. Task 2.2 色彩、字体、间距和材质设计 Token 建立（已完成）
 
 ### 18.1 任务信息
 
@@ -1016,7 +1018,7 @@
 | 任务目标 | 在 Task 2.1 品牌方向「活态矿物图集 / The Living Mineral Atlas」与 Task 1.8 前端壳层基础上，交付完整 Design Token 规范与可复用 CSS 变量，修正遗留对比度问题，并清理前端散落的硬编码颜色、圆角、阴影、材质参数和动效参数 |
 | 开始时间 | 2026-12-22（用户回复「继续2.2」，同时视为 Task 2.1 验收通过） |
 | 交付时间 | 2026-12-22 |
-| 当前状态 | **待用户验收** |
+| 当前状态 | **已完成**（交付时待用户验收；2026-12-23 用户回复「继续2.3」视为验收通过） |
 | 范围边界 | 仅 Design Token 规范、`tokens.css`、现有壳层 CSS/TSX 的 Token 化迁移、Token 自动化测试、Token 样例板与治理状态同步；不实现导航/组件库（Task 2.3）、Liquid Glass 组件效果（Task 2.4）、动态背景（Task 2.5）、动画编排（Task 2.6）、三维地球/展馆原型（Task 2.7/2.8）或任何业务功能；不改后端/API/数据库/认证 |
 
 ### 18.2 完成内容
@@ -1109,7 +1111,114 @@
 
 ### 18.7 收尾确认
 
-- **Task 2.2 状态**：**待用户验收**（不自行宣布完成）；
-- **Git 同步**：Task 2.2 全部 Token、样式迁移、测试、规范、样例板与治理状态文档提交并推送至 `origin/main`（提交哈希见交付报告与 `git log`）；
-- **待用户操作**：请审阅 `docs/design/DESIGN_TOKEN_SYSTEM.md`、`docs/evidence/task-2.2/token-specimen-board.png` 与现有壳层 Token 化结果，确认是否验收 Task 2.2；
-- **下一步**：除非用户明确验收 Task 2.2 并指示继续，不得开始 Task 2.3 导航、布局和基础交互组件设计，也不得提前实现组件库、Liquid Glass 组件、动态背景、三维原型或业务功能。
+- **Task 2.2 状态**：**已完成**（交付时待用户验收；2026-12-23 用户回复「继续2.3」视为验收通过）；
+- **Git 同步**：Task 2.2 全部 Token、样式迁移、测试、规范、样例板与治理状态文档提交并推送至 `origin/main`（提交哈希见 `git log` 与交付报告）；
+- **后续**：Task 2.3 已按用户指示启动并交付，详见 §19。
+
+---
+
+## 19. Task 2.3 导航、布局和基础交互组件设计（待用户验收）
+
+### 19.1 任务信息
+
+| 字段 | 内容 |
+| --- | --- |
+| 任务编号 | Task 2.3 |
+| 任务名称 | 导航、布局和基础交互组件设计 |
+| 阶段 | 阶段二：视觉设计系统 |
+| 任务目标 | 基于 Task 1.3 信息架构、Task 2.1 品牌视觉基准与 Task 2.2 Design Token 系统，建立导航、布局框架和基础交互组件规范，落地可复用的共享组件并完成现有壳层/页面迁移，保证状态、无障碍与键盘契约一致 |
+| 开始时间 | 2026-12-23（用户回复「继续2.3」，同时视为 Task 2.2 验收通过） |
+| 交付时间 | 2026-12-23 |
+| 当前状态 | **待用户验收** |
+| 范围边界 | 仅导航壳层、布局框架、基础交互组件、状态规范、组件样例板与现有页面迁移；不实现 Liquid Glass 组件效果（Task 2.4）、动态背景（Task 2.5）、动画编排（Task 2.6）、三维地球/展馆原型（Task 2.7/2.8）或任何业务功能；不改后端/API/数据库/认证，不修改受保护 CSV 与影视名单 |
+
+### 19.2 完成内容
+
+1. **状态与治理同步（Task 2.2 → Task 2.3）**：
+   - 用户回复「继续2.3」视为 Task 2.2 验收通过；`PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件统一将 Task 2.2 标记为「已完成」，将 Task 2.3 交付状态标记为「待用户验收」；
+   - 任务总表保持 80 项，状态更新为 10 项已完成、Task 2.3 待用户验收、69 项未开始；受保护文件 `docs/product/mvp-acceptance-index.csv`、`docs/design/navigation-route-index.csv`、`docs/design/module-visual-baseline-index.csv`、`assets/references/visual-reference-index.csv` 与 `data/curation/film-tv-list.txt` 未修改；
+2. **导航壳层调整**：
+   - 桌面/移动壳层切换点统一为 `900px`；WorldRail 保持不加手动折叠与创建入口，继续使用激活三重视觉编码（文字/矿绿标记/背景 + `aria-current`）；
+   - `ContextBar` 改用 `ContextBreadcrumb` 与 `Kbd`：≤4 级全部展示，当前页为文本并标记 `aria-current="page"`；>4 级显示首级 + `…` 展开按钮（`aria-expanded`）+ 末两级，点击后展开全部；搜索快捷键在 ≤1100px 隐藏；
+   - `MobileTopBar` 在非世界首页且存在路由时显示「返回{世界名}首页」链接与当前页标题，否则显示 BrandMark + ATLAS；搜索按钮改 `IconButton`；顶栏三列网格居中截断；`MobileBars` 底栏保留 5 项；
+   - `SearchOverlay` 关闭按钮改 `IconButton variant="soft"`，底部键位改 `Kbd`；搜索打开/Esc/焦点还原契约保持不变；
+3. **共享基础组件落地**（`frontend/src/shared/components/`）：
+   - `Button` 导出 `Button`、`ButtonLink`（React Router Link）、`ButtonAnchor`（原生 a）；变体 `primary/accent/ghost/ghostDark`，尺寸 `md`（44px）/`sm`（36px），支持 `fullWidth`、`loading`（禁用 + `aria-busy` + Token 化旋转环，reduced-motion 降级为静态虚线环）、`disabled`；默认 `type="button"`；
+   - `IconButton` 必填 `label` 转为 `aria-label`，变体 `plain/soft`，尺寸 `md/sm`；`Kbd` 使用 `<kbd>` 语义；`ContextBreadcrumb` 支持 `maxItems`（默认 4，最小 3）；`ModuleTabs` 最多 5 项（组件强制截断），支持 `to`/`label`/`index`/`badge`/`disabled`，≤639px 横向滚动不隐藏项，≥760px 显示分区标签；
+   - `SceneDock` 导出 `SceneDock`（`role="group"` + 玻璃表面 + `aria-label`）、`SceneDockItem`、`SceneDockLink`、`SceneDockDivider`；`MuseumTabs` 改为 `ModuleTabs` 薄封装并删除 `MuseumTabs.module.css`；
+   - `PageFrame` 封装 `editorial.page` + `editorial.container`；`AtlasHomePage` 改用 `SceneDock`；既有 `StatusChip`、`PageIntro`、`EmptyStatePanel`、`PageFooter`、`PageLoading`、`BrandMark`、`Icons` 保持复用；
+4. **全页面迁移与样式清理**：
+   - 将 `app/AppErrorBoundary.tsx`、`app/ErrorPages.tsx`、`app/RouteErrorPage.tsx`、`features/admin/AdminPages.tsx`、`features/chronicle/ChroniclePage.tsx`、`features/museum/MuseumSectionPage.tsx`、`features/museum/MusicComingSoonPage.tsx`、`features/roam/RoamPage.tsx`、`features/system/AboutPage.tsx`、`AuthPage.tsx`、`MePage.tsx`、`RoutePlaceholder.tsx`、`SearchPage.tsx`、`SourcesPage.tsx` 共 14 个文件 48 处 `.btn btn--*` 迁移为 `Button`/`ButtonLink`/`ButtonAnchor`；
+   - `global.css` 删除 `.btn`/`.btn--primary/accent/ghost/ghostDark` 及 reduced-motion 下 `.btn:hover`；`SystemPages.module.css` 将 `.searchForm .btn` 改为 `.searchForm button` 并删除 `.kbd` 样式（由 `Kbd` 取代）；`ContextBar.module.css`、`MobileBars.module.css`、`SearchOverlay.module.css`、`AtlasHomePage.module.css` 删除被共享组件接管的重复样式；
+   - `AboutPage`、`AuthPage`、`MePage`、`RoutePlaceholder`、`SearchPage`、`SourcesPage`、`MusicComingSoonPage` 迁移到 `PageFrame`，清理未使用 `Link`/`editorial` 导入；
+   - 所有新增/修改样式只消费 `tokens.css` 变量，无原始颜色、字号、间距、圆角、时长硬编码；
+5. **规范与证据**：
+   - 新增 `docs/design/NAVIGATION_AND_COMPONENTS.md`（v0.1.0，待用户验收）：范围边界、设计原则、导航五层/WorldRail/ContextBar/Breadcrumb/MobileBars/ModuleTabs/SceneDock/SearchOverlay/ReturnChip 与 ImmersiveExit 契约、布局框架（900px 壳层切换点/PageFrame/editorial/页面类型/玻璃纪律）、基础组件、状态矩阵、无障碍与键盘、实现对照、验收清单、已知限制与交接；
+   - 新增 `docs/evidence/task-2.3/component-specimen.html`（相对路径加载真实 `tokens.css`）与 `component-specimen-board.png`（1600×1678，Playwright 实际渲染截取 `.board`），覆盖 WorldRail、ContextBar/面包屑/按钮/状态胶囊/SearchOverlay、ModuleTabs、SceneDock 深色舞台与移动深色 dock、MobileBars、状态矩阵；
+6. **自动化测试**：
+   - 新增 `frontend/src/tests/components.test.tsx`（8 项）：Button type/loading、ButtonLink/ButtonAnchor、IconButton/Kbd、ContextBreadcrumb ≤4 级与 >4 级折叠展开、ModuleTabs 上限 5/禁用/当前项、SceneDock 分组语义/链接，以及移动端 `返回MUSEUM 展馆首页` 链接。
+
+### 19.3 新增与修改文件
+
+| 路径 | 类型 | 说明 |
+| --- | --- | --- |
+| `frontend/src/shared/components/Button.tsx`、`Button.module.css` | 新增 | 按钮/链接按钮/锚点按钮与 Token 化变体、尺寸、loading 状态 |
+| `frontend/src/shared/components/IconButton.tsx`、`IconButton.module.css` | 新增 | 必填 `aria-label` 的图标按钮，plain/soft |
+| `frontend/src/shared/components/Kbd.tsx`、`Kbd.module.css` | 新增 | 键盘键帽语义组件 |
+| `frontend/src/shared/components/ContextBreadcrumb.tsx`、`ContextBreadcrumb.module.css` | 新增 | 上下文面包屑与 >4 级折叠展开 |
+| `frontend/src/shared/components/ModuleTabs.tsx`、`ModuleTabs.module.css` | 新增 | 模块分区标签，最多 5 项、禁用态与横向滚动 |
+| `frontend/src/shared/components/SceneDock.tsx`、`SceneDock.module.css` | 新增 | 场景 Dock 分组、链接项与分隔线，玻璃表面 |
+| `frontend/src/shared/components/PageFrame.tsx` | 新增 | 编辑式页面外框与内容容器封装 |
+| `frontend/src/features/museum/MuseumTabs.tsx`、`MuseumTabs.module.css` | 修改/删除 | 改为 `ModuleTabs` 薄封装；删除重复 CSS Module |
+| `frontend/src/features/shell/ContextBar.tsx`、`ContextBar.module.css` | 修改 | 使用 `ContextBreadcrumb`/`Kbd`，移除重复面包屑与键帽样式 |
+| `frontend/src/features/shell/MobileBars.tsx`、`MobileBars.module.css` | 修改 | 移动顶栏返回当前世界首页、三列网格、`IconButton` 搜索按钮 |
+| `frontend/src/features/shell/SearchOverlay.tsx`、`SearchOverlay.module.css` | 修改 | 关闭按钮改 `IconButton`、底部键位改 `Kbd`，移除重复样式 |
+| `frontend/src/features/atlas/AtlasHomePage.tsx`、`AtlasHomePage.module.css` | 修改 | 首页 Dock 改用 `SceneDock` 并删除旧 Dock 样式 |
+| `frontend/src/features/system/SystemPages.module.css` | 修改 | 搜索表单按钮改原生选择器，移除 `.kbd` 样式 |
+| `frontend/src/styles/global.css` | 修改 | 删除 `.btn` 全系列全局样式 |
+| `frontend/src/app/{AppErrorBoundary,ErrorPages,RouteErrorPage}.tsx`、`frontend/src/features/admin/AdminPages.tsx`、`frontend/src/features/chronicle/ChroniclePage.tsx`、`frontend/src/features/museum/{MuseumSectionPage,MusicComingSoonPage}.tsx`、`frontend/src/features/roam/RoamPage.tsx`、`frontend/src/features/system/{AboutPage,AuthPage,MePage,RoutePlaceholder,SearchPage,SourcesPage}.tsx` | 修改 | `.btn` 迁移到共享按钮组件；相关页面迁移 `PageFrame` 并清理未使用导入 |
+| `frontend/src/tests/components.test.tsx` | 新增 | 8 项导航/布局/基础组件自动化测试 |
+| `docs/design/NAVIGATION_AND_COMPONENTS.md` | 新增 | Task 2.3 导航、布局与基础组件规范（v0.1.0） |
+| `docs/evidence/task-2.3/component-specimen.html`、`component-specimen-board.png` | 新增 | 真实消费 `tokens.css` 的组件样例板与 1600×1678 渲染截图 |
+| `README.md`、`PROJECT_GUIDE.md`、`AGENTS.md`、`docs/WORKLOG.md` | 修改 | Task 2.2 转已完成、Task 2.3 转待用户验收，任务表、基线、文档导航、风险与交接同步 |
+
+### 19.4 校验结果
+
+| 校验项 | 结果 |
+| --- | --- |
+| 类型与 Lint | `tsc --noEmit` 0 error；`eslint .` 0 error |
+| 单元测试 | Vitest **53/53 通过**（8 个测试文件，其中 `components.test.tsx` 8 项、`design-tokens.test.ts` 17 项全部通过） |
+| 端到端测试 | Playwright `PW_CHANNEL=msedge` **66/66 passed**（三视口 48 条 P0 路由响应式、搜索、降级与视觉走查；`/actuator/health` 代理 ECONNREFUSED 为后端未启动时的预期警告） |
+| 生产构建 | `vite build` 成功（668 modules，主 CSS 62.18 kB / gzip 12.31 kB） |
+| 后端回归 | `mvn -B -ntp test` **6/6 passed**（后端与 API 未改动） |
+| 样式门禁 | 新增/修改 CSS 全部 Token 化；`design-tokens.test.ts` 17 项通过（变量存在性、无原始颜色/间距/字号/圆角/时长硬编码等） |
+| 证据与保护文件 | 组件样例板 PNG 1600×1678 已渲染并复核；Playwright 重写的 `docs/evidence/task-1.8/visual/*` 已恢复无 diff；受保护 CSV 与 `film-tv-list.txt` 未改动 |
+| 文档与 Git 检查 | Markdown 相对链接可解析、UTF-8 无 BOM/LF/末尾换行、代码围栏成对；`git diff --check` 通过；Task 2.3 产物与状态文档提交并推送至 `origin/main`（提交哈希见交付报告与 `git log`） |
+
+### 19.5 已知问题与限制
+
+- **WorldRail 不提供手动折叠与「创建」入口**：按信息架构/视觉基准保持固定左轨与激活三重视觉编码，不新增业务入口；若后续需要折叠，应在 Task 2.4+ 单独评估并更新 `NAVIGATION_AND_COMPONENTS.md`；
+- **移动端底栏固定 5 项、ModuleTabs 最多 5 项**：超出项由组件上限强制截断；≤639px 的模块标签横向滚动而不隐藏，后续若增加分区需重新评估优先级；
+- **字体跨平台差异（R-26 延续）**：仍采用系统栈 + OFL 1.1 回退，不加载 CDN/字体二进制；组件样例板使用本机 Edge 截图，其他系统字形/度量可能略有差异；
+- **无像素级截图基线**：E2E 继续使用三视口断言与视觉走查截图，不引入像素 diff 基线；Task 2.9 再做专项响应式与无障碍扫描；
+- **Playwright 会重写历史视觉证据**：`visual.spec.ts` 运行时会重写 `docs/evidence/task-1.8/visual/*`，本任务已执行 `git checkout -- docs/evidence/task-1.8/visual` 恢复，后续运行 E2E 后同样需恢复；
+- **无需 Docker**：本任务未引入数据库/后端/Compose 依赖，Docker 仍未安装，按用户授权留待 Task 3.5/3.7 需要时执行。
+
+### 19.6 验收标准对照
+
+| 验收关注点 | 状态 |
+| --- | --- |
+| 导航五层与跨模块上下文契约 | 已交付：`NAVIGATION_AND_COMPONENTS.md` 第 2 节与 `ContextBreadcrumb`/`ContextBar`/`MobileBars` 实现 |
+| 布局框架与壳层切换规则 | 已交付：900px 壳层切换点、`PageFrame`/`editorial` 页面框架与页面类型约束 |
+| 基础交互组件与状态规范 | 已交付：`Button`/`IconButton`/`Kbd`/`ModuleTabs`/`SceneDock`/`ContextBreadcrumb`/`PageFrame`、状态矩阵与实现对照 |
+| 无障碍与键盘契约 | 已交付：`aria-label`/`aria-current`/`aria-expanded`/`aria-busy`、焦点与 reduced-motion 规则，组件测试覆盖 |
+| 视觉与功能不回归 | 已验证：tsc/eslint 0、Vitest 53/53、Playwright 66/66、Vite build 成功、后端 6/6；历史 Task 1.8 视觉证据恢复 |
+| 不提前实现 Task 2.4+ 或业务功能 | 已遵守：未实现 Liquid Glass 组件、动态背景、动画编排、三维原型或业务功能 |
+| 状态文档、提交推送与交付 | 已同步并提交推送 `origin/main`（提交哈希见交付报告与 `git log`） |
+
+### 19.7 收尾确认
+
+- **Task 2.3 状态**：**待用户验收**（不自行宣布完成）；
+- **Git 同步**：Task 2.3 全部组件、迁移、测试、规范、样例板与治理状态文档提交并推送至 `origin/main`（提交哈希见交付报告与 `git log`）；
+- **待用户操作**：请审阅 `docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/evidence/task-2.3/component-specimen-board.png` 与现有壳层/页面迁移结果，确认是否验收 Task 2.3；
+- **下一步**：除非用户明确验收 Task 2.3 并指示继续，不得开始 Task 2.4 Liquid Glass 材质和组件效果实现，也不得提前实现动态背景、动画编排、三维原型或业务功能。

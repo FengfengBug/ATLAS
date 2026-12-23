@@ -5,8 +5,9 @@ import { StatusChip, type StatusTone } from '../../shared/components/StatusChip'
 import { ArrowUpRightIcon, CheckIcon } from '../../shared/components/Icons';
 import { useBackendHealth } from '../../shared/api/useBackendHealth';
 import { getSearchShortcutLabel } from '../../app/shellContext';
-import editorial from '../../shared/styles/editorial.module.css';
 import styles from './SystemPages.module.css';
+import { PageFrame } from '../../shared/components/PageFrame';
+import { Kbd } from '../../shared/components/Kbd';
 
 export function AboutPage() {
   const health = useBackendHealth();
@@ -22,8 +23,7 @@ export function AboutPage() {
       : '正在通过 /actuator/health 检查后端 Spring Boot 骨架是否可访问…';
 
   return (
-    <div className={editorial.page}>
-      <div className={editorial.container}>
+    <PageFrame>
         <PageIntro
           eyebrow="ATLAS · G04 / ABOUT THE SHELL"
           title={
@@ -61,7 +61,7 @@ export function AboutPage() {
               <li>
                 <CheckIcon size={17} />
                 <span>
-                  <kbd className={styles.kbd}>{shortcut}</kbd> 打开搜索浮层，<kbd className={styles.kbd}>Esc</kbd> 关闭并还原焦点；搜索浮层只在内部循环焦点。
+                  <Kbd>{shortcut}</Kbd> 打开搜索浮层，<Kbd>Esc</Kbd> 关闭并还原焦点；搜索浮层只在内部循环焦点。
                 </span>
               </li>
               <li>
@@ -87,25 +87,25 @@ export function AboutPage() {
             <dl className={styles.shortcutTable}>
               <div className={styles.shortcutRow}>
                 <dt>
-                  <kbd className={styles.kbd}>{shortcut}</kbd>
+                  <Kbd>{shortcut}</Kbd>
                 </dt>
                 <dd>在任意页面打开壳层搜索浮层</dd>
               </div>
               <div className={styles.shortcutRow}>
                 <dt>
-                  <kbd className={styles.kbd}>Esc</kbd>
+                  <Kbd>Esc</Kbd>
                 </dt>
                 <dd>关闭搜索浮层，并把焦点还原到打开它的元素</dd>
               </div>
               <div className={styles.shortcutRow}>
                 <dt>
-                  <kbd className={styles.kbd}>Tab</kbd>
+                  <Kbd>Tab</Kbd>
                 </dt>
                 <dd>首次 Tab 聚焦「跳到主要内容」；搜索打开时在浮层内循环</dd>
               </div>
               <div className={styles.shortcutRow}>
                 <dt>
-                  <kbd className={styles.kbd}>Enter</kbd>
+                  <Kbd>Enter</Kbd>
                 </dt>
                 <dd>在搜索输入框提交，前往 /search?q=…；在路由切换后焦点落到主内容</dd>
               </div>
@@ -152,7 +152,6 @@ export function AboutPage() {
         </div>
 
         <PageFooter />
-      </div>
-    </div>
+      </PageFrame>
   );
 }

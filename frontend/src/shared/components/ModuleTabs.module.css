@@ -5,7 +5,7 @@
   gap: var(--space-4);
   margin-bottom: clamp(var(--space-5-5), 3vw, var(--space-8-5));
   padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--border-hairline) solid var(--line);
 }
 
 .label {
@@ -29,7 +29,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 40px;
+  min-height: var(--space-10);
   padding: 0 var(--space-3);
   border-radius: var(--radius-pill);
   color: var(--text-secondary);
@@ -57,6 +57,17 @@
   color: var(--paper-25);
 }
 
+.tabDisabled {
+  color: var(--text-muted);
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
+.tabDisabled:hover {
+  background: transparent;
+  color: var(--text-muted);
+}
+
 .tabIndex {
   font-family: var(--font-mono);
   font-size: var(--type-3xs);
@@ -69,6 +80,12 @@
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-ui);
   opacity: 0.72;
+}
+
+@media (min-width: 760px) {
+  .label {
+    display: inline-flex;
+  }
 }
 
 @media (max-width: 639px) {
@@ -85,7 +102,7 @@
 
   .tab {
     flex: none;
-    min-height: 42px;
+    min-height: var(--space-10-5);
     padding: 0 var(--space-3);
     font-size: var(--type-sm);
   }

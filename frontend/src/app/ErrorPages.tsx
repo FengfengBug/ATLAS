@@ -4,6 +4,7 @@ import { useShell } from './shellContext';
 import { BrandMark } from '../shared/components/BrandMark';
 import { ArrowUpRightIcon, SearchIcon } from '../shared/components/Icons';
 import styles from './ErrorPages.module.css';
+import { Button, ButtonLink } from '../shared/components/Button';
 
 interface ErrorViewProps {
   code: string;
@@ -70,12 +71,12 @@ export function ForbiddenPage() {
       description="当前身份没有访问该页面的权限。身份与权限系统尚未在壳层阶段接入，因此这里不会伪造登录态或绕过校验。"
       actions={
         <>
-          <Link to="/login" className="btn btn--primary">
+          <ButtonLink to="/login" variant="primary">
             前往登录入口
-          </Link>
-          <Link to="/" className="btn btn--ghost">
+          </ButtonLink>
+          <ButtonLink to="/" variant="ghost">
             回到地球画布
-          </Link>
+          </ButtonLink>
         </>
       }
       asideLinks={[
@@ -100,13 +101,13 @@ export function NotFoundPage() {
       description="你访问的路径不在当前 P0 壳层路由清单中。可以打开壳层搜索，或回到四个主世界重新出发。"
       actions={
         <>
-          <button type="button" className="btn btn--primary" onClick={openSearch}>
+          <Button type="button" onClick={openSearch} variant="primary">
             <SearchIcon size={17} />
             打开壳层搜索
-          </button>
-          <Link to="/" className="btn btn--ghost">
+          </Button>
+          <ButtonLink to="/" variant="ghost">
             回到地球画布
-          </Link>
+          </ButtonLink>
         </>
       }
       asideLinks={[
@@ -131,12 +132,12 @@ export function ServerErrorPage() {
       description="应用壳层遇到了未预期的问题。我们不会在页面上展示堆栈、内部路径或任何敏感细节；请稍后重试或回到首页。"
       actions={
         <>
-          <button type="button" className="btn btn--primary" onClick={() => window.location.reload()}>
+          <Button type="button" onClick={() => window.location.reload()} variant="primary">
             重新加载页面
-          </button>
-          <Link to="/" className="btn btn--ghost">
+          </Button>
+          <ButtonLink to="/" variant="ghost">
             回到地球画布
-          </Link>
+          </ButtonLink>
         </>
       }
       asideLinks={[

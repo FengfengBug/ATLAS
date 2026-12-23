@@ -1,5 +1,5 @@
-import { Link } from 'react-router';
 import { useWebGLSupport } from '../../shared/hooks/useWebGLSupport';
+import { SceneDock, SceneDockDivider, SceneDockItem, SceneDockLink } from '../../shared/components/SceneDock';
 import { StatusChip } from '../../shared/components/StatusChip';
 import {
   ArrowRightIcon,
@@ -10,6 +10,7 @@ import {
 } from '../../shared/components/Icons';
 import { GlobePreview } from './GlobePreview';
 import styles from './AtlasHomePage.module.css';
+import { ButtonLink } from '../../shared/components/Button';
 
 export function AtlasHomePage() {
   const webglSupported = useWebGLSupport();
@@ -37,13 +38,13 @@ export function AtlasHomePage() {
           </p>
 
           <div className={styles.actions}>
-            <Link to="/roam" className="btn btn--accent">
+            <ButtonLink to="/roam" variant="accent">
               进入城市探索
               <ArrowRightIcon size={16} />
-            </Link>
-            <Link to="/about" className="btn btn--ghostDark">
+            </ButtonLink>
+            <ButtonLink to="/about" variant="ghostDark">
               了解当前壳层
-            </Link>
+            </ButtonLink>
           </div>
 
           <dl className={styles.facts}>
@@ -72,25 +73,23 @@ export function AtlasHomePage() {
       </div>
 
       <div className={styles.dockWrap}>
-        <div className={`${styles.dock} glassSurface`} role="group" aria-label="场景控制壳层预览">
-          <div className={styles.dockItem} aria-label="图层：待接入">
-            <LayersIcon size={17} />
-            <span>图层</span>
+        <SceneDock label="场景控制壳层预览">
+          <SceneDockItem icon={<LayersIcon size={17} />} label="图层" ariaLabel="图层：待接入">
             <StatusChip tone="pending">待接入</StatusChip>
-          </div>
-          <span className={styles.dockDivider} aria-hidden="true" />
-          <div className={styles.dockItem} aria-label="时间轴：待接入">
-            <ClockIcon size={17} />
-            <span>时间轴</span>
+          </SceneDockItem>
+          <SceneDockDivider />
+          <SceneDockItem icon={<ClockIcon size={17} />} label="时间轴" ariaLabel="时间轴：待接入">
             <StatusChip tone="pending">待接入</StatusChip>
-          </div>
-          <span className={styles.dockDivider} aria-hidden="true" />
-          <Link to="/sources" className={styles.dockLink}>
-            <SourceIcon size={17} />
-            <span>图例与来源</span>
-            <ArrowUpRightIcon size={14} />
-          </Link>
-        </div>
+          </SceneDockItem>
+          <SceneDockDivider />
+          <SceneDockLink
+            to="/sources"
+            icon={<SourceIcon size={17} />}
+            trailing={<ArrowUpRightIcon size={14} />}
+          >
+            图例与来源
+          </SceneDockLink>
+        </SceneDock>
         <p className={styles.dockNote}>Scene dock preview · 场景控件尚未连接实时图层</p>
       </div>
     </div>

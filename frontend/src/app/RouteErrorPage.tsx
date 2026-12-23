@@ -1,5 +1,6 @@
 import { isRouteErrorResponse, useRouteError } from 'react-router';
 import styles from './ErrorPages.module.css';
+import { Button, ButtonAnchor } from '../shared/components/Button';
 
 /**
  * 路由级错误边界：只暴露稳定的 500 壳层，不向用户展示堆栈或内部错误详情。
@@ -24,12 +25,12 @@ export function RouteErrorPage() {
             : '路由边界捕获到一个未预期的问题，没有展示任何内部错误细节。请重新加载页面或回到首页。'}
         </p>
         <div className={styles.standaloneActions}>
-          <button type="button" className="btn btn--primary" onClick={() => window.location.reload()}>
+          <Button type="button" onClick={() => window.location.reload()} variant="primary">
             重新加载页面
-          </button>
-          <a className="btn btn--ghost" href="/">
+          </Button>
+          <ButtonAnchor href="/" variant="ghost">
             回到首页
-          </a>
+          </ButtonAnchor>
         </div>
       </div>
     </div>
