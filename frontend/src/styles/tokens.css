@@ -251,8 +251,10 @@
      3. MATERIAL — glass, sheen, scenes, illustration
      ========================================================== */
 
-  /* Liquid glass — control layers only (max 1–2 layers per view) */
-  --glass: rgba(247, 243, 234, 0.72);
+  /* Liquid glass — control layers only (max 1–2 backdrop layers per view)
+     Task 2.4 calibration: light glass alpha .82 keeps --text-secondary AA even over ink-950;
+     dark glass is reserved for dark immersive stages. */
+  --glass: rgba(247, 243, 234, 0.82);
   --glass-strong: rgba(248, 245, 238, 0.9);
   --glass-border: var(--white-a46);
   --glass-dark: rgba(10, 22, 23, 0.62);
@@ -260,6 +262,25 @@
   --glass-blur: 18px;
   --glass-saturate: 138%;
   --scrim-search: rgba(6, 14, 15, 0.56);
+
+  /* Liquid glass — optical layers (static sheen, refraction band, inner rim, pointer light) */
+  --glass-sheen-light:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 24%, rgba(255, 255, 255, 0) 76%, rgba(23, 35, 33, 0.05));
+  --glass-sheen-dark:
+    linear-gradient(180deg, rgba(241, 236, 223, 0.16), rgba(241, 236, 223, 0) 24%, rgba(0, 0, 0, 0) 76%, rgba(0, 0, 0, 0.16));
+  --glass-refraction-light:
+    linear-gradient(112deg, transparent 12%, rgba(255, 255, 255, 0.2) 34%, rgba(255, 255, 255, 0.04) 46%, transparent 60%);
+  --glass-refraction-dark:
+    linear-gradient(112deg, transparent 10%, rgba(241, 236, 223, 0.1) 32%, rgba(227, 198, 156, 0.04) 46%, transparent 60%);
+  --glass-pointer-light: rgba(255, 255, 255, 0.36);
+  --glass-pointer-dark: rgba(227, 198, 156, 0.2);
+  --glass-pointer-size: 240px;
+  --glass-pointer-stop: 72%;
+  --glass-spot-x: 50%;
+  --glass-spot-y: 0%;
+  --glass-spot-opacity: 0;
+  --glass-inner-light: inset 0 1px 0 var(--white-a56), inset 0 -1px 0 var(--ink-a06);
+  --glass-inner-dark: inset 0 1px 0 var(--paper-a34), inset 0 -1px 0 rgba(0, 0, 0, 0.24);
 
   /* Light sheen / paper atmosphere */
   --sheen-soft: var(--white-a22);
@@ -545,6 +566,8 @@
      ========================================================== */
 
   --shadow-soft: 0 18px 45px rgba(8, 17, 18, 0.12);
+  --shadow-glass-bar: 0 10px 28px rgba(8, 17, 18, 0.08);
+  --shadow-glass-bar-top: 0 -10px 28px rgba(8, 17, 18, 0.08);
   --shadow-panel: 0 28px 80px rgba(4, 10, 11, 0.35);
   --shadow-dock: 0 14px 40px rgba(2, 9, 10, 0.34);
   --shadow-card: 0 12px 32px rgba(8, 17, 18, 0.05);
@@ -622,6 +645,18 @@
     --glass-dark-border: var(--line-on-dark);
     --glass-blur: 0px;
     --glass-saturate: 100%;
+    --glass-spot-opacity: 0;
+  }
+}
+
+/* No backdrop-filter support: degrade glass to opaque paper/ink before first paint */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass: var(--paper-50);
+    --glass-strong: var(--paper-25);
+    --glass-border: var(--line);
+    --glass-dark: var(--ink-900);
+    --glass-dark-border: var(--line-on-dark);
   }
 }
 

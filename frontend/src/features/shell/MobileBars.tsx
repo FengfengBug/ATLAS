@@ -14,7 +14,7 @@ export function MobileTopBar() {
   const canGoBack = Boolean(route) && location.pathname !== worldHome;
 
   return (
-    <header className={`${styles.top} glassSurface`}>
+    <header className={`${styles.top} glassSurface`} data-glass-tone="light">
       {canGoBack ? (
         <Link to={worldHome} className={styles.topBack} aria-label={`返回${worldName}首页`}>
           <ArrowLeftIcon size={19} />
@@ -39,7 +39,11 @@ export function MobileTopBar() {
 
 export function MobileWorldBar() {
   return (
-    <nav className={`${styles.bottomNav} glassSurface`} aria-label="移动端世界导航">
+    <nav
+      className={`${styles.bottomNav} glassSurface`}
+      aria-label="移动端世界导航"
+      data-glass-tone="light"
+    >
       {WORLD_NAV.map((item) => {
         const Icon = item.icon;
         return (

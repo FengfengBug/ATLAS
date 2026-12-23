@@ -1,12 +1,12 @@
 # ATLAS 项目开发说明书（PROJECT_GUIDE）
 
-> 文档版本：v0.3.3（Task 2.3 待用户验收）\
+> 文档版本：v0.3.4（Task 2.4 待用户验收）\
 > 更新日期：2026-12-23\
 > 适用项目：ATLAS — A Living Atlas of Earth, Places & Culture.\
 > 项目路径：`D:\Project\Java\ATLAS`\
 > GitHub 仓库：<https://github.com/FengfengBug/ATLAS>\
 > 当前阶段：阶段二「视觉设计系统」\
-> 当前任务：Task 2.3 导航、布局和基础交互组件设计\
+> 当前任务：Task 2.4 Liquid Glass 材质和组件效果实现\
 > 当前状态：**待用户验收**
 
 本文档是 ATLAS 项目的长期事实来源。任何 AI 模型、开发者或协作者在开始工作前，都必须先阅读本文档、`AGENTS.md`、`docs/WORKLOG.md` 以及相关设计与架构资料，不得依赖某个模型的聊天记忆恢复项目上下文。
@@ -23,8 +23,8 @@
 | 开发主体 | Java；在职责清晰、成本可控的前提下，允许采用最合适的其他技术。 |
 | 项目路径 | `D:\Project\Java\ATLAS` |
 | 代码托管 | GitHub：`FengfengBug/ATLAS` |
-| 当前版本阶段 | 阶段二：视觉设计系统（Task 2.3 导航、布局和基础交互组件设计待用户验收） |
-| 当前交付形态 | Task 1.8 已通过验收：可运行的 Web 应用壳层（React 19 + Vite 8）与 Spring Boot 4.2.1 + Spring Modulith 2.2.0 初始工程骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向、情绪板与模块视觉基准；Task 2.2 已交付 413 个 CSS Design Token、`DESIGN_TOKEN_SYSTEM.md`、Token 样例板与 Token 化壳层样式（含 17 项 Design Token 测试）；Task 2.3 已交付 `NAVIGATION_AND_COMPONENTS.md`、共享导航/布局/基础组件与 8 项组件测试（Vitest 共 53 项通过）；无业务数据、认证、数据库或外部数据接入 |
+| 当前版本阶段 | 阶段二：视觉设计系统（Task 2.4 Liquid Glass 材质和组件效果实现待用户验收） |
+| 当前交付形态 | Task 1.8 已通过验收：可运行的 Web 应用壳层（React 19 + Vite 8）与 Spring Boot 4.2.1 + Spring Modulith 2.2.0 初始工程骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向、情绪板与模块视觉基准；Task 2.2 已交付 Design Token 系统（Task 2.4 校准后共 428 个唯一 Token）、`DESIGN_TOKEN_SYSTEM.md`、Token 样例板与 Token 化壳层样式（21 项 Design Token 测试）；Task 2.3 已交付 `NAVIGATION_AND_COMPONENTS.md`、共享导航/布局/基础组件与 10 项组件测试；Task 2.4 已交付 `LIQUID_GLASS_MATERIAL.md`、材质样例板、性能审计 JSON、`useGlassSpotlight` 指针高光与 `.glassSurface` 四层光学材质，新增 `material.spec.ts` 15 条三视口 E2E（Vitest 共 59 项通过，Playwright 81 条中 77 通过 / 4 条仅桌面测试跳过）；无业务数据、认证、数据库或外部数据接入 |
 | 长期目标 | 成为结构完整、视觉高级、数据可信、可扩展、可长期维护，并可作为 GitHub 代表作展示的互联网产品 |
 
 ### 1.1 当前不做什么
@@ -359,7 +359,7 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 2. **Desert / 沙漠与大地**：岩褐色、陶土色、沙金色、石灰色、苔藓绿（保留为局部暖色辅助语言）。
 3. **Ethereal / 空灵未来**：深紫灰、雾紫色、银灰色、薄荷灰、柔和冷色（保留为辅助参考，不作主方向）。
 
-**Task 2.2 已定稿**：唯一事实来源为 `frontend/src/styles/tokens.css` 与 [`docs/design/DESIGN_TOKEN_SYSTEM.md`](docs/design/DESIGN_TOKEN_SYSTEM.md)，共 413 个唯一 Token、8 层结构（Primitives / Semantic / Material / Typography / Spacing / Shape / Elevation / Motion）。主表面为暖纸（`paper-25/50/100`）与深墨（`ink-950/900/800`），世界强调为矿绿/赭石/陶土/石板蓝，玻璃仅用于控制层；已修复 `--text-muted`（`#5f6a64`，4.99:1）与赭石小字（`--ochre-700 #855b2c`，5.28:1）AA 对比度问题，并补齐状态语义、数据可视化 8 色分类/连续/发散色板、深底文字层级、焦点环与 reduced-transparency/reduced-motion 降级；`tokens.css` 之外 CSS 的原始颜色、字号、间距、圆角、阴影颜色、模糊与动效字面量已清零。
+**Task 2.2 已定稿，Task 2.4 校准**：唯一事实来源为 `frontend/src/styles/tokens.css` 与 [`docs/design/DESIGN_TOKEN_SYSTEM.md`](docs/design/DESIGN_TOKEN_SYSTEM.md)，共 **428 个唯一 Token**、8 层结构（Primitives / Semantic / Material / Typography / Spacing / Shape / Elevation / Motion）。主表面为暖纸（`paper-25/50/100`）与深墨（`ink-950/900/800`），世界强调为矿绿/赭石/陶土/石板蓝，玻璃仅用于控制层；已修复 `--text-muted`（`#5f6a64`，4.99:1）与赭石小字（`--ochre-700 #855b2c`，5.28:1）AA 对比度问题，并补齐状态语义、数据可视化 8 色分类/连续/发散色板、深底文字层级、焦点环与 reduced-transparency/reduced-motion 降级；`tokens.css` 之外 CSS 的原始颜色、字号、间距、圆角、阴影颜色、模糊与动效字面量已清零。Task 2.4 将 `--glass` alpha 校准为 `0.82`，新增 sheen / refraction / pointer / inner / bar 阴影 Token（15 个）与 `.glassSurface` 四层光学材质；完整规则见 [`docs/design/LIQUID_GLASS_MATERIAL.md`](docs/design/LIQUID_GLASS_MATERIAL.md)。
 
 **使用原则**
 
@@ -533,7 +533,7 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 - 首启 ADMIN 仅通过环境变量种子创建一次，不写日志；P1 外部源默认关闭，Open-Meteo 商业化配置拒绝启用；
 - Docker、Compose 在 Task 3.5/3.7 建立；Nginx/公网 HTTPS/备份/监控在 P2（Task 9.9）；
 - 本地开发拓扑：Vite 5173 代理 `/api` → Spring Boot 8080 + Compose PostgreSQL 5432 / RustFS 9000；演示 profile 由单 JAR 同源托管 SPA；
-- 当前 Task 2.3 仅建立前端导航、布局与基础交互组件规范、共享组件及其测试/文档，不修改后端与 API，同样不创建数据库、不写 Compose；Docker 安装按用户授权在后续 Task 3.5/3.7 需要时执行。
+- 当前 Task 2.4 仅建立前端 Liquid Glass 材质、组件效果、可读性/性能验证与文档证据，不修改后端与 API，同样不创建数据库、不写 Compose；Docker 安装按用户授权在后续 Task 3.5/3.7 需要时执行。
 
 ### 9.7 技术版本策略
 
@@ -694,7 +694,7 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 
 ## 15. 完整开发任务清单
 
-> 状态说明：任务初始均为「未开始」。Task 1.1–2.2 已通过用户验收并标记为「已完成」（Task 1.7 于 2026-12-22 回复「继续1.8」验收通过，12 篇 ADR 更新为「已接受」；Task 1.8 于 2026-12-22 回复「继续执行2.1」验收通过；Task 2.1 于 2026-12-22 回复「继续2.2」验收通过；Task 2.2 于 2026-12-23 回复「继续2.3」验收通过）；Task 2.3「导航、布局和基础交互组件设计」已交付并标记为「待用户验收」；其余任务保持「未开始」。原 79 项任务编号与顺序不变，新增 Task 1.8 后任务总数为 80 项（已完成 10、待用户验收 1、未开始 69）。
+> 状态说明：任务初始均为「未开始」。Task 1.1–2.3 已通过用户验收并标记为「已完成」（Task 1.7 于 2026-12-22 回复「继续1.8」验收通过，12 篇 ADR 更新为「已接受」；Task 1.8 于 2026-12-22 回复「继续执行2.1」验收通过；Task 2.1 于 2026-12-22 回复「继续2.2」验收通过；Task 2.2 于 2026-12-23 回复「继续2.3」验收通过；Task 2.3 于 2026-12-23 回复「通过，继续2.4」验收通过）；Task 2.4「Liquid Glass 材质和组件效果实现」已交付并标记为「待用户验收」；其余任务保持「未开始」。原 79 项任务编号与顺序不变，新增 Task 1.8 后任务总数为 80 项（已完成 11、待用户验收 1、未开始 68）。
 
 ### 阶段一：产品定义与项目治理
 
@@ -715,8 +715,8 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 | --- | --- | --- | --- |
 | 2.1 | 品牌视觉方向与设计基准确定 | 品牌视觉方向、情绪板、模块视觉基准 | 已完成 |
 | 2.2 | 色彩、字体、间距和材质设计 Token 建立 | Design Token 规范与可复用变量 | 已完成 |
-| 2.3 | 导航、布局和基础交互组件设计 | 导航、布局框架、基础组件与状态规范 | 待用户验收 |
-| 2.4 | Liquid Glass 材质和组件效果实现 | 材质原型、组件效果、性能与可读性验证 | 未开始 |
+| 2.3 | 导航、布局和基础交互组件设计 | 导航、布局框架、基础组件与状态规范 | 已完成 |
+| 2.4 | Liquid Glass 材质和组件效果实现 | 材质原型、组件效果、性能与可读性验证 | 待用户验收 |
 | 2.5 | 动态背景和光场交互原型 | Shader 背景、鼠标/输入/滚动响应原型 | 未开始 |
 | 2.6 | 滚动阻尼、视差与动画系统 | 滚动阻尼、视差、动效与 reduced-motion 降级 | 未开始 |
 | 2.7 | ATLAS 三维地球视觉原型 | 三维地球视觉与交互原型、性能降级 | 未开始 |
@@ -830,11 +830,11 @@ NEXUS 数字孪生与智能建筑属于未来扩展方向；音乐展馆正式�
 ## 16. 项目当前阶段与当前任务
 
 - **当前阶段**：阶段二「视觉设计系统」；
-- **当前任务**：Task 2.3 导航、布局和基础交互组件设计；
+- **当前任务**：Task 2.4 Liquid Glass 材质和组件效果实现；
 - **当前状态**：**待用户验收**；
-- **已完成任务**：Task 1.1–2.2（均已明确验收；Task 2.2 于 2026-12-23 回复「继续2.3」验收通过）；
-- **本次工作范围（已交付待验收）**：按信息架构 §4.5 与 Task 2.1/2.2 基线落地 `docs/design/NAVIGATION_AND_COMPONENTS.md` 与 `docs/evidence/task-2.3/` 组件样例板；组件化 `Button` / `ButtonLink` / `ButtonAnchor`、`IconButton`、`Kbd`、`ContextBreadcrumb`（>4 级折叠）、`ModuleTabs`（最多 5 项）、`SceneDock`、`PageFrame`，旧 `.btn` 全局类清零；WorldRail 保持激活三重视觉编码，ContextBar 面包屑与移动顶栏返回入口统一，移动底栏保留 5 项；新增 8 项组件测试（Vitest 共 53 项）；不实现 Task 2.4+ 材质/动态背景/动画编排/三维原型或业务功能；
-- **下一项任务**：Task 2.4 Liquid Glass 材质和组件效果实现（仅在 Task 2.3 经用户验收并明确同意后开始）；
+- **已完成任务**：Task 1.1–2.3（均已明确验收；Task 2.3 于 2026-12-23 回复「通过，继续2.4」验收通过）；
+- **本次工作范围（已交付待验收）**：按 Task 2.3 基线落地 `docs/design/LIQUID_GLASS_MATERIAL.md`、`docs/evidence/task-2.4/` 材质样例板（1600×2544 PNG）与 `performance-audit.json`；`--glass` alpha 校准为 `0.82`，新增 15 个玻璃光学/阴影 Token；实现 `.glassSurface` 四层光学材质、深色 `SceneDock`、`useGlassSpotlight` 指针高光、搜索打开时壳层模糊挂起与移动内容区不模糊；保持每视图可见模糊 ≤2 层与浅/深玻璃 WCAG 2.2 AA；三层降级（`@supports not`、`prefers-reduced-transparency`、`prefers-reduced-motion`/粗指针）与 3 轮性能采样（0 长任务、0 掉帧）完成；Vitest 共 59 项、Playwright 81 条（77 通过、4 条仅桌面测试跳过）、后端回归 6/6；不实现 Task 2.5+ 动态背景/动画编排/三维原型或业务功能；
+- **下一项任务**：Task 2.5 动态背景和光场交互原型（仅在 Task 2.4 经用户验收并明确同意后开始）；
 - **说明**：当前仍不包含数据库、Docker 环境、业务数据接入或任何已上线功能；用户已授权后续任务按需自行安装 Docker 等工具；JDK 25（`D:\Tools\Java\jdk-25.0.5.1+2`）与 Node 24（`C:\nvm4w\nodejs`）已验证可用，详见 WORKLOG 环境记录。
 
 ---

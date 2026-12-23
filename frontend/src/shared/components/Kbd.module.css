@@ -7,6 +7,7 @@
   border: var(--border-hairline) solid var(--line);
   border-radius: var(--radius-2xs);
   background: var(--paper-25);
+  box-shadow: var(--glass-inner-light);
   color: var(--text);
   font-family: var(--font-mono);
   font-size: var(--type-2xs);

@@ -1,4 +1,5 @@
 .dock {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -9,7 +10,7 @@
   border: var(--border-hairline) solid var(--glass-border);
   border-radius: var(--radius-pill);
   background: var(--glass-strong);
-  box-shadow: var(--shadow-dock);
+  box-shadow: var(--shadow-dock), var(--glass-inner-light);
   color: var(--text);
 }
 
@@ -48,6 +49,36 @@
   height: var(--space-4-5);
   margin: 0 var(--space-0-5);
   background: var(--line);
+}
+
+.dock[data-glass-tone="dark"] {
+  border-color: var(--glass-dark-border);
+  background: var(--glass-dark);
+  box-shadow: var(--shadow-dock), var(--glass-inner-dark);
+  color: var(--text-on-dark);
+}
+
+.dock[data-glass-tone="dark"] .item,
+.dock[data-glass-tone="dark"] .link {
+  color: var(--text-on-dark-secondary);
+}
+
+.dock[data-glass-tone="dark"] .item svg,
+.dock[data-glass-tone="dark"] .link svg {
+  color: var(--ochre-300);
+}
+
+.dock[data-glass-tone="dark"] .link {
+  color: var(--text-on-dark);
+}
+
+.dock[data-glass-tone="dark"] .link:hover {
+  background: var(--surface-on-dark-hover);
+  color: var(--text-on-dark);
+}
+
+.dock[data-glass-tone="dark"] .divider {
+  background: var(--line-on-dark);
 }
 
 @media (max-width: 1180px) and (min-width: 900px) {

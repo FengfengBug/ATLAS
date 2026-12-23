@@ -1,7 +1,7 @@
 # ATLAS Design Token System — 活态矿物图集
 
-> 版本：v0.1.0（Task 2.2 交付）\
-> 更新日期：2026-12-22\
+> 版本：v0.1.1（Task 2.2 交付；Task 2.4 材质校准）\
+> 更新日期：2026-12-23\
 > 所属任务：Task 2.2 色彩、字体、间距和材质设计 Token 建立\
 > 上游依据：[`BRAND_VISUAL_DIRECTION.md`](BRAND_VISUAL_DIRECTION.md)、[`MODULE_VISUAL_BASELINE.md`](MODULE_VISUAL_BASELINE.md)、[`MOODBOARD.md`](MOODBOARD.md)\
 > 单一事实来源：[`frontend/src/styles/tokens.css`](../../frontend/src/styles/tokens.css)\
@@ -11,14 +11,14 @@
 
 ## 0. 一页结论
 
-1. **唯一入口**：全部 Design Token 集中在 `frontend/src/styles/tokens.css`，共 **413 个唯一 CSS 自定义属性**，按 8 层组织：原始色阶 → 语义色 → 材质/场景 → 排版 → 间距/布局 → 形状 → 阴影 → 动效。
+1. **唯一入口**：全部 Design Token 集中在 `frontend/src/styles/tokens.css`，共 **428 个唯一 CSS 自定义属性**（Task 2.4 新增 15 个玻璃光学/阴影 Token），按 8 层组织：原始色阶 → 语义色 → 材质/场景 → 排版 → 间距/布局 → 形状 → 阴影 → 动效。
 2. **视觉公式落地**：沿用 Task 2.1「**经纬 × 地层 × 纸页**」与「**空间是舞台，纸张是阅览室，玻璃是控制层**」。暖纸与深墨承担 60% 主表面，矿物绿/赭石/陶土/石板蓝承担世界强调与语义，玻璃仅限控制层。
 3. **修复两处遗留对比度问题**：
    - `--text-muted`：`#6b756f`（4.23:1）→ **`#5f6a64`**（在 `paper-50` 上 **4.99:1**）；
    - 赭石文字：`--ochre-600`（4.15:1）不再用于小号文字，语义文字改用 **`--ochre-700 #855b2c`**（在 `paper-50` 上 **5.28:1**）；
    - `--focus` 环改用 `--ochre-600 #9a6a34`（对 `paper-50` 4.15:1，非文字控件 ≥3:1），深底焦点环 `--focus-on-dark` 使用 `--ochre-300 #e3c69c`（11.67:1）。
 4. **对比度全量复测**：正文、弱化文字、7 类状态 Chip（含半透明合成背景）、深色舞台 7 级文字、玻璃/深色玻璃合成背景、焦点环、8 色数据可视化浅/深色板全部通过自动化断言（WCAG 2.2 AA）。
-5. **硬编码清零**：`tokens.css` 之外的 22 个 CSS 文件中，**原始颜色、原始字号/字重/行高/字距、原始 margin/padding/gap、原始圆角、原始阴影颜色、原始模糊与动效时长字面量全部清零**；TSX 文件无 `#hex`/`rgba()` 原始色，内联布局样式已抽为 CSS Module 类或 Token 变量。
+5. **硬编码清零**：`tokens.css` 之外的 27 个 CSS 文件中，**原始颜色、原始字号/字重/行高/字距、原始 margin/padding/gap、原始圆角、原始阴影颜色、原始模糊与动效时长字面量全部清零**（圆角允许 `0`、`inherit` 与 `var(--radius-*)`）；TSX 文件无 `#hex`/`rgba()` 原始色，内联布局样式已抽为 CSS Module 类或 Token 变量。
 6. **字体策略**：系统字体优先 + OFL 1.1 开源回退（Noto Serif SC / Source Han Serif SC / Cascadia Code / JetBrains Mono），**不请求任何第三方 CDN、不打包未授权字体**；未来若自托管子集，必须保留 OFL 许可与来源记录。
 7. **降级策略**：`prefers-reduced-transparency: reduce` 将玻璃降级为不透明纸/墨并令 `--glass-blur: 0px`、`--glass-saturate: 100%`；`prefers-reduced-motion: reduce` 使用 `--dur-instant` 关闭动画与过渡。
 8. **范围边界**：本任务只交付 Token 规范与现有壳层的 Token 化，不提前实现组件库、Liquid Glass 组件（Task 2.4）、动态背景（Task 2.5）、滚动阻尼/动画系统（Task 2.6）、三维地球/展馆原型（Task 2.7/2.8）或业务功能。
@@ -220,17 +220,26 @@
 
 ### 5.3 液态玻璃（仅控制层）
 
+> Task 2.4 校准：浅色玻璃 alpha 由 `0.72` 提升至 `0.82`，保证叠在 `ink-950` 最坏深底时 `--text-secondary` 仍达 AA（4.97:1）；`--text-muted` 在深底玻璃上不达 AA，禁止用于玻璃正文。完整材质规范见 [`LIQUID_GLASS_MATERIAL.md`](./LIQUID_GLASS_MATERIAL.md)。
+
 | Token | 值 |
 | --- | --- |
-| `--glass` | `rgba(247, 243, 234, 0.72)` |
+| `--glass` | `rgba(247, 243, 234, 0.82)` |
 | `--glass-strong` | `rgba(248, 245, 238, 0.9)` |
 | `--glass-border` | `rgba(255, 255, 255, 0.46)` |
-| `--glass-dark` | `rgba(10, 22, 23, 0.62)` |
+| `--glass-dark` | `rgba(10, 22, 23, 0.62)`（仅深色沉浸舞台） |
 | `--glass-dark-border` | `rgba(241, 236, 223, 0.16)` |
 | `--glass-blur` / `--glass-saturate` | `18px` / `138%` |
+| `--glass-sheen-light` / `--glass-sheen-dark` | 顶/底静态高光渐变 |
+| `--glass-refraction-light` / `--glass-refraction-dark` | 112° 静态折射带 |
+| `--glass-pointer-light` / `--glass-pointer-dark` | `rgba(255, 255, 255, 0.36)` / `rgba(227, 198, 156, 0.2)` |
+| `--glass-pointer-size` / `--glass-pointer-stop` | `240px` / `72%` |
+| `--glass-spot-x` / `--glass-spot-y` / `--glass-spot-opacity` | `50%` / `0%` / `0`（运行时默认值） |
+| `--glass-inner-light` / `--glass-inner-dark` | 1px 内高光 + 底缘内阴影 |
+| `--shadow-glass-bar` / `--shadow-glass-bar-top` | `0 10px 28px rgba(8, 17, 18, 0.08)` / `0 -10px 28px …` |
 | `--scrim-search` | `rgba(6, 14, 15, 0.56)` |
 
-**降级**：`@media (prefers-reduced-transparency: reduce)` 将 `--glass` → `--paper-50`、`--glass-strong` → `--paper-25`、`--glass-dark` → `--ink-900`、`--glass-border` → `--line`、`--glass-dark-border` → `--line-on-dark`，并把 `--glass-blur: 0px`、`--glass-saturate: 100%`。`global.css` 的 `.glassSurface` 仅在支持 `backdrop-filter` 时启用 blur/saturate。
+**降级**：`@media (prefers-reduced-transparency: reduce)` 将 `--glass` → `--paper-50`、`--glass-strong` → `--paper-25`、`--glass-dark` → `--ink-900`、`--glass-border` → `--line`、`--glass-dark-border` → `--line-on-dark`，并把 `--glass-blur: 0px`、`--glass-saturate: 100%`、`--glass-spot-opacity: 0`；`@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))` 在首屏前把玻璃元素降级为不透明纸/墨。`global.css` 的 `.glassSurface` 仅在支持 `backdrop-filter` 时启用 blur/saturate，且在减少透明度下关闭模糊与光学伪层。
 
 ### 5.4 场景材质与插画渐变
 
@@ -274,7 +283,7 @@
 | 旧 `--text-muted #6b756f` / `paper-50` | 4.23:1 | 不达 AA（已修复） |
 | 新 `--text-muted #5f6a64` / `paper-50` | **4.99:1** | AA（≥4.5） |
 | 新 `--text-muted` / `paper-25` / `paper-100` | 5.35 / 4.61 | AA |
-| 新 `--text-muted` / 玻璃（`.72` 叠加 `paper-50`） | 5.04 | AA |
+| 新 `--text-muted` / 玻璃（`.82` 叠加 `paper-50`） | 5.08 | AA |
 | 旧赭石 `--ochre-600 #9a6a34` / `paper-50` | 4.15:1 | 不作为小号文字（改为焦点环/非文字） |
 | 新语义赭石 `--ochre-700 #855b2c` / `paper-50` | **5.28:1** | AA |
 | `--ochre-700` / `paper-25` / `paper-100` / `ochre-100` | 5.65 / 4.87 / 4.79 | AA |
@@ -290,10 +299,15 @@
 
 | 组合 | 对比度 |
 | --- | --- |
-| `--text` / `--glass` 叠加 `paper-50` | 14.47:1 |
-| `--text-muted` / `--glass` 叠加 `paper-50` | 5.04:1 |
-| `--text-on-dark` / `--glass-dark` 叠加 ATLAS 舞台 | 15.22:1 |
-| `--text-on-dark-faint` / `--glass-dark` 叠加 ATLAS 舞台 | 5.47:1 |
+| `--text` / `--glass`（`.82`）叠加 `paper-50` | 14.60:1 |
+| `--text-secondary` / `--glass` 叠加 `paper-50` | 7.36:1 |
+| `--text-muted` / `--glass` 叠加 `paper-50` | 5.08:1 |
+| `--text` / `--glass` 叠加 `ink-950`（最坏深底） | 9.86:1 |
+| `--text-secondary` / `--glass` 叠加 `ink-950` | 4.97:1 |
+| `--text-muted` / `--glass` 叠加 `ink-950` | 3.43:1（不用于玻璃正文） |
+| `--text-on-dark` / `--glass-dark` 叠加 `ink-950` | 15.86:1 |
+| `--text-on-dark-secondary` / `--glass-dark` 叠加 `ink-950` | 9.39:1 |
+| `--text-on-dark-secondary` / `--glass-dark` 叠加 `paper-50`（禁止） | 3.52:1 |
 | `--focus`（`ochre-600`） / `paper-50` | 4.15:1（非文字 ≥3:1） |
 | `--focus-on-dark`（`ochre-300`） / `ink-950` | 11.67:1 |
 
@@ -303,8 +317,8 @@
 
 ### 8.1 统计
 
-- CSS 文件共 **23 个**（1 个 `tokens.css` + 22 个页面/模块/全局样式）；TSX 文件 41 个。
-- `tokens.css` 共 **413 个唯一 Token 声明**（`--space-*` 42 个、`--type-*` 25 个、`--status-*` 27 个、`--viz-*` 30 个）。
+- CSS 文件共 **28 个**（1 个 `tokens.css` + 27 个页面/模块/全局样式）；TSX 文件 49 个。
+- `tokens.css` 共 **428 个唯一 Token 声明**（`--space-*` 42 个、`--type-*` 25 个、`--status-*` 27 个、`--viz-*` 30 个；Task 2.4 新增/校准玻璃光学与阴影 Token 15 个）。
 - 迁移前非 token CSS 有 **99 个唯一原始颜色值 / 126 次出现**；迁移后全部为 **0**。
 - TSX 原始颜色全部清零（`GlobePreview`、`MusicComingSoonPage`、`MuseumOverviewPage`、`RoamPage`、`BrandMark`）；`BrandMark` 抽出 `BrandMark.module.css`；`AdminPages`、`Chronicle`、`Roam`、`MuseumOverview`、`MuseumSectionPage`、`MePage`、`RoutePlaceholder`、`SearchPage` 内联间距/字号/宽度改为 CSS Module 类或 Token；`SearchPage` 仅保留使用 Token 的 `style={{ color: 'var(--text)' }}`。
 
@@ -314,6 +328,7 @@
 | --- | --- |
 | `frontend/src/styles/tokens.css` | 全量重写：8 层 Token 架构、对比度修复、数据色板、场景材质、字体/间距/圆角/阴影/动效、世界主题、reduced-transparency 降级 |
 | `frontend/src/styles/global.css` | 壳层基础样式 Token 化；焦点、选区、按钮动作、玻璃、reduced-motion 与移动端 skip link 统一 |
+| `frontend/src/styles/tokens.css`、`global.css`、`frontend/src/shared/hooks/useGlassSpotlight.ts`（Task 2.4） | `--glass` alpha 0.82 校准；新增 sheen/refraction/pointer/spot/inner/shadow 光学 Token；`.glassSurface` 伪元素层、dark tone、指针高光、层级预算与三层降级；完整说明见 [`LIQUID_GLASS_MATERIAL.md`](./LIQUID_GLASS_MATERIAL.md) |
 | `frontend/src/shared/components/StatusChip.module.css` | 全部状态 Chip 改为 `--status-*` 语义 Token；修复小字对比度 |
 | `frontend/src/shared/styles/editorial.module.css` | 页面/卡片/图版 Token 化；新增 `.sectionBlock`、`.plainCard h3` 统一间距 |
 | `frontend/src/features/{atlas,museum,shell,admin,system,roam,chronicle}/**/*.module.css` | 场景渐变、边框、阴影、圆角、动效、排版、间距全部 Token 化；各页面原始颜色清零 |
@@ -331,7 +346,7 @@
 2. 所有关键组合对比度（文本、状态、深色舞台、玻璃合成、焦点、数据色板）；
 3. 字体栈与无第三方 CDN（`@import` / `http(s)://`）；
 4. `prefers-reduced-transparency` 与 `prefers-reduced-motion` 降级；
-5. `tokens.css` 之外 CSS 不得出现原始颜色、px 间距、字号/字重/行高/字距、圆角、阴影颜色、blur、时长与缓动字面量；
+5. `tokens.css` 之外 CSS 不得出现原始颜色、px 间距、字号/字重/行高/字距、圆角（`var(--radius-*)` / `0` / `inherit` 例外）、阴影颜色、blur、时长与缓动字面量；
 6. 所有 CSS/TSX 中引用的 `var(--*)` 必须定义（仅白名单运行时局部变量 `--tilt-x` / `--tilt-y`）；TSX 不得出现 `#hex`/`rgba()` 或硬编码内联布局值。
 
 ---
@@ -342,7 +357,7 @@
 - **无像素级视觉回归**：本任务通过三视口 Playwright 视觉截图、布局无横向溢出断言与人工视觉走查验证，不引入 screenshot diff 基线；Task 2.9 再做专项响应式与无障碍扫描。
 - **Token 不能代替组件规范**：Task 2.3 负责导航/布局/基础交互组件；Task 2.4 负责 Liquid Glass 组件效果与性能；Task 2.5/2.6 负责动态背景、光场、滚动与动画编排；本任务只冻结基础 Token。
 - **局部运行时变量**：`GlobePreview` 的 `--tilt-x` / `--tilt-y` 是鼠标倾斜响应的运行时自定义属性，不是设计 Token，测试已白名单。
-- **Token 规模**：`tokens.css` 约 600 行、413 个变量，压缩前体积可控（构建后主 CSS gzip 约 12.4 kB）；后续若增加主题需继续复用原语并运行测试门禁。
+- **Token 规模**：`tokens.css` 约 670 行、428 个变量，压缩前体积可控（构建后主 CSS gzip 约 12.8 kB）；后续若增加主题需继续复用原语并运行测试门禁。
 
 ---
 
@@ -352,11 +367,11 @@
 | --- | --- |
 | TypeScript 类型检查 `tsc --noEmit` | 通过（0 error） |
 | ESLint `eslint .` | 通过（0 error） |
-| Vitest | **45 / 45 通过**（7 个测试文件，含新增 17 项 Design Token 测试） |
-| Playwright E2E（Edge，三视口） | **66 / 66 通过**（含 48 条 P0 路由响应式、搜索、降级与三视口视觉截图） |
-| Vite production build | 成功（656 modules，dist CSS 最大单文件 64.04 kB / gzip 12.43 kB） |
+| Vitest | **59 / 59 通过**（8 个测试文件；`design-tokens.test.ts` 21 项含 Task 2.4 新增 4 项玻璃可读性/降级断言） |
+| Playwright E2E（Edge，三视口） | **81 条：77 通过，4 跳过**（跳过项为 tablet/mobile 上仅桌面精细指针执行的 2 条测试；含新增 `material.spec.ts` 15 条） |
+| Vite production build | 成功（669 modules，主 CSS 65.02 kB / gzip 12.82 kB） |
 | 后端 Maven 测试 | 6 / 6 通过（后端未改动，仅回归确认） |
-| 硬编码清零 | `tokens.css` 之外 22 个 CSS 零原始颜色/字号/间距/圆角/阴影颜色/模糊/时长字面量；TSX 零原始颜色；保护 CSV/名单未改动 |
+| 硬编码清零 | `tokens.css` 之外 27 个 CSS 零原始颜色/字号/间距/圆角/阴影颜色/模糊/时长字面量（圆角允许 `inherit`）；TSX 零原始颜色；保护 CSV/名单未改动 |
 
 ---
 
@@ -365,5 +380,7 @@
 - [`BRAND_VISUAL_DIRECTION.md`](BRAND_VISUAL_DIRECTION.md)：方向、色彩/字体/材质/版式基准与反模式
 - [`MOODBOARD.md`](MOODBOARD.md)：情绪板与视觉 DNA
 - [`MODULE_VISUAL_BASELINE.md`](MODULE_VISUAL_BASELINE.md)：14 模块/层视觉基准
+- [`LIQUID_GLASS_MATERIAL.md`](LIQUID_GLASS_MATERIAL.md)：Task 2.4 Liquid Glass 材质、可读性、层级预算与性能证据
+- [`NAVIGATION_AND_COMPONENTS.md`](NAVIGATION_AND_COMPONENTS.md)：Task 2.3 导航、布局与基础组件规范
 - [`frontend/src/styles/tokens.css`](../../frontend/src/styles/tokens.css)：Token 实现
 - [`frontend/src/tests/design-tokens.test.ts`](../../frontend/src/tests/design-tokens.test.ts)：设计系统自动门禁

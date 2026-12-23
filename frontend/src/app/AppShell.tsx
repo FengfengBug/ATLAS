@@ -11,7 +11,7 @@ import styles from './AppShell.module.css';
 
 export function AppShell() {
   const location = useLocation();
-  const { openSearch } = useShell();
+  const { openSearch, isSearchOpen } = useShell();
   const routeContext = resolveRouteContext(location.pathname);
   const pageName = routeContext.route?.pageName ?? '未找到页面';
   const mainRef = useRef<HTMLElement>(null);
@@ -48,7 +48,7 @@ export function AppShell() {
   }, [openSearch]);
 
   return (
-    <div className={styles.shell} data-world={routeContext.world}>
+    <div className={styles.shell} data-world={routeContext.world} data-search-open={isSearchOpen ? 'true' : undefined}>
       <a
         className="skipLink"
         href="#main-content"

@@ -1,19 +1,28 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
+import { useGlassSpotlight } from '../hooks/useGlassSpotlight';
 import styles from './SceneDock.module.css';
+
+type SceneDockTone = 'light' | 'dark';
 
 interface SceneDockProps {
   label: string;
   children: ReactNode;
   className?: string;
+  tone?: SceneDockTone;
 }
 
-export function SceneDock({ label, children, className }: SceneDockProps) {
+export function SceneDock({ label, children, className, tone = 'light' }: SceneDockProps) {
+  const { ref, spotlightProps } = useGlassSpotlight<HTMLDivElement>();
+
   return (
     <div
+      ref={ref}
+      {...spotlightProps}
       className={[styles.dock, 'glassSurface', className].filter(Boolean).join(' ')}
       role="group"
       aria-label={label}
+      data-glass-tone={tone}
     >
       {children}
     </div>

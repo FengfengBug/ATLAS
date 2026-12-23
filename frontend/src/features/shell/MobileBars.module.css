@@ -12,6 +12,7 @@
   padding: 0 var(--space-3) 0 var(--space-3-5);
   background: var(--glass);
   border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-glass-bar), var(--glass-inner-light);
 }
 
 .topBrand {
@@ -62,7 +63,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   text-align: center;
-  color: var(--text-secondary);
+  color: var(--text);
   font-size: var(--type-sm);
   font-weight: var(--weight-semibold);
 }
@@ -80,6 +81,7 @@
   padding: var(--space-1-5) var(--space-1) calc(var(--space-1-5) + env(safe-area-inset-bottom, 0));
   background: var(--glass-strong);
   border-top: 1px solid var(--line);
+  box-shadow: var(--shadow-glass-bar-top), var(--glass-inner-light);
 }
 
 .bottomItem {
@@ -93,7 +95,7 @@
   min-height: 52px;
   padding: var(--space-1) var(--space-0-5);
   border-radius: var(--radius-xs);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--type-2xs);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-title);

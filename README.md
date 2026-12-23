@@ -4,7 +4,7 @@
 > 一个以三维地球为入口，融合全球自然现象探索、城市探索、实体与虚拟艺术博物馆、影视文化展览以及历史文明叙事的交互式数字世界。
 
 [![阶段](https://img.shields.io/badge/阶段-2%20视觉设计系统-6b7f6b)](#开发阶段)
-[![状态](https://img.shields.io/badge/Task%202.3-待用户验收-b08a5e)](#当前项目状态)
+[![状态](https://img.shields.io/badge/Task%202.4-%E5%BE%85%E7%94%A8%E6%88%B7%E9%AA%8C%E6%94%B6-b08a5e)](#当前项目状态)
 [![License](https://img.shields.io/badge/许可-待确定-8a8f98)](#版权与数据说明)
 
 ---
@@ -24,12 +24,14 @@
 - **Task 1.8 Web 应用壳层与初始工程脚手架** 已通过用户验收，状态为 **已完成**；
 - **Task 2.1 品牌视觉方向与设计基准确定** 已通过用户验收，状态为 **已完成**；
 - **Task 2.2 色彩、字体、间距和材质设计 Token 建立** 已通过用户验收，状态为 **已完成**；
-- **Task 2.3 导航、布局和基础交互组件设计** 已交付，状态为 **待用户验收**；
+- **Task 2.3 导航、布局和基础交互组件设计** 已通过用户验收，状态为 **已完成**；
+- **Task 2.4 Liquid Glass 材质和组件效果实现** 已交付，状态为 **待用户验收**；
 - 已建立项目目录、治理文档、影视名单模板、16 个设计案例研究、可检索视觉参考索引、原创研究归纳图、产品信息架构与 61 条导航路由索引、领域模型/模块边界文档与索引、24 个外部数据来源的合规研究与注册表，MVP 范围与 68 条验收标准（64 条 P0 + 4 条 P1），系统总体架构方案、32 项技术栈版本矩阵与 12 篇架构决策记录（ADR）；
 - Task 1.8 已交付可运行的 React 19 + Vite 8 Web 应用壳层（48 条 P0 路由壳、桌面/平板/移动端导航、全局搜索浮层、独立管理后台壳层、错误边界、诚实空态与 WebGL 降级）与 Spring Boot 4.2.1 + Spring Modulith 2.2.0 后端骨架（仅 `/actuator/health`），并完成前端单元测试、后端测试、三视口 Playwright 端到端测试与视觉走查截图；
 - Task 2.1 已确定「活态矿物图集（The Living Mineral Atlas）」品牌视觉方向与「经纬 × 地层 × 纸页」核心公式，交付品牌视觉方向主文档、情绪板专册、模块视觉基准文档与 14 行结构化索引、8 张原创情绪图及资产说明；
-- Task 2.2 已建立 413 个唯一 CSS Design Token（`frontend/src/styles/tokens.css`）并交付 `docs/design/DESIGN_TOKEN_SYSTEM.md` 规范与 Token 样例板；修复 `--text-muted`（`#5f6a64`，4.99:1）与赭石小字（`--ochre-700 #855b2c`，5.28:1）对比度问题，补齐状态语义、数据可视化、深/浅色舞台、玻璃降级与排版/间距/圆角/阴影/动效 Token；全部现有 CSS/TSX 硬编码颜色、字号、间距、圆角、时长已迁移清零并新增 17 项 Design Token 自动化测试；
-- Task 2.3 已交付 `docs/design/NAVIGATION_AND_COMPONENTS.md` 规范与组件样例板；落地可复用 `Button` / `ButtonLink` / `ButtonAnchor`、`IconButton`、`Kbd`、`ContextBreadcrumb`（>4 级折叠）、`ModuleTabs`（最多 5 项）、`SceneDock`、`PageFrame` 组件，旧 `.btn` 全局类清零；统一桌面/移动双层导航与移动返回入口，新增 8 项组件测试；
+- Task 2.2 已建立 Design Token 系统并交付 `docs/design/DESIGN_TOKEN_SYSTEM.md` 规范与 Token 样例板（Task 2.4 校准后共 **428 个唯一 Token**）；修复 `--text-muted`（`#5f6a64`，4.99:1）与赭石小字（`--ochre-700 #855b2c`，5.28:1）对比度问题，补齐状态语义、数据可视化、深/浅色舞台、玻璃降级与排版/间距/圆角/阴影/动效 Token；全部现有 CSS/TSX 硬编码颜色、字号、间距、圆角、时长已迁移清零并新增 Design Token 自动化测试；
+- Task 2.3 已交付 `docs/design/NAVIGATION_AND_COMPONENTS.md` 规范与组件样例板；落地可复用 `Button` / `ButtonLink` / `ButtonAnchor`、`IconButton`、`Kbd`、`ContextBreadcrumb`（>4 级折叠）、`ModuleTabs`（最多 5 项）、`SceneDock`、`PageFrame` 组件，旧 `.btn` 全局类清零；统一桌面/移动双层导航与移动返回入口；
+- Task 2.4 已交付 `docs/design/LIQUID_GLASS_MATERIAL.md` 规范、材质样例板与性能审计 JSON；以 CSS `backdrop-filter` + 四层光学结构实现控制层玻璃材质，`--glass` 校准为 `0.82`，首页 `SceneDock` 切深色玻璃并使用指针高光 Hook `useGlassSpotlight`；任意视图可见模糊层 ≤2（搜索打开时仅 1 层、移动内容区不模糊）；浅/深玻璃可读性达到 WCAG 2.2 AA 并由单测复算，支持 `prefers-reduced-transparency`、`prefers-reduced-motion` 与不支持 `backdrop-filter` 三层降级；新增 `material.spec.ts` 15 条三视口 E2E 与 3 轮性能采样（0 长任务、0 掉帧）；
 - **仍不包含**数据库、认证/权限、对象存储、外部数据接入、业务 API、真实内容数据或 Docker/Compose 环境；所有内容页保持诚实空态，不渲染虚构数据；
 - 后续任务将在用户逐项验收后按顺序推进。
 
@@ -100,8 +102,8 @@ npm run dev
 
 - 浏览器访问 <http://127.0.0.1:5173/>：根路径即 ATLAS 地球画布壳层；
 - 访问 <http://127.0.0.1:5173/about>：查看前端通过代理探测后端骨架的在线/离线状态；
-- 前端校验：`npm run typecheck`、`npm run lint`、`npm run test`（Vitest，53 项，含 17 项 Design Token 与 8 项导航/组件测试）、`npm run build`；
-- 端到端与三视口视觉走查：`npm run test:e2e`（Playwright，3 视口 × 22 项 = 66 项；默认使用 Chromium，可先执行 `npx playwright install chromium`；本机已验证可用 `PW_CHANNEL=msedge` 复用已安装 Edge）；
+- 前端校验：`npm run typecheck`、`npm run lint`、`npm run test`（Vitest，59 项，含 21 项 Design Token、10 项导航/组件测试）、`npm run build`；
+- 端到端与三视口视觉走查：`npm run test:e2e`（Playwright，3 视口共 81 条：含 `material.spec.ts` 15 条；4 条仅桌面精细指针测试在平板/移动跳过；默认使用 Chromium，可先执行 `npx playwright install chromium`；本机已验证可用 `PW_CHANNEL=msedge` 复用已安装 Edge）；
 - 视觉走查截图与记录：`docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md`。
 
 > 当前壳层没有业务数据、认证、数据库或外部数据接入；`/me`、`/studio`、`/admin` 只展示权限边界与空态，音乐展馆保持 Coming Soon，所有页面均不伪造内容或数据。
@@ -139,8 +141,8 @@ ATLAS/
 │
 └── docs/
     ├── WORKLOG.md               # 开发日志、环境记录与跨 AI 交接信息
-    ├── evidence/                # 任务证据（Task 1.8 三视口视觉走查截图、拼图与 live 联通截图；Task 2.2 Token 样例板；Task 2.3 组件样例板）
-    ├── design/                  # 设计文档：Task 1.2 参考库、Task 1.3 信息架构、Task 2.1 品牌视觉方向/情绪板/模块视觉基准、Task 2.2 Design Token 系统、Task 2.3 导航/布局/基础组件规范
+    ├── evidence/                # 任务证据（Task 1.8 三视口视觉走查截图、拼图与 live 联通截图；Task 2.2 Token 样例板；Task 2.3 组件样例板；Task 2.4 材质样例板与性能审计）
+    ├── design/                  # 设计文档：Task 1.2 参考库、Task 1.3 信息架构、Task 2.1 品牌视觉方向/情绪板/模块视觉基准、Task 2.2 Design Token 系统、Task 2.3 导航/布局/基础组件规范、Task 2.4 Liquid Glass 材质规范
     ├── architecture/            # 领域模型、模块边界、系统总体架构、版本矩阵（Task 1.4 / 1.7）
     │   ├── SYSTEM_ARCHITECTURE.md  # Task 1.7 系统总体架构方案
     │   ├── VERSION_MATRIX.md       # Task 1.7 技术栈版本矩阵
@@ -162,7 +164,7 @@ ATLAS/
 项目按以下十个阶段推进，每个阶段拆分为独立子任务，逐项执行并由用户验收：
 
 1. **阶段一：产品定义与项目治理**（已完成，Task 1.1–1.8）
-2. **阶段二：视觉设计系统**（当前阶段，Task 2.3 待用户验收）
+2. **阶段二：视觉设计系统**（当前阶段，Task 2.4 待用户验收）
 3. **阶段三：工程基础设施**
 4. **阶段四：ATLAS 全球探索核心模块**
 5. **阶段五：ROAM 城市探索模块**
@@ -191,6 +193,9 @@ ATLAS/
 - [`docs/evidence/task-2.2/token-specimen-board.png`](docs/evidence/task-2.2/token-specimen-board.png)：Task 2.2 Token 样例板预览图（由 `token-specimen.html` 真实消费 `tokens.css` 渲染）；
 - [`docs/design/NAVIGATION_AND_COMPONENTS.md`](docs/design/NAVIGATION_AND_COMPONENTS.md)：Task 2.3 导航、布局框架与基础交互组件规范（导航五层、断点、状态矩阵、无障碍与实现对照）；
 - [`docs/evidence/task-2.3/component-specimen-board.png`](docs/evidence/task-2.3/component-specimen-board.png)：Task 2.3 导航与基础组件样例板预览图（由 `component-specimen.html` 消费 `tokens.css` 渲染）；
+- [`docs/design/LIQUID_GLASS_MATERIAL.md`](docs/design/LIQUID_GLASS_MATERIAL.md)：Task 2.4 Liquid Glass 材质规范（技术选型、Token、可读性、层级预算、降级、性能与实现清单）；
+- [`docs/evidence/task-2.4/material-specimen-board.png`](docs/evidence/task-2.4/material-specimen-board.png)：Task 2.4 材质样例板预览图（由 `material-specimen.html` 真实消费 `tokens.css` 与 `global.css` 渲染）；
+- [`docs/evidence/task-2.4/performance-audit.json`](docs/evidence/task-2.4/performance-audit.json)：Task 2.4 性能审计原始数据（3 轮静止/指针交互采样）；
 - [`assets/brand/README.md`](assets/brand/README.md)：Task 2.1 原创品牌情绪图资产登记与使用边界；
 - [`docs/design/VISUAL_REFERENCE_LIBRARY.md`](docs/design/VISUAL_REFERENCE_LIBRARY.md)：Task 1.2 视觉参考库总纲、16 案例矩阵、跨案例设计模式与模块启发；
 - [`docs/design/reference-cases/`](docs/design/reference-cases/)：按主题分类的 16 个详细案例卡片；
@@ -227,4 +232,4 @@ ATLAS/
 
 GitHub：<https://github.com/FengfengBug/ATLAS>
 
-> 当前仓库包含 Task 1.1 项目治理基线、Task 1.2 设计研究基线、Task 1.3 信息架构基线、Task 1.4 领域模型/模块边界基线、Task 1.5 外部数据来源与版权合规研究基线、Task 1.6 MVP 范围与验收标准、Task 1.7 系统架构方案/版本矩阵/12 篇 ADR、Task 1.8 Web 应用壳层与前后端初始工程骨架（已通过验收），以及 Task 2.1 品牌视觉方向、情绪板与模块视觉基准（已完成）、Task 2.2 Design Token 系统与 CSS Token 迁移（已完成）、Task 2.3 导航/布局/基础交互组件规范与共享组件实现（待用户验收）。项目正在按任务清单逐步构建，所有未完成模块均未对外宣称可用。
+> 当前仓库包含 Task 1.1 项目治理基线、Task 1.2 设计研究基线、Task 1.3 信息架构基线、Task 1.4 领域模型/模块边界基线、Task 1.5 外部数据来源与版权合规研究基线、Task 1.6 MVP 范围与验收标准、Task 1.7 系统架构方案/版本矩阵/12 篇 ADR、Task 1.8 Web 应用壳层与前后端初始工程骨架（已通过验收），以及 Task 2.1 品牌视觉方向、情绪板与模块视觉基准（已完成）、Task 2.2 Design Token 系统与 CSS Token 迁移（已完成）、Task 2.3 导航/布局/基础交互组件规范与共享组件实现（已完成）、Task 2.4 Liquid Glass 材质与组件效果（待用户验收）。项目正在按任务清单逐步构建，所有未完成模块均未对外宣称可用。

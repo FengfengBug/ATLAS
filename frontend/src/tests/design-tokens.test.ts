@@ -89,6 +89,15 @@ function contrastOnToken(foregroundToken: string, backgroundToken: string): numb
   return contrast(foreground[3] < 1 ? composite(foreground, background) : foreground, background);
 }
 
+function glassSurface(token: string, backdrop: RGBA): RGBA {
+  return composite(colorOf(token), backdrop);
+}
+
+function contrastOnSurface(foregroundToken: string, surface: RGBA): number {
+  const foreground = colorOf(foregroundToken);
+  return contrast(foreground[3] < 1 ? composite(foreground, surface) : foreground, surface);
+}
+
 function listFiles(dir: string, extension: string): string[] {
   return readdirSync(dir)
     .flatMap((entry) => {
@@ -168,6 +177,21 @@ describe('Design Tokens — 架构与语义完整性', () => {
       '--glass-dark-border',
       '--glass-blur',
       '--glass-saturate',
+      '--glass-sheen-light',
+      '--glass-sheen-dark',
+      '--glass-refraction-light',
+      '--glass-refraction-dark',
+      '--glass-pointer-light',
+      '--glass-pointer-dark',
+      '--glass-pointer-size',
+      '--glass-pointer-stop',
+      '--glass-spot-x',
+      '--glass-spot-y',
+      '--glass-spot-opacity',
+      '--glass-inner-light',
+      '--glass-inner-dark',
+      '--shadow-glass-bar',
+      '--shadow-glass-bar-top',
       '--atlas-stage-bg',
       '--music-stage-bg',
       '--rail-bg',
@@ -363,6 +387,61 @@ describe('Design Tokens — 无障碍对比度（WCAG 2.2 AA）', () => {
   });
 });
 
+describe('Design Tokens — Liquid Glass 材质可读性与层级', () => {
+  const lightBackdrops: RGBA[] = [
+    colorOf('--paper-50'),
+    colorOf('--paper-200'),
+    colorOf('--ochre-200'),
+    [255, 255, 255, 1],
+  ];
+  const darkBackdrops: RGBA[] = [colorOf('--ink-950'), colorOf('--ink-900'), colorOf('--mineral-700')];
+
+  it('浅色玻璃在浅色与深色内容上保持正文 7:1 与次级文字 AA', () => {
+    expect(colorOf('--glass')[3]).toBeGreaterThanOrEqual(0.8);
+    for (const backdrop of [...lightBackdrops, ...darkBackdrops]) {
+      const surface = glassSurface('--glass', backdrop);
+      expect(contrastOnSurface('--text', surface)).toBeGreaterThanOrEqual(7);
+      expect(contrastOnSurface('--text-secondary', surface)).toBeGreaterThanOrEqual(4.5);
+    }
+    for (const backdrop of lightBackdrops) {
+      const surface = glassSurface('--glass', backdrop);
+      expect(contrastOnSurface('--text-muted', surface)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('强玻璃在明暗内容上保持正文与次级文字 AA', () => {
+    expect(colorOf('--glass-strong')[3]).toBeGreaterThanOrEqual(0.88);
+    for (const backdrop of [...lightBackdrops, ...darkBackdrops]) {
+      const surface = glassSurface('--glass-strong', backdrop);
+      expect(contrastOnSurface('--text', surface)).toBeGreaterThanOrEqual(7);
+      expect(contrastOnSurface('--text-secondary', surface)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('深色玻璃只在深色沉浸舞台上使用，浅色文字保持 AA', () => {
+    expect(colorOf('--glass-dark')[3]).toBeGreaterThanOrEqual(0.55);
+    expect(colorOf('--glass-dark')[3]).toBeLessThanOrEqual(0.7);
+    for (const backdrop of darkBackdrops) {
+      const surface = glassSurface('--glass-dark', backdrop);
+      expect(contrastOnSurface('--text-on-dark', surface)).toBeGreaterThanOrEqual(7);
+      expect(contrastOnSurface('--text-on-dark-secondary', surface)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastOnSurface('--text-on-dark-muted', surface)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('光学层 Token 与三层降级路径完整', () => {
+    expect(resolveToken('--glass-pointer-size')).toBe('240px');
+    expect(declarations.get('--glass-spot-opacity')).toBe('0');
+    expect(declarations.get('--glass-inner-light')).toContain('inset');
+    expect(declarations.get('--glass-inner-dark')).toContain('inset');
+    expect(tokensCss).toMatch(/@supports not \(\(backdrop-filter: blur\(1px\)\) or \(-webkit-backdrop-filter: blur\(1px\)\)\)/);
+    expect(globalCss).toContain('.glassSurface::before');
+    expect(globalCss).toContain('.glassSurface::after');
+    expect(globalCss).toContain('[data-search-open="true"] .glassSurface:not(.glassOverlay)');
+    expect(globalCss).toMatch(/@media \(prefers-reduced-transparency: reduce\)[\s\S]*backdrop-filter: none;/);
+  });
+});
+
 describe('Design Tokens — 降级策略与硬编码清零', () => {
   it('支持 prefers-reduced-transparency 与 prefers-reduced-motion 降级', () => {
     expect(tokensCss).toMatch(/@media \(prefers-reduced-transparency: reduce\)/);
@@ -396,8 +475,8 @@ describe('Design Tokens — 降级策略与硬编码清零', () => {
           issues.push(`${location} raw font family: ${trimmed}`);
         }
         if (/^border-radius\s*:/.test(trimmed)) {
-          const value = trimmed.split(':', 2)[1]?.trim() ?? '';
-          if (!value.includes('var(--radius-') && value !== '0') {
+          const value = (trimmed.split(':', 2)[1]?.trim() ?? '').replace(/;$/, '');
+          if (!value.includes('var(--radius-') && value !== '0' && value !== 'inherit') {
             issues.push(`${location} raw radius: ${trimmed}`);
           }
         }

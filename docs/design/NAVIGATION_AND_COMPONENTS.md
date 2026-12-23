@@ -1,9 +1,9 @@
 # ATLAS 导航、布局与基础组件规范
 
-> 文档版本：v0.1.0（Task 2.3）\
+> 文档版本：v0.1.1（Task 2.3 交付；Task 2.4 同步）\
 > 更新日期：2026-12-23\
-> 状态：待用户验收\
-> 上游依据：[信息架构](./INFORMATION_ARCHITECTURE.md)、[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[模块视觉基准](./MODULE_VISUAL_BASELINE.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)。\
+> 状态：已完成（用户 2026-12-23 验收通过；Task 2.4 已同步材质规则）\
+> 上游依据：[信息架构](./INFORMATION_ARCHITECTURE.md)、[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[模块视觉基准](./MODULE_VISUAL_BASELINE.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)、[Liquid Glass 材质规范](./LIQUID_GLASS_MATERIAL.md)。\
 > 实现基线：`frontend/src/shared/components/`、`frontend/src/shared/styles/editorial.module.css`、`frontend/src/features/shell/`、`frontend/src/features/museum/MuseumTabs.tsx`、`frontend/src/features/atlas/AtlasHomePage.tsx`。\
 > 视觉样例：[Task 2.3 组件样例板](../evidence/task-2.3/component-specimen.html)。
 
@@ -128,7 +128,7 @@ Task 2.3 把 Task 2.1 的品牌方向和 Task 2.2 的设计 Token 落成一套�
 - 上限：最多 3 组；超出时改用页面内面板，不继续堆叠进胶囊。
 - 状态项：图标（`--mineral-700`）+ 文案 + `StatusChip`；尚未接入的功能使用 `tone="pending"` 并保留「待接入」文字，不伪装为可点击按钮。
 - 链接项：文字色 `--text`，悬停背景 `--ink-a07`，可带尾部图标。
-- 材质：`--glass-strong` + `--glass-border` + `--shadow-dock`；同视图玻璃层数不超过 2。`prefers-reduced-transparency` 下由 Token 自动降级为不透明纸面。
+- 材质（Task 2.4 更新）：默认 `tone="light"` 使用 `--glass` + `--glass-border` + `--shadow-dock` + `--glass-inner-light`；深色沉浸舞台使用 `tone="dark"`（`data-glass-tone="dark"`）切换为 `--glass-dark`、浅色文字与 `--glass-inner-dark`，并在可交互指针下启用 240px 指针高光。同视图可见模糊层数不超过 2；`prefers-reduced-transparency` 下由 Token 自动降级为不透明纸/墨，移动端内容区不启用模糊。详见 [`LIQUID_GLASS_MATERIAL.md`](./LIQUID_GLASS_MATERIAL.md)。
 - 响应式：≤899px 改为圆角矩形并允许换行，隐藏分隔线，单项高度 40px；≤389px 时占满宽度并均分剩余空间。当前定为页面内联控件，不做底部抽屉；完整地图/三维场景接入时再评估移动抽屉并保持相同 ARIA 分组与键盘顺序。
 
 ### 2.7 SearchOverlay（全局搜索浮层）
@@ -142,6 +142,7 @@ Task 2.3 把 Task 2.1 的品牌方向和 Task 2.2 的设计 Token 落成一套�
 - 空态：显示「没有匹配的壳层入口」及可执行提示；不伪造内容结果。
 - 底部键位：使用共享 `Kbd` 标注 Esc / Enter / Tab。
 - 动效：Motion 进出场时长由 `useReducedMotion` 控制，减少动态偏好下为 0；后续 Task 2.6 统一编排时保持该语义。
+- 材质（Task 2.4 更新）：面板使用 `.glassSurface.glassOverlay` + `data-glass-tone="light"`，是浮层打开时唯一保留模糊的玻璃层；`AppShell` 写入 `data-search-open="true"` 后壳层玻璃暂停模糊。面板同时挂载 `panelRef`（焦点陷阱）与 spotlight ref，通过合并回调保证焦点陷阱覆盖输入框与关闭按钮；`--text-muted` 占位符/结果路径/页脚改用 `--text-secondary` 或 `--text`。
 
 ### 2.8 沉浸导航契约（ReturnChip / ImmersiveExit）
 
@@ -336,9 +337,9 @@ Task 2.3 统一口径：**壳层形态切换点为 900px**；内容网格在已�
 
 ## 9. 已知限制与交接
 
-1. **桌面轨折叠**：当前以 900px 壳层切换替代手动折叠；Task 2.4 材质深化不得新增覆盖内容的悬浮折叠按钮，除非同步更新本规范与无障碍验收。
+1. **桌面轨折叠**：当前以 900px 壳层切换替代手动折叠；后续材质/动效深化不得新增覆盖内容的悬浮折叠按钮，除非同步更新本规范与无障碍验收。
 2. **移动端深层面包屑**：当前路由最大深度 2，顶栏只显示当前页 + 返回；接入城市详情/展馆作品等 ≥3 级路径时，按第 2.3 节契约扩展为后两级。
 3. **通用表单控件**：待首个真实表单任务实现，规则见第 4.7 节；当前登录/注册继续保持无输入框的诚实空态。
 4. **ReturnChip / ImmersiveExit**：契约已定义，等待真实沉浸页面接入；不提前放空组件。
-5. **Liquid Glass 与动效编排**：Task 2.4 可在不改变结构与语义的前提下增强玻璃控制层；Task 2.6 统一动画 Token 时需覆盖搜索浮层、按钮与 SceneDock 的 reduced-motion 行为。
+5. **Liquid Glass 与动效编排**：Task 2.4 已在结构与语义不变的前提下完成玻璃控制层材质深化，外观参数以 [`LIQUID_GLASS_MATERIAL.md`](./LIQUID_GLASS_MATERIAL.md) 与 `tokens.css` 为准；Task 2.6 统一动画 Token 时需覆盖搜索浮层、按钮、SceneDock 的 reduced-motion 行为，并保持指针高光不变成自动循环动画。
 6. **视觉证据**：`docs/evidence/task-2.3/component-specimen.html` 与截图基于实际 Token 渲染，作为本任务状态的视觉对照；不替代 E2E 与单元测试。

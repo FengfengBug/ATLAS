@@ -44,16 +44,19 @@
 
 .tab:hover {
   background: var(--surface-hover);
+  box-shadow: var(--glass-inner-light);
   color: var(--text);
 }
 
 .tabActive {
   background: var(--ink-900);
+  box-shadow: var(--glass-inner-dark);
   color: var(--paper-25);
 }
 
 .tabActive:hover {
   background: var(--ink-800);
+  box-shadow: var(--glass-inner-dark);
   color: var(--paper-25);
 }
 
@@ -65,6 +68,7 @@
 
 .tabDisabled:hover {
   background: transparent;
+  box-shadow: none;
   color: var(--text-muted);
 }
 

@@ -153,10 +153,80 @@ svg {
   text-transform: uppercase;
 }
 
+.glassSurface {
+  isolation: isolate;
+}
+
+.glassSurface::before,
+.glassSurface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glassSurface::before {
+  background:
+    var(--glass-refraction-light),
+    var(--glass-sheen-light);
+}
+
+.glassSurface::after {
+  background: radial-gradient(
+    circle var(--glass-pointer-size) at var(--glass-spot-x) var(--glass-spot-y),
+    var(--glass-pointer-light),
+    transparent var(--glass-pointer-stop)
+  );
+  opacity: var(--glass-spot-opacity);
+  transition: opacity var(--dur-medium) var(--ease-out);
+}
+
+.glassSurface[data-glass-tone="dark"]::before {
+  background:
+    var(--glass-refraction-dark),
+    var(--glass-sheen-dark);
+}
+
+.glassSurface[data-glass-tone="dark"]::after {
+  background: radial-gradient(
+    circle var(--glass-pointer-size) at var(--glass-spot-x) var(--glass-spot-y),
+    var(--glass-pointer-dark),
+    transparent var(--glass-pointer-stop)
+  );
+}
+
 @supports (backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px)) {
   .glassSurface {
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  }
+}
+
+/* Modal search already occupies the control layer: suspend shell blur so only one layer blurs. */
+[data-search-open="true"] .glassSurface:not(.glassOverlay) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Mobile chrome already uses top + bottom glass: keep in-content glass tint without a third blur layer. */
+@media (max-width: 899px) {
+  #main-content .glassSurface {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glassSurface {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glassSurface::before,
+  .glassSurface::after {
+    display: none;
   }
 }
 

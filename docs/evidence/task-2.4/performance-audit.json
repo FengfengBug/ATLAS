@@ -1,0 +1,285 @@
+{
+  "task": "2.4 Liquid Glass material and component effects",
+  "capturedAt": "2026-12-23T04:21:47.947Z",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "hardwareConcurrency": 16,
+    "deviceMemoryGB": 16,
+    "supportsBackdropFilter": true,
+    "prefersReducedMotion": false,
+    "prefersReducedTransparency": false,
+    "visibleGlassLayers": [
+      {
+        "tone": "light",
+        "visible": true,
+        "backdropFilter": "blur(18px) saturate(1.38)"
+      },
+      {
+        "tone": "dark",
+        "visible": true,
+        "backdropFilter": "blur(18px) saturate(1.38)"
+      }
+    ]
+  },
+  "method": {
+    "tool": "Playwright (Edge channel) + Chromium CDP Performance domain + PerformanceObserver(longtask) + requestAnimationFrame sampler",
+    "page": "http://127.0.0.1:4173/ (production Vite preview build)",
+    "rounds": 3,
+    "phases": {
+      "idleBaseline": "2.4s rAF sampling with pointer parked at (20,20), no interaction.",
+      "pointerInteraction": "2.4s rAF sampling while mouse moves across the visible ATLAS SceneDock (tone=dark), updating --glass-spot-x/y via rAF-throttled hook."
+    },
+    "note": "Headless browser timings indicate relative rendering cost only; they are not a substitute for physical low-end device profiling."
+  },
+  "results": {
+    "idleBaseline": {
+      "summary": {
+        "rounds": 3,
+        "totalFrames": 1191,
+        "medianFps": 165.2,
+        "worstP95FrameMs": 6.3,
+        "worstP99FrameMs": 6.7,
+        "worstMaxFrameMs": 7.5,
+        "totalFramesOver33ms": 0,
+        "totalFramesOver50ms": 0,
+        "totalLongTasks": 0,
+        "worstLongTaskMs": 0,
+        "medianTaskDurationMs": 61.3,
+        "medianScriptDurationMs": 8,
+        "medianRecalcStyleDurationMs": 0.31,
+        "medianLayoutDurationMs": 0,
+        "medianRecalcStyleCount": 6,
+        "medianLayoutCount": 0,
+        "medianHeapUsedMBAfter": 5.12
+      },
+      "rounds": [
+        {
+          "name": "idleBaseline-round1",
+          "durationMs": 2400,
+          "elapsedMs": 2407,
+          "frames": {
+            "frames": 397,
+            "windowMs": 2402.6,
+            "fps": 165.2,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.3,
+            "maxFrameMs": 6.4,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "pointerMoves": 0,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 64.5,
+            "scriptDurationMs": 9.6,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 0,
+            "layoutCount": 0,
+            "recalcStyleCount": 0,
+            "heapUsedMBAfter": 4.42
+          }
+        },
+        {
+          "name": "idleBaseline-round2",
+          "durationMs": 2400,
+          "elapsedMs": 2407,
+          "frames": {
+            "frames": 397,
+            "windowMs": 2403.4,
+            "fps": 165.2,
+            "meanFrameMs": 6.05,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.22,
+            "p99FrameMs": 6.7,
+            "maxFrameMs": 7.5,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "pointerMoves": 0,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 61.3,
+            "scriptDurationMs": 8,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 0.31,
+            "layoutCount": 0,
+            "recalcStyleCount": 6,
+            "heapUsedMBAfter": 5.12
+          }
+        },
+        {
+          "name": "idleBaseline-round3",
+          "durationMs": 2400,
+          "elapsedMs": 2404,
+          "frames": {
+            "frames": 397,
+            "windowMs": 2401.9,
+            "fps": 165.3,
+            "meanFrameMs": 6.05,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.3,
+            "p99FrameMs": 6.5,
+            "maxFrameMs": 6.6,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "pointerMoves": 0,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 59.6,
+            "scriptDurationMs": 7.9,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 0.39,
+            "layoutCount": 0,
+            "recalcStyleCount": 8,
+            "heapUsedMBAfter": 5.62
+          }
+        }
+      ]
+    },
+    "pointerInteraction": {
+      "summary": {
+        "rounds": 3,
+        "totalFrames": 1191,
+        "medianFps": 165.1,
+        "worstP95FrameMs": 6.3,
+        "worstP99FrameMs": 6.4,
+        "worstMaxFrameMs": 6.7,
+        "totalFramesOver33ms": 0,
+        "totalFramesOver50ms": 0,
+        "totalLongTasks": 0,
+        "worstLongTaskMs": 0,
+        "medianTaskDurationMs": 139.9,
+        "medianScriptDurationMs": 20.2,
+        "medianRecalcStyleDurationMs": 29.94,
+        "medianLayoutDurationMs": 0,
+        "medianRecalcStyleCount": 142,
+        "medianLayoutCount": 0,
+        "medianHeapUsedMBAfter": 5.05
+      },
+      "rounds": [
+        {
+          "name": "pointerInteraction-round1",
+          "durationMs": 2400,
+          "elapsedMs": 2445,
+          "frames": {
+            "frames": 397,
+            "windowMs": 2403.8,
+            "fps": 165.2,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.3,
+            "p99FrameMs": 6.3,
+            "maxFrameMs": 6.3,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "pointerMoves": 78,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 165,
+            "scriptDurationMs": 22.5,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 45.26,
+            "layoutCount": 0,
+            "recalcStyleCount": 142,
+            "heapUsedMBAfter": 5.05
+          }
+        },
+        {
+          "name": "pointerInteraction-round2",
+          "durationMs": 2400,
+          "elapsedMs": 2425,
+          "frames": {
+            "frames": 397,
+            "windowMs": 2405.4,
+            "fps": 165,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.4,
+            "maxFrameMs": 6.7,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "pointerMoves": 78,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 138.1,
+            "scriptDurationMs": 19.8,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 29.35,
+            "layoutCount": 0,
+            "recalcStyleCount": 142,
+            "heapUsedMBAfter": 5.56
+          }
+        },
+        {
+          "name": "pointerInteraction-round3",
+          "durationMs": 2400,
+          "elapsedMs": 2428,
+          "frames": {
+            "frames": 397,
+            "windowMs": 2404.7,
+            "fps": 165.1,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.3,
+            "maxFrameMs": 6.7,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "pointerMoves": 78,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 139.9,
+            "scriptDurationMs": 20.2,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 29.94,
+            "layoutCount": 0,
+            "recalcStyleCount": 142,
+            "heapUsedMBAfter": 4.84
+          }
+        }
+      ]
+    }
+  }
+}

@@ -73,13 +73,13 @@ export function AtlasHomePage() {
       </div>
 
       <div className={styles.dockWrap}>
-        <SceneDock label="场景控制壳层预览">
+        <SceneDock label="场景控制壳层预览" tone="dark">
           <SceneDockItem icon={<LayersIcon size={17} />} label="图层" ariaLabel="图层：待接入">
-            <StatusChip tone="pending">待接入</StatusChip>
+            <StatusChip tone="pending" onDark>待接入</StatusChip>
           </SceneDockItem>
           <SceneDockDivider />
           <SceneDockItem icon={<ClockIcon size={17} />} label="时间轴" ariaLabel="时间轴：待接入">
-            <StatusChip tone="pending">待接入</StatusChip>
+            <StatusChip tone="pending" onDark>待接入</StatusChip>
           </SceneDockItem>
           <SceneDockDivider />
           <SceneDockLink

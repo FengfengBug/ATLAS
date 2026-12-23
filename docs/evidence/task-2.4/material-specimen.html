@@ -1,0 +1,1544 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ATLAS · Task 2.4 Liquid Glass 材质样例板</title>
+    <link rel="stylesheet" href="../../../frontend/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../../frontend/src/styles/global.css" />
+    <style>
+      .board,
+      .board * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--ink-950);
+      }
+
+      body {
+        font-family: var(--font-sans);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .board {
+        width: 1600px;
+        padding: 36px 46px 28px;
+        background:
+          radial-gradient(circle at 92% 2%, rgba(47, 107, 100, 0.1), transparent 30%),
+          radial-gradient(circle at 2% 42%, rgba(187, 134, 73, 0.08), transparent 24%),
+          var(--paper-50);
+      }
+
+      .topline {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 36px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--line-strong);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-2xs);
+        font-weight: var(--weight-semibold);
+        letter-spacing: var(--tracking-widest);
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 22px;
+        height: 1px;
+        background: var(--mineral-600);
+      }
+
+      h1 {
+        margin: 10px 0 0;
+        font-family: var(--font-serif);
+        font-size: 40px;
+        font-weight: var(--weight-semibold);
+        line-height: 1.08;
+        letter-spacing: var(--tracking-display);
+      }
+
+      .subtitle {
+        max-width: 780px;
+        margin-top: 10px;
+        color: var(--text-secondary);
+        font-size: var(--type-body);
+        line-height: 1.6;
+      }
+
+      .top-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+        max-width: 520px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 28px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-pill);
+        background: var(--paper-25);
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .tag strong {
+        color: var(--text);
+      }
+
+      .section {
+        margin-top: 22px;
+      }
+
+      .sectionHead {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 12px;
+      }
+
+      .sectionHead h2 {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 22px;
+        font-weight: var(--weight-semibold);
+        letter-spacing: -0.01em;
+      }
+
+      .sectionHead span {
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-2xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      /* ---------- Hero stage ---------- */
+      .stage {
+        position: relative;
+        min-height: 430px;
+        padding: 24px;
+        border-radius: var(--radius-lg);
+        background:
+          var(--atlas-stage-bg);
+        overflow: hidden;
+        box-shadow: var(--shadow-panel);
+        isolation: isolate;
+      }
+
+      .stageBackdrop {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+      }
+
+      .stageGrid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(var(--atlas-grid-dot) 1px, transparent 1.2px);
+        background-size: 26px 26px;
+        opacity: 0.55;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 78%);
+      }
+
+      .stageWord {
+        position: absolute;
+        right: -24px;
+        top: 54px;
+        font-family: var(--font-serif);
+        font-size: 196px;
+        font-weight: var(--weight-bold);
+        line-height: 0.82;
+        letter-spacing: -0.06em;
+        color: rgba(241, 236, 223, 0.07);
+        white-space: nowrap;
+      }
+
+      .stageOrb {
+        position: absolute;
+        width: 360px;
+        height: 360px;
+        right: 170px;
+        top: -40px;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 36% 30%, rgba(227, 198, 156, 0.58), rgba(47, 107, 100, 0.46) 42%, rgba(8, 17, 18, 0.1) 68%),
+          repeating-linear-gradient(18deg, transparent 0 26px, rgba(241, 236, 223, 0.08) 26px 27px),
+          repeating-linear-gradient(98deg, transparent 0 34px, rgba(241, 236, 223, 0.07) 34px 35px);
+        box-shadow:
+          0 0 0 40px rgba(227, 198, 156, 0.035),
+          0 0 0 96px rgba(227, 198, 156, 0.02);
+        opacity: 0.9;
+      }
+
+      .stageOrb::after {
+        content: "";
+        position: absolute;
+        inset: 44px;
+        border-radius: 50%;
+        border: 1px solid rgba(227, 198, 156, 0.22);
+      }
+
+      .stageWarm {
+        position: absolute;
+        width: 430px;
+        height: 430px;
+        left: -120px;
+        bottom: -220px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(208, 162, 107, 0.26), transparent 66%);
+      }
+
+      .stageTop {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 56px;
+        padding: 0 16px;
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        background: var(--glass);
+        box-shadow: var(--shadow-glass-bar), var(--glass-inner-light);
+        color: var(--text);
+        font-size: var(--type-sm);
+      }
+
+      .stageTopLeft {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .worldDot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--mineral-500);
+        box-shadow: 0 0 0 4px rgba(47, 107, 100, 0.16);
+        flex: none;
+      }
+
+      .crumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-secondary);
+        white-space: nowrap;
+      }
+
+      .crumb strong {
+        color: var(--text);
+        font-weight: var(--weight-semibold);
+      }
+
+      .crumb i {
+        color: var(--line-strong);
+        font-style: normal;
+        font-family: var(--font-mono);
+      }
+
+      .stageTopRight {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: none;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 32px;
+        padding: 0 12px;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-pill);
+        background: var(--paper-25);
+        color: var(--text-secondary);
+        font-size: var(--type-xs);
+        white-space: nowrap;
+      }
+
+      .pill strong {
+        color: var(--text);
+      }
+
+      .pillDot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--mineral-600);
+      }
+
+      .kbd {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 5px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-2xs);
+        background: var(--paper-25);
+        box-shadow: var(--glass-inner-light);
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+      }
+
+      .stageMain {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 30px;
+        min-height: 236px;
+        padding: 34px 10px 20px;
+      }
+
+      .stageCopy {
+        max-width: 610px;
+        color: var(--text-on-dark);
+      }
+
+      .stageCopy .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--ochre-300);
+        font-family: var(--font-mono);
+        font-size: var(--type-2xs);
+        letter-spacing: var(--tracking-widest);
+        text-transform: uppercase;
+      }
+
+      .stageCopy h3 {
+        margin: 12px 0 0;
+        font-family: var(--font-serif);
+        font-size: 34px;
+        font-weight: var(--weight-semibold);
+        line-height: 1.16;
+        letter-spacing: -0.02em;
+      }
+
+      .stageCopy p {
+        max-width: 560px;
+        margin-top: 12px;
+        color: var(--text-on-dark-secondary);
+        font-size: var(--type-body-sm);
+        line-height: 1.65;
+      }
+
+      .stageStats {
+        display: flex;
+        gap: 10px;
+        flex: none;
+      }
+
+      .statCard {
+        min-width: 112px;
+        padding: 12px 14px;
+        border: 1px solid var(--line-on-dark);
+        border-radius: var(--radius-sm);
+        background: rgba(8, 17, 18, 0.42);
+      }
+
+      .statCard b {
+        display: block;
+        color: var(--text-on-dark);
+        font-family: var(--font-mono);
+        font-size: 22px;
+        font-weight: var(--weight-semibold);
+        letter-spacing: -0.02em;
+      }
+
+      .statCard span {
+        display: block;
+        margin-top: 3px;
+        color: var(--text-on-dark-secondary);
+        font-size: var(--type-3xs);
+        letter-spacing: 0.04em;
+      }
+
+      .stageDock {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 74px;
+        padding: 0 20px;
+        border: 1px solid var(--glass-dark-border);
+        border-radius: var(--radius-md);
+        background: var(--glass-dark);
+        box-shadow: var(--shadow-glass-bar), var(--glass-inner-dark);
+        color: var(--text-on-dark);
+      }
+
+      .dockGroup {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .dockLabel {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .dockLabel span {
+        color: var(--text-on-dark-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .dockLabel strong {
+        color: var(--text-on-dark);
+        font-size: var(--type-sm);
+        font-weight: var(--weight-medium);
+        white-space: nowrap;
+      }
+
+      .dockDivider {
+        width: 1px;
+        height: 28px;
+        background: var(--line-on-dark);
+      }
+
+      .dockItem {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 36px;
+        padding: 0 12px;
+        border: 1px solid var(--line-on-dark);
+        border-radius: var(--radius-sm);
+        background: var(--action-on-dark-bg);
+        box-shadow: var(--glass-inner-dark);
+        color: var(--text-on-dark);
+        font-size: var(--type-xs);
+        white-space: nowrap;
+      }
+
+      .dockItem .icon {
+        width: 16px;
+        height: 16px;
+        color: var(--ochre-300);
+      }
+
+      .dockChip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 26px;
+        padding: 0 10px;
+        border: 1px solid var(--status-on-dark-border);
+        border-radius: var(--radius-pill);
+        background: var(--status-on-dark-bg);
+        color: var(--status-on-dark-fg);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        white-space: nowrap;
+      }
+
+      .note {
+        margin-top: 8px;
+        color: var(--text-secondary);
+        font-size: var(--type-xs);
+        line-height: 1.5;
+      }
+
+      .note strong {
+        color: var(--text);
+      }
+
+      /* ---------- Generic cards ---------- */
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .grid2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 14px;
+      }
+
+      .card {
+        position: relative;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-25);
+        box-shadow: var(--shadow-card);
+      }
+
+      .cardTitle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .cardTitle h3 {
+        margin: 0;
+        font-size: var(--type-ui);
+        font-weight: var(--weight-semibold);
+        letter-spacing: -0.005em;
+      }
+
+      .mono {
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .monoAccent {
+        color: var(--mineral-700);
+      }
+
+      /* Anatomy */
+      .anatomy {
+        display: grid;
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 18px;
+        align-items: center;
+      }
+
+      .stack {
+        position: relative;
+        height: 138px;
+      }
+
+      .stackLayer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 66px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--line-on-dark);
+      }
+
+      .layerBase {
+        top: 40px;
+        background: rgba(247, 243, 234, 0.82);
+        transform: translate(18px, 20px);
+        box-shadow: var(--shadow-panel);
+      }
+
+      .layerBlur {
+        top: 20px;
+        background:
+          linear-gradient(112deg, transparent 12%, rgba(255, 255, 255, 0.4) 34%, rgba(255, 255, 255, 0.08) 46%, transparent 60%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent 24%, rgba(23, 35, 33, 0.05)),
+          rgba(247, 243, 234, 0.48);
+        backdrop-filter: blur(4px);
+        transform: translate(9px, 10px);
+      }
+
+      .layerSpot {
+        top: 0;
+        background:
+          radial-gradient(circle 90px at 38% 42%, rgba(255, 255, 255, 0.8), transparent 72%),
+          rgba(247, 243, 234, 0.2);
+        box-shadow: inset 0 1px 0 var(--white-a56), inset 0 -1px 0 var(--ink-a06);
+      }
+
+      .layerCaption {
+        position: absolute;
+        right: 6px;
+        bottom: -10px;
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        letter-spacing: 0.06em;
+      }
+
+      .layerList {
+        display: grid;
+        gap: 9px;
+      }
+
+      .layerRow {
+        display: grid;
+        grid-template-columns: 78px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 10px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: var(--paper-50);
+      }
+
+      .layerIndex {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+      }
+
+      .layerIndex b {
+        color: var(--mineral-700);
+        font-weight: var(--weight-semibold);
+      }
+
+      .layerRow strong {
+        display: block;
+        font-size: var(--type-xs);
+        font-weight: var(--weight-semibold);
+      }
+
+      .layerRow small {
+        display: block;
+        margin-top: 2px;
+        color: var(--text-secondary);
+        font-size: var(--type-3xs);
+      }
+
+      .code {
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        white-space: nowrap;
+      }
+
+      /* Material swatches */
+      .swatchStage {
+        position: relative;
+        min-height: 126px;
+        padding: 22px 20px;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .swatchStage.dark {
+        background:
+          radial-gradient(circle at 78% 18%, rgba(208, 162, 107, 0.34), transparent 42%),
+          radial-gradient(circle at 12% 96%, rgba(47, 107, 100, 0.48), transparent 44%),
+          linear-gradient(152deg, #182f30, #0a1617);
+      }
+
+      .swatchStage.light {
+        border: 1px solid var(--line);
+        background:
+          radial-gradient(circle at 84% 22%, rgba(208, 162, 107, 0.3), transparent 40%),
+          linear-gradient(150deg, var(--paper-100), var(--ochre-100) 58%, var(--mineral-100));
+      }
+
+      .swatchStage.paper {
+        border: 1px solid var(--line);
+        background:
+          linear-gradient(135deg, var(--paper-200), var(--paper-50) 55%, var(--paper-100));
+      }
+
+      .swatchStage .swatchWord {
+        position: absolute;
+        right: 10px;
+        bottom: 2px;
+        font-family: var(--font-serif);
+        font-size: 74px;
+        font-weight: var(--weight-bold);
+        line-height: 1;
+        letter-spacing: -0.05em;
+        color: rgba(241, 236, 223, 0.14);
+        pointer-events: none;
+      }
+
+      .swatchStage.light .swatchWord,
+      .swatchStage.paper .swatchWord {
+        color: rgba(23, 35, 33, 0.08);
+      }
+
+      .swatchGlass {
+        position: relative;
+        z-index: 1;
+        padding: 14px 16px;
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-sm);
+        background: var(--glass);
+        box-shadow: var(--shadow-soft), var(--glass-inner-light);
+        color: var(--text);
+      }
+
+      .swatchGlass.darkGlass {
+        border-color: var(--glass-dark-border);
+        background: var(--glass-dark);
+        box-shadow: var(--shadow-soft), var(--glass-inner-dark);
+        color: var(--text-on-dark);
+      }
+
+      .swatchGlass strong {
+        display: block;
+        font-size: var(--type-sm);
+        font-weight: var(--weight-semibold);
+      }
+
+      .swatchGlass p {
+        margin-top: 4px;
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.5;
+      }
+
+      .swatchGlass.darkGlass p {
+        color: var(--text-on-dark-secondary);
+      }
+
+      .swatchGlass .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .swatchGlass .spotNote {
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+      }
+
+      .swatchGlass.darkGlass .spotNote {
+        color: var(--text-on-dark-secondary);
+      }
+
+      .swatchCaption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 9px;
+        color: var(--text-secondary);
+        font-size: var(--type-3xs);
+      }
+
+      .swatchCaption b {
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-weight: var(--weight-semibold);
+      }
+
+      .pass {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        font-weight: var(--weight-semibold);
+      }
+
+      .pass::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--mineral-600);
+      }
+
+      .fail {
+        color: var(--clay-700);
+      }
+
+      .fail::before {
+        background: var(--clay-600);
+      }
+
+      /* Tables */
+      .tableWrap {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--paper-25);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        font-size: var(--type-2xs);
+        vertical-align: middle;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      th {
+        background: var(--paper-100);
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        font-weight: var(--weight-semibold);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      td.mono,
+      td.monoAccent {
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        text-transform: none;
+        letter-spacing: 0;
+      }
+
+      td.monoAccent {
+        color: var(--mineral-700);
+        font-weight: var(--weight-semibold);
+      }
+
+      td.num {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: var(--type-3xs);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        min-height: 20px;
+        padding: 0 7px;
+        border-radius: var(--radius-pill);
+        background: var(--status-live-bg);
+        color: var(--status-live-fg);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        font-weight: var(--weight-semibold);
+        white-space: nowrap;
+      }
+
+      .badge.warn {
+        background: var(--status-delayed-bg);
+        color: var(--status-delayed-fg);
+      }
+
+      .badge.gray {
+        background: var(--status-pending-bg);
+        color: var(--status-pending-fg);
+      }
+
+      /* Budget */
+      .budget {
+        display: grid;
+        gap: 10px;
+      }
+
+      .budgetRow {
+        display: grid;
+        grid-template-columns: 116px minmax(0, 1fr) 56px;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: var(--paper-50);
+      }
+
+      .budgetRow > span:first-child {
+        color: var(--text-secondary);
+        font-size: var(--type-2xs);
+        line-height: 1.35;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .layerChip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 24px;
+        padding: 0 8px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-pill);
+        background: var(--paper-25);
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+        white-space: nowrap;
+      }
+
+      .layerChip.dark {
+        border-color: var(--line-on-dark);
+        background: var(--ink-900);
+        color: var(--text-on-dark);
+      }
+
+      .layerChip.off {
+        border-style: dashed;
+        background: transparent;
+        color: var(--text-muted);
+        text-decoration: line-through;
+      }
+
+      .count {
+        justify-self: end;
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-sm);
+        font-weight: var(--weight-semibold);
+        white-space: nowrap;
+      }
+
+      .count.warn {
+        color: var(--ochre-700);
+      }
+
+      .flow {
+        display: grid;
+        gap: 8px;
+      }
+
+      .flowStep {
+        display: grid;
+        grid-template-columns: 26px minmax(0, 1fr);
+        gap: 9px;
+        align-items: start;
+        padding: 10px 11px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: var(--paper-50);
+      }
+
+      .flowStep b {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: var(--radius-pill);
+        background: var(--ink-900);
+        color: var(--paper-25);
+        font-family: var(--font-mono);
+        font-size: var(--type-4xs);
+      }
+
+      .flowStep strong {
+        display: block;
+        font-size: var(--type-xs);
+        font-weight: var(--weight-semibold);
+      }
+
+      .flowStep span {
+        display: block;
+        margin-top: 3px;
+        color: var(--text-secondary);
+        font-size: var(--type-3xs);
+        line-height: 1.5;
+      }
+
+      /* Token table */
+      .tokenGrid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 22px;
+      }
+
+      .cardGap {
+        margin-top: 14px;
+      }
+
+      .tokenItem {
+        display: grid;
+        grid-template-columns: 162px minmax(0, 1fr);
+        gap: 10px;
+        align-items: baseline;
+        padding: 7px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .tokenItem code {
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        font-weight: var(--weight-semibold);
+      }
+
+      .tokenItem span {
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        overflow-wrap: anywhere;
+      }
+
+      .tokenItem em {
+        display: block;
+        margin-top: 2px;
+        color: var(--text-secondary);
+        font-family: var(--font-sans);
+        font-size: var(--type-3xs);
+        font-style: normal;
+      }
+
+      /* Boundary / footer */
+      .boundary {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 14px;
+      }
+
+      .boundary ul {
+        display: grid;
+        gap: 7px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .boundary li {
+        position: relative;
+        padding-left: 14px;
+        color: var(--text-secondary);
+        font-size: var(--type-xs);
+        line-height: 1.55;
+      }
+
+      .boundary li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--ochre-500);
+      }
+
+      .boundary li strong {
+        color: var(--text);
+        font-weight: var(--weight-semibold);
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line-strong);
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: 0.02em;
+      }
+
+      .footer strong {
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="board">
+      <header class="topline">
+        <div>
+          <span class="eyebrow">Task 2.4 · Liquid Glass Material</span>
+          <h1>控制层的玻璃，内容留在纸与矿绿之间</h1>
+          <p class="subtitle">
+            以 CSS <code>backdrop-filter</code>、分层渐变与指针高光建立可验证的 Web 材质基线：只用于壳层与浮层控制件，任何视图可见模糊不超过 2 层；不宣称复刻 Apple 原生材质，也不使用 SVG 位移滤镜或 WebGL 折射。
+          </p>
+        </div>
+        <div class="top-meta">
+          <span class="tag"><strong>基线</strong> CSS backdrop-filter</span>
+          <span class="tag"><strong>模糊</strong> 18px · 138%</span>
+          <span class="tag"><strong>预算</strong> ≤ 2 层</span>
+          <span class="tag"><strong>可读性</strong> WCAG 2.2 AA</span>
+          <span class="tag"><strong>降级</strong> 3 层路径</span>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>01 · 真实材质在舞台与壳层上的合成</h2>
+          <span>live .glassSurface · real tokens.css + global.css</span>
+        </div>
+        <div class="stage">
+          <div class="stageBackdrop" aria-hidden="true">
+            <div class="stageGrid"></div>
+            <div class="stageWord">ATLAS</div>
+            <div class="stageOrb"></div>
+            <div class="stageWarm"></div>
+          </div>
+
+          <div class="stageTop glassSurface" data-glass-tone="light">
+            <div class="stageTopLeft">
+              <span class="worldDot" aria-hidden="true"></span>
+              <div class="crumb">
+                <span>ATLAS 地球</span>
+                <i>/</i>
+                <span>画布</span>
+                <i>/</i>
+                <strong>壳层预览</strong>
+              </div>
+            </div>
+            <div class="stageTopRight">
+              <span class="pill"><span class="pillDot"></span><strong>界面壳层预览</strong> · 数据未接入</span>
+              <span class="pill">搜索 <span class="kbd">⌘K</span></span>
+            </div>
+          </div>
+
+          <div class="stageMain">
+            <div class="stageCopy">
+              <span class="kicker">The Living Mineral Atlas</span>
+              <h3>光只擦过控制层，<br />不淹没纸页与内容。</h3>
+              <p>
+                浅色玻璃以 82% 纸色保证正文与次级文字在深浅内容上都可读；深色玻璃只用于矿物深舞台，配合赭石指针高光，像光在湿矿石表面缓慢移动。
+              </p>
+            </div>
+            <div class="stageStats">
+              <div class="statCard">
+                <b>18px</b>
+                <span>backdrop blur</span>
+              </div>
+              <div class="statCard">
+                <b>0.82</b>
+                <span>light tint alpha</span>
+              </div>
+              <div class="statCard">
+                <b>2</b>
+                <span>最大可见层数</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="stageDock glassSurface"
+            data-glass-tone="dark"
+            style="--glass-spot-x: 68%; --glass-spot-y: 34%; --glass-spot-opacity: 1"
+          >
+            <div class="dockGroup">
+              <div class="dockLabel">
+                <span>Scene dock · dark glass</span>
+                <strong>场景控制层</strong>
+              </div>
+              <span class="dockDivider"></span>
+              <span class="dockItem">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M12 3v18M3 12h18" />
+                  <circle cx="12" cy="12" r="8.5" />
+                </svg>
+                图层
+              </span>
+              <span class="dockItem">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h10" />
+                </svg>
+                图例
+              </span>
+            </div>
+            <div class="dockGroup">
+              <span class="dockChip">● 待接入</span>
+              <span class="dockChip">● 预览</span>
+            </div>
+          </div>
+        </div>
+        <p class="note">
+          <strong>截帧说明：</strong>上方浅色 ContextBar 与下方深色 SceneDock 均引用真实 <code>tokens.css</code> 与 <code>global.css</code> 的 <code>.glassSurface</code> 规则；深色 SceneDock 展示一个指针位于 68% / 34% 的静态高光状态（运行时由 <code>useGlassSpotlight</code> 写入 CSS 变量）。
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>02 · 材质解剖与真实使用状态</h2>
+          <span>four optical layers · three surface tones</span>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <div class="cardTitle">
+              <h3>四层叠加，无滤镜位移</h3>
+              <span class="mono monoAccent">CSS-only stack</span>
+            </div>
+            <div class="anatomy">
+              <div class="stack" aria-hidden="true">
+                <div class="stackLayer layerSpot"></div>
+                <div class="stackLayer layerBlur"></div>
+                <div class="stackLayer layerBase"></div>
+                <span class="layerCaption">exploded 4 layers</span>
+              </div>
+              <div class="layerList">
+                <div class="layerRow">
+                  <span class="layerIndex"><b>01</b>底色</span>
+                  <div><strong>纸色 / 墨色半透明基底</strong><small>浅色 82% · 强玻璃 90% · 深色 62%</small></div>
+                  <span class="code">--glass*</span>
+                </div>
+                <div class="layerRow">
+                  <span class="layerIndex"><b>02</b>模糊</span>
+                  <div><strong>backdrop blur + saturate</strong><small>只作用于玻璃控制层，内容区不叠加</small></div>
+                  <span class="code">18px / 1.38</span>
+                </div>
+                <div class="layerRow">
+                  <span class="layerIndex"><b>03</b>折射</span>
+                  <div><strong>静态斜向折射带 + 顶部薄高光</strong><small>::before，不随指针重排</small></div>
+                  <span class="code">--glass-sheen*</span>
+                </div>
+                <div class="layerRow">
+                  <span class="layerIndex"><b>04</b>聚光</span>
+                  <div><strong>240px 指针径向高光</strong><small>::after，仅精细指针与允许动效时启用</small></div>
+                  <span class="code">--glass-pointer*</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="cardTitle">
+              <h3>三层状态与边界</h3>
+              <span class="mono">tone contract</span>
+            </div>
+            <div class="swatchStage dark">
+              <span class="swatchWord">DARK</span>
+              <div
+                class="swatchGlass darkGlass"
+                style="--glass-spot-x: 34%; --glass-spot-y: 40%; --glass-spot-opacity: 1"
+              >
+                <div class="row">
+                  <strong>深色沉浸舞台 · SceneDock</strong>
+                  <span class="spotNote">tone=dark</span>
+                </div>
+                <p>只允许叠在 ink / mineral 深舞台上；浅色文字在 ink-950 上 15.86:1，次级 9.39:1。</p>
+              </div>
+              <div class="swatchCaption">
+                <span>深色玻璃 <b>0.62</b></span>
+                <span class="pass">浅色字 AA</span>
+              </div>
+            </div>
+            <div style="height: 10px"></div>
+            <div class="swatchStage light">
+              <span class="swatchWord">LIGHT</span>
+              <div class="swatchGlass">
+                <div class="row">
+                  <strong>浅色玻璃 · ContextBar / 浮层</strong>
+                  <span class="spotNote">tone=light</span>
+                </div>
+                <p>在纸面、赭石或深色内容上均保持正文与次级文字 AA；正文不用 muted。</p>
+              </div>
+              <div class="swatchCaption">
+                <span>浅色玻璃 <b>0.82</b></span>
+                <span class="pass">正文 / 次级 AA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>03 · 可读性计算实测（WCAG 2.2 AA）</h2>
+          <span>computed from tokens.css · no eyeballing</span>
+        </div>
+        <div class="grid2">
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>玻璃表面</th>
+                  <th>背景合成</th>
+                  <th>正文 / 主文字</th>
+                  <th>次级文字</th>
+                  <th>弱化文字</th>
+                  <th>结论</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">--glass · 0.82</td>
+                  <td class="mono">--paper-50</td>
+                  <td class="num">14.60:1</td>
+                  <td class="num">7.36:1</td>
+                  <td class="num">5.08:1</td>
+                  <td><span class="badge">AAA / AA</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">--glass · 0.82</td>
+                  <td class="mono">--paper-200</td>
+                  <td class="num">13.98:1</td>
+                  <td class="num">7.05:1</td>
+                  <td class="num">4.87:1</td>
+                  <td><span class="badge">AAA / AA</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">--glass · 0.82</td>
+                  <td class="mono">--ochre-200</td>
+                  <td class="num">14.02:1</td>
+                  <td class="num">7.07:1</td>
+                  <td class="num">4.88:1</td>
+                  <td><span class="badge">AAA / AA</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">--glass · 0.82</td>
+                  <td class="mono">--ink-950（最坏深底）</td>
+                  <td class="num">9.86:1</td>
+                  <td class="num">4.97:1</td>
+                  <td class="num">3.43:1</td>
+                  <td><span class="badge warn">正文 / 次级 AA</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">--glass · 0.82</td>
+                  <td class="mono">--mineral-700</td>
+                  <td class="num">10.76:1</td>
+                  <td class="num">5.42:1</td>
+                  <td class="num">3.74:1</td>
+                  <td><span class="badge warn">正文 / 次级 AA</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">--glass-strong · 0.90</td>
+                  <td class="mono">--ink-950</td>
+                  <td class="num">12.02:1</td>
+                  <td class="num">6.06:1</td>
+                  <td class="num">4.18:1</td>
+                  <td><span class="badge warn">正文 / 次级 AA</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>深色玻璃表面</th>
+                  <th>深色舞台</th>
+                  <th>主文字</th>
+                  <th>次级</th>
+                  <th>弱化</th>
+                  <th>结论</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">--glass-dark · 0.62</td>
+                  <td class="mono">--ink-950</td>
+                  <td class="num">15.86:1</td>
+                  <td class="num">9.39:1</td>
+                  <td class="num">9.32:1</td>
+                  <td><span class="badge">AAA / AA</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">--glass-dark · 0.62</td>
+                  <td class="mono">--ink-900</td>
+                  <td class="num">15.60:1</td>
+                  <td class="num">9.33:1</td>
+                  <td class="num">9.17:1</td>
+                  <td><span class="badge">AAA / AA</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">--glass-dark · 0.62</td>
+                  <td class="mono">--mineral-700</td>
+                  <td class="num">12.96:1</td>
+                  <td class="num">8.04:1</td>
+                  <td class="num">7.62:1</td>
+                  <td><span class="badge">AAA / AA</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">--glass-dark（禁止场景）</td>
+                  <td class="mono">--paper-50</td>
+                  <td class="num">4.76:1</td>
+                  <td class="num">3.52:1</td>
+                  <td class="num">—</td>
+                  <td><span class="badge gray">限定深舞台</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="padding: 12px 14px; border-top: 1px solid var(--line); background: var(--paper-50);">
+              <p class="note" style="margin: 0">
+                <strong>阈值：</strong>正文 ≥ 7:1（AAA 增强目标），次级与弱化文字 ≥ 4.5:1（AA）。<code>--text-muted</code> 仅在浅色纸面系背景保证 AA；玻璃正文与次级文字一律使用 <code>--text</code> / <code>--text-secondary</code>（深色舞台用 <code>--text-on-dark*</code>）。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>04 · 层级预算、降级路径与 Token 契约</h2>
+          <span>layer budget · fallback order · single source of truth</span>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <div class="cardTitle">
+              <h3>每视图可见模糊 ≤ 2 层</h3>
+              <span class="mono monoAccent">layer budget</span>
+            </div>
+            <div class="budget">
+              <div class="budgetRow">
+                <span>桌面首页 · 静止</span>
+                <div class="chips">
+                  <span class="layerChip">ContextBar</span>
+                  <span class="layerChip dark">SceneDock · dark</span>
+                </div>
+                <span class="count">2</span>
+              </div>
+              <div class="budgetRow">
+                <span>桌面其他页面</span>
+                <div class="chips">
+                  <span class="layerChip">ContextBar</span>
+                  <span class="layerChip off">内容区</span>
+                </div>
+                <span class="count">1</span>
+              </div>
+              <div class="budgetRow">
+                <span>搜索浮层打开</span>
+                <div class="chips">
+                  <span class="layerChip off">壳层挂起</span>
+                  <span class="layerChip">SearchOverlay</span>
+                </div>
+                <span class="count">1</span>
+              </div>
+              <div class="budgetRow">
+                <span>移动端首页</span>
+                <div class="chips">
+                  <span class="layerChip">MobileTopBar</span>
+                  <span class="layerChip">MobileWorldBar</span>
+                  <span class="layerChip off">内容区</span>
+                </div>
+                <span class="count">2</span>
+              </div>
+            </div>
+            <p class="note">
+              搜索打开时 AppShell 写入 <code>data-search-open="true"</code>，暂停除 <code>.glassOverlay</code> 外的壳层模糊；≤899px 时 <code>#main-content .glassSurface</code> 保留色调但不模糊。E2E 在 3 个视口逐一计数验证。
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="cardTitle">
+              <h3>三层降级，始终可读</h3>
+              <span class="mono">fallback order</span>
+            </div>
+            <div class="flow">
+              <div class="flowStep">
+                <b>1</b>
+                <div>
+                  <strong>标准浏览器：背景模糊</strong>
+                  <span><code>@supports (backdrop-filter: blur(18px))</code> 下启用 <code>blur(18px) saturate(138%)</code>；静态 sheen/refraction 保持纸感。</span>
+                </div>
+              </div>
+              <div class="flowStep">
+                <b>2</b>
+                <div>
+                  <strong>不支持 backdrop-filter：不透明纸/墨</strong>
+                  <span><code>@supports not (...)</code> 先于首屏把 <code>--glass*</code> 替换为实色 <code>--paper-50/25</code> 与 <code>--ink-900</code>，无模糊也保持可读。</span>
+                </div>
+              </div>
+              <div class="flowStep">
+                <b>3</b>
+                <div>
+                  <strong>减少透明度 / 减少动效</strong>
+                  <span><code>prefers-reduced-transparency: reduce</code> 关闭模糊与伪层、高光透明度归零；<code>prefers-reduced-motion: reduce</code> 禁用指针高光与过渡。</span>
+                </div>
+              </div>
+            </div>
+            <p class="note">
+              E2E 通过 CDP 模拟 <code>prefers-reduced-transparency: reduce</code>，验证玻璃背景 alpha = 1、<code>backdrop-filter: none</code>、伪层 <code>display: none</code>。
+            </p>
+          </div>
+        </div>
+
+        <div class="card cardGap">
+          <div class="cardTitle">
+            <h3>Token 单一来源 · tokens.css</h3>
+            <span class="mono">material tokens added / calibrated in Task 2.4</span>
+          </div>
+          <div class="tokenGrid">
+            <div class="tokenItem"><code>--glass</code><span>rgba(247, 243, 234, 0.82)<em>浅色控制层基底 · alpha 由 0.72 校准至 0.82</em></span></div>
+            <div class="tokenItem"><code>--glass-strong</code><span>rgba(248, 245, 238, 0.90)<em>高可读强玻璃</em></span></div>
+            <div class="tokenItem"><code>--glass-dark</code><span>rgba(10, 22, 23, 0.62)<em>仅深色沉浸舞台</em></span></div>
+            <div class="tokenItem"><code>--glass-blur</code><span>18px<em>模糊半径</em></span></div>
+            <div class="tokenItem"><code>--glass-saturate</code><span>138%<em>背景饱和增强</em></span></div>
+            <div class="tokenItem"><code>--glass-sheen-light / dark</code><span>linear-gradient(180deg, …)<em>顶部/底部薄高光</em></span></div>
+            <div class="tokenItem"><code>--glass-refraction-light / dark</code><span>linear-gradient(112deg, …)<em>静态折射带</em></span></div>
+            <div class="tokenItem"><code>--glass-pointer-light / dark</code><span>rgba(255, 255, 255, 0.36) / rgba(227, 198, 156, 0.20)<em>指针高光色</em></span></div>
+            <div class="tokenItem"><code>--glass-pointer-size / stop</code><span>240px / 72%<em>高光半径与衰减终点</em></span></div>
+            <div class="tokenItem"><code>--glass-spot-x / y / opacity</code><span>50% / 0% / 0<em>运行时 CSS 变量默认，无指针隐藏</em></span></div>
+            <div class="tokenItem"><code>--glass-inner-light / dark</code><span>inset 0 1px 0 …, inset 0 -1px 0 …<em>1px 内边缘</em></span></div>
+            <div class="tokenItem"><code>--shadow-glass-bar / -top</code><span>0 10px 28px rgba(8, 17, 18, 0.08) / 0 -10px 28px …<em>壳层玻璃阴影</em></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>05 · 适用范围与设计边界</h2>
+          <span>what glass may touch · what stays paper or mineral</span>
+        </div>
+        <div class="boundary">
+          <div class="card">
+            <div class="cardTitle">
+              <h3>允许使用</h3>
+              <span class="mono monoAccent">control layer only</span>
+            </div>
+            <ul>
+              <li><strong>壳层控制条：</strong>ContextBar、MobileTopBar、MobileWorldBar 使用浅色玻璃；固定顶/底栏是主要控制层。</li>
+              <li><strong>场景控制层：</strong>SceneDock 在深色舞台使用 <code>tone="dark"</code>，默认浅色用于纸面或中性场景；最多 3 组。</li>
+              <li><strong>全局搜索浮层：</strong>SearchOverlay 面板使用 <code>glassOverlay</code>，打开时作为唯一模糊层；遮罩保持深色 scrim。</li>
+              <li><strong>基础组件内高光：</strong>Button / IconButton / Kbd / ModuleTabs 只消费 <code>--glass-inner-*</code> 的 1px 边缘，不新增模糊层。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="cardTitle">
+              <h3>禁止与不宣称</h3>
+              <span class="mono">non-goals</span>
+            </div>
+            <ul>
+              <li><strong>不铺满内容：</strong>正文卡片、列表、表格、阅读页保持实色纸面；玻璃不用于大面积内容背景。</li>
+              <li><strong>不叠加第 3 层模糊：</strong>不在内容区再加玻璃容器，不在浮层打开时保留底层模糊。</li>
+              <li><strong>不宣称原生材质：</strong>本基线是 CSS 近似，不含 SVG 位移滤镜、WebGL 折射、动态色散或高光物理模拟。</li>
+              <li><strong>不越过范围：</strong>动态背景、完整动效编排、三维地球与业务功能留待 Task 2.5+；指针高光不做自动循环动画。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span><strong>ATLAS · Task 2.4 Liquid Glass 材质与组件效果</strong> · 2026-12-23</span>
+        <span>证据：LIQUID_GLASS_MATERIAL.md · material.spec.ts · performance-audit.json · material-specimen.html</span>
+      </footer>
+    </main>
+  </body>
+</html>

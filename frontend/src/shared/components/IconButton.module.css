@@ -26,6 +26,7 @@
 
 .soft {
   background: var(--surface-field-subtle);
+  box-shadow: var(--glass-inner-light);
 }
 
 .soft:hover {

@@ -14,12 +14,12 @@
 | 英文副标题 | A Living Atlas of Earth, Places & Culture. |
 | 项目绝对路径 | `D:\Project\Java\ATLAS` |
 | GitHub 仓库 | <https://github.com/FengfengBug/ATLAS>（public，Task 1.1 按用户补充指令创建） |
-| 项目版本阶段 | 阶段二：视觉设计系统（项目治理基线 v0.3.3，Task 2.3 待用户验收） |
-| 当前任务编号 | **Task 2.3 导航、布局和基础交互组件设计** |
+| 项目版本阶段 | 阶段二：视觉设计系统（项目治理基线 v0.3.4，Task 2.4 待用户验收） |
+| 当前任务编号 | **Task 2.4 Liquid Glass 材质和组件效果实现** |
 | 当前任务状态 | **待用户验收** |
-| 已完成任务 | Task 1.1 项目目录初始化与开发基线建立；Task 1.2 优秀设计案例研究与视觉参考库建立；Task 1.3 产品信息架构与全局导航体系设计；Task 1.4 核心业务领域建模与模块边界确定；Task 1.5 外部数据来源、API 和版权合规研究；Task 1.6 MVP 范围与各模块验收标准确定；Task 1.7 关键技术架构方案与 ADR 文档制定（12 篇 ADR 已接受）；Task 1.8 Web 应用壳层与初始工程脚手架（用户 2026-12-22 回复「继续执行2.1」视为验收通过）；Task 2.1 品牌视觉方向与设计基准确定（用户 2026-12-22 回复「继续2.2」视为验收通过）；Task 2.2 色彩、字体、间距和材质设计 Token 建立（用户 2026-12-23 回复「继续2.3」视为验收通过） |
-| 下一项任务 | Task 2.4 Liquid Glass 材质和组件效果实现（**未开始**；仅在 Task 2.3 经用户验收并同意后开始） |
-| 当前可运行产品 | Task 1.8 已通过用户验收：前端 Web 应用壳层（React 19 + Vite 8，48 条 P0 路由壳、搜索浮层、三视口响应式壳层、独立管理后台壳层）与后端 Spring Boot 4.2.1 + Modulith 2.2.0 最小健康检查骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向文档与原创情绪图；Task 2.2 已将现有壳层样式迁移为 413 个 Design Token 并新增 17 项测试；Task 2.3 已交付导航/布局/基础组件规范、共享组件与 8 项组件测试，未改后端与业务；仍无数据库、无业务数据、无认证、无外部数据接入 |
+| 已完成任务 | Task 1.1–1.8 已完成；Task 2.1 品牌视觉方向与设计基准（用户 2026-12-22 回复「继续2.2」验收通过）；Task 2.2 Design Token 系统（用户 2026-12-23 回复「继续2.3」验收通过）；Task 2.3 导航、布局和基础交互组件（用户 2026-12-23 回复「通过，继续2.4」验收通过） |
+| 下一项任务 | Task 2.5 动态背景和光场交互原型（**未开始**；仅在 Task 2.4 经用户验收并同意后开始） |
+| 当前可运行产品 | Task 1.8 已通过用户验收：前端 Web 应用壳层（React 19 + Vite 8，48 条 P0 路由壳、搜索浮层、三视口响应式壳层、独立管理后台壳层）与后端 Spring Boot 4.2.1 + Modulith 2.2.0 最小健康检查骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向文档与原创情绪图；Task 2.2 已将现有壳层样式迁移为 Design Token（Task 2.4 校准后共 428 个唯一 Token）；Task 2.3 已交付导航/布局/基础组件规范与共享组件（已完成）；Task 2.4 已交付 Liquid Glass 材质规范、材质样例板、性能审计、`useGlassSpotlight` 与壳层/组件玻璃落地（待用户验收），未改后端与业务；仍无数据库、无业务数据、无认证、无外部数据接入 |
 
 ---
 
@@ -37,8 +37,9 @@
 | 1.8 | Web 应用壳层与初始工程脚手架（阶段一衔接任务，纳入后总任务 80 项） | 已完成 |
 | 2.1 | 品牌视觉方向与设计基准确定 | 已完成 |
 | 2.2 | 色彩、字体、间距和材质设计 Token 建立 | 已完成 |
-| 2.3 | 导航、布局和基础交互组件设计 | **待用户验收** |
-| 2.4–9.10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
+| 2.3 | 导航、布局和基础交互组件设计 | 已完成 |
+| 2.4 | Liquid Glass 材质和组件效果实现 | **待用户验收** |
+| 2.5–9.10 | 其余阶段任务（详见 `PROJECT_GUIDE.md` 第 15 节） | 未开始 |
 
 > 状态规则：开始前改「进行中」；完成后改「待用户验收」；只有用户明确接受上一任务后，才改为「已完成」并进入下一任务。AI 不得自行宣布任务已完成。
 
@@ -78,7 +79,8 @@
 17. **Task 1.8 Web 应用壳层与初始工程脚手架（已通过用户验收）**：前端落地 React 19.3.1 / TypeScript 6.0.3 / Vite 8.4.5 / React Router 8.5.5 / TanStack Query 5.108.9 / Motion 15.0.3，采用暖纸编辑式页面 + ATLAS 深色球体几何舞台 + 克制液态玻璃（仅 ContextBar、搜索浮层、场景 Dock），实现 48 条 P0 路由壳（P1 AD03 与 12 条 P2 不暴露）、桌面 WorldRail / ContextBar 与移动端顶栏/底栏、搜索浮层（Ctrl/⌘+K、Esc 焦点还原）、独立管理后台壳层、错误边界与 403/404/500、无 WebGL 静态降级、诚实空态；后端落地单 Maven 模块 Spring Boot 4.2.1 + Spring Modulith 2.2.0 + JDK 25 骨架，含 `app` 开放模块、`shared` 共享模块与 11 个模块 `api`/`internal` 包骨架，仅暴露 `/actuator/health`，不接数据库/认证/业务 API；JDK 25（Temurin 25.0.5.1+2）已安装，Node 24.15.0 可显式调用；Task 1.8 写入 `PROJECT_GUIDE.md` 后任务总数为 80 项；用户 2026-12-22 回复「继续执行2.1」视为验收通过。
 18. **Task 2.1 品牌视觉方向与设计基准（已完成）**：选定「活态矿物图集（The Living Mineral Atlas）」为最终方向，核心视觉公式为「经纬 × 地层 × 纸页」；对比 A 活态矿物图集（28/30，选定）/ B 沙漠田野手记（22/30，辅语言）/ C 空灵潮汐仪器（20/30，辅语言）；输出 `BRAND_VISUAL_DIRECTION.md`、`MOODBOARD.md`、`MODULE_VISUAL_BASELINE.md`、14 行 `module-visual-baseline-index.csv`、8 张原创情绪图与资产说明；沿用 Task 1.8 暖纸编辑/矿绿深墨舞台/克制玻璃，并发现登记 Task 2.2 必须修正的对比度问题（`--text-muted` 在 `paper-50` 上 4.23:1、`--ochre-600` 4.15:1）；Task 2.1 不改前端/后端代码与 Design Token；用户 2026-12-22 回复「继续2.2」视为验收通过。
 19. **Task 2.2 Design Token 系统（已完成）**：`frontend/src/styles/tokens.css` 重写为 8 层 413 个唯一 Token（Primitives / Semantic / Material / Typography / Spacing / Shape / Elevation / Motion），单一事实来源；延续暖纸 + 深墨舞台 + 矿绿/赭石/陶土/石板蓝世界强调，玻璃仅控制层（blur 18px、saturate 138%，`prefers-reduced-transparency` 降级为不透明纸/墨）；`--text-muted` 改为 `#5f6a64`（paper-50 4.99:1）、赭石语义文字/状态改为 `--ochre-700 #855b2c`（5.28:1）、`--focus` 用 `--ochre-600 #9a6a34`（非文字 4.15:1）、深底焦点 `--ochre-300`（11.67:1）；7 类状态 Chip 合成背景 4.81–7.96:1、深底文字 0.56 以上 ≥4.83:1；新增 `--viz-light/dark-1..8` 分类色板（浅底 ≥4.15、深底 ≥7.79）与连续/发散色阶；字体采用系统栈 + OFL 1.1 开源回退，不加载第三方 CDN/二进制；全部 22 个非 token CSS 与 41 个 TSX 原始颜色/字号/间距/圆角/阴影/模糊/动效字面量清零；新增 17 项 `design-tokens.test.ts` 门禁、`DESIGN_TOKEN_SYSTEM.md` 与 Token 样例板；不实现 Task 2.3+ 组件/原型/业务；用户 2026-12-23 回复「继续2.3」视为验收通过。
-20. **Task 2.3 导航、布局与基础组件（待用户验收）**：壳层切换点定为 `900px`（<900px 使用移动顶栏/底栏，≥900px 使用 WorldRail + ContextBar）；WorldRail 保持手动折叠不做、创建入口不加、激活项三重视觉编码（文字/矿绿标记/背景 + `aria-current`）；ContextBar 使用 `ContextBreadcrumb`（≤4 级全显、>4 级首级 + `…` 展开 + 末两级）；移动顶栏在非世界首页显示「返回{世界名}首页」，底栏保留 5 项；基础组件统一为 `Button` / `ButtonLink` / `ButtonAnchor`（primary/accent/ghost/ghostDark、md 44px / sm 36px）、`IconButton`（必填 `label`）、`Kbd`、`ModuleTabs`（最多 5 项，MuseumTabs 改薄封装）、`SceneDock`、`PageFrame`；旧 `.btn` 全局类清零并全页面迁移；新增 `docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/evidence/task-2.3/` 样例板与 8 项 `components.test.tsx`；不改后端、路由结构与业务边界。
+20. **Task 2.3 导航、布局与基础组件（已完成）**：壳层切换点定为 `900px`（<900px 使用移动顶栏/底栏，≥900px 使用 WorldRail + ContextBar）；WorldRail 保持手动折叠不做、创建入口不加、激活项三重视觉编码（文字/矿绿标记/背景 + `aria-current`）；ContextBar 使用 `ContextBreadcrumb`（≤4 级全显、>4 级首级 + `…` 展开 + 末两级）；移动顶栏在非世界首页显示「返回{世界名}首页」，底栏保留 5 项；基础组件统一为 `Button` / `ButtonLink` / `ButtonAnchor`（primary/accent/ghost/ghostDark、md 44px / sm 36px）、`IconButton`（必填 `label`）、`Kbd`、`ModuleTabs`（最多 5 项，MuseumTabs 改薄封装）、`SceneDock`、`PageFrame`；旧 `.btn` 全局类清零并全页面迁移；新增 `docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/evidence/task-2.3/` 样例板与 8 项 `components.test.tsx`；不改后端、路由结构与业务边界；用户 2026-12-23 回复「通过，继续2.4」验收通过。
+21. **Task 2.4 Liquid Glass 材质与组件效果（待用户验收）**：采用 CSS `backdrop-filter` + 分层渐变 + 指针高光路线，不采用 SVG 位移滤镜或 WebGL 折射，不宣称复刻 Apple 原生材质；`--glass` 由 0.72 校准为 `rgba(247, 243, 234, 0.82)`，新增 sheen/refraction/pointer/spot/inner 与 bar 阴影共 15 个 Token（总 Token 428）；`global.css` 的 `.glassSurface` 由基底 + `::before` 折射/sheen + `::after` 指针径向高光 + `@supports` 模糊组成，伪层 `z-index:-1`、`pointer-events:none`；`useGlassSpotlight` 以 ref + 单次 rAF 写 CSS 变量，无 React state、无循环动画，在 reduced-motion / reduced-transparency / coarse pointer / touch 下禁用；`SceneDock` 新增 `tone="light|dark"`，首页切 `tone="dark"` 并配 `StatusChip onDark`；`ContextBar`、`MobileBars`、`SearchOverlay`、按钮/键帽/标签页接入内高光与文字对比度修正；搜索打开时 `AppShell` 写 `data-search-open="true"` 暂停壳层模糊、只保留 `.glassOverlay` 1 层；≤899px 关闭 `#main-content .glassSurface` 模糊，保证任意视图可见模糊 ≤2 层；三层降级（`@supports not` 不透明纸/墨、`prefers-reduced-transparency` 关模糊与伪层、`prefers-reduced-motion`/粗指针关高光）；可读性实测浅色玻璃最坏深底正文 9.86:1 / 次级 4.97:1，深色玻璃仅深舞台且次级 ≥8.04:1，玻璃正文禁用 `--text-muted`；新增 `LIQUID_GLASS_MATERIAL.md`、`docs/evidence/task-2.4/` 材质样例板（1600×2544）与 `performance-audit.json`（3 轮 × 2.4s：静止/交互 0 长任务、0 超 33ms 帧、布局 0）；Vitest 59/59、Playwright 81 条中 77 通过 / 4 条仅桌面测试跳过、Vite build 成功、Maven 6/6；不提前实现 Task 2.5+。
 
 ---
 
@@ -288,7 +290,7 @@
 | R-10 | 原创研究归纳图由 AI 生成，仅表达研究归纳而非真实网站或最终品牌稿 | 不得作为最终品牌视觉、界面截图或对外宣称的「获奖案例」；Task 2.1 需另行比较并定稿 2–3 套品牌视觉方向 | Task 2.1 |
 | R-11 | Task 1.3 的 61 条路由、URL 参数与上下文包是 IA 级草案；Task 1.4 已按实体归属对齐领域对象边界 | slug/ID 主键策略、最终 API 仍需确认；若直接编码可能产生 URL 主键、权限守卫或字段边界偏差 | Task 1.6 已划定 48/1/12 路由范围；Task 1.7 / 3.3 继续复核并同步更新 `INFORMATION_ARCHITECTURE.md` 与路由索引 |
 | R-12 | 路由索引包含后续阶段能力（社区公开主页、后台、展馆工作台等），当前尚无实现 | 可能误把「已规划」当作「已可用」；Task 1.6 已明确 MVP 可见范围，实现前不得在公开导航暴露未实现入口（仅保留已批准的 MUSEUM 音乐 Coming Soon） | Task 1.6 已完成范围定义；对应模块任务持续执行 P0/P1/P2 门禁 |
-| R-13 | 移动端复杂拖拽编辑、沉浸场景降级与 `prefers-reduced-transparency` 的实际表现尚未验证 | 信息架构中的移动端限制与降级规则需要在原型阶段实测，不能只凭文档判断 | Task 2.7 / 2.8 / 2.9 / 9.5 |
+| R-13 | 移动端复杂拖拽编辑、沉浸场景降级与 `prefers-reduced-transparency` 的真机表现尚未验证 | Task 2.4 已在 Edge Chromium 通过 CDP 模拟验证 `prefers-reduced-transparency` / `prefers-reduced-motion` 降级，但移动端真机、Safari/Firefox 与复杂沉浸场景仍需在原型/验收任务实测 | Task 2.7 / 2.8 / 2.9 / 9.5 |
 | R-14 | Task 1.4 的模块依赖与数据所有权此前仅由文档约束 | 已决定以 Spring Modulith 2.2 + ArchUnit 自动强制（ADR-0002），并冻结两项跨模块事务白名单；尚未落地测试 | 决策已定 / Task 3.4 落地 |
 | R-15 | `Comment`/`Rating` 开放目标类型、`Search`/`Notification` 后续扩展事件边界、聚合 ID 与 `slug` 策略尚未最终冻结 | 可能影响 Task 8.4 / 8.6 与 API 契约；后续任务变更需同步更新 `DOMAIN_MODEL.md`/`MODULE_BOUNDARIES.md` 与依赖索引并复核无环 | Task 1.6 已将评论/评分/关注/通知/订阅划为 P2；启动 Task 8.4/8.6 前重新评估并更新领域文档 |
 | R-19 | Task 1.6 的 P0/P1/P2 范围是门禁，不自动跳过现有 79 项任务编号（Task 1.8 新增后共 80 项） | 若后续仍按编号连续执行 P2 任务，MVP 范围可能被稀释或验收时点延后；AI 不得自行跳过任务 | 到达 P1/P2 任务前由用户确认「MVP 后置或照常执行」；无论是否执行，P2 不得预先暴露于导航（Task 1.8 已确认 48 条 P0 入壳、P1 AD03 与 12 条 P2 未注册） |
@@ -300,16 +302,17 @@
 | R-25 | 本机 Playwright Chromium 浏览器二进制下载较慢，Task 1.8 使用系统已安装 Microsoft Edge（`PW_CHANNEL=msedge`）完成端到端与截图验证 | 若新环境未安装 Playwright 浏览器且未设置 `PW_CHANNEL=msedge`，`npm run test:e2e` 会提示缺少浏览器 | 已在 `playwright.config.ts` 支持 `PW_CHANNEL` 覆盖；CI 或新机器先运行 `npx playwright install chromium`；Task 3.8 固化 CI |
 | R-26 | Task 2.2 字体采用系统栈 + OFL 1.1 回退声明，未自托管/打包字体二进制，也未加载第三方 CDN | 不同操作系统/设备可能出现宋体、无衬线、等宽字形与度量差异；若后续自行引入字体文件，可能涉及许可登记或性能问题 | 当前不随仓库分发字体；后续任务如需自托管，优先选择 Noto Serif SC / JetBrains Mono 的 OFL 1.1 woff2 子集并登记许可、来源与 `font-display: swap`；跨平台一致性列入 Task 2.3/2.9 检查 |
 | R-27 | Task 2.2 的 `--text-muted`（`#5f6a64`）与 `--ochre-700`（`#855b2c`）在 `paper-200` 上对比度为 4.01/4.24，未达小号正文 AA 4.5:1 | 若把弱化文字或赭石小字放在 `paper-200`/`ochre-200` 等较深纸面，仍会不达标 | 已在 `DESIGN_TOKEN_SYSTEM.md` 明确使用边界；较深纸面改用 `--text` / `--text-secondary`，Task 2.3 组件继续按白名单/深底 Token 使用，Task 2.9 无障碍检查继续复测 |
+| R-28 | Task 2.4 玻璃性能审计仅在桌面 headless Edge（165Hz 输出、16 核）3 轮短时采样，未覆盖低端移动设备、Safari/Firefox 与高 DPI 场景 | 不能把“0 长任务、0 掉帧”外推为所有设备保证；性能不当可能出现在低端 GPU 或多层模糊滥用时 | 保持每视图 ≤2 层模糊的 E2E 门禁；Task 2.5/2.6 新增玻璃或动效必须重跑 `material.spec.ts` 与性能采样；Task 2.9 补真机/跨浏览器走查，必要时调整 `--glass-blur` 或关闭内容区玻璃 |
 
 ---
 
 ## 9. 下一步接手提示（给下一位 AI）
 
-1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/design/BRAND_VISUAL_DIRECTION.md`、`docs/design/MOODBOARD.md`、`docs/design/MODULE_VISUAL_BASELINE.md`、`docs/design/module-visual-baseline-index.csv`、`docs/design/DESIGN_TOKEN_SYSTEM.md`、`docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/design/INFORMATION_ARCHITECTURE.md`；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP/架构/数据来源时分别读对应基线文档与索引；Task 1.8 壳层现状见 `docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md` 与 `frontend/`；Token 实现以 `frontend/src/styles/tokens.css` 为唯一事实来源；共享组件位于 `frontend/src/shared/components/`；
-2. **当前 Task 2.3 状态为「待用户验收」**：等待用户检查并确认；不要开始 Task 2.4，除非用户明确表示验收通过；
-3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 2.3 状态改为「已完成」，启动 Task 2.4 前先将 Task 2.4 标记为「进行中」并同步文档；
-4. 若用户要求修改 Task 2.3：仅修改导航/布局/基础组件、相关样式/测试、`NAVIGATION_AND_COMPONENTS.md` 与样例板并重新运行全量前端/后端校验与重新汇报，不进入 Task 2.4；不得改动受保护 CSV 与影视名单；任何新增/调整样式须继续消费 Token 并通过 `design-tokens.test.ts` 与 `components.test.tsx`；
-5. Task 2.4 以 Task 2.3 为直接输入：在 `NAVIGATION_AND_COMPONENTS.md`、`tokens.css` 与 `DESIGN_TOKEN_SYSTEM.md` 的约束下实现 Liquid Glass 材质与组件效果，保持玻璃限控制层、文本可读性与 `prefers-reduced-transparency`/`prefers-reduced-motion` 降级；不提前实现 Task 2.5 动态背景、Task 2.6 动画编排、Task 2.7/2.8 三维原型或业务功能；
+1. 先阅读 `AGENTS.md`、`PROJECT_GUIDE.md`、本文件，以及 `docs/design/BRAND_VISUAL_DIRECTION.md`、`docs/design/MOODBOARD.md`、`docs/design/MODULE_VISUAL_BASELINE.md`、`docs/design/module-visual-baseline-index.csv`、`docs/design/DESIGN_TOKEN_SYSTEM.md`、`docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/design/LIQUID_GLASS_MATERIAL.md`、`docs/design/INFORMATION_ARCHITECTURE.md`；涉及领域/模块时读 `DOMAIN_MODEL.md`、`MODULE_BOUNDARIES.md` 及对应索引；涉及 MVP/架构/数据来源时分别读对应基线文档与索引；Task 1.8 壳层现状见 `docs/evidence/task-1.8/VISUAL_WALKTHROUGH.md` 与 `frontend/`；Token 实现以 `frontend/src/styles/tokens.css` 为唯一事实来源；共享组件位于 `frontend/src/shared/components/`，玻璃材质入口为 `frontend/src/styles/global.css` 与 `frontend/src/shared/hooks/useGlassSpotlight.ts`；
+2. **当前 Task 2.4 状态为「待用户验收」**：等待用户检查并确认；不要开始 Task 2.5，除非用户明确表示验收通过；
+3. 用户验收后：将 `PROJECT_GUIDE.md`、`AGENTS.md`、`README.md`、本文件中 Task 2.4 状态改为「已完成」，启动 Task 2.5 前先将 Task 2.5 标记为「进行中」并同步文档；
+4. 若用户要求修改 Task 2.4：仅修改玻璃材质/组件效果、可读性与性能证据、相关测试与 `LIQUID_GLASS_MATERIAL.md` / `material-specimen.html` 并重新运行全量前端/后端校验、性能采样与重新汇报，不进入 Task 2.5；不得改动受保护 CSV 与影视名单；任何新增/调整样式须继续消费 Token、保持 ≤2 层模糊预算并通过 `design-tokens.test.ts`、`components.test.tsx` 与 `material.spec.ts`；
+5. Task 2.5 以 Task 2.4 为直接输入：在 `LIQUID_GLASS_MATERIAL.md`、`NAVIGATION_AND_COMPONENTS.md`、`tokens.css` 与 `DESIGN_TOKEN_SYSTEM.md` 的约束下实现动态背景和光场交互原型；动态背景不得新增 `.glassSurface` 模糊层、不得突破每视图 ≤2 层模糊预算，必须支持 `prefers-reduced-motion` 与无 WebGL 降级；不提前实现 Task 2.6 动画编排、Task 2.7/2.8 三维原型或业务功能；
 6. Task 3.1/3.3/3.5/3.7 的关键前置：
    - JDK 25（Temurin 25.0.5.1+2）已安装、Node 24.15.0 已验证，但 Agent 默认 PATH 可能命中 Node 22，需固化显式路径并核对版本证据（R-03/R-22）；
    - 安装/验证 Docker Desktop + WSL2 并跑通 Compose PostgreSQL 18/PostGIS + RustFS（R-21，用户已授权后续任务按需自行安装）；失败须新 ADR，不得静默改用 H2；
@@ -1117,7 +1120,7 @@
 
 ---
 
-## 19. Task 2.3 导航、布局和基础交互组件设计（待用户验收）
+## 19. Task 2.3 导航、布局和基础交互组件设计（已完成）
 
 ### 19.1 任务信息
 
@@ -1129,7 +1132,7 @@
 | 任务目标 | 基于 Task 1.3 信息架构、Task 2.1 品牌视觉基准与 Task 2.2 Design Token 系统，建立导航、布局框架和基础交互组件规范，落地可复用的共享组件并完成现有壳层/页面迁移，保证状态、无障碍与键盘契约一致 |
 | 开始时间 | 2026-12-23（用户回复「继续2.3」，同时视为 Task 2.2 验收通过） |
 | 交付时间 | 2026-12-23 |
-| 当前状态 | **待用户验收** |
+| 当前状态 | **已完成**（交付时待用户验收；2026-12-23 用户回复「通过，继续2.4」验收通过） |
 | 范围边界 | 仅导航壳层、布局框架、基础交互组件、状态规范、组件样例板与现有页面迁移；不实现 Liquid Glass 组件效果（Task 2.4）、动态背景（Task 2.5）、动画编排（Task 2.6）、三维地球/展馆原型（Task 2.7/2.8）或任何业务功能；不改后端/API/数据库/认证，不修改受保护 CSV 与影视名单 |
 
 ### 19.2 完成内容
@@ -1218,7 +1221,93 @@
 
 ### 19.7 收尾确认
 
-- **Task 2.3 状态**：**待用户验收**（不自行宣布完成）；
-- **Git 同步**：Task 2.3 全部组件、迁移、测试、规范、样例板与治理状态文档提交并推送至 `origin/main`（提交哈希见交付报告与 `git log`）；
-- **待用户操作**：请审阅 `docs/design/NAVIGATION_AND_COMPONENTS.md`、`docs/evidence/task-2.3/component-specimen-board.png` 与现有壳层/页面迁移结果，确认是否验收 Task 2.3；
-- **下一步**：除非用户明确验收 Task 2.3 并指示继续，不得开始 Task 2.4 Liquid Glass 材质和组件效果实现，也不得提前实现动态背景、动画编排、三维原型或业务功能。
+- **Task 2.3 状态**：**已完成**（交付时待用户验收；2026-12-23 用户回复「通过，继续2.4」验收通过）；
+- **Git 同步**：Task 2.3 全部组件、迁移、测试、规范、样例板与治理状态文档已提交并推送至 `origin/main`（`5b866c5 feat(design): complete task 2.3 navigation and base components`）；
+- **验收结果**：用户已确认通过并授权进入 Task 2.4；`NAVIGATION_AND_COMPONENTS.md` 状态同步为已完成并补充 Task 2.4 材质交接说明；
+- **后续**：Task 2.4 已按用户指示启动并交付，详见 §20。
+
+---
+
+## 20. Task 2.4 Liquid Glass 材质和组件效果实现（待用户验收）
+
+### 20.1 任务信息
+
+| 字段 | 内容 |
+| --- | --- |
+| 任务编号 | Task 2.4 |
+| 任务名称 | Liquid Glass 材质和组件效果实现 |
+| 阶段 | 阶段二：视觉设计系统 |
+| 任务目标 | 在 Task 2.2 Design Token 与 Task 2.3 导航/组件基线之上，实现只用于控制层的 Liquid Glass 材质、组件效果、指针高光、可读性校准、性能与降级验证，并产出材质规范、样例板与性能证据 |
+| 开始时间 | 2026-12-23（用户回复「通过，继续2.4」，同时视为 Task 2.3 验收通过） |
+| 交付时间 | 2026-12-23 |
+| 当前状态 | **待用户验收** |
+| 范围边界 | 仅玻璃材质 Token/光学层、控制层壳层与组件效果、指针高光、可读性/对比度、性能与降级验证、样例板与规范；不实现动态背景/光场交互（Task 2.5）、滚动/动画编排（Task 2.6）、三维原型（Task 2.7/2.8）或任何业务功能；不改后端/API/数据库/认证，不修改受保护 CSV 与影视名单 |
+
+### 20.2 完成内容
+
+- **技术路线**：采用 CSS `backdrop-filter` + 分层渐变（`::before` 折射/sheen）+ 指针径向高光（`::after`）；明确不采用 SVG `feDisplacementMap` 或 WebGL/WebGPU 折射，不宣称复刻 Apple 原生 Liquid Glass 材质，不做自动循环动画，不把玻璃铺到内容卡片、列表或表格。
+- **Token 校准与扩充（`tokens.css`，667 行，428 个唯一 Token，较 Task 2.2 增加 15 个）**：
+  - `--glass: rgba(247, 243, 234, 0.82)`（由 `0.72` 校准）、`--glass-strong: rgba(248, 245, 238, 0.9)`、`--glass-dark: rgba(10, 22, 23, 0.62)`、`--glass-border`、`--glass-dark-border`、`--glass-blur: 18px`、`--glass-saturate: 138%`；
+  - 新增 `--glass-sheen-light/dark`、`--glass-refraction-light/dark`、`--glass-pointer-light/dark`、`--glass-pointer-size: 240px`、`--glass-pointer-stop: 72%`、`--glass-spot-x/y/opacity`、`--glass-inner-light/dark`、`--shadow-glass-bar`、`--shadow-glass-bar-top`；
+  - `@media (prefers-reduced-transparency: reduce)` 将 `--glass` 降为 `paper-50`、`--glass-strong` 降为 `paper-25`、`--glass-dark` 降为 `ink-900`、边框降为 `line`、`--glass-blur: 0px`、`--glass-saturate: 100%`、`--glass-spot-opacity: 0`；
+  - 新增 `@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))`，不支持模糊的浏览器首屏前降级为不透明纸/墨。
+- **全局材质（`global.css`）**：`.glassSurface` 使用 `isolation: isolate`，`::before`（refraction + sheen）与 `::after`（径向指针高光）绝对铺满、`z-index: -1`、`border-radius: inherit`、`pointer-events: none`；`[data-glass-tone="dark"]` 切换深色光学层；`@supports` 下启用 `backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate))`；`[data-search-open="true"] .glassSurface:not(.glassOverlay)` 关闭壳层模糊；`@media (max-width: 899px)` 下关闭 `#main-content .glassSurface` 模糊；reduced-transparency 下显式关闭模糊并隐藏伪层。
+- **指针高光 Hook**：`frontend/src/shared/hooks/useGlassSpotlight.ts` 返回 `{ ref, spotlightProps }`；`pointermove` 仅写 ref 并经单次 `requestAnimationFrame` 写 CSS 变量，无 React state、无常驻循环；`pointerleave`/`pointercancel` 淡出；卸载取消 rAF；`prefers-reduced-motion`、`prefers-reduced-transparency`、`(pointer: coarse)` 或触摸指针下禁用。
+- **组件/壳层落地**：`SceneDock` 新增 `tone?: 'light' | 'dark'` 与 `data-glass-tone`、接入 spotlight 与深浅 tone 样式；`AtlasHomePage` 使用 `<SceneDock tone="dark">` 与 `StatusChip onDark`；`ContextBar` / `MobileBars` 接入浅色 tone、spotlight、阴影与对比度修正；`SearchOverlay` 面板使用 `glassOverlay` + light tone，合并焦点陷阱与 spotlight 的 panel 节点引用（确保焦点陷阱覆盖输入框与关闭按钮）；`AppShell` 根节点输出 `data-search-open`；`Button` / `IconButton` / `Kbd` / `ModuleTabs` 仅增加 `--glass-inner-*` 内高光，不新增模糊层。
+- **可读性复算（真实计算）**：`--glass 0.82` 叠 `paper-50` 正文 14.60 / 次级 7.36 / muted 5.08；叠 `paper-200` 13.98 / 7.05 / 4.87；叠 `ochre-200` 14.02 / 7.07 / 4.88；叠 `ink-950` 9.86 / 4.97 / 3.43；叠 `mineral-700` 10.76 / 5.42 / 3.74；`--glass-strong 0.90` 叠 `ink-950` 12.02 / 6.06 / 4.18；`--glass-dark 0.62` 叠 `ink-950` 15.86 / 9.39 / 9.32；叠 `ink-900` 15.60 / 9.33 / 9.17；叠 `mineral-700` 12.96 / 8.04 / 7.62；叠 `paper-50` 仅 4.76 / 3.52（禁止使用）。旧 `--glass 0.72` 叠 `ink-950` 为 7.76 / 3.91 / 2.70，故上调 alpha 至 0.82，且玻璃正文禁用 `--text-muted`。
+- **层级预算**：桌面首页静止 2 层（ContextBar + dark SceneDock）；桌面其他路由 1 层（ContextBar）；搜索打开仅 1 层（`SearchOverlay` 的 `glassOverlay`，壳层暂停模糊）；移动首页 2 层（top + bottom，内容区不模糊）；其他路由 ≤2 层；reduced-transparency 或不支持 `backdrop-filter` 时为 0 层。
+- **材质证据**：`docs/evidence/task-2.4/material-specimen.html` 消费真实 `tokens.css` 与 `global.css`，渲染为 `material-specimen-board.png`（CSS 高度 2543.1875，导出 1600×2544 PNG），脚本检查 `overflow: 0`、`clipped: []`；包含真实 `.glassSurface` 舞台、材质解剖、三层状态、可读性表、层级预算、降级流程、Token 表、边界与页脚。
+- **性能审计（`docs/evidence/task-2.4/performance-audit.json`）**：Edge 159 headless、1440×900 DPR 1、16 逻辑核/16GB、生产 Vite preview、页面可见 2 层（均 `blur(18px) saturate(1.38)`），3 轮 × 2.4s：
+  - 静止：1191 帧，中位 FPS 165.2，P95 6.3ms，P99 6.7ms，最大 7.5ms，>33ms/>50ms 帧 0，长任务 0，Layout 0，heap 5.12MB；
+  - 指针扫 `SceneDock`（78 次/轮）：1191 帧，中位 FPS 165.1，P95 6.3ms，P99 6.4ms，最大 6.7ms，>33ms/>50ms 帧 0，长任务 0，Script 20.2ms，RecalcStyle 29.94ms / 142 次，Layout 0，heap 5.05MB。
+- **文档与测试同步**：新增 `docs/design/LIQUID_GLASS_MATERIAL.md`（v0.1.0，待用户验收，11 节）；`DESIGN_TOKEN_SYSTEM.md` 更新至 v0.1.1；`NAVIGATION_AND_COMPONENTS.md` 更新至 v0.1.1；`README.md` 同步；`design-tokens.test.ts` 新增 4 项（共 21 项，并允许 `border-radius: inherit`）；`components.test.tsx` 新增 2 项（共 10 项）；新增 `frontend/e2e/material.spec.ts` 5 条 × 3 项目 = 15 条。
+
+### 20.3 增改文件
+
+- **新增**：`docs/design/LIQUID_GLASS_MATERIAL.md`；`docs/evidence/task-2.4/material-specimen.html`；`docs/evidence/task-2.4/material-specimen-board.png`；`docs/evidence/task-2.4/performance-audit.json`；`frontend/src/shared/hooks/useGlassSpotlight.ts`；`frontend/e2e/material.spec.ts`；
+- **修改（代码/样式/测试）**：`frontend/src/styles/tokens.css`；`frontend/src/styles/global.css`；`frontend/src/app/AppShell.tsx`；`frontend/src/features/atlas/AtlasHomePage.tsx`；`frontend/src/features/shell/ContextBar.tsx`、`ContextBar.module.css`；`frontend/src/features/shell/MobileBars.tsx`、`MobileBars.module.css`；`frontend/src/features/shell/SearchOverlay.tsx`、`SearchOverlay.module.css`；`frontend/src/shared/components/SceneDock.tsx`、`SceneDock.module.css`；`frontend/src/shared/components/Button.module.css`、`IconButton.module.css`、`Kbd.module.css`、`ModuleTabs.module.css`；`frontend/src/tests/design-tokens.test.ts`；`frontend/src/tests/components.test.tsx`；
+- **修改（规范/治理文档）**：`docs/design/DESIGN_TOKEN_SYSTEM.md`；`docs/design/NAVIGATION_AND_COMPONENTS.md`；`README.md`；`PROJECT_GUIDE.md`（v0.3.4）；`AGENTS.md`；`docs/WORKLOG.md`；
+- **未修改（受保护）**：`docs/product/mvp-acceptance-index.csv`、`docs/design/navigation-route-index.csv`、`docs/design/module-visual-baseline-index.csv`、`assets/references/visual-reference-index.csv`、`data/curation/film-tv-list.txt`、`docs/evidence/task-1.8/visual/*`；后端代码未改。
+
+### 20.4 校验结果
+
+- `tsc --noEmit`：0 error；
+- `eslint .`：0 error；
+- Vitest：**59/59 通过**（8 文件：`design-tokens` 21、`components` 10、`shell` 10、`search` 5、`routeManifest` 5、`webgl` 4、`api` 3、`errorBoundary` 1）；
+- Vite build：成功（669 modules，主 CSS 65.02 kB / gzip 12.82 kB）；
+- Playwright 全量：**81 条，77 通过，4 跳过**（跳过项均为非桌面项目的仅桌面测试；`material.spec.ts` 15 条中 11 执行 / 4 跳过；`/actuator/health` ECONNREFUSED 为后端未启动的预期警告）；运行结束后已 `git checkout -- docs/evidence/task-1.8/visual` 恢复受保护视觉证据；
+- Maven 后端回归（JDK 25，`mvn -B -ntp test`）：**6/6 通过**；
+- 材质样例板复核：1600×2544 PNG，`overflow: 0`、`clipped: []`，实图检查通过；
+- 性能审计：静止与指针扫 `SceneDock` 各 1191 帧，0 长任务、0 超 33ms/50ms 帧、Layout 0；
+- 文档终检：UTF-8 无 BOM、LF、末尾换行、代码围栏成对、相对链接可解析、Markdown 无新增尾随空格（历史 README/AGENTS 硬换行除外）、`git diff --check` 通过（见收尾记录）。
+
+### 20.5 已知问题
+
+- 当前实现为 CSS 近似玻璃（分层渐变 + 模糊 + 指针高光），不等同于 Apple 原生 Liquid Glass 的实时折射/色散；已在 `LIQUID_GLASS_MATERIAL.md` 明确边界，不对外宣称复刻；
+- 性能数据仅在桌面 headless Edge（165Hz 输出、16 核）3 轮短时采样，不能外推为低端移动设备/Safari/Firefox 的真机保证（R-28）；`material.spec.ts` 的 `prefers-reduced-transparency` 也只在 Edge Chromium 通过 CDP 模拟验证（R-13 仍待 Task 2.9 真机/跨浏览器复审）；
+- 桌面首页静止有 2 层可见模糊（ContextBar + dark SceneDock），属于已批准的预算上限；搜索打开时壳层模糊暂停、仅保留 1 层 `glassOverlay`；
+- 深色玻璃（`--glass-dark`）只能叠在深舞台（`ink-950`/`ink-900`/`mineral-700`），禁止叠浅色纸/赭石；玻璃表面正文不能使用 `--text-muted`；
+- 前端 E2E 运行后仍会重写 Task 1.8 受保护视觉截图，已按流程恢复；后续运行全量 E2E 必须重复该恢复步骤；
+- 无未决用户问题。
+
+### 20.6 验收标准对照
+
+| 验收关注点 | 状态 |
+| --- | --- |
+| 材质原型（只用于控制层） | 已交付：`.glassSurface` 四层光学材质、浅/深 tone、`LIQUID_GLASS_MATERIAL.md` 第 1–4 节 |
+| 组件效果 | 已交付：`SceneDock` 深/浅 tone、`ContextBar`、`MobileBars`、`SearchOverlay`、`Button`/`IconButton`/`Kbd`/`ModuleTabs` 内高光，不新增模糊层 |
+| 可读性验证 | 已交付并复算：浅色玻璃最坏深底正文 9.86:1 / 次级 4.97:1，深色玻璃深舞台次级 ≥8.04:1，浅底正文 ≥13.98:1；深色玻璃叠浅纸禁止 |
+| 任意视图可见模糊 ≤2 层 | 已验证：`material.spec.ts` 静止 2 层、搜索 1 层、代表路由 ≤2 层、移动内容区不模糊、reduced-transparency/不支持浏览器 0 层 |
+| 降级可验证 | 已交付：`@supports not`、`prefers-reduced-transparency`、`prefers-reduced-motion` 与 coarse pointer/touch；E2E 通过 CDP 模拟验证 |
+| 性能 | 已交付：3 轮 × 2.4s 静止与交互采样，0 长任务、0 掉帧、Layout 0，`performance-audit.json` 留档；headless 结果边界已声明 |
+| 视觉证据 | 已交付：`docs/evidence/task-2.4/material-specimen-board.png`（1600×2544），真实消费 `tokens.css` + `global.css` |
+| 不提前实现 Task 2.5+ 或业务功能 | 已遵守：未实现动态背景/光场、动画编排、三维原型或业务功能；未改后端/API/DB |
+| 回归与质量门禁 | 已通过：tsc/eslint 0、Vitest 59/59、Playwright 81 条（77 通过 / 4 跳过）、Vite build 成功、Maven 6/6 |
+| 状态文档、提交推送与交付 | 状态文档已同步，提交并推送 `origin/main`；通过 `present_files` 交付规范文档并通过 `<RichMediaCard>` 交付材质样例板；等待用户验收 |
+
+### 20.7 收尾确认
+
+- **Task 2.4 状态**：**待用户验收**（AI 不自行宣布完成）；
+- **Git 同步**：Task 2.4 代码、样式、测试、材质规范、样例板、性能证据与治理状态文档已提交并推送至 `origin/main`（提交哈希见交付报告与 `git log`）；
+- **待用户操作**：请审阅 `docs/design/LIQUID_GLASS_MATERIAL.md`、`docs/evidence/task-2.4/material-specimen-board.png` 与壳层/组件材质效果，确认是否验收 Task 2.4；
+- **下一步**：除非用户明确验收 Task 2.4 并指示继续，不得开始 Task 2.5 动态背景和光场交互原型，也不得提前实现动画编排、三维原型或业务功能。

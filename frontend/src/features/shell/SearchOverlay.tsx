@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useShell } from '../../app/shellContext';
@@ -6,12 +6,21 @@ import { filterShellIndex } from '../../app/shellNav';
 import { CloseIcon, SearchIcon } from '../../shared/components/Icons';
 import { IconButton } from '../../shared/components/IconButton';
 import { Kbd } from '../../shared/components/Kbd';
+import { useGlassSpotlight } from '../../shared/hooks/useGlassSpotlight';
 import styles from './SearchOverlay.module.css';
 
 export function SearchOverlay() {
   const { isSearchOpen, closeSearch } = useShell();
   const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
+  const { ref: panelGlassRef, spotlightProps } = useGlassSpotlight<HTMLDivElement>();
+  const setPanelNode = useCallback(
+    (node: HTMLDivElement | null) => {
+      panelRef.current = node;
+      panelGlassRef.current = node;
+    },
+    [panelGlassRef],
+  );
   const [query, setQuery] = useState('');
   const [wasOpen, setWasOpen] = useState(isSearchOpen);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -116,11 +125,13 @@ export function SearchOverlay() {
           />
 
           <motion.div
-            ref={panelRef}
-            className={`${styles.panel} glassSurface`}
+            ref={setPanelNode}
+            {...spotlightProps}
+            className={`${styles.panel} glassSurface glassOverlay`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="search-dialog-title"
+            data-glass-tone="light"
             initial={{ opacity: 0, y: reduceMotion ? 0 : -12, scale: reduceMotion ? 1 : 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: reduceMotion ? 0 : -8, scale: reduceMotion ? 1 : 0.99 }}

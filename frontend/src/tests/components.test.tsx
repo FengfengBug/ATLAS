@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { renderApp } from './renderApp';
@@ -153,8 +153,44 @@ describe('导航组件', () => {
     );
 
     const group = screen.getByRole('group', { name: '场景控制壳层预览' });
+    expect(group).toHaveAttribute('data-glass-tone', 'light');
     expect(within(group).getByLabelText('图层：待接入')).toHaveTextContent('待接入');
     expect(within(group).getByRole('link', { name: '图例与来源' })).toHaveAttribute('href', '/sources');
+  });
+
+  it('SceneDock 支持深色玻璃材质并保持分组语义', () => {
+    renderWithRouter(
+      <SceneDock label="深色场景控制" tone="dark">
+        <SceneDockItem icon={<SearchIcon />} label="图层">
+          <StatusChip tone="pending" onDark>
+            待接入
+          </StatusChip>
+        </SceneDockItem>
+      </SceneDock>,
+    );
+
+    const group = screen.getByRole('group', { name: '深色场景控制' });
+    expect(group).toHaveAttribute('data-glass-tone', 'dark');
+    expect(group).toHaveClass('glassSurface');
+    expect(within(group).getByText('待接入')).toBeInTheDocument();
+  });
+
+  it('搜索浮层打开时在壳层标记挂起底层玻璃，并给浮层独立玻璃层标记', async () => {
+    const user = userEvent.setup();
+    renderApp(['/']);
+    await screen.findByRole('heading', { level: 1, name: /读懂地球/ });
+
+    const shell = document.querySelector('[data-world="atlas"]');
+    expect(shell).not.toHaveAttribute('data-search-open');
+
+    await user.click(screen.getAllByRole('button', { name: /打开壳层搜索/ })[0]);
+    const dialog = await screen.findByRole('dialog', { name: '壳层搜索' });
+    expect(dialog).toHaveClass('glassSurface', 'glassOverlay');
+    await waitFor(() => expect(shell).toHaveAttribute('data-search-open', 'true'));
+
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: '壳层搜索' })).not.toBeInTheDocument());
+    await waitFor(() => expect(shell).not.toHaveAttribute('data-search-open'));
   });
 
   it('移动端顶栏在子页面提供回到当前世界首页的返回链接', async () => {

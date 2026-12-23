@@ -25,7 +25,7 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   background: var(--glass-strong);
-  box-shadow: var(--shadow-panel);
+  box-shadow: var(--shadow-panel), var(--glass-inner-light);
   overflow: hidden;
 }
 
@@ -54,7 +54,7 @@
 }
 
 .input::placeholder {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .input:focus-visible {
@@ -71,7 +71,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-3-5) var(--space-4-5) var(--space-2);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: var(--type-2xs);
   letter-spacing: var(--tracking-label);
@@ -79,7 +79,7 @@
 }
 
 .resultsHead strong {
-  color: var(--text-secondary);
+  color: var(--text);
   font-weight: var(--weight-semibold);
 }
 
@@ -110,7 +110,7 @@
 }
 
 .resultGroup {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: var(--type-3xs);
   letter-spacing: var(--tracking-label);
@@ -129,7 +129,7 @@
 }
 
 .resultPath {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: var(--type-2xs);
   line-height: var(--leading-heading);
@@ -162,7 +162,7 @@
   padding: var(--space-3) var(--space-4-5);
   border-top: 1px solid var(--line);
   background: var(--surface-search-panel);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--type-xs);
   line-height: var(--leading-ui);
 }

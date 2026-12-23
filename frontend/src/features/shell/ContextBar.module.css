@@ -12,6 +12,7 @@
   padding: 0 clamp(var(--space-4), 2.4vw, var(--space-8));
   background: var(--glass);
   border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-glass-bar), var(--glass-inner-light);
 }
 
 .left {
@@ -51,6 +52,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   background: var(--surface-control-rest);
+  box-shadow: var(--glass-inner-light);
   color: var(--text-secondary);
   font-size: var(--type-sm);
   font-weight: var(--weight-semibold);
@@ -67,10 +69,15 @@
   color: var(--text);
 }
 
+.searchTrigger svg {
+  flex: none;
+  color: var(--world-deep);
+}
+
 .shortcut {
   min-height: var(--space-5-5);
   background: var(--surface-control-active);
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .textLink {
@@ -99,6 +106,7 @@
   padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
   background: var(--ink-900);
+  box-shadow: var(--glass-inner-dark);
   color: var(--paper-25);
   font-size: var(--type-sm);
   font-weight: var(--weight-semibold);

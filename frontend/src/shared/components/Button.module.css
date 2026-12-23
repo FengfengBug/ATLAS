@@ -41,6 +41,7 @@
   background: var(--action-primary-bg);
   color: var(--action-primary-fg);
   border-color: var(--action-primary-border);
+  box-shadow: var(--glass-inner-dark);
 }
 
 .primary:hover:not(:disabled) {
@@ -52,6 +53,7 @@
   background: var(--action-accent-bg);
   color: var(--action-accent-fg);
   border-color: var(--action-accent-border);
+  box-shadow: var(--glass-inner-light);
 }
 
 .accent:hover:not(:disabled) {
@@ -74,6 +76,7 @@
   background: var(--action-on-dark-bg);
   color: var(--action-on-dark-fg);
   border-color: var(--action-on-dark-border);
+  box-shadow: var(--glass-inner-dark);
 }
 
 .ghostDark:hover:not(:disabled) {

@@ -5,6 +5,7 @@ import { ContextBreadcrumb } from '../../shared/components/ContextBreadcrumb';
 import { Kbd } from '../../shared/components/Kbd';
 import { SearchIcon } from '../../shared/components/Icons';
 import { StatusChip } from '../../shared/components/StatusChip';
+import { useGlassSpotlight } from '../../shared/hooks/useGlassSpotlight';
 import styles from './ContextBar.module.css';
 
 export function ContextBar() {
@@ -14,9 +15,15 @@ export function ContextBar() {
   const pageName = route?.pageName ?? '未找到页面';
   const worldHome = getWorldHome(world);
   const shortcut = getSearchShortcutLabel();
+  const { ref, spotlightProps } = useGlassSpotlight<HTMLElement>();
 
   return (
-    <header className={`${styles.bar} glassSurface`}>
+    <header
+      ref={ref}
+      {...spotlightProps}
+      className={`${styles.bar} glassSurface`}
+      data-glass-tone="light"
+    >
       <div className={styles.left}>
         <span className={styles.worldMark} aria-hidden="true" />
         <ContextBreadcrumb
