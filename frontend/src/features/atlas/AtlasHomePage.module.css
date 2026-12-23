@@ -135,6 +135,10 @@
   gap: var(--space-3-5);
 }
 
+.globeParallax {
+  min-width: 0;
+}
+
 .globeCaption {
   display: flex;
   flex-wrap: wrap;

@@ -21,6 +21,10 @@
   outline: none;
 }
 
+.routeView {
+  min-height: 100%;
+}
+
 @media (max-width: 899px) {
   .frame {
     margin-left: 0;

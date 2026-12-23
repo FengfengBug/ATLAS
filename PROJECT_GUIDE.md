@@ -1,12 +1,12 @@
 # ATLAS 项目开发说明书（PROJECT_GUIDE）
 
-> 文档版本：v0.3.5（Task 2.5 待用户验收）\
+> 文档版本：v0.3.6（Task 2.6 待用户验收）\
 > 更新日期：2026-12-23\
 > 适用项目：ATLAS — A Living Atlas of Earth, Places & Culture.\
 > 项目路径：`D:\Project\Java\ATLAS`\
 > GitHub 仓库：<https://github.com/FengfengBug/ATLAS>\
 > 当前阶段：阶段二「视觉设计系统」\
-> 当前任务：Task 2.5 动态背景和光场交互原型\
+> 当前任务：Task 2.6 滚动阻尼、视差与动画系统\
 > 当前状态：**待用户验收**
 
 本文档是 ATLAS 项目的长期事实来源。任何 AI 模型、开发者或协作者在开始工作前，都必须先阅读本文档、`AGENTS.md`、`docs/WORKLOG.md` 以及相关设计与架构资料，不得依赖某个模型的聊天记忆恢复项目上下文。
@@ -23,8 +23,8 @@
 | 开发主体 | Java；在职责清晰、成本可控的前提下，允许采用最合适的其他技术。 |
 | 项目路径 | `D:\Project\Java\ATLAS` |
 | 代码托管 | GitHub：`FengfengBug/ATLAS` |
-| 当前版本阶段 | 阶段二：视觉设计系统（Task 2.5 动态背景和光场交互原型待用户验收；Task 2.4 已验收通过） |
-| 当前交付形态 | Task 1.8 已通过验收：可运行的 Web 应用壳层（React 19 + Vite 8）与 Spring Boot 4.2.1 + Spring Modulith 2.2.0 初始工程骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向、情绪板与模块视觉基准；Task 2.2 已交付 Design Token 系统（Task 2.5 校准后共 438 个唯一 Token）、`DESIGN_TOKEN_SYSTEM.md`、Token 样例板与 Token 化壳层样式（23 项 Design Token 测试）；Task 2.3 已交付 `NAVIGATION_AND_COMPONENTS.md`、共享导航/布局/基础组件与 10 项组件测试；Task 2.4 已交付 `LIQUID_GLASS_MATERIAL.md`、材质样例板、性能审计 JSON、`useGlassSpotlight` 指针高光与 `.glassSurface` 四层光学材质，新增 `material.spec.ts` 15 条三视口 E2E；Task 2.5 已交付 `DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、光场样例板、性能审计 JSON、WebGL1 单 quad 光场 Shader/引擎/输入总线、`LightField` 组件与 10 个光场 Token，新增 `light-field.spec.ts` 18 条三视口 E2E（Vitest 共 67 项通过，Playwright 99 条中 93 通过 / 6 条仅桌面测试跳过）；无业务数据、认证、数据库或外部数据接入 |
+| 当前版本阶段 | 阶段二：视觉设计系统（Task 2.6 滚动阻尼、视差与动画系统待用户验收；Task 2.5 已验收通过） |
+| 当前交付形态 | Task 1.8 已通过验收：可运行的 Web 应用壳层（React 19 + Vite 8）与 Spring Boot 4.2.1 + Spring Modulith 2.2.0 初始工程骨架（仅 `/actuator/health`）；Task 2.1 已交付品牌视觉方向、情绪板与模块视觉基准；Task 2.2 已交付 Design Token 系统（Task 2.6 后共 450 个唯一 Token）、`DESIGN_TOKEN_SYSTEM.md`、Token 样例板与 Token 化壳层样式（24 项 Design Token 测试）；Task 2.3 已交付 `NAVIGATION_AND_COMPONENTS.md`、共享导航/布局/基础组件与 10 项组件测试；Task 2.4 已交付 `LIQUID_GLASS_MATERIAL.md`、材质样例板、性能审计 JSON、`useGlassSpotlight` 指针高光与 `.glassSurface` 四层光学材质，新增 `material.spec.ts` 15 条三视口 E2E；Task 2.5 已交付 `DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、光场样例板、性能审计 JSON、WebGL1 单 quad 光场 Shader/引擎/输入总线、`LightField` 组件与 10 个光场 Token，新增 `light-field.spec.ts` 18 条三视口 E2E（已完成）；Task 2.6 已交付 `SCROLL_AND_MOTION_SYSTEM.md`、动效样例板、性能审计 JSON、`shared/motion/` 运行时、`motion.css`、12 个动效编排 Token、路由视图/滚动进度条与 `motion.spec.ts` 18 条三视口 E2E（Vitest 共 76 项通过，Playwright 117 条中 107 通过 / 10 条跳过）；无业务数据、认证、数据库或外部数据接入 |
 | 长期目标 | 成为结构完整、视觉高级、数据可信、可扩展、可长期维护，并可作为 GitHub 代表作展示的互联网产品 |
 
 ### 1.1 当前不做什么
@@ -359,7 +359,7 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 2. **Desert / 沙漠与大地**：岩褐色、陶土色、沙金色、石灰色、苔藓绿（保留为局部暖色辅助语言）。
 3. **Ethereal / 空灵未来**：深紫灰、雾紫色、银灰色、薄荷灰、柔和冷色（保留为辅助参考，不作主方向）。
 
-**Task 2.2 已定稿，Task 2.4 / 2.5 校准**：唯一事实来源为 `frontend/src/styles/tokens.css` 与 [`docs/design/DESIGN_TOKEN_SYSTEM.md`](docs/design/DESIGN_TOKEN_SYSTEM.md)，共 **438 个唯一 Token**、8 层结构（Primitives / Semantic / Material / Typography / Spacing / Shape / Elevation / Motion）。主表面为暖纸（`paper-25/50/100`）与深墨（`ink-950/900/800`），世界强调为矿绿/赭石/陶土/石板蓝，玻璃仅用于控制层；已修复 `--text-muted`（`#5f6a64`，4.99:1）与赭石小字（`--ochre-700 #855b2c`，5.28:1）AA 对比度问题，并补齐状态语义、数据可视化 8 色分类/连续/发散色板、深底文字层级、焦点环与 reduced-transparency/reduced-motion 降级；`tokens.css` 之外 CSS 的原始颜色、字号、间距、圆角、阴影颜色、模糊与动效字面量已清零。Task 2.4 将 `--glass` alpha 校准为 `0.82`，新增 sheen / refraction / pointer / inner / bar 阴影 Token（15 个）与 `.glassSurface` 四层光学材质；Task 2.5 新增 10 个光场 Token（调色 4、透明度 1、遮罩 4、静态降级底 1），并将 `--light-pointer-x/y`、`--light-pointer-speed`、`--light-scroll`、`--light-input` 纳入运行时变量白名单；完整规则见 [`docs/design/LIQUID_GLASS_MATERIAL.md`](docs/design/LIQUID_GLASS_MATERIAL.md) 与 [`docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`](docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md)。
+**Task 2.2 已定稿，Task 2.4 / 2.5 / 2.6 校准**：唯一事实来源为 `frontend/src/styles/tokens.css` 与 [`docs/design/DESIGN_TOKEN_SYSTEM.md`](docs/design/DESIGN_TOKEN_SYSTEM.md)，共 **450 个唯一 Token**、8 层结构（Primitives / Semantic / Material / Typography / Spacing / Shape / Elevation / Motion）。主表面为暖纸（`paper-25/50/100`）与深墨（`ink-950/900/800`），世界强调为矿绿/赭石/陶土/石板蓝，玻璃仅用于控制层；已修复 `--text-muted`（`#5f6a64`，4.99:1）与赭石小字（`--ochre-700 #855b2c`，5.28:1）AA 对比度问题，并补齐状态语义、数据可视化 8 色分类/连续/发散色板、深底文字层级、焦点环与 reduced-transparency/reduced-motion 降级；`tokens.css` 之外 CSS 的原始颜色、字号、间距、圆角、阴影颜色、模糊与动效字面量已清零。Task 2.4 将 `--glass` alpha 校准为 `0.82`，新增 sheen / refraction / pointer / inner / bar 阴影 Token（15 个）与 `.glassSurface` 四层光学材质；Task 2.5 新增 10 个光场 Token（调色 4、透明度 1、遮罩 4、静态降级底 1），并将 `--light-pointer-x/y`、`--light-pointer-speed`、`--light-scroll`、`--light-input` 纳入运行时变量白名单；Task 2.6 新增 12 个动效编排 Token（揭示/路由进入时长与缓动、揭示位移与错峰、路由位移、四档视差幅度、进度条高度），reduced-motion 下距离归零，并将 `--scroll-progress`、`--scroll-damped`、`--scroll-velocity`、`--parallax-progress` 纳入运行时变量白名单；完整规则见 [`docs/design/LIQUID_GLASS_MATERIAL.md`](docs/design/LIQUID_GLASS_MATERIAL.md)、[`docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`](docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md) 与 [`docs/design/SCROLL_AND_MOTION_SYSTEM.md`](docs/design/SCROLL_AND_MOTION_SYSTEM.md)。
 
 **使用原则**
 
@@ -382,7 +382,7 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 
 **约束**：动态背景必须服务于内容，不能妨碍文字阅读；必须支持 `prefers-reduced-motion`；不得无节制堆叠全屏粒子或高频重渲染。
 
-**Task 2.5 已落地（待用户验收）**：采用 WebGL1（GLSL ES 1.00）单全屏 quad 片元 Shader，只作用于 ATLAS 首页 `.stage` 最底层且不新增玻璃/模糊层；帧率封顶 30fps、后备缓冲 ≤360,000 像素、DPR ≤1.25，输出 clamp 到 `vec3(0.62, 0.58, 0.46)` 并以 0.82 透明度 + 三层遮罩保证最坏边界下全部深色舞台文字 ≥ WCAG 2.2 AA（最弱 `--text-on-dark-faint` 4.73:1）；支持指针视差/flare、滚动纵向相位、`SearchOverlay` 输入脉冲三类响应，遥测仅写白名单本地 CSS 变量与 `data-light-signal`；支持 `no-webgl`、`prefers-reduced-motion`、`prefers-reduced-transparency`、`shader-error`、`context-lost` 五类静态降级；3 阶段 ×3 轮性能审计中 Shader 实际绘制 27.5 / 27.5 / 29.1 draws·s⁻¹、长任务 0。完整规范见 [`docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`](docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md)。
+**Task 2.5 已完成（用户 2026-12-23 回复「继续2.6」验收通过）**：采用 WebGL1（GLSL ES 1.00）单全屏 quad 片元 Shader，只作用于 ATLAS 首页 `.stage` 最底层且不新增玻璃/模糊层；帧率封顶 30fps、后备缓冲 ≤360,000 像素、DPR ≤1.25，输出 clamp 到 `vec3(0.62, 0.58, 0.46)` 并以 0.82 透明度 + 三层遮罩保证最坏边界下全部深色舞台文字 ≥ WCAG 2.2 AA（最弱 `--text-on-dark-faint` 4.73:1）；支持指针视差/flare、滚动纵向相位、`SearchOverlay` 输入脉冲三类响应，遥测仅写白名单本地 CSS 变量与 `data-light-signal`；支持 `no-webgl`、`prefers-reduced-motion`、`prefers-reduced-transparency`、`shader-error`、`context-lost` 五类静态降级；3 阶段 ×3 轮性能审计中 Shader 实际绘制 27.5 / 27.5 / 29.1 draws·s⁻¹、长任务 0。完整规范见 [`docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`](docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md)。
 
 ### 8.5 Liquid Glass 设计原则
 
@@ -436,6 +436,8 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 - 页面区块之间的自然过渡。
 
 必须保留：锚点定位、键盘滚动、弹窗内部滚动、输入框和控件正常操作、移动端触控体验、`prefers-reduced-motion` 无障碍支持。
+
+**Task 2.6 已落地（待用户验收）**：未引入 Lenis/GSAP，采用原生滚动 + 单个应用级轻量运行时 `mountMotionSystem`（passive `scroll`/`resize`、两个 `matchMedia` 变更与 `MutationObserver`，不调用 `preventDefault`、不改写原生滚动位置）；`full`/`lite`/`reduced` 三档按 `prefers-reduced-motion`、粗指针或 `<900px` 自动切换，`full` 下用指数阻尼（`MOTION_DAMPING_RATE=11`、`dt` 截断 50ms、60fps 节流、无过冲、收敛 ≤0.0008 吸附并停 rAF）输出 `--scroll-progress` / `--scroll-damped` / `--scroll-velocity`，至多 12 个视差节点写局部 `--parallax-progress`；`lite` 不启动 rAF/视差，`reduced` 下揭示元素直接可见且 animation/transition/translate 全部关闭。`[data-reveal]` 使用 IntersectionObserver（threshold 0.08、rootMargin `0px 0px -6% 0px`），`AppShell` 路由切换复位滚动到顶部并挂载 `.routeView` 进入动画，ContextBar 底部新增 2px 滚动进度条；不新增玻璃层，不劫持 SearchOverlay 内部滚动。新增 12 个 Token（438→450），Vitest 76/76、Playwright 117 条（107 通过、10 跳过）、3 阶段 ×3 轮性能审计 0 掉帧 / 0 长任务。完整规范见 [`docs/design/SCROLL_AND_MOTION_SYSTEM.md`](docs/design/SCROLL_AND_MOTION_SYSTEM.md)。
 
 ### 8.8 响应式设计与性能要求
 
@@ -535,7 +537,7 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 - 首启 ADMIN 仅通过环境变量种子创建一次，不写日志；P1 外部源默认关闭，Open-Meteo 商业化配置拒绝启用；
 - Docker、Compose 在 Task 3.5/3.7 建立；Nginx/公网 HTTPS/备份/监控在 P2（Task 9.9）；
 - 本地开发拓扑：Vite 5173 代理 `/api` → Spring Boot 8080 + Compose PostgreSQL 5432 / RustFS 9000；演示 profile 由单 JAR 同源托管 SPA；
-- 当前 Task 2.5 仅交付前端动态背景与光场原型（Shader、引擎、输入总线、`LightField`、Token、可读性/性能验证与文档证据），不修改后端与 API，同样不创建数据库、不写 Compose；Docker 安装按用户授权在后续 Task 3.5/3.7 需要时执行。
+- 当前 Task 2.6 仅交付前端滚动、视差与动效编排（运行时、动效样式、Token、reduced-motion 降级、性能与文档证据），不修改后端与 API，同样不创建数据库、不写 Compose；Docker 安装按用户授权在后续 Task 3.5/3.7 需要时执行。
 
 ### 9.7 技术版本策略
 
@@ -696,7 +698,7 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 
 ## 15. 完整开发任务清单
 
-> 状态说明：任务初始均为「未开始」。Task 1.1–2.4 已通过用户验收并标记为「已完成」（Task 1.7 于 2026-12-22 回复「继续1.8」验收通过，12 篇 ADR 更新为「已接受」；Task 1.8 于 2026-12-22 回复「继续执行2.1」验收通过；Task 2.1 于 2026-12-22 回复「继续2.2」验收通过；Task 2.2 于 2026-12-23 回复「继续2.3」验收通过；Task 2.3 于 2026-12-23 回复「通过，继续2.4」验收通过；Task 2.4 于 2026-12-23 回复「确认验收，继续2.5」验收通过）；Task 2.5「动态背景和光场交互原型」待用户验收；其余任务保持「未开始」。原 79 项任务编号与顺序不变，新增 Task 1.8 后任务总数为 80 项（已完成 12、待用户验收 1、未开始 67）。
+> 状态说明：任务初始均为「未开始」。Task 1.1–2.5 已通过用户验收并标记为「已完成」（Task 1.7 于 2026-12-22 回复「继续1.8」验收通过，12 篇 ADR 更新为「已接受」；Task 1.8 于 2026-12-22 回复「继续执行2.1」验收通过；Task 2.1 于 2026-12-22 回复「继续2.2」验收通过；Task 2.2 于 2026-12-23 回复「继续2.3」验收通过；Task 2.3 于 2026-12-23 回复「通过，继续2.4」验收通过；Task 2.4 于 2026-12-23 回复「确认验收，继续2.5」验收通过；Task 2.5 于 2026-12-23 回复「继续2.6」验收通过）；Task 2.6「滚动阻尼、视差与动画系统」待用户验收；其余任务保持「未开始」。原 79 项任务编号与顺序不变，新增 Task 1.8 后任务总数为 80 项（已完成 13、待用户验收 1、未开始 66）。
 
 ### 阶段一：产品定义与项目治理
 
@@ -719,8 +721,8 @@ UI/UX 是本项目最高优先级要求之一。不能因为功能开发方便�
 | 2.2 | 色彩、字体、间距和材质设计 Token 建立 | Design Token 规范与可复用变量 | 已完成 |
 | 2.3 | 导航、布局和基础交互组件设计 | 导航、布局框架、基础组件与状态规范 | 已完成 |
 | 2.4 | Liquid Glass 材质和组件效果实现 | 材质原型、组件效果、性能与可读性验证 | 已完成 |
-| 2.5 | 动态背景和光场交互原型 | Shader 背景、鼠标/输入/滚动响应原型 | 待用户验收 |
-| 2.6 | 滚动阻尼、视差与动画系统 | 滚动阻尼、视差、动效与 reduced-motion 降级 | 未开始 |
+| 2.5 | 动态背景和光场交互原型 | Shader 背景、鼠标/输入/滚动响应原型 | 已完成 |
+| 2.6 | 滚动阻尼、视差与动画系统 | 滚动阻尼、视差、动效与 reduced-motion 降级 | 待用户验收 |
 | 2.7 | ATLAS 三维地球视觉原型 | 三维地球视觉与交互原型、性能降级 | 未开始 |
 | 2.8 | MUSEUM 沉浸式展馆视觉原型 | 展馆空间、展品浏览与过渡原型 | 未开始 |
 | 2.9 | 响应式设计和无障碍交互检查 | 多端适配、键盘/读屏/对比度/降级检查 | 未开始 |
@@ -832,11 +834,11 @@ NEXUS 数字孪生与智能建筑属于未来扩展方向；音乐展馆正式�
 ## 16. 项目当前阶段与当前任务
 
 - **当前阶段**：阶段二「视觉设计系统」；
-- **当前任务**：Task 2.5 动态背景和光场交互原型；
+- **当前任务**：Task 2.6 滚动阻尼、视差与动画系统；
 - **当前状态**：**待用户验收**；
-- **已完成任务**：Task 1.1–2.4（均已明确验收；Task 2.4 于 2026-12-23 回复「确认验收，继续2.5」验收通过）；
-- **本次工作范围（已交付待验收）**：落地 `docs/design/DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`、`docs/evidence/task-2.5/` 光场样例板（1600×2580 PNG，实时渲染同一 Shader）与 `performance-audit.json`；实现 WebGL1 单全屏 quad 片元 Shader（双噪声域扭曲、冷暖光斑、矿层线、指针 flare、输入 ripple、时间量化颗粒与最坏输出 clamp）、`mountLightField` 引擎（30fps 限帧、≤360,000 像素、DPR ≤1.25、可见性暂停、上下文丢失/卸载清理）、`lightFieldBus` 输入总线、`LightField` 组件与遮罩、10 个光场 Token（428→438）及 SearchOverlay 输入脉冲；仅作用于 ATLAS 首页舞台，不新增玻璃层；五类静态降级与三视口 E2E 18 条；Vitest 共 67 项、Playwright 99 条（93 通过、6 条仅桌面测试跳过）、后端回归 6/6；不实现 Task 2.6 完整动效编排、Task 2.7–2.8 三维原型或任何业务功能；
-- **下一项任务**：Task 2.6 滚动阻尼、视差与动画系统（仅在 Task 2.5 经用户验收并明确同意后开始）；
+- **已完成任务**：Task 1.1–2.5（均已明确验收；Task 2.5 于 2026-12-23 回复「继续2.6」验收通过）；
+- **本次工作范围（已交付待验收）**：落地 `docs/design/SCROLL_AND_MOTION_SYSTEM.md`、`docs/evidence/task-2.6/` 动效样例板（1600×2892 PNG）与 `performance-audit.json`；实现 `motionPolicy.ts`（三档模式判定、阻尼/视差纯函数与常量）、`motionEngine.ts`（`mountMotionSystem`：passive 滚动监听、指数阻尼、60fps 节流、rAF 收敛停帧、最多 12 个视差节点、IntersectionObserver 揭示、模式切换与卸载清理）、`motion.css`（reveal / route / parallax / reduced-motion 原语）、12 个动效编排 Token（438→450）及 reduced-motion 距离归零；`AppShell` 路由视图与滚动复位、`ContextBar` 2px 滚动进度条、`AtlasHomePage` / `MuseumOverviewPage` / `PageIntro` / `RoutePlaceholder` 的 reveal 与视差标记；不新增依赖、不劫持原生滚动、不新增玻璃层；Vitest 76/76、Playwright 117 条（107 通过、10 跳过）、性能审计 3 阶段 ×3 轮 0 掉帧 / 0 长任务、后端回归 6/6；不实现 Task 2.7–2.8 三维原型或任何业务功能；
+- **下一项任务**：Task 2.7 ATLAS 三维地球视觉原型（仅在 Task 2.6 经用户验收并明确同意后开始）；
 - **说明**：当前仍不包含数据库、Docker 环境、业务数据接入或任何已上线功能；用户已授权后续任务按需自行安装 Docker 等工具；JDK 25（`D:\Tools\Java\jdk-25.0.5.1+2`）与 Node 24（`C:\nvm4w\nodejs`）已验证可用，详见 WORKLOG 环境记录。
 
 ---

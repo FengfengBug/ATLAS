@@ -11,6 +11,7 @@ import {
 const srcRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tokensCss = readFileSync(path.join(srcRoot, 'styles', 'tokens.css'), 'utf8');
 const globalCss = readFileSync(path.join(srcRoot, 'styles', 'global.css'), 'utf8');
+const motionCss = readFileSync(path.join(srcRoot, 'styles', 'motion.css'), 'utf8');
 
 const rootBlock = tokensCss.split(/\n\[data-world=/)[0];
 const declarations = new Map<string, string>();
@@ -123,6 +124,10 @@ const localRuntimeVars = new Set([
   '--light-pointer-speed',
   '--light-scroll',
   '--light-input',
+  '--scroll-progress',
+  '--scroll-damped',
+  '--scroll-velocity',
+  '--parallax-progress',
 ]);
 
 describe('Design Tokens — 架构与语义完整性', () => {
@@ -599,5 +604,32 @@ describe('Design Tokens — 降级策略与硬编码清零', () => {
     expect([...declarations.keys()].filter((name) => name.startsWith('--space-')).length).toBeGreaterThanOrEqual(35);
     expect([...declarations.keys()].filter((name) => name.startsWith('--type-')).length).toBeGreaterThanOrEqual(25);
     expect([...declarations.keys()].filter((name) => name.startsWith('--status-')).length).toBeGreaterThanOrEqual(25);
+  });
+
+  it('Task 2.6 动效编排 Token、动效原语与 reduced-motion 降级契约', () => {
+    for (const token of [
+      '--dur-reveal',
+      '--dur-page',
+      '--ease-reveal',
+      '--motion-reveal-distance',
+      '--motion-reveal-distance-lite',
+      '--motion-reveal-stagger',
+      '--motion-page-distance',
+      '--motion-parallax-far',
+      '--motion-parallax-near',
+      '--motion-parallax-art',
+      '--motion-parallax-orbit',
+      '--motion-progress-height',
+    ]) {
+      expect(allDefinedTokens.has(token), `${token} 应定义在 tokens.css`).toBe(true);
+    }
+    expect(motionCss).toContain('html[data-motion-mode="full"] [data-reveal]:not([data-reveal-state="visible"])');
+    expect(motionCss).toContain('html[data-motion-mode="lite"] [data-reveal]:not([data-reveal-state="visible"])');
+    expect(motionCss).toContain('animation: atlas-reveal var(--dur-reveal) var(--ease-reveal) both;');
+    expect(motionCss).toContain('animation: atlas-page-enter var(--dur-page) var(--ease-reveal) both;');
+    expect(motionCss).toContain('var(--motion-parallax-orbit)');
+    expect(motionCss).toContain('html[data-motion-mode="reduced"] [data-reveal]');
+    expect(motionCss).toContain('translate: none !important;');
+    expect(tokensCss).toMatch(/@media \(prefers-reduced-motion: reduce\) \{[\s\S]*--motion-parallax-orbit: 0px/);
   });
 });

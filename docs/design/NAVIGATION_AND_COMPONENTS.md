@@ -1,10 +1,10 @@
 # ATLAS 导航、布局与基础组件规范
 
-> 文档版本：v0.1.2（Task 2.3 交付；Task 2.4 同步材质；Task 2.5 同步 SearchOverlay 输入光场信号）\
+> 文档版本：v0.1.3（Task 2.3 交付；Task 2.4 同步材质；Task 2.5 同步 SearchOverlay 输入光场信号；Task 2.6 同步滚动进度与路由视图）\
 > 更新日期：2026-12-23\
-> 状态：已完成（用户 2026-12-23 验收通过；Task 2.4 材质与 Task 2.5 光场边界已同步）\
-> 上游依据：[信息架构](./INFORMATION_ARCHITECTURE.md)、[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[模块视觉基准](./MODULE_VISUAL_BASELINE.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)、[Liquid Glass 材质规范](./LIQUID_GLASS_MATERIAL.md)。\
-> 实现基线：`frontend/src/shared/components/`、`frontend/src/shared/styles/editorial.module.css`、`frontend/src/features/shell/`、`frontend/src/features/museum/MuseumTabs.tsx`、`frontend/src/features/atlas/AtlasHomePage.tsx`。\
+> 状态：已完成（用户 2026-12-23 验收通过；Task 2.4 材质、Task 2.5 光场与 Task 2.6 动效边界已同步）\
+> 上游依据：[信息架构](./INFORMATION_ARCHITECTURE.md)、[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[模块视觉基准](./MODULE_VISUAL_BASELINE.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)、[Liquid Glass 材质规范](./LIQUID_GLASS_MATERIAL.md)、[滚动与动效系统规范](./SCROLL_AND_MOTION_SYSTEM.md)。\
+> 实现基线：`frontend/src/shared/components/`、`frontend/src/shared/styles/editorial.module.css`、`frontend/src/shared/motion/`、`frontend/src/styles/motion.css`、`frontend/src/features/shell/`、`frontend/src/features/museum/MuseumTabs.tsx`、`frontend/src/features/atlas/AtlasHomePage.tsx`。\
 > 视觉样例：[Task 2.3 组件样例板](../evidence/task-2.3/component-specimen.html)。
 
 ## 0. 范围与边界
@@ -79,6 +79,7 @@ Task 2.3 把 Task 2.1 的品牌方向和 Task 2.2 的设计 Token 落成一套�
 - 左侧：8px 世界色圆点（`--world-accent` + 外环）+ 面包屑。
 - 右侧：状态胶囊（仅 ≥1220px 显示「界面壳层预览 · 数据未接入」）、搜索触发按钮（含快捷键键帽，≤1100px 隐藏键帽）、来源、关于、登录主入口。
 - 搜索触发按钮保持 36px 可点区域，采用描边胶囊，不与登录按钮争夺强调色。
+- 滚动进度条（Task 2.6 新增）：顶栏底缘 2px `--motion-progress-height` 赭石细线，`transform: scaleX(var(--scroll-progress, 0))` 由全局滚动运行时驱动，`aria-hidden="true"`、`data-testid="scroll-progress"`；不新增独立 DOM 层级之外的布局占位，移动端顶栏不显示。
 
 **ContextBreadcrumb 规则**
 
@@ -141,7 +142,7 @@ Task 2.3 把 Task 2.1 的品牌方向和 Task 2.2 的设计 Token 落成一套�
 - 结果：只索引壳层页面（当前 18 个入口），每行显示分组、页面名、路径；实时过滤，头部 `role="status"` 报告「显示 X / 18 个入口」。
 - 空态：显示「没有匹配的壳层入口」及可执行提示；不伪造内容结果。
 - 底部键位：使用共享 `Kbd` 标注 Esc / Enter / Tab。
-- 动效：Motion 进出场时长由 `useReducedMotion` 控制，减少动态偏好下为 0；后续 Task 2.6 统一编排时保持该语义。
+- 动效（Task 2.6 同步）：Motion 进出场时长由 `useReducedMotion` 控制，减少动态偏好下为 0；Task 2.6 全局滚动运行时只监听 `window` 滚动，不劫持 SearchOverlay 内部结果列表或输入框的滚轮/键盘/触控滚动，也不改变既有焦点陷阱与 Esc 关闭语义。详见 [`SCROLL_AND_MOTION_SYSTEM.md`](./SCROLL_AND_MOTION_SYSTEM.md)。
 - 材质（Task 2.4 更新）：面板使用 `.glassSurface.glassOverlay` + `data-glass-tone="light"`，是浮层打开时唯一保留模糊的玻璃层；`AppShell` 写入 `data-search-open="true"` 后壳层玻璃暂停模糊。面板同时挂载 `panelRef`（焦点陷阱）与 spotlight ref，通过合并回调保证焦点陷阱覆盖输入框与关闭按钮；`--text-muted` 占位符/结果路径/页脚改用 `--text-secondary` 或 `--text`。
 - 光场信号（Task 2.5 更新）：查询非空时调用 `emitLightFieldInput(query.length)` 派发 `atlas:light-field-input`，由首页 `LightField` 订阅并产生输入脉冲；不改变过滤、结果渲染、焦点陷阱、Esc 关闭或路由跳转语义；不新增玻璃层。详见 [`DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md`](./DYNAMIC_BACKGROUND_AND_LIGHT_FIELD.md)。
 
@@ -194,6 +195,13 @@ Task 2.3 统一口径：**壳层形态切换点为 900px**；内容网格在已�
 - 玻璃只用于**控制层**：顶栏、搜索浮层、场景控制条、移动上下栏；正文卡片一律实色纸面（`--surface-card`、`--paper-25` 等）+ 1px `--line` + 最多 `--shadow-card`。
 - 同一视图最多两层玻璃（如 ContextBar 与 SearchOverlay 不同时作为主要视觉，浮层打开时覆盖顶栏）。
 - 任何玻璃层必须有 `prefers-reduced-transparency` 降级；不使用 `backdrop-filter` 装饰内容卡片。
+- Task 2.6 的滚动运行时与动效层不新增任何玻璃/模糊层，玻璃预算仍为「每视图 ≤2 层，搜索打开时 1 层」。
+
+### 3.5 路由视图与滚动编排（Task 2.6 同步）
+
+- `AppShell` 在 `main` 内以 `key={location.pathname}` 渲染 `.routeView`（`data-route-view`），路由切换时挂载页面进入动画并执行 `window.scrollTo({ top: 0, left: 0, behavior: 'instant' })`，不使用平滑滚动劫持。
+- 应用根节点标记 `data-motion-root="true"`；滚动运行时只以 passive 监听器读取原生滚动位置，输出 `--scroll-progress` / `--scroll-damped` / `--scroll-velocity` 与至多 12 个视差节点的局部 `--parallax-progress`，不调用 `preventDefault`、不改写 `scrollTop`。
+- `[data-reveal]` 与 `[data-reveal-order="1..5"]` 仅控制入场透明度/位移；reduced 模式下直接可见。三档模式（full / lite / reduced）与 900px 壳层断点对齐，详细契约见 [`SCROLL_AND_MOTION_SYSTEM.md`](./SCROLL_AND_MOTION_SYSTEM.md)。
 
 ## 4. 基础组件规范
 
@@ -307,7 +315,7 @@ Task 2.3 统一口径：**壳层形态切换点为 900px**；内容网格在已�
 | 单键快捷键 | 不绑定；避免与输入、读屏与浏览器快捷键冲突 |
 
 - **独立快捷键帮助页评估（IA §11.3 遗留 6）**：不新增独立页面或导航入口。`/about` 的「键盘与导航」区作为唯一权威表，搜索浮层底部展示当前上下文键位，以控制导航层级。后续如新增沉浸/三维专属快捷键，先在 `/about` 更新再在对应场景内提示。
-- **降级**：`prefers-reduced-motion` 下滚动与过渡降至即时、按钮位移取消、加载环停下；`prefers-reduced-transparency` 下玻璃变量回退为不透明纸/墨并把模糊设为 0px。
+- **降级**：`prefers-reduced-motion` 下滚动与过渡降至即时（`--dur-instant`、动效距离归零）、按钮位移取消、加载环停下、揭示元素直接可见且无视差；`prefers-reduced-transparency` 下玻璃变量回退为不透明纸/墨并把模糊设为 0px。Task 2.6 另有 `lite` 档（粗指针或 <900px）关闭 rAF/视差，详见 [`SCROLL_AND_MOTION_SYSTEM.md`](./SCROLL_AND_MOTION_SYSTEM.md)。
 
 ## 7. 实现对照
 
@@ -322,6 +330,8 @@ Task 2.3 统一口径：**壳层形态切换点为 900px**；内容网格在已�
 | PageFrame | `shared/components/PageFrame.tsx` | 页面级 `shell.test.tsx` / `search.test.tsx` | About、Auth、Me、Search、Sources、RoutePlaceholder、MusicComingSoon |
 | 移动返回入口 | `features/shell/MobileBars.tsx` | `components.test.tsx` | 所有非世界首页的移动页面 |
 | 搜索浮层 | `features/shell/SearchOverlay.tsx` | `search.test.tsx`、`shell.test.tsx` | AppShell 全局 |
+| 滚动进度条 | `features/shell/ContextBar.tsx` | `motionSystem.test.tsx`、`motion.spec.ts` | ContextBar（桌面） |
+| 路由视图与滚动复位 | `app/AppShell.tsx` | `shell.test.tsx`、`motionSystem.test.tsx`、`motion.spec.ts` | 所有公众路由 |
 
 ## 8. 验收清单
 
@@ -342,5 +352,5 @@ Task 2.3 统一口径：**壳层形态切换点为 900px**；内容网格在已�
 2. **移动端深层面包屑**：当前路由最大深度 2，顶栏只显示当前页 + 返回；接入城市详情/展馆作品等 ≥3 级路径时，按第 2.3 节契约扩展为后两级。
 3. **通用表单控件**：待首个真实表单任务实现，规则见第 4.7 节；当前登录/注册继续保持无输入框的诚实空态。
 4. **ReturnChip / ImmersiveExit**：契约已定义，等待真实沉浸页面接入；不提前放空组件。
-5. **Liquid Glass 与动效编排**：Task 2.4 已在结构与语义不变的前提下完成玻璃控制层材质深化，外观参数以 [`LIQUID_GLASS_MATERIAL.md`](./LIQUID_GLASS_MATERIAL.md) 与 `tokens.css` 为准；Task 2.6 统一动画 Token 时需覆盖搜索浮层、按钮、SceneDock 的 reduced-motion 行为，并保持指针高光不变成自动循环动画。
+5. **Liquid Glass 与动效编排**：Task 2.4 已在结构与语义不变的前提下完成玻璃控制层材质深化，外观参数以 [`LIQUID_GLASS_MATERIAL.md`](./LIQUID_GLASS_MATERIAL.md) 与 `tokens.css` 为准；Task 2.6 已完成滚动阻尼、揭示、视差与路由进入编排并在 reduced-motion 下关闭，覆盖搜索浮层、按钮、SceneDock 的 reduced-motion 行为，指针高光保持事件驱动而非自动循环动画；Task 2.6 交付待用户验收，详见 [`SCROLL_AND_MOTION_SYSTEM.md`](./SCROLL_AND_MOTION_SYSTEM.md)。
 6. **视觉证据**：`docs/evidence/task-2.3/component-specimen.html` 与截图基于实际 Token 渲染，作为本任务状态的视觉对照；不替代 E2E 与单元测试。

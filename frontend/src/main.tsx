@@ -7,6 +7,7 @@ import { ShellProvider } from './app/ShellProvider';
 import { routes } from './app/routes';
 import './styles/tokens.css';
 import './styles/global.css';
+import './styles/motion.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

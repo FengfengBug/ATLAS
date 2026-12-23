@@ -1,0 +1,479 @@
+{
+  "task": "2.6 Scroll damping, parallax and motion orchestration",
+  "capturedAt": "2026-12-23T05:25:11.345Z",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "hardwareConcurrency": 16,
+    "deviceMemoryGB": 16,
+    "prefersReducedMotion": false,
+    "coarsePointer": false,
+    "motionMode": "full",
+    "motionReady": "true",
+    "parallax": [
+      {
+        "variant": "art",
+        "tag": "svg"
+      },
+      {
+        "variant": "art",
+        "tag": "svg"
+      },
+      {
+        "variant": "art",
+        "tag": "svg"
+      },
+      {
+        "variant": "art",
+        "tag": "svg"
+      }
+    ],
+    "revealCount": 6,
+    "revealAllVisible": true
+  },
+  "method": {
+    "tool": "Playwright (Edge channel) + Chromium CDP Performance domain + PerformanceObserver(longtask) + requestAnimationFrame sampler + CSSStyleDeclaration.setProperty instrumentation for scroll motion variables",
+    "page": "http://127.0.0.1:4173/museum (production Vite preview build, 1440x900 DPR 1)",
+    "rounds": 3,
+    "phases": {
+      "idleBaseline": "2.4s rAF sampling at scroll top with no interaction; expects zero scroll-motion variable writes.",
+      "scrollInteraction": "2.4s rAF sampling while mouse wheel scrolls down/up through the museum overview; measures damping loop, progress sync and four SVG art parallax layers.",
+      "settledIdle": "1.8s rAF sampling after scroll stops; verifies damping settles to idle and no motion variable writes continue."
+    },
+    "note": "Headless browser timings indicate relative rendering cost only; they are not a substitute for physical low-end device profiling. Motion variable writes count --scroll-progress, --scroll-damped and --parallax-progress updates only."
+  },
+  "limitations": [
+    "Only Windows Edge 159 headless (Chromium) on this machine; no Safari, Firefox, integrated GPU or low-end mobile device data.",
+    "Lite and reduced modes intentionally do not run the rAF damping loop or parallax updates; this audit focuses on the most expensive full desktop mode.",
+    "Reveal transitions were warmed up before measurement so phases isolate steady-state scroll orchestration rather than first-time reveal animation."
+  ],
+  "results": {
+    "idleBaseline": {
+      "summary": {
+        "rounds": 3,
+        "totalFrames": 1191,
+        "medianFps": 165.1,
+        "worstP95FrameMs": 6.3,
+        "worstP99FrameMs": 6.4,
+        "worstMaxFrameMs": 6.8,
+        "totalFramesOver33ms": 0,
+        "totalFramesOver50ms": 0,
+        "totalLongTasks": 0,
+        "worstLongTaskMs": 0,
+        "medianMotionWrites": 0,
+        "medianTaskDurationMs": 60.8,
+        "medianScriptDurationMs": 8.1,
+        "medianRecalcStyleDurationMs": 0,
+        "medianLayoutDurationMs": 0,
+        "medianRecalcStyleCount": 0,
+        "medianLayoutCount": 0,
+        "medianHeapUsedMBAfter": 4.1
+      },
+      "rounds": [
+        {
+          "name": "idleBaseline-round1",
+          "type": "idle",
+          "durationMs": 2400,
+          "elapsedMs": 2408,
+          "frames": {
+            "frames": 397,
+            "windowMs": 2404.5,
+            "fps": 165.1,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.3,
+            "p99FrameMs": 6.4,
+            "maxFrameMs": 6.6,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 0,
+          "motionWrites": 0,
+          "lastScrollState": "idle",
+          "lastProgress": 0,
+          "lastDamped": 0,
+          "lastScrollY": 0,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 65.5,
+            "scriptDurationMs": 9.4,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 0,
+            "layoutCount": 0,
+            "recalcStyleCount": 0,
+            "heapUsedMBAfter": 4.9
+          }
+        },
+        {
+          "name": "idleBaseline-round2",
+          "type": "idle",
+          "durationMs": 2400,
+          "elapsedMs": 2407,
+          "frames": {
+            "frames": 397,
+            "windowMs": 2404.2,
+            "fps": 165.1,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.3,
+            "maxFrameMs": 6.4,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 0,
+          "motionWrites": 0,
+          "lastScrollState": "idle",
+          "lastProgress": 0,
+          "lastDamped": 0,
+          "lastScrollY": 0,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 60.8,
+            "scriptDurationMs": 8.1,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 0,
+            "layoutCount": 0,
+            "recalcStyleCount": 0,
+            "heapUsedMBAfter": 4.1
+          }
+        },
+        {
+          "name": "idleBaseline-round3",
+          "type": "idle",
+          "durationMs": 2400,
+          "elapsedMs": 2406,
+          "frames": {
+            "frames": 397,
+            "windowMs": 2404,
+            "fps": 165.1,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.4,
+            "maxFrameMs": 6.8,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 0,
+          "motionWrites": 0,
+          "lastScrollState": "idle",
+          "lastProgress": 0,
+          "lastDamped": 0,
+          "lastScrollY": 0,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 60.7,
+            "scriptDurationMs": 8.1,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 0,
+            "layoutCount": 0,
+            "recalcStyleCount": 0,
+            "heapUsedMBAfter": 4.09
+          }
+        }
+      ]
+    },
+    "scrollInteraction": {
+      "summary": {
+        "rounds": 3,
+        "totalFrames": 1149,
+        "medianFps": 159.5,
+        "worstP95FrameMs": 6.3,
+        "worstP99FrameMs": 12.2,
+        "worstMaxFrameMs": 12.3,
+        "totalFramesOver33ms": 0,
+        "totalFramesOver50ms": 0,
+        "totalLongTasks": 0,
+        "worstLongTaskMs": 0,
+        "medianMotionWrites": 496,
+        "medianTaskDurationMs": 518.9,
+        "medianScriptDurationMs": 21.8,
+        "medianRecalcStyleDurationMs": 392.6,
+        "medianLayoutDurationMs": 0,
+        "medianRecalcStyleCount": 456,
+        "medianLayoutCount": 0,
+        "medianHeapUsedMBAfter": 4.4
+      },
+      "rounds": [
+        {
+          "name": "scrollInteraction-round1",
+          "type": "scroll",
+          "durationMs": 2400,
+          "elapsedMs": 2430,
+          "frames": {
+            "frames": 382,
+            "windowMs": 2405.7,
+            "fps": 158.8,
+            "meanFrameMs": 6.3,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.3,
+            "p99FrameMs": 12.2,
+            "maxFrameMs": 12.3,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 39,
+          "motionWrites": 495,
+          "lastScrollState": "scrolling",
+          "lastProgress": 0.2163,
+          "lastDamped": 0.4443,
+          "lastScrollY": 149,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 518.9,
+            "scriptDurationMs": 24.1,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 392.6,
+            "layoutCount": 0,
+            "recalcStyleCount": 456,
+            "heapUsedMBAfter": 5.24
+          }
+        },
+        {
+          "name": "scrollInteraction-round2",
+          "type": "scroll",
+          "durationMs": 2400,
+          "elapsedMs": 2429,
+          "frames": {
+            "frames": 383,
+            "windowMs": 2401.1,
+            "fps": 159.5,
+            "meanFrameMs": 6.27,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.3,
+            "p99FrameMs": 12.1,
+            "maxFrameMs": 12.2,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 39,
+          "motionWrites": 496,
+          "lastScrollState": "scrolling",
+          "lastProgress": 0.2163,
+          "lastDamped": 0.432,
+          "lastScrollY": 149,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 523.6,
+            "scriptDurationMs": 21.8,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 403.82,
+            "layoutCount": 0,
+            "recalcStyleCount": 455,
+            "heapUsedMBAfter": 4.4
+          }
+        },
+        {
+          "name": "scrollInteraction-round3",
+          "type": "scroll",
+          "durationMs": 2400,
+          "elapsedMs": 2431,
+          "frames": {
+            "frames": 384,
+            "windowMs": 2402.6,
+            "fps": 159.8,
+            "meanFrameMs": 6.27,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.3,
+            "p99FrameMs": 12.1,
+            "maxFrameMs": 12.2,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 39,
+          "motionWrites": 496,
+          "lastScrollState": "scrolling",
+          "lastProgress": 0.2192,
+          "lastDamped": 0.4465,
+          "lastScrollY": 151,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 503.6,
+            "scriptDurationMs": 20.7,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 384.5,
+            "layoutCount": 0,
+            "recalcStyleCount": 457,
+            "heapUsedMBAfter": 4.38
+          }
+        }
+      ]
+    },
+    "settledIdle": {
+      "summary": {
+        "rounds": 3,
+        "totalFrames": 893,
+        "medianFps": 165.1,
+        "worstP95FrameMs": 6.2,
+        "worstP99FrameMs": 6.4,
+        "worstMaxFrameMs": 13.8,
+        "totalFramesOver33ms": 0,
+        "totalFramesOver50ms": 0,
+        "totalLongTasks": 0,
+        "worstLongTaskMs": 0,
+        "medianMotionWrites": 0,
+        "medianTaskDurationMs": 46.8,
+        "medianScriptDurationMs": 6.1,
+        "medianRecalcStyleDurationMs": 0,
+        "medianLayoutDurationMs": 0,
+        "medianRecalcStyleCount": 0,
+        "medianLayoutCount": 0,
+        "medianHeapUsedMBAfter": 4.01
+      },
+      "rounds": [
+        {
+          "name": "settledIdle-round1",
+          "type": "idle",
+          "durationMs": 1800,
+          "elapsedMs": 1804,
+          "frames": {
+            "frames": 297,
+            "windowMs": 1800.3,
+            "fps": 165,
+            "meanFrameMs": 6.08,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.3,
+            "maxFrameMs": 13.8,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 0,
+          "motionWrites": 0,
+          "lastScrollState": "idle",
+          "lastProgress": 0.2163,
+          "lastDamped": 0.2163,
+          "lastScrollY": 149,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 46.8,
+            "scriptDurationMs": 6.1,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 0,
+            "layoutCount": 0,
+            "recalcStyleCount": 0,
+            "heapUsedMBAfter": 4.02
+          }
+        },
+        {
+          "name": "settledIdle-round2",
+          "type": "idle",
+          "durationMs": 1800,
+          "elapsedMs": 1806,
+          "frames": {
+            "frames": 298,
+            "windowMs": 1804.5,
+            "fps": 165.1,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.4,
+            "maxFrameMs": 6.9,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 0,
+          "motionWrites": 0,
+          "lastScrollState": "idle",
+          "lastProgress": 0.2163,
+          "lastDamped": 0.2163,
+          "lastScrollY": 149,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 47.1,
+            "scriptDurationMs": 6.1,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 0,
+            "layoutCount": 0,
+            "recalcStyleCount": 0,
+            "heapUsedMBAfter": 4
+          }
+        },
+        {
+          "name": "settledIdle-round3",
+          "type": "idle",
+          "durationMs": 1800,
+          "elapsedMs": 1805,
+          "frames": {
+            "frames": 298,
+            "windowMs": 1802.9,
+            "fps": 165.3,
+            "meanFrameMs": 6.06,
+            "p50FrameMs": 6.1,
+            "p95FrameMs": 6.2,
+            "p99FrameMs": 6.3,
+            "maxFrameMs": 6.8,
+            "framesOver33ms": 0,
+            "framesOver50ms": 0
+          },
+          "interactions": 0,
+          "motionWrites": 0,
+          "lastScrollState": "idle",
+          "lastProgress": 0.2192,
+          "lastDamped": 0.2192,
+          "lastScrollY": 151,
+          "longTasks": {
+            "supported": true,
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "cdp": {
+            "taskDurationMs": 45,
+            "scriptDurationMs": 5.9,
+            "layoutDurationMs": 0,
+            "recalcStyleDurationMs": 0,
+            "layoutCount": 0,
+            "recalcStyleCount": 0,
+            "heapUsedMBAfter": 4.01
+          }
+        }
+      ]
+    }
+  }
+}

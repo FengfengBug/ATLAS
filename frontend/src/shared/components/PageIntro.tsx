@@ -11,7 +11,7 @@ interface PageIntroProps {
 
 export function PageIntro({ eyebrow, title, lede, aside, titleId = 'page-title' }: PageIntroProps) {
   return (
-    <header className={styles.intro}>
+    <header className={styles.intro} data-reveal>
       <div className={styles.main}>
         <p className="eyebrow">{eyebrow}</p>
         <h1 id={titleId} className={styles.title}>

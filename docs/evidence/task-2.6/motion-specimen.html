@@ -1,0 +1,1553 @@
+<!doctype html>
+<html lang="zh-CN" data-motion-mode="full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ATLAS · Task 2.6 滚动、视差与动效编排样例板</title>
+    <link rel="stylesheet" href="../../../frontend/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../../frontend/src/styles/global.css" />
+    <link rel="stylesheet" href="../../../frontend/src/styles/motion.css" />
+    <style>
+      .board,
+      .board * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--ink-950);
+      }
+
+      body {
+        font-family: var(--font-sans);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .board {
+        width: 1600px;
+        padding: 34px 46px 26px;
+        background:
+          radial-gradient(circle at 94% 0%, rgba(47, 107, 100, 0.1), transparent 28%),
+          radial-gradient(circle at 2% 38%, rgba(187, 134, 73, 0.08), transparent 24%),
+          var(--paper-50);
+      }
+
+      .topline {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 36px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line-strong);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-2xs);
+        font-weight: var(--weight-semibold);
+        letter-spacing: var(--tracking-widest);
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 22px;
+        height: 1px;
+        background: var(--mineral-600);
+      }
+
+      h1 {
+        margin: 8px 0 0;
+        font-family: var(--font-serif);
+        font-size: 38px;
+        font-weight: var(--weight-semibold);
+        line-height: 1.1;
+        letter-spacing: var(--tracking-display);
+      }
+
+      .subtitle {
+        max-width: 860px;
+        margin-top: 9px;
+        color: var(--text-secondary);
+        font-size: var(--type-body);
+        line-height: 1.6;
+      }
+
+      .top-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 7px;
+        max-width: 540px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 27px;
+        padding: 0 11px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-pill);
+        background: var(--paper-25);
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .tag strong {
+        color: var(--text);
+      }
+
+      .section {
+        margin-top: 20px;
+      }
+
+      .sectionHead {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 10px;
+      }
+
+      .sectionHead h2 {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 21px;
+        font-weight: var(--weight-semibold);
+        letter-spacing: -0.01em;
+      }
+
+      .sectionHead span {
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-2xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      /* ---------- 01 Live stage ---------- */
+      .stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 520px;
+        height: 478px;
+        overflow: hidden;
+        border-radius: var(--radius-xl);
+        background:
+          radial-gradient(circle at 78% 18%, rgba(47, 107, 100, 0.26), transparent 44%),
+          radial-gradient(circle at 8% 90%, rgba(187, 134, 73, 0.14), transparent 38%),
+          var(--ink-950);
+        isolation: isolate;
+      }
+
+      .stageCopy {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: 34px 38px 28px 40px;
+        color: var(--text-on-dark);
+      }
+
+      .stageEyebrow {
+        margin: 0 0 14px;
+        color: var(--status-on-dark-fg);
+        font-family: var(--font-mono);
+        font-size: var(--type-2xs);
+        font-weight: var(--weight-semibold);
+        letter-spacing: var(--tracking-widest);
+        text-transform: uppercase;
+      }
+
+      .stageCopy h3 {
+        max-width: 600px;
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 30px;
+        font-weight: var(--weight-semibold);
+        line-height: 1.22;
+        letter-spacing: var(--tracking-display);
+      }
+
+      .stageLedger {
+        max-width: 640px;
+        margin: 12px 0 18px;
+        color: var(--text-on-dark-secondary);
+        font-size: var(--type-sm);
+        line-height: 1.65;
+      }
+
+      .readout {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .readoutCell {
+        min-width: 0;
+        padding: 10px 11px 9px;
+        border: 1px solid var(--paper-a10);
+        border-radius: var(--radius-md);
+        background: var(--surface-on-dark-subtle);
+      }
+
+      .readoutCell span {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--text-on-dark-quiet);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .readoutCell strong {
+        display: block;
+        overflow: hidden;
+        color: var(--text-on-dark-strong);
+        font-family: var(--font-mono);
+        font-size: 15px;
+        font-weight: var(--weight-semibold);
+        line-height: 1.2;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .readoutCell strong.accent {
+        color: var(--mineral-200);
+      }
+
+      .progressBlock {
+        margin-top: 16px;
+      }
+
+      .progressRow {
+        display: grid;
+        grid-template-columns: 92px minmax(0, 1fr) 64px;
+        align-items: center;
+        gap: 10px;
+        margin-top: 7px;
+      }
+
+      .progressRow span {
+        color: var(--text-on-dark-quiet);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .progressRow em {
+        color: var(--text-on-dark-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        font-style: normal;
+        text-align: right;
+      }
+
+      .barTrack {
+        height: 6px;
+        overflow: hidden;
+        border-radius: var(--radius-pill);
+        background: var(--paper-a10);
+      }
+
+      .barFill {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--text-on-dark-faint);
+        transition: none;
+      }
+
+      .barFill.damped {
+        background: linear-gradient(90deg, var(--mineral-500), var(--ochre-400));
+      }
+
+      .snapshot {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: auto;
+        padding-top: 15px;
+        border-top: 1px solid var(--paper-a10);
+        color: var(--text-on-dark-soft);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: 0.02em;
+      }
+
+      .snapshot strong {
+        color: var(--ochre-300);
+        font-weight: var(--weight-semibold);
+      }
+
+      .snapshot b {
+        color: var(--text-on-dark-strong);
+        font-weight: var(--weight-medium);
+      }
+
+      .demoPanel {
+        position: relative;
+        margin: 20px 22px 20px 0;
+        overflow: hidden;
+        border: 1px solid var(--paper-a10);
+        border-radius: var(--radius-lg);
+        background: var(--ink-900);
+      }
+
+      .demoOrbit {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .demoOrbit::after {
+        content: "";
+        position: absolute;
+        top: 42px;
+        right: -140px;
+        width: 430px;
+        height: 430px;
+        border: 1px solid var(--paper-a14);
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 34px var(--paper-a06),
+          0 0 0 70px rgba(241, 236, 223, 0.04);
+      }
+
+      .demoScroll {
+        position: relative;
+        z-index: 1;
+        height: 100%;
+        overflow-y: auto;
+        scrollbar-width: none;
+      }
+
+      .demoScroll::-webkit-scrollbar {
+        display: none;
+      }
+
+      .demoCanvas {
+        min-height: 1190px;
+        padding: 24px 22px 32px;
+      }
+
+      .demoCaption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+        color: var(--text-on-dark-quiet);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .demoCaption b {
+        color: var(--mineral-200);
+        font-weight: var(--weight-semibold);
+      }
+
+      .demoCard {
+        position: relative;
+        margin-bottom: 22px;
+        padding: 22px 22px 20px;
+        overflow: hidden;
+        border: 1px solid var(--paper-a10);
+        border-radius: var(--radius-lg);
+        background:
+          linear-gradient(155deg, rgba(47, 107, 100, 0.3), transparent 56%),
+          var(--ink-800);
+        color: var(--text-on-dark);
+      }
+
+      .demoCard.ochre {
+        background:
+          linear-gradient(155deg, rgba(187, 134, 73, 0.24), transparent 58%),
+          var(--ink-800);
+      }
+
+      .demoCard.clay {
+        background:
+          linear-gradient(155deg, rgba(167, 97, 77, 0.24), transparent 58%),
+          var(--ink-800);
+      }
+
+      .demoCardArt {
+        width: 100%;
+        height: 96px;
+        margin-bottom: 16px;
+        color: var(--paper-a42);
+      }
+
+      .demoCard h4 {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 22px;
+        font-weight: var(--weight-semibold);
+        letter-spacing: -0.01em;
+      }
+
+      .demoCard p {
+        margin: 7px 0 0;
+        color: var(--text-on-dark-secondary);
+        font-size: var(--type-sm);
+        line-height: 1.55;
+      }
+
+      .demoMeta {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 16px;
+        padding-top: 12px;
+        border-top: 1px solid var(--paper-a10);
+        color: var(--text-on-dark-quiet);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .demoMeta b {
+        color: var(--text-on-dark-strong);
+        font-weight: var(--weight-medium);
+      }
+
+      .demoGap {
+        height: 310px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-on-dark-faint);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      /* ---------- 02 Modes ---------- */
+      .modeGrid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .modeCard {
+        position: relative;
+        overflow: hidden;
+        padding: 17px 18px 16px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+      }
+
+      .modeCard::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--mineral-500);
+      }
+
+      .modeCard.lite::before {
+        background: var(--ochre-500);
+      }
+
+      .modeCard.reduced::before {
+        background: var(--ink-500);
+      }
+
+      .modeTop {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .modeName {
+        font-family: var(--font-mono);
+        font-size: 26px;
+        font-weight: var(--weight-semibold);
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+
+      .modeBadge {
+        padding: 4px 9px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-pill);
+        background: var(--paper-50);
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .modeHeadline {
+        margin: 10px 0 0;
+        color: var(--text);
+        font-size: var(--type-sm);
+        font-weight: var(--weight-semibold);
+        line-height: 1.45;
+      }
+
+      .modeList {
+        margin: 10px 0 0;
+        padding: 10px 0 0;
+        border-top: 1px solid var(--line-soft);
+        list-style: none;
+      }
+
+      .modeList li {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 4px 0;
+        color: var(--text-secondary);
+        font-size: var(--type-xs);
+        line-height: 1.45;
+      }
+
+      .modeList b {
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        font-weight: var(--weight-medium);
+        letter-spacing: 0.01em;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      /* ---------- 03 Damping ---------- */
+      .split {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 12px;
+      }
+
+      .card {
+        min-width: 0;
+        padding: 17px 18px 16px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+      }
+
+      .cardTitle {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 10px;
+      }
+
+      .cardTitle h3 {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 17px;
+        font-weight: var(--weight-semibold);
+      }
+
+      .cardTitle span {
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .chartWrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 156px;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .chartWrap svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .formulaBox {
+        padding: 12px 13px;
+        border: 1px solid var(--line-soft);
+        border-radius: var(--radius-md);
+        background: var(--paper-50);
+      }
+
+      .formulaBox span {
+        display: block;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .formulaBox strong {
+        display: block;
+        margin-top: 5px;
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-sm);
+        font-weight: var(--weight-semibold);
+        line-height: 1.45;
+      }
+
+      .formulaBox p {
+        margin: 8px 0 0;
+        color: var(--text-secondary);
+        font-size: var(--type-xs);
+        line-height: 1.5;
+      }
+
+      .constGrid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      .constItem {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 10px;
+        border: 1px solid var(--line-soft);
+        border-radius: var(--radius-sm);
+        background: var(--paper-50);
+      }
+
+      .constItem span {
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: 0.01em;
+      }
+
+      .constItem strong {
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: var(--type-xs);
+        font-weight: var(--weight-semibold);
+        white-space: nowrap;
+      }
+
+      /* ---------- 04 Tokens ---------- */
+      .tokenGrid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .tokenCard {
+        min-width: 0;
+        padding: 10px 12px 9px;
+        border: 1px solid var(--line-soft);
+        border-radius: var(--radius-md);
+        background: var(--surface-raised);
+      }
+
+      .tokenCard span {
+        display: block;
+        overflow: hidden;
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        font-weight: var(--weight-medium);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .tokenCard strong {
+        display: block;
+        margin-top: 4px;
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: var(--type-sm);
+        font-weight: var(--weight-semibold);
+        line-height: 1.2;
+      }
+
+      .tokenCard em {
+        display: block;
+        margin-top: 4px;
+        color: var(--text-muted);
+        font-size: var(--type-3xs);
+        font-style: normal;
+        line-height: 1.4;
+      }
+
+      /* ---------- 05 Contracts ---------- */
+      .contractGrid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .contractCard {
+        padding: 16px 18px 15px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+      }
+
+      .contractCard h3 {
+        margin: 0 0 4px;
+        font-family: var(--font-serif);
+        font-size: 18px;
+        font-weight: var(--weight-semibold);
+      }
+
+      .contractCard > p {
+        margin: 0 0 11px;
+        color: var(--text-secondary);
+        font-size: var(--type-xs);
+        line-height: 1.55;
+      }
+
+      .codeList {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .codeList li {
+        display: grid;
+        grid-template-columns: 124px minmax(0, 1fr);
+        gap: 10px;
+        padding: 5px 0;
+        border-top: 1px solid var(--line-soft);
+        font-size: var(--type-xs);
+        line-height: 1.45;
+      }
+
+      .codeList code {
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        overflow-wrap: anywhere;
+      }
+
+      .codeList span {
+        color: var(--text-secondary);
+      }
+
+      /* ---------- 06 Performance ---------- */
+      .tableWrap {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        font-size: var(--type-xs);
+      }
+
+      th,
+      td {
+        padding: 9px 11px;
+        border-bottom: 1px solid var(--line-soft);
+        text-align: right;
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+
+      th:first-child,
+      td:first-child {
+        text-align: left;
+        width: 150px;
+      }
+
+      th {
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        font-weight: var(--weight-medium);
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      td {
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: var(--type-2xs);
+      }
+
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      td.phase {
+        font-family: var(--font-sans);
+        font-size: var(--type-xs);
+        font-weight: var(--weight-semibold);
+      }
+
+      td.phase em {
+        display: block;
+        margin-top: 2px;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        font-style: normal;
+        font-weight: var(--weight-regular);
+      }
+
+      td.good {
+        color: var(--mineral-700);
+      }
+
+      .perfNotes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 9px;
+      }
+
+      .perfNote {
+        padding: 10px 12px;
+        border: 1px solid var(--line-soft);
+        border-radius: var(--radius-md);
+        background: var(--paper-25);
+        color: var(--text-secondary);
+        font-size: var(--type-xs);
+        line-height: 1.55;
+      }
+
+      .perfNote b {
+        color: var(--text);
+        font-weight: var(--weight-semibold);
+      }
+
+      /* ---------- 07 Probe ---------- */
+      .probeGrid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .probeCard {
+        min-width: 0;
+        padding: 15px 17px 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+      }
+
+      .probeHead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 9px;
+      }
+
+      .probeHead strong {
+        font-family: var(--font-serif);
+        font-size: 16px;
+        font-weight: var(--weight-semibold);
+      }
+
+      .probeHead span {
+        padding: 3px 8px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-pill);
+        background: var(--paper-50);
+        color: var(--mineral-700);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+
+      .probeRows {
+        margin: 0;
+      }
+
+      .probeRows div {
+        display: grid;
+        grid-template-columns: 108px minmax(0, 1fr);
+        gap: 8px;
+        padding: 5px 0;
+        border-top: 1px solid var(--line-soft);
+      }
+
+      .probeRows dt {
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: 0.01em;
+      }
+
+      .probeRows dd {
+        margin: 0;
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+
+      /* ---------- 08 Guards ---------- */
+      .guardGrid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .guardItem {
+        display: flex;
+        gap: 9px;
+        padding: 11px 12px;
+        border: 1px solid var(--line-soft);
+        border-radius: var(--radius-md);
+        background: var(--surface-raised);
+      }
+
+      .guardItem::before {
+        content: "✓";
+        flex: 0 0 auto;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: var(--mineral-700);
+        color: var(--paper-25);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: var(--weight-semibold);
+        line-height: 17px;
+        text-align: center;
+      }
+
+      .guardItem b {
+        display: block;
+        color: var(--text);
+        font-size: var(--type-xs);
+        font-weight: var(--weight-semibold);
+        line-height: 1.4;
+      }
+
+      .guardItem span {
+        display: block;
+        margin-top: 3px;
+        color: var(--text-secondary);
+        font-size: var(--type-3xs);
+        line-height: 1.45;
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-top: 18px;
+        padding-top: 13px;
+        border-top: 1px solid var(--line-strong);
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--type-3xs);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="board">
+      <header class="topline">
+        <div>
+          <div class="eyebrow">ATLAS · Task 2.6 · Specimen Board</div>
+          <h1>滚动、视差与动效编排</h1>
+          <p class="subtitle">
+            原生滚动不被劫持，装饰进度与揭示动效由单个应用级运行时编排。桌面精细指针获得阻尼进度与分层视差，粗指针与窄屏降为
+            lite，减少动态效果偏好直接进入 reduced 并保持所有内容可见。
+          </p>
+        </div>
+        <div class="top-meta">
+          <span class="tag"><strong>450</strong> tokens</span>
+          <span class="tag"><strong>3</strong> motion modes</span>
+          <span class="tag"><strong>60</strong> fps cap</span>
+          <span class="tag"><strong>12</strong> parallax nodes max</span>
+          <span class="tag"><strong>0</strong> new blur layers</span>
+          <span class="tag">2026-12-23 · Edge headless</span>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>01 · 实景演示 / Live motion stage</h2>
+          <span>滚动右侧视窗 · 进度与阻尼实时更新</span>
+        </div>
+        <div class="stage">
+          <div class="stageCopy">
+            <p class="stageEyebrow">Desktop 1440 × 620 · fine pointer · full mode</p>
+            <h3>滚动照常发生，只有进度条、揭示与装饰视差被编排。</h3>
+            <p class="stageLedger">
+              右侧是真实可滚动视窗，使用 motion.css 的视差原语与 motionPolicy.ts 的同一阻尼公式；松手后指数逼近目标并在静止时停止
+              rAF，不调用 preventDefault，也不改动原生滚动位置。
+            </p>
+            <div class="readout">
+              <div class="readoutCell">
+                <span>Motion mode</span>
+                <strong class="accent" id="modeText">full</strong>
+              </div>
+              <div class="readoutCell">
+                <span>Scroll state</span>
+                <strong id="stateText">idle</strong>
+              </div>
+              <div class="readoutCell">
+                <span>Target progress</span>
+                <strong id="targetText">0.0000</strong>
+              </div>
+              <div class="readoutCell">
+                <span>Damped progress</span>
+                <strong id="dampedText">0.0000</strong>
+              </div>
+            </div>
+            <div class="progressBlock">
+              <div class="progressRow">
+                <span>Target</span>
+                <div class="barTrack"><i class="barFill" id="targetBar"></i></div>
+                <em id="targetPct">0%</em>
+              </div>
+              <div class="progressRow">
+                <span>Damped</span>
+                <div class="barTrack"><i class="barFill damped" id="dampedBar"></i></div>
+                <em id="dampedPct">0%</em>
+              </div>
+              <div class="progressRow">
+                <span>Parallax</span>
+                <div class="barTrack"><i class="barFill" id="parallaxBar"></i></div>
+                <em id="velocityText">v 0.000</em>
+              </div>
+            </div>
+            <div class="snapshot">
+              <span>实机采样 <strong>滚动中</strong></span>
+              <span>target <b>0.7379</b></span>
+              <span>damped <b>0.5866</b></span>
+              <span>velocity <b>0.921</b></span>
+              <span id="parallaxText">parallax 0.000</span>
+            </div>
+          </div>
+
+          <div class="demoPanel">
+            <div class="demoOrbit" data-parallax-scene="orbit" id="demoOrbit" aria-hidden="true"></div>
+            <div class="demoScroll" id="demoScroll" tabindex="0" aria-label="动效演示滚动视窗">
+              <div class="demoCanvas">
+                <div class="demoCaption">
+                  <span>Museum overview · parallax scene</span>
+                  <b>原生滚动</b>
+                </div>
+
+                <article class="demoCard">
+                  <svg class="demoCardArt" data-parallax="art" viewBox="0 0 420 96" fill="none" aria-hidden="true">
+                    <circle cx="70" cy="48" r="36" stroke="currentColor" stroke-width="1.2" />
+                    <circle cx="70" cy="48" r="22" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" />
+                    <path d="M130 70 C 178 18, 238 18, 286 70" stroke="currentColor" stroke-width="1.2" />
+                    <path d="M154 70 C 192 38, 228 38, 264 70" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
+                    <line x1="318" y1="20" x2="318" y2="76" stroke="currentColor" stroke-width="1" />
+                    <line x1="340" y1="30" x2="340" y2="66" stroke="currentColor" stroke-width="1" />
+                    <line x1="362" y1="14" x2="362" y2="82" stroke="currentColor" stroke-width="1" />
+                  </svg>
+                  <h4>自然史馆 · Mineral Atlas</h4>
+                  <p>矿物标本与地层剖面以独立 <code>translate</code> 属性缓慢视差，不覆盖既有 transform 与悬停过渡。</p>
+                  <div class="demoMeta"><span>data-parallax="art"</span><b>12px travel</b></div>
+                </article>
+
+                <div class="demoGap">滚动以触发下一组揭示与视差</div>
+
+                <article class="demoCard ochre">
+                  <svg class="demoCardArt" data-parallax="art" viewBox="0 0 420 96" fill="none" aria-hidden="true">
+                    <path d="M26 76 L110 24 L168 68 L226 34 L322 76" stroke="currentColor" stroke-width="1.2" />
+                    <path d="M26 82 H 392" stroke="currentColor" stroke-width="1" />
+                    <circle cx="318" cy="28" r="18" stroke="currentColor" stroke-width="1.1" />
+                    <path d="M234 28 H 288 M246 40 H 300" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" />
+                  </svg>
+                  <h4>城市漫游馆 · Roam</h4>
+                  <p>四座展馆入口按顺序揭示，错峰 60ms 递增；进入视口后立即解除观察，隐藏状态不会困住键盘焦点。</p>
+                  <div class="demoMeta"><span>data-reveal-order="1..4"</span><b>60ms stagger</b></div>
+                </article>
+
+                <article class="demoCard clay">
+                  <svg class="demoCardArt" data-parallax="near" viewBox="0 0 420 96" fill="none" aria-hidden="true">
+                    <rect x="38" y="20" width="86" height="56" rx="6" stroke="currentColor" stroke-width="1.2" />
+                    <rect x="154" y="10" width="112" height="76" rx="6" stroke="currentColor" stroke-width="1.2" />
+                    <path d="M296 76 V 30 L 350 18 V 76" stroke="currentColor" stroke-width="1.2" />
+                    <path d="M182 32 H 238 M182 46 H 238 M182 60 H 220" stroke="currentColor" stroke-width="1" />
+                  </svg>
+                  <h4>文明编年馆 · Chronicle</h4>
+                  <p>路由切换时新的视图包装获得 280ms 进入动画，同时原生滚动瞬时复位到顶部。</p>
+                  <div class="demoMeta"><span>data-parallax="near"</span><b>10px travel</b></div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>02 · 三档运动模式 / Capability tiers</h2>
+          <span>resolveMotionMode · reduced &gt; lite &gt; full</span>
+        </div>
+        <div class="modeGrid">
+          <article class="modeCard full">
+            <div class="modeTop"><span class="modeName">full</span><span class="modeBadge">Desktop · fine pointer · ≥ 900px</span></div>
+            <p class="modeHeadline">完整动效编排：阻尼进度 + 揭示 + 视差 + 路由进入。</p>
+            <ul class="modeList">
+              <li><span>rAF 循环</span><b>仅滚动与收敛期间</b></li>
+              <li><span>阻尼进度</span><b>λ 11 s⁻¹</b></li>
+              <li><span>视差节点</span><b>最多 12 个</b></li>
+              <li><span>揭示距离</span><b>14px · 480ms</b></li>
+              <li><span>静止后</span><b>停止 rAF · idle</b></li>
+            </ul>
+          </article>
+          <article class="modeCard lite">
+            <div class="modeTop"><span class="modeName">lite</span><span class="modeBadge">coarse pointer 或 &lt; 900px</span></div>
+            <p class="modeHeadline">触屏与窄屏只保留轻量揭示，被动同步原始进度。</p>
+            <ul class="modeList">
+              <li><span>rAF 循环</span><b>不启动</b></li>
+              <li><span>阻尼进度</span><b>等于目标进度</b></li>
+              <li><span>视差节点</span><b>不写入变量</b></li>
+              <li><span>揭示距离</span><b>8px · 480ms</b></li>
+              <li><span>滚动状态</span><b>保持 idle</b></li>
+            </ul>
+          </article>
+          <article class="modeCard reduced">
+            <div class="modeTop"><span class="modeName">reduced</span><span class="modeBadge">prefers-reduced-motion: reduce</span></div>
+            <p class="modeHeadline">最高优先级：瞬时显示、无过渡、无位移，内容始终可见。</p>
+            <ul class="modeList">
+              <li><span>rAF 循环</span><b>不启动</b></li>
+              <li><span>揭示</span><b>全部 visible</b></li>
+              <li><span>动画 / 过渡</span><b>none</b></li>
+              <li><span>视差位移</span><b>none</b></li>
+              <li><span>搜索与进度</span><b>保持可用</b></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section split">
+        <div class="card">
+          <div class="cardTitle">
+            <h3>03 · 指数阻尼曲线 / No overshoot</h3>
+            <span>target step 0 → 1 · 60fps sampling</span>
+          </div>
+          <div class="chartWrap">
+            <svg viewBox="0 0 640 240" role="img" aria-label="指数阻尼曲线：从 0 单调逼近 1，无过冲">
+              <defs>
+                <linearGradient id="curveFill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="var(--mineral-500)" stop-opacity="0.24" />
+                  <stop offset="100%" stop-color="var(--mineral-500)" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <g stroke="var(--line-soft)" stroke-width="1">
+                <line x1="48" y1="40" x2="612" y2="40" />
+                <line x1="48" y1="120" x2="612" y2="120" />
+                <line x1="48" y1="200" x2="612" y2="200" />
+                <line x1="48" y1="40" x2="48" y2="200" />
+                <line x1="190" y1="40" x2="190" y2="200" />
+                <line x1="331" y1="40" x2="331" y2="200" />
+                <line x1="472" y1="40" x2="472" y2="200" />
+                <line x1="612" y1="40" x2="612" y2="200" />
+              </g>
+              <line x1="48" y1="40" x2="612" y2="40" stroke="var(--ochre-600)" stroke-width="1.2" stroke-dasharray="5 5" />
+              <polygon id="curveArea" points="" fill="url(#curveFill)" />
+              <polyline id="curveLine" points="" fill="none" stroke="var(--mineral-600)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+              <g fill="var(--text-muted)" font-family="var(--font-mono)" font-size="10" letter-spacing="0.06em">
+                <text x="48" y="224">0ms</text>
+                <text x="190" y="224" text-anchor="middle">500ms</text>
+                <text x="331" y="224" text-anchor="middle">1s</text>
+                <text x="472" y="224" text-anchor="middle">1.5s</text>
+                <text x="612" y="224" text-anchor="end">2s</text>
+                <text x="40" y="44" text-anchor="end">1.0</text>
+                <text x="40" y="124" text-anchor="end">0.5</text>
+                <text x="40" y="204" text-anchor="end">0</text>
+              </g>
+            </svg>
+            <div class="formulaBox">
+              <span>每帧更新</span>
+              <strong>α = 1 − e<sup>−λ·Δt</sup></strong>
+              <strong>v ← v + (target − v)·α</strong>
+              <p>帧间隔 Δt 截断至 50ms；高刷新率屏幕按 16.67ms 节流至 60fps 视觉更新；差值 ≤ 0.0008 时吸附并停止循环。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardTitle">
+            <h3>运行时常量 / Policy guardrails</h3>
+            <span>motionPolicy.ts</span>
+          </div>
+          <div class="constGrid">
+            <div class="constItem"><span>MOTION_DAMPING_RATE</span><strong>11 /s</strong></div>
+            <div class="constItem"><span>MOTION_MAX_FRAME_DELTA_MS</span><strong>50 ms</strong></div>
+            <div class="constItem"><span>MOTION_FRAME_INTERVAL_MS</span><strong>16.67 ms</strong></div>
+            <div class="constItem"><span>MOTION_SETTLE_EPSILON</span><strong>0.0008</strong></div>
+            <div class="constItem"><span>MOTION_MAX_PARALLAX_NODES</span><strong>12</strong></div>
+            <div class="constItem"><span>MOTION_BREAKPOINT_PX</span><strong>900 px</strong></div>
+            <div class="constItem"><span>MOTION_VELOCITY_CLAMP</span><strong>±2</strong></div>
+            <div class="constItem"><span>Progress clamp</span><strong>[0, 1]</strong></div>
+          </div>
+          <p class="perfNote" style="margin-top: 10px">
+            <b>视差映射：</b>进入视口底缘为 −1，视口居中为 0，离开视口顶缘为 +1；每帧先检查节点是否变化再写入
+            <code>--parallax-progress</code>，最多处理 12 个节点。
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>04 · 新增 Motion Token / 12 项 · 总数 438 → 450</h2>
+          <span>tokens.css · prefers-reduced-motion 下时长与距离归零</span>
+        </div>
+        <div class="tokenGrid">
+          <div class="tokenCard"><span>--dur-reveal</span><strong>480ms</strong><em>内容揭示时长</em></div>
+          <div class="tokenCard"><span>--dur-page</span><strong>280ms</strong><em>路由视图进入时长</em></div>
+          <div class="tokenCard"><span>--ease-reveal</span><strong>0.16, 1, 0.3, 1</strong><em>揭示与进入缓动</em></div>
+          <div class="tokenCard"><span>--motion-reveal-distance</span><strong>14px</strong><em>full 揭示位移</em></div>
+          <div class="tokenCard"><span>--motion-reveal-distance-lite</span><strong>8px</strong><em>lite 揭示位移</em></div>
+          <div class="tokenCard"><span>--motion-reveal-stagger</span><strong>60ms</strong><em>1–5 顺序错峰</em></div>
+          <div class="tokenCard"><span>--motion-page-distance</span><strong>10px</strong><em>路由进入位移</em></div>
+          <div class="tokenCard"><span>--motion-parallax-far</span><strong>18px</strong><em>远景视差幅度</em></div>
+          <div class="tokenCard"><span>--motion-parallax-near</span><strong>10px</strong><em>近景视差幅度</em></div>
+          <div class="tokenCard"><span>--motion-parallax-art</span><strong>12px</strong><em>展馆插画视差</em></div>
+          <div class="tokenCard"><span>--motion-parallax-orbit</span><strong>24px</strong><em>首页轨道伪元素</em></div>
+          <div class="tokenCard"><span>--motion-progress-height</span><strong>2px</strong><em>壳层滚动进度条</em></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>05 · 动效契约 / Reveal · Route · Parallax</h2>
+          <span>motion.css 仅使用 transform 之外的独立 translate 属性</span>
+        </div>
+        <div class="contractGrid">
+          <article class="contractCard">
+            <h3>滚动揭示 Reveal</h3>
+            <p>页面壳层中的 <code>[data-reveal]</code> 节点在进入视口时揭示一次，随后解除观察；路由懒加载的新节点由 MutationObserver 自动补扫。</p>
+            <ul class="codeList">
+              <li><code>IntersectionObserver</code><span>threshold 0.08，rootMargin 0px 0px -6% 0px</span></li>
+              <li><code>data-reveal-state</code><span>pending → visible；揭示后 unobserve</span></li>
+              <li><code>data-reveal-order="1..5"</code><span>60ms 递增 animation-delay</span></li>
+              <li><code>atlas-reveal</code><span>opacity 0→1，translate 位移→none，480ms both</span></li>
+              <li><code>无 IntersectionObserver</code><span>降级为全部直接 visible</span></li>
+            </ul>
+          </article>
+          <article class="contractCard">
+            <h3>路由进入 Route enter</h3>
+            <p>AppShell 用路径名作为 <code>data-route-view</code> 包装键，切换路由时生成独立进入动画并瞬时复位原生滚动。</p>
+            <ul class="codeList">
+              <li><code>[data-route-view]</code><span>值等于 location.pathname</span></li>
+              <li><code>atlas-page-enter</code><span>280ms，位移 10px → none</span></li>
+              <li><code>window.scrollTo</code><span>top/left 0，behavior: instant</span></li>
+              <li><code>.routeView</code><span>min-height: 100%，不新增玻璃层</span></li>
+              <li><code>reduced</code><span>路由动画为 none，内容直接显示</span></li>
+            </ul>
+          </article>
+          <article class="contractCard">
+            <h3>装饰视差 Parallax</h3>
+            <p>仅桌面 full 模式启用；运行时先收集节点再截断至 12 个，滚动时按视口位置写入局部 <code>--parallax-progress</code>。</p>
+            <ul class="codeList">
+              <li><code>data-parallax</code><span>far 18px / near 10px / art 12px</span></li>
+              <li><code>data-parallax-scene="orbit"</code><span>首页舞台 ::after 24px 视差</span></li>
+              <li><code>translate</code><span>独立属性，不覆盖 transform / hover</span></li>
+              <li><code>lite / reduced</code><span>不写变量，已写变量立即移除</span></li>
+              <li><code>节点上限</code><span>MOTION_MAX_PARALLAX_NODES = 12</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>06 · 性能审计 / Production preview</h2>
+          <span>Edge headless 1440 × 900 · DPR 1 · /museum · 3 轮中位与最差值</span>
+        </div>
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>阶段</th>
+                <th>rAF 中位</th>
+                <th>p95 / p99 / max</th>
+                <th>&gt;33ms</th>
+                <th>&gt;50ms</th>
+                <th>长任务</th>
+                <th>motion 写入</th>
+                <th>Task / Script</th>
+                <th>RecalcStyle</th>
+                <th>Layout</th>
+                <th>Heap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="phase">idleBaseline<em>2.4s · 静止基线</em></td>
+                <td class="good">165.1 fps</td>
+                <td>6.3 / 6.4 / 6.8ms</td>
+                <td class="good">0</td>
+                <td class="good">0</td>
+                <td class="good">0</td>
+                <td class="good">0</td>
+                <td>60.8 / 8.1ms</td>
+                <td>0ms / 0</td>
+                <td>0ms / 0</td>
+                <td>4.10 MB</td>
+              </tr>
+              <tr>
+                <td class="phase">scrollInteraction<em>2.4s · 鼠标滚轮上下滚动</em></td>
+                <td class="good">159.5 fps</td>
+                <td>6.3 / 12.2 / 12.3ms</td>
+                <td class="good">0</td>
+                <td class="good">0</td>
+                <td class="good">0</td>
+                <td>496</td>
+                <td>518.9 / 21.8ms</td>
+                <td>392.6ms / 456</td>
+                <td class="good">0ms / 0</td>
+                <td>4.40 MB</td>
+              </tr>
+              <tr>
+                <td class="phase">settledIdle<em>1.8s · 停止滚动并收敛后</em></td>
+                <td class="good">165.1 fps</td>
+                <td>6.2 / 6.4 / 13.8ms</td>
+                <td class="good">0</td>
+                <td class="good">0</td>
+                <td class="good">0</td>
+                <td class="good">0</td>
+                <td>46.8 / 6.1ms</td>
+                <td>0ms / 0</td>
+                <td>0ms / 0</td>
+                <td>4.01 MB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="perfNotes">
+          <div class="perfNote">
+            <b>帧预算：</b>三轮滚动交互中无任何超过 33ms 的帧、无超过 50ms 的帧、无长任务，p99 帧间隔最高 12.2ms；结束后 1.8s 内恢复零
+            motion 写入与零 RecalcStyle/Layout。</div>
+          <div class="perfNote">
+            <b>口径说明：</b>RecalcStyle 主要来自根节点继承的 <code>--scroll-progress</code> / <code>--scroll-damped</code> 每帧更新；产生
+            456 次样式重算、0 次布局，总 Task 占 2.4s 窗口约 22%，仍有充足余量。lite 与 reduced 不启动 rAF，不承担该开销。</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>07 · 真实浏览器探针 / probe_task26</h2>
+          <span>Edge headless · 0 console error / 0 page error</span>
+        </div>
+        <div class="probeGrid">
+          <article class="probeCard">
+            <div class="probeHead"><strong>Desktop · 1440 × 620</strong><span>full</span></div>
+            <dl class="probeRows">
+              <div><dt>首页路由动画</dt><dd>atlas-page-enter · orbit 0px -5.064px · near 0px -1.55px</dd></div>
+              <div><dt>首页揭示</dt><dd>首屏元素 visible；下屏 dock 保持 pending 待滚动</dd></div>
+              <div><dt>45% 滚动中</dt><dd>state scrolling · target 0.7379 · damped 0.5866 · v 0.921</dd></div>
+              <div><dt>900ms 后</dt><dd>idle · 0.7379 / 0.7379 · v 0.000</dd></div>
+              <div><dt>4 个 art 视差</dt><dd>0.841 → 0px 10.092px；-0.194 → 0px -2.328px</dd></div>
+            </dl>
+          </article>
+          <article class="probeCard">
+            <div class="probeHead"><strong>Mobile · 390 × 844</strong><span>lite</span></div>
+            <dl class="probeRows">
+              <div><dt>模式判定</dt><dd>粗指针 + 窄屏 → lite，不启动 rAF</dd></div>
+              <div><dt>滚动响应</dt><dd>state idle · target = damped = 0.7162</dd></div>
+              <div><dt>视差变量</dt><dd>4 个 art 节点均为空字符串</dd></div>
+              <div><dt>揭示</dt><dd>8px 位移，仍由 IntersectionObserver 触发一次</dd></div>
+              <div><dt>异常</dt><dd>0 console error · 0 page error</dd></div>
+            </dl>
+          </article>
+          <article class="probeCard">
+            <div class="probeHead"><strong>Reduced · 1440 × 620</strong><span>reduced</span></div>
+            <dl class="probeRows">
+              <div><dt>模式判定</dt><dd>prefers-reduced-motion: reduce 优先</dd></div>
+              <div><dt>路由动画</dt><dd>none；reveal 6 / 6 全部 visible</dd></div>
+              <div><dt>揭示计算样式</dt><dd>opacity 1 · translate none · animation none</dd></div>
+              <div><dt>视差</dt><dd>全部为空；舞台 ::after translate 为 none</dd></div>
+              <div><dt>滚动进度</dt><dd>idle · 0.7379 / 0.7379 · v 0.000</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>08 · 不变量与边界 / Guardrails</h2>
+          <span>Task 2.6 不进入三维原型与业务功能</span>
+        </div>
+        <div class="guardGrid">
+          <div class="guardItem"><div><b>不劫持原生滚动</b><span>不调用 preventDefault，不改写 scrollTop；键盘 PageDown 与浮层内部滚动保持原生。</span></div></div>
+          <div class="guardItem"><div><b>不新增依赖</b><span>未引入 Lenis、GSAP 或任何第三方动效库；单应用级运行时由原生 rAF 驱动。</span></div></div>
+          <div class="guardItem"><div><b>不新增玻璃层</b><span>每视图可见玻璃模糊层仍为 2，搜索打开为 1；motion.css 不含 backdrop-filter。</span></div></div>
+          <div class="guardItem"><div><b>视差节点封顶</b><span>最多 12 个；只写装饰节点局部变量，不对正文内容做滚动位移。</span></div></div>
+          <div class="guardItem"><div><b>静止即停</b><span>阻尼收敛后取消 rAF 并回到 idle；静止阶段 motion 写入为 0。</span></div></div>
+          <div class="guardItem"><div><b>减少动态效果优先</b><span>reduced 下 token 归零、动画与过渡 none、揭示内容全部立即可见。</span></div></div>
+          <div class="guardItem"><div><b>独立 translate 属性</b><span>视差与揭示使用 CSS translate，不覆盖组件既有 transform 与 hover 状态。</span></div></div>
+          <div class="guardItem"><div><b>范围克制</b><span>不提前实现 Task 2.7 三维原型、Task 2.8 业务功能或新的展馆内容。</span></div></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>ATLAS · Task 2.6 scroll &amp; motion specimen · generated 2026-12-23</span>
+        <span>evidence: docs/evidence/task-2.6/performance-audit.json · docs/design/SCROLL_AND_MOTION_SYSTEM.md</span>
+      </footer>
+    </main>
+
+    <script>
+      (() => {
+        const DAMPING_RATE = 11;
+        const MAX_FRAME_DELTA_MS = 50;
+        const FRAME_INTERVAL_MS = 1000 / 60;
+        const SETTLE_EPSILON = 0.0008;
+        const VELOCITY_CLAMP = 2;
+
+        const scroll = document.getElementById('demoScroll');
+        const orbit = document.getElementById('demoOrbit');
+        const modeText = document.getElementById('modeText');
+        const stateText = document.getElementById('stateText');
+        const targetText = document.getElementById('targetText');
+        const dampedText = document.getElementById('dampedText');
+        const velocityText = document.getElementById('velocityText');
+        const parallaxText = document.getElementById('parallaxText');
+        const targetBar = document.getElementById('targetBar');
+        const dampedBar = document.getElementById('dampedBar');
+        const parallaxBar = document.getElementById('parallaxBar');
+        const targetPct = document.getElementById('targetPct');
+        const dampedPct = document.getElementById('dampedPct');
+        const artists = Array.from(scroll.querySelectorAll('[data-parallax]'));
+
+        let target = 0;
+        let damped = 0;
+        let velocity = 0;
+        let rafId = null;
+        let lastFrame = 0;
+
+        const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+        const normalize = () => {
+          const maxScroll = scroll.scrollHeight - scroll.clientHeight;
+          return maxScroll > 0 ? clamp(scroll.scrollTop / maxScroll, 0, 1) : 0;
+        };
+        const damp = (current, goal, deltaMs) => {
+          const dt = Math.min(deltaMs, MAX_FRAME_DELTA_MS);
+          const alpha = 1 - Math.exp((-DAMPING_RATE * dt) / 1000);
+          return current + (goal - current) * alpha;
+        };
+        const velocityOf = (previous, next, deltaMs) => {
+          if (deltaMs <= 0) return 0;
+          const seconds = Math.max(deltaMs / 1000, 0.001);
+          return Number(clamp(((next - previous) / seconds) * 0.5, -VELOCITY_CLAMP, VELOCITY_CLAMP).toFixed(3));
+        };
+
+        function render() {
+          modeText.textContent = 'full';
+          stateText.textContent = rafId !== null ? 'scrolling' : 'idle';
+          targetText.textContent = target.toFixed(4);
+          dampedText.textContent = damped.toFixed(4);
+          velocityText.textContent = 'v ' + velocity.toFixed(3);
+          targetBar.style.width = (target * 100).toFixed(1) + '%';
+          dampedBar.style.width = (damped * 100).toFixed(1) + '%';
+          targetPct.textContent = Math.round(target * 100) + '%';
+          dampedPct.textContent = Math.round(damped * 100) + '%';
+
+          const viewport = scroll.clientHeight;
+          const box = scroll.getBoundingClientRect();
+          let visibleProgress = 0;
+          let visibleCount = 0;
+          for (const node of artists) {
+            const rect = node.getBoundingClientRect();
+            const relativeTop = rect.top - box.top;
+            const raw = (viewport - relativeTop) / (viewport + rect.height);
+            const progress = clamp(raw * 2 - 1, -1, 1);
+            node.style.setProperty('--parallax-progress', progress.toFixed(3));
+            if (Math.abs(progress) > 0.02 && rect.bottom > box.top && rect.top < box.bottom) {
+              visibleProgress += Math.abs(progress);
+              visibleCount += 1;
+            }
+          }
+          const orbitProgress = clamp(target * 2 - 1, -1, 1);
+          orbit.style.setProperty('--parallax-progress', orbitProgress.toFixed(3));
+          parallaxText.textContent = 'parallax ' + (visibleCount ? (visibleProgress / visibleCount).toFixed(3) : '0.000') + ' · ' + visibleCount + ' nodes';
+          parallaxBar.style.width = Math.min(100, Math.abs(orbitProgress) * 100).toFixed(1) + '%';
+        }
+
+        function tick(now) {
+          rafId = null;
+          const delta = lastFrame > 0 ? Math.min(now - lastFrame, MAX_FRAME_DELTA_MS) : FRAME_INTERVAL_MS;
+          lastFrame = now;
+          const previous = damped;
+          damped = damp(previous, target, delta);
+          velocity = velocityOf(previous, damped, delta);
+          if (Math.abs(target - damped) > SETTLE_EPSILON) {
+            rafId = requestAnimationFrame(tick);
+            render();
+            return;
+          }
+          damped = target;
+          velocity = 0;
+          lastFrame = 0;
+          render();
+        }
+
+        scroll.addEventListener(
+          'scroll',
+          () => {
+            target = normalize();
+            if (rafId === null) {
+              lastFrame = 0;
+              rafId = requestAnimationFrame(tick);
+            }
+            render();
+          },
+          { passive: true },
+        );
+
+        // Build the damping curve from the same closed-form step used by motionPolicy.ts.
+        const line = document.getElementById('curveLine');
+        const area = document.getElementById('curveArea');
+        const points = [];
+        let value = 0;
+        const frames = 120;
+        for (let index = 0; index <= frames; index += 1) {
+          const x = 48 + (index / frames) * 564;
+          const y = 200 - value * 160;
+          points.push(x.toFixed(1) + ',' + y.toFixed(1));
+          value = damp(value, 1, FRAME_INTERVAL_MS);
+        }
+        line.setAttribute('points', points.join(' '));
+        area.setAttribute('points', '48,200 ' + points.join(' ') + ' 612,200');
+
+        target = damped = normalize();
+        render();
+      })();
+    </script>
+  </body>
+</html>

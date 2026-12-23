@@ -66,6 +66,7 @@ export function ContextBar() {
           登录
         </Link>
       </div>
+      <span className={styles.scrollProgress} aria-hidden="true" data-testid="scroll-progress" />
     </header>
   );
 }

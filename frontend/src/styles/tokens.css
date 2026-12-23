@@ -593,7 +593,7 @@
   --shadow-card-focus: 0 0 0 2px var(--world-soft), var(--shadow-card-hover);
 
   /* ==========================================================
-     8. MOTION (foundation tokens; detailed choreography lands in Task 2.6)
+     8. MOTION (foundation tokens + Task 2.6 orchestration tokens)
      ========================================================== */
 
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -604,6 +604,20 @@
   --dur-medium: 300ms;
   --dur-slow: 560ms;
   --dur-shimmer: 1.6s;
+
+  /* Task 2.6 scroll / reveal / page choreography */
+  --dur-reveal: 480ms;
+  --dur-page: 280ms;
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-reveal-distance: 14px;
+  --motion-reveal-distance-lite: 8px;
+  --motion-reveal-stagger: 60ms;
+  --motion-page-distance: 10px;
+  --motion-parallax-far: 18px;
+  --motion-parallax-near: 10px;
+  --motion-parallax-art: 12px;
+  --motion-parallax-orbit: 24px;
+  --motion-progress-height: 2px;
 
   /* ==========================================================
      WORLD THEME — overridden by [data-world]
@@ -678,5 +692,21 @@
 @media (max-width: 899px) {
   :root {
     --rail-width: 0px;
+  }
+}
+
+/* Reduced motion: orchestration tokens collapse to zero distance / instant duration */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-reveal: var(--dur-instant);
+    --dur-page: var(--dur-instant);
+    --motion-reveal-distance: 0px;
+    --motion-reveal-distance-lite: 0px;
+    --motion-reveal-stagger: 0ms;
+    --motion-page-distance: 0px;
+    --motion-parallax-far: 0px;
+    --motion-parallax-near: 0px;
+    --motion-parallax-art: 0px;
+    --motion-parallax-orbit: 0px;
   }
 }

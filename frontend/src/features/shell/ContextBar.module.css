@@ -121,6 +121,19 @@
   transform: translateY(-1px);
 }
 
+.scrollProgress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--motion-progress-height);
+  background: var(--world-accent);
+  opacity: 0.72;
+  pointer-events: none;
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+}
+
 @media (min-width: 1220px) {
   .statusSlot {
     display: inline-flex;

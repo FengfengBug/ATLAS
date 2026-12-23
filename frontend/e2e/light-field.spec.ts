@@ -116,7 +116,7 @@ test.describe('Task 2.5 动态背景与光场交互原型', () => {
   test('无 WebGL 时降级为静态光场且首页内容、搜索与玻璃层数保持完整', async ({ page }) => {
     await page.addInitScript(() => {
       const original = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function patched(type: unknown, ...args: unknown[]) {
+      HTMLCanvasElement.prototype.getContext = function patched(this: HTMLCanvasElement, type: unknown, ...args: unknown[]) {
         if (typeof type === 'string' && type.toLowerCase().includes('webgl')) return null;
         return (original as (...params: unknown[]) => RenderingContext | null).call(this, type, ...args);
       } as typeof HTMLCanvasElement.prototype.getContext;

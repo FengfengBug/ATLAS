@@ -1,8 +1,8 @@
 # ATLAS 动态背景与光场交互原型规范
 
-> 文档版本：v0.1.0（Task 2.5）\
+> 文档版本：v0.1.1（Task 2.5；2026-12-23 用户回复「继续2.6」验收通过）\
 > 更新日期：2026-12-23\
-> 状态：待用户验收\
+> 状态：已完成（用户 2026-12-23 回复「继续2.6」验收通过；Task 2.6 已在其边界内实施动效编排，未修改光场）\
 > 上游依据：[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)、[Liquid Glass 材质与组件效果规范](./LIQUID_GLASS_MATERIAL.md)、[模块视觉基准](./MODULE_VISUAL_BASELINE.md)、[导航、布局与基础组件规范](./NAVIGATION_AND_COMPONENTS.md)。\
 > 实现基线：[`lightFieldShader.ts`](../../frontend/src/shared/light/lightFieldShader.ts)、[`lightFieldEngine.ts`](../../frontend/src/shared/light/lightFieldEngine.ts)、[`lightFieldBus.ts`](../../frontend/src/shared/light/lightFieldBus.ts)、[`LightField.tsx`](../../frontend/src/shared/components/LightField.tsx)、[`LightField.module.css`](../../frontend/src/shared/components/LightField.module.css)、[`AtlasHomePage.tsx`](../../frontend/src/features/atlas/AtlasHomePage.tsx)、[`SearchOverlay.tsx`](../../frontend/src/features/shell/SearchOverlay.tsx)、[`tokens.css`](../../frontend/src/styles/tokens.css)。\
 > 视觉样例：[Task 2.5 光场样例板](../evidence/task-2.5/light-field-specimen.html)（截图 [`light-field-specimen-board.png`](../evidence/task-2.5/light-field-specimen-board.png)，1600×2580）。\
@@ -19,7 +19,7 @@
 6. **交互响应**：指针移动 → 光斑视差 + 短时赭石 flare；页面滚动 → 光斑纵向相位 + 矿层漂移；`SearchOverlay` 非空输入 → 指针位置同心纹 ripple 与矿层微亮。所有响应只写本地遥测变量 `--light-pointer-x/y`、`--light-pointer-speed`、`--light-scroll`、`--light-input` 和 `data-light-signal`（每 100ms 最多更新一次），不进入业务状态。
 7. **降级路径**：检测顺序 `prefers-reduced-motion` → `prefers-reduced-transparency` → `detectWebGLSupport()`；对应 `static/reduced-motion`、`static/reduced-transparency`、`static/no-webgl`。挂载失败降级 `static/shader-error`，上下文丢失降级 `static/context-lost`。所有静态路径渲染 CSS 径向渐变光场 + 遮罩，不创建 canvas，文字与交互保持完整。两个媒体查询变化时动态重算。
 8. **性能实测**：生产预览在 Edge 159 headless、1440×900、RTX 4060 Laptop 环境 3 轮 × 2.4s 采样：静止 / 指针 / 搜索输入三阶段 rAF 中位 165.2 / 164.7 / 165.2 fps，实际 Shader 绘制 **27.5 / 27.5 / 29.1 draws·s⁻¹**（≤30 上限），长任务均 0；输入阶段有 3 帧 >33ms（测试脚本高频输入/清空触发的搜索浮层重排，非光场绘制）。
-9. **范围边界**：不实现 Task 2.6 完整动画编排、Task 2.7–2.8 三维原型与展馆、任何业务功能；不修改受保护索引与数据文件；等用户验收后再进入 Task 2.6。
+9. **范围边界**：本任务不实现 Task 2.6 完整动画编排、Task 2.7–2.8 三维原型与展馆、任何业务功能；不修改受保护索引与数据文件。用户 2026-12-23 回复「继续2.6」视为验收通过；Task 2.6 已交付滚动、视差与动效编排，未修改光场 Shader、帧率/像素预算与降级路径，详见 [`SCROLL_AND_MOTION_SYSTEM.md`](./SCROLL_AND_MOTION_SYSTEM.md)。
 
 ## 1. 技术选型与边界
 
@@ -281,8 +281,8 @@ $env:JAVA_HOME = 'D:\Tools\Java\jdk-25.0.5.1+2'
 4. **上下文丢失不自动重建**：`context-lost` 后进入静态光场，不在本任务内实现 WebGL 上下文恢复后重新挂载；用户刷新页面或媒体偏好改变可重新检测。
 5. **输入阶段性能数据含测试脚本开销**：`searchInputPulse` 的 3 个 >33ms 帧来自自动化高频输入/清空引发的搜索浮层重排，已在规范与 JSON 中标注；未在真实用户节奏下单独隔离测量。
 6. **DPR 与像素上限是结构性截断**：高 DPI 屏幕实际渲染低于物理分辨率，视觉上依靠柔和光场与遮罩掩盖；若未来要提升清晰度，应同时评估填充率与低端设备预算，不可直接取消 `LIGHT_FIELD_MAX_PIXELS` 或 DPR 上限。
-7. **后续任务约束**：Task 2.6 不得新增 `.glassSurface` 或模糊层，不得叠加同类高频 rAF/指针内联样式写入；任何修改 Shader 输出、`--light-field-opacity`、遮罩 alpha、帧率或像素上限的改动，必须同步更新 `design-tokens.test.ts`、`light-field.spec.ts`、本规范与 `performance-audit.json`。
-8. **等待验收**：本任务交付后等待用户确认；验收通过前不进入 Task 2.6 动效编排与后续三维原型。
+7. **后续任务约束**：Task 2.6 不新增 `.glassSurface` 或模糊层，不叠加同类高频 rAF/指针内联样式写入；任何修改 Shader 输出、`--light-field-opacity`、遮罩 alpha、帧率或像素上限的改动，必须同步更新 `design-tokens.test.ts`、`light-field.spec.ts`、本规范与 `performance-audit.json`。Task 2.6 已遵守：仅新增滚动/揭示/视差运行时，光场文件未改。
+8. **验收结果**：用户 2026-12-23 回复「继续2.6」验收通过，本规范状态更新为「已完成」；Task 2.6 交付后保持「待用户验收」，未进入 Task 2.7。
 
 ## 9. 交付校验摘要
 

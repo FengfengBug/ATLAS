@@ -40,7 +40,7 @@ export function RoutePlaceholder({ route }: { route: AtlasRoute }) {
 
   return (
     <PageFrame>
-        <header className={styles.placeholderHeader}>
+        <header className={styles.placeholderHeader} data-reveal>
           <p className="eyebrow">
             {getWorldShortName(route.world)} · {route.routeId} / {subpath.en}
           </p>
@@ -52,7 +52,7 @@ export function RoutePlaceholder({ route }: { route: AtlasRoute }) {
           </p>
         </header>
 
-        <div className={styles.metaGrid}>
+        <div className={styles.metaGrid} data-reveal data-reveal-order="1">
           <section className={styles.placeholderPanel} aria-labelledby="placeholder-state-title">
             <StatusChip tone="preview">页面壳层已就绪 · 非业务页面</StatusChip>
             <h2 id="placeholder-state-title">这里现在有什么？</h2>

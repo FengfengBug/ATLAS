@@ -13,7 +13,7 @@ import styles from './MuseumOverviewPage.module.css';
 
 function BuildingArt() {
   return (
-    <svg className={styles.gateArt} viewBox="0 0 160 160" fill="none" aria-hidden="true">
+    <svg className={styles.gateArt} viewBox="0 0 160 160" fill="none" aria-hidden="true" data-parallax="art">
       <path d="M14 142h132M22 142V56h116v86" stroke="currentColor" strokeWidth="1.4" />
       <path d="M80 22 26 56h108L80 22Z" stroke="currentColor" strokeWidth="1.4" />
       <path d="M36 56v86M58 56v86M80 56v86M102 56v86M124 56v86" stroke="currentColor" strokeWidth="1" opacity="0.55" />
@@ -26,7 +26,7 @@ function BuildingArt() {
 
 function VirtualArt() {
   return (
-    <svg className={styles.gateArt} viewBox="0 0 160 160" fill="none" aria-hidden="true">
+    <svg className={styles.gateArt} viewBox="0 0 160 160" fill="none" aria-hidden="true" data-parallax="art">
       <g stroke="var(--text-on-dark)" strokeWidth="1.2" opacity="0.72">
         <path d="M80 20 134 50v60l-54 30-54-30V50l54-30Z" />
         <path d="M80 20v60m0 0 54-30M80 80 26 50m54 30v60" opacity="0.55" />
@@ -43,7 +43,7 @@ function VirtualArt() {
 
 function FilmArt() {
   return (
-    <svg className={styles.gateArt} viewBox="0 0 160 160" fill="none" aria-hidden="true">
+    <svg className={styles.gateArt} viewBox="0 0 160 160" fill="none" aria-hidden="true" data-parallax="art">
       <g stroke="currentColor" strokeWidth="1.3">
         <rect x="22" y="42" width="116" height="76" rx="6" transform="rotate(-7 80 80)" />
         <path d="M46 37v78M116 27v78" transform="rotate(-7 80 80)" opacity="0.55" />
@@ -67,7 +67,7 @@ function FilmArt() {
 
 function MusicArt() {
   return (
-    <svg className={styles.gateArt} viewBox="0 0 160 160" fill="none" aria-hidden="true">
+    <svg className={styles.gateArt} viewBox="0 0 160 160" fill="none" aria-hidden="true" data-parallax="art">
       <g stroke="currentColor" strokeWidth="1.3">
         <circle cx="82" cy="80" r="58" opacity="0.62" />
         <circle cx="82" cy="80" r="46" opacity="0.45" />
@@ -105,7 +105,7 @@ export function MuseumOverviewPage() {
         />
 
         <section className={styles.gates} aria-label="四个展馆入口">
-          <Link to="/museum/real" className={`${styles.gate} ${styles.gateReal}`}>
+          <Link to="/museum/real" className={`${styles.gate} ${styles.gateReal}`} data-reveal data-reveal-order="1">
             <div className={styles.gateTop}>
               <span className={styles.gateIndex}>
                 01 / REAL VENUES
@@ -135,7 +135,7 @@ export function MuseumOverviewPage() {
             </div>
           </Link>
 
-          <Link to="/museum/virtual" className={`${styles.gate} ${styles.gateVirtual}`}>
+          <Link to="/museum/virtual" className={`${styles.gate} ${styles.gateVirtual}`} data-reveal data-reveal-order="2">
             <div className={styles.gateTop}>
               <span className={styles.gateIndex}>02 / VIRTUAL PAVILIONS</span>
               <span className={styles.gateIcon}>
@@ -165,7 +165,7 @@ export function MuseumOverviewPage() {
             </div>
           </Link>
 
-          <Link to="/museum/film" className={`${styles.gate} ${styles.gateFilm}`}>
+          <Link to="/museum/film" className={`${styles.gate} ${styles.gateFilm}`} data-reveal data-reveal-order="3">
             <div className={styles.gateTop}>
               <span className={styles.gateIndex}>03 / FILM &amp; TV</span>
               <span className={styles.gateIcon}>
@@ -192,7 +192,7 @@ export function MuseumOverviewPage() {
             </div>
           </Link>
 
-          <Link to="/museum/music" className={`${styles.gate} ${styles.gateMusic}`}>
+          <Link to="/museum/music" className={`${styles.gate} ${styles.gateMusic}`} data-reveal data-reveal-order="4">
             <div className={styles.gateTop}>
               <span className={styles.gateIndex}>04 / MUSIC</span>
               <span className={styles.gateIcon}>
@@ -220,7 +220,7 @@ export function MuseumOverviewPage() {
           </Link>
         </section>
 
-        <div className={styles.footnote}>
+        <div className={styles.footnote} data-reveal data-reveal-order="5">
           <p>
             <strong>当前为 MUSEUM 壳层预览：</strong>四类展馆均无业务数据，空态与徽标规则已经生效。
           </p>

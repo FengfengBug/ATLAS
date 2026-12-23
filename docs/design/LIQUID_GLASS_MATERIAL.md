@@ -1,6 +1,6 @@
 # ATLAS Liquid Glass 材质与组件效果规范
 
-> 文档版本：v0.1.1（Task 2.4；2026-12-23 用户验收通过，Task 2.5 边界已同步）\
+> 文档版本：v0.1.2（Task 2.4；2026-12-23 用户验收通过，Task 2.5 光场与 Task 2.6 动效边界已同步）\
 > 更新日期：2026-12-23\
 > 状态：已完成（用户 2026-12-23 回复「确认验收，继续2.5」验收通过）\
 > 上游依据：[品牌视觉方向](./BRAND_VISUAL_DIRECTION.md)、[Design Token 系统](./DESIGN_TOKEN_SYSTEM.md)、[模块视觉基准](./MODULE_VISUAL_BASELINE.md)、[导航、布局与基础组件规范](./NAVIGATION_AND_COMPONENTS.md)、[参考案例：材质与交互](./reference-cases/material-and-interaction.md)。\
@@ -207,6 +207,10 @@
 - 焦点环继续使用既有 Token（浅色 `--focus`、深色 `--focus-on-dark`），未被玻璃背景或 `::before/::after` 遮挡（伪层 `z-index: -1` 且 `pointer-events: none`）。
 - 减少透明度模式与不支持模糊模式下，所有玻璃表面直接显示不透明纸/墨，文字对比度不回退。
 
+## 6.3 Task 2.6 动效编排边界核对
+
+Task 2.6 已交付滚动阻尼、揭示、视差与路由进入编排（待用户验收），未触碰 Liquid Glass 材质基线：`motion.css` 不含 `backdrop-filter` 与 `.glassSurface`，滚动运行时只写 CSS 变量（`--scroll-progress` / `--scroll-damped` / `--scroll-velocity` / `--parallax-progress`）和 `data-scroll-state`，ContextBar 滚动进度条是 2px 赭石细线而非玻璃层。玻璃预算仍为「首页静止 2 层 / 搜索浮层 1 层 / 移动端 2 层」，既有 `material.spec.ts` 15 条与全量 E2E 117 条回归通过。详见 [`SCROLL_AND_MOTION_SYSTEM.md`](./SCROLL_AND_MOTION_SYSTEM.md)。
+
 ## 7. 性能审计
 
 ### 7.1 方法与环境
@@ -273,7 +277,7 @@
 1. **CSS 近似而非原生材质**：没有 SVG 位移滤镜、WebGL 折射、动态色散或物理高光，不宣称与 Apple 原生 Liquid Glass 等价；若未来需要更强折射，应先完成低端设备性能评估与可访问性回退设计。
 2. **仅验证 Chromium/Edge**：本任务 E2E 只用 Edge 159（Chromium）；Safari/Firefox 的 `backdrop-filter` 和 `prefers-reduced-transparency` 支持差异未在本机验证。降级顺序已设计为不依赖模糊也可读，后续可补充跨浏览器走查。
 3. **性能数据环境有限**：性能审计为桌面 headless 3 轮短时采样，不含低端手机、低刷新率屏幕或高 DPI 场景；Task 2.9 的响应式与无障碍走查应补真机/移动端样本。
-4. **玻璃层预算需持续守卫**：Task 2.5 动态背景/光场、Task 2.6 动效编排如果引入新的 `.glassSurface`，必须更新 `material.spec.ts` 与本节记录，并保证静止/浮层/移动三种状态仍满足 ≤2 / 1 / 2 层；内容区不得新增玻璃容器。
+4. **玻璃层预算需持续守卫**：Task 2.5 动态背景/光场与 Task 2.6 动效编排均已落地且未新增 `.glassSurface`，静止/浮层/移动三种状态仍满足 ≤2 / 1 / 2 层；后续任务如引入新的 `.glassSurface`，必须更新 `material.spec.ts` 与本节记录；内容区不得新增玻璃容器。
 5. **深色玻璃使用范围**：`--glass-dark` 只用于 `ink` / `mineral` 深色沉浸舞台；禁止把它叠在 `paper-*`、`ochre-*` 或浅色内容上。`SceneDock tone="dark"` 是当前唯一深色玻璃默认消费者，其他场景启用前需重算可读性。
 6. **触摸与键盘**：触摸/粗指针不触发指针高光；键盘焦点仍由既有 focus ring 表达，不依赖高光。若未来要支持手写笔悬停，应单独评估并保持 `pointerType === 'touch'` 不触发。
 7. **搜索浮层 ref 合并**：`SearchOverlay` 用 `setPanelNode` 同时满足焦点陷阱与 spotlight；后续重构浮层结构时不得把 `panelRef` 移到不含输入框/关闭按钮的子节点，否则焦点陷阱会失效。
